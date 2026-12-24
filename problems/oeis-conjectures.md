@@ -69,6 +69,8 @@ Recheck with separate code: `verify/check_oeis_ca.py` (five of the eight entries
 | A050498 | every n with phi(n) = phi(n+6) = phi(n+12) = phi(n+18) is a multiple of 6 | to 3*10^10; all 20,256 such n are multiples of 6 |
 | A011774 | every nonprime k > 1 dividing sigma(k) + phi(k) is Zumkeller | to 3*10^10; all 44 such k are Zumkeller (exact subset-sum test) |
 | A182510 | the sequence contains exactly 8 zeros | n <= 10^10; zeros only at n = 0, 6, 11, 23, 36, 42, 48, 54 (positions confirmed by separate code to 2*10^6) |
+| A100113 | a prime p is preceded by 2p and followed by 3p, except p = 2, 5, 13, 31 | first 2*10^7 terms, 1,090,523 primes. p = 3 is one more exception (6, 3, 15), missing from the entry's list because 9 is not squarefree: a slip, not counted as a counterexample |
+| A352187 | primes are the last numbers to appear (2); a new prime shows up as 2p, p, 3p (3) | first 300,000 terms (entry: 10,000 for claim 3), 13,761 primes |
 
 **A403235 comes down to Wall-Sun-Sun primes** (short argument, unreviewed). For odd k the condition reads L_k * L_{2j} = +-2 (mod k). With k = p^n, L_k = 1 (mod p), so L_{2j} = +-2 (mod p). Since L_{2j} -+ 2(-1)^j is 5F_j^2 or L_j^2, the same congruence holds mod p^2. Then L_p = 1 (mod p^2), which means p is a Wall-Sun-Sun prime. None is known, so searching here is pointless.
 
@@ -77,7 +79,7 @@ All uncovered entries kept by the filter have now been read. Shortlist, chosen b
 1. A245211 ("21 is the only n with sum of d*tau(d) over proper divisors equal to n") and A245212 ("a(n) = sigma(n) only for powers of 2"): both are multiplicative equations, so solve them by exponent pattern, not by plain search.
 2. A402420 (x^2 + y^3 + z^4 = w^5, "483 is the largest w without solutions"): extend w.
 3. (A166944: one web search on 24 December found no proof and no counterexample. A166945 already lists record differences up to 94,014,363,763, so a plain simulation adds nothing.) A166944 and A261307 (gcd recurrences, "records are twin primes", "values after a zero are prime"): run with shortcuts.
-4. A100113, A352187 (greedy sequences): run further than the entries did. A182510 is done.
+4. A100113, A352187 and A182510 are done (table above). `src/oeis/greedy.cpp` is too slow for A352187 beyond about 10^6 terms.
    Its second claim, "more positive terms than negative", is not precise: negatives lead at n = 10, 10^2, 10^3 and 10^4, positives at every power of ten from 10^5 to 10^10. Not counted as a counterexample.
 5. A403328, A403329 (permanents of Hessenberg-Toeplitz matrices, checked to n = 15 and 16).
 6. A332665 (checked to 4*10^9).

@@ -47,3 +47,5 @@ Job 3e740848 fires every 15 minutes while the session is open and idle.
 - 2026-12-24 16:54 EST: timer fired (two queued firings handled as one). No background jobs. Literature check for A166944.
 - 2026-12-24 20:39 EST: timer fired (fifteen queued firings handled as one). A182510.
   - Result: A182510 still has exactly 8 zeros up to n = 10^10. A166944: nothing new in the literature. No counterexample.
+- 2026-12-24 20:54 EST: timer fired. Greedy sequences A100113 and A352187.
+  - Result: A100113 holds for 1,090,523 primes (only the trivial omission p = 3), A352187 claims 2 and 3 hold for 300,000 terms. No counterexample.
