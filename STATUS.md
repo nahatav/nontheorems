@@ -5,6 +5,7 @@
 |---|---|---|---|
 | WOWII 425e | FALSE: smallest counterexample has 12 vertices (computer-assisted), and an infinite family with unbounded gap | no earlier refutation found | [note and proof](problems/wowii-425e.md), `verify/check_425e.py` |
 | Eigenvalues in (-1,0) and n-(G)+n-(co-G), arXiv 1709.04009 | Conjectures already withdrawn by their authors (counterexample on 31 vertices). NEW here: smallest counterexample has 12 vertices, and no constant below the trivial one can work | no earlier source found for either statement; proof not reviewed | [note and proof](problems/inertia-interval.md), `verify/check_inertia_small.py`, `verify/check_planes.py` |
+| Borg's star conjectures for partitions (arXiv 1304.6563) | Already refuted by arXiv 2610.01747. NEW here: first failures are (29,8) for fixed length, apart from (8,3), and n = 57 for any length | no earlier statement found | [notes](problems/intersecting-partitions.md), `verify/check_partition_minimality.py` |
 | WOWII 154, 267, 281, 287, 308, 399b, 401b, 422c, 425d | FALSE, found again here by hand | already published by others | [table](problems/wowii-rediscovered.md), `verify/wow2_independent.py` (all but 154 and 401b), [154](problems/wowii-leftovers.md) with `verify/check_154.py` |
 | AutoGraphForge (arXiv 2609.03478), 158 machine-made statements | FALSE, each with a stored graph | no earlier refutation found, with the caveats listed in the notes; low significance | [notes and tables](problems/autographforge.md), `verify/check_agf.py`, `verify/check_agf2.py` |
 | OEIS A403966, "a(n) is squarefree for n >= 7" | FALSE: 1709^2 divides a(1589) | no earlier refutation found; conjecture two days old, low significance | [notes](problems/oeis-conjectures.md), `verify/check_a403966.py` |
@@ -17,6 +18,8 @@
 |---|---|
 | WOWII 40, 84, 189, 199 | all connected graphs, 3 to 11 vertices |
 | WOWII 232, 325 | all connected graphs, 4 to 10 vertices: [notes](problems/wowii-leftovers-2.md) |
+| Ehrhart roots of hypersimplices (arXiv 1304.7587) | all n <= 66, exact: [scan notes](problems/arxiv-scan.md) |
+| Averaged matching polynomial real-rooted (arXiv 2612.29742) | all connected graphs, 4 to 9 vertices: [scan notes](problems/arxiv-scan.md) |
 | WOWII 133 | all connected C4-free graphs, 4 to 15 vertices |
 | Integral Cayley graphs, minimal forts n/3, primes ax+by, Laplacian energy N2b | see [recent papers](problems/recent-papers.md) |
 | Fewest connected induced subgraphs with c cut vertices (arXiv 2612.00029) | all cactus graphs to 34 vertices |
@@ -62,7 +65,7 @@ one code search would have shown it before anything was built. Run it first, eve
 ## Lesson from 24 December, evening: also run an extended web search
 GitHub code search missed a refutation that sat in a pull request; an extended web search found it at once. Do both before building, and again before calling anything new.
 Also dropped after a prior-work search: domination versus edge domination in regular graphs (1906.10420, refuted in 2609.10783); connected Peck posets (1905.06692, refuted in 2609.28983).
-The harvest of 25,875 arXiv abstracts is ranked by `src/scan/filter.py`; about 400 of roughly 2,000 candidates have been listed so far.
+The harvest of 25,875 arXiv abstracts is in [scan notes](problems/arxiv-scan.md): 1,884 candidates are not on the two big public lists; start with those.
 
 ## Lesson: search for PROOFS as well as counterexamples
 The signature conjecture cost two rounds before a second web search showed an earlier claimed proof. Search "proof of <names> conjecture" and "<names> Lean" at the start.

@@ -60,3 +60,6 @@ Job 3e740848 fires every 15 minutes while the session is open and idle.
   - Result: five open WOWII entries (397c, 412b, 412d, 418b, 436c) look true, short unreviewed proofs written; 232 and 325 hold to 10 vertices. No counterexample. arXiv harvest running.
 - 2026-12-24 22:14 EST: timer fired. Filtering the arXiv harvest.
   - Result: arXiv harvest finished (25,875 abstracts). Two refutations of Oboudi's tree conjectures found, both already published. README rewritten, repository renamed finite-witnesses.
+- 2026-12-24 17:23 EST: timer fired. Next batch of arXiv abstracts.
+  - Result: first failures of Borg's partition conjectures found: (29,8) and n = 57 (the refutation itself is others'). Spanning-tree conjecture true (already proved). Hypersimplex and averaged-matching conjectures survive.
+  - Clock note: entries before the 17:23 one that are marked EST were written in UTC, five hours ahead.

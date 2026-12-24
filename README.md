@@ -9,8 +9,8 @@
 Many published conjectures were tested only on small cases. This project looks for the ones that fail and records an explicit, machine-checkable
 witness for each. The main result is that conjecture 425e of *Written on the Wall II*, listed as open since 2010, is false: we give an infinite
 family with unbounded gap, and two counterexamples on 12 vertices, which is the smallest possible order. We also determine the smallest
-counterexample to a withdrawn conjecture on graph eigenvalues and show that its trivial bound is asymptotically best possible, refute a recent
-squarefreeness claim in the OEIS, and refute 158 machine-generated graph inequalities. Negative results and rediscoveries are recorded as well.
+counterexample to a withdrawn conjecture on graph eigenvalues and show that its trivial bound is asymptotically best possible, find where two refuted
+conjectures on intersecting integer partitions first fail, refute a recent squarefreeness claim in the OEIS, and refute 158 machine-generated graph inequalities. Negative results and rediscoveries are recorded as well.
 
 **Contents:** [Main results](#main-results) · [Other results](#other-results) · [Methods](#methods) · [Reproducing the results](#reproducing-the-results) · [Limitations](#limitations) · [Repository](#repository)
 
@@ -22,8 +22,9 @@ squarefreeness claim in the OEIS, and refute 158 machine-generated graph inequal
 |---|---|---|---|---|
 | [1](#1-independent-domination-wowii-425e) | WOWII 425e (Graffiti.pc, 2010) | False; smallest counterexample has 12 vertices; gap unbounded | Yes | Main result |
 | [2](#2-eigenvalues-in-the-interval--1-0) | Eigenvalues in $(-1,0)$, arXiv 1709.04009 | Smallest counterexample has 12 vertices; no better constant is possible | These additions, yes. The refutation itself is the authors' | Moderate |
-| [3](#3-a-squarefreeness-claim-oeis-a403966) | OEIS A403966, "squarefree for $n \ge 7$" | False: $1709^2$ divides $a(1589)$ | Yes | Low |
-| [4](#4-machine-generated-graph-inequalities) | AutoGraphForge statements, arXiv 2609.03478 | 158 refuted, each with a stored graph | Yes, with [caveats](problems/autographforge.md) | Low |
+| [3](#3-intersecting-integer-partitions) | Borg's star conjectures, arXiv 1304.6563 | First failures: $n = 29$ with 8 parts (apart from the known $n = 8$), and $n = 57$ with any number of parts | These additions, yes. The refutation itself is [others'](https://arxiv.org/abs/2610.01747) | Low to moderate |
+| [4](#4-a-squarefreeness-claim-oeis-a403966) | OEIS A403966, "squarefree for $n \ge 7$" | False: $1709^2$ divides $a(1589)$ | Yes | Low |
+| [5](#5-machine-generated-graph-inequalities) | AutoGraphForge statements, arXiv 2609.03478 | 158 refuted, each with a stored graph | Yes, with [caveats](problems/autographforge.md) | Low |
 
 ### 1. Independent domination (WOWII 425e)
 
@@ -56,12 +57,22 @@ $n^-(G) + n^-(\overline{G}) \le \tfrac{3}{2}(n-1)$. They withdrew both after fin
 
 Proof: [problems/inertia-interval.md](problems/inertia-interval.md).
 
-### 3. A squarefreeness claim (OEIS A403966)
+### 3. Intersecting integer partitions
+
+Two partitions of $n$ intersect if they share a part. Borg conjectured that the partitions containing a 1 form a largest intersecting family, both among all partitions of $n$
+and among those with exactly $k$ parts. [arXiv 2610.01747](https://arxiv.org/abs/2610.01747) refuted both, with examples at $n = 57$ and at $(n,k) = (31,8)$. We add (computer-assisted):
+
+- **Exactly $k$ parts.** Apart from the known exception $(8,3)$, the first failure is $(n,k) = (29,8)$: the largest intersecting family has 439 members, against 436.
+- **Any number of parts.** The conjecture holds for every $n \le 56$. At $n = 57$ the maximum is exactly 527,254, against 526,823, so the published family is a largest one.
+
+Proof and tables: [problems/intersecting-partitions.md](problems/intersecting-partitions.md).
+
+### 4. A squarefreeness claim (OEIS A403966)
 
 The entry, dated 22 December 2026, conjectured that $a(n)$ is squarefree for $n \ge 7$. **It is not: $1709^2$ divides $a(1589)$**, a number with 4,469 digits.
 We do not claim that 1589 is the smallest such $n$. Details: [problems/oeis-conjectures.md](problems/oeis-conjectures.md).
 
-### 4. Machine-generated graph inequalities
+### 5. Machine-generated graph inequalities
 
 AutoGraphForge published statements that had survived its own tests on 348,207 graphs. We refute 158 of them. Several overlap, and many fail for the same few reasons,
 so they amount to far fewer than 158 separate ideas. Tables and witnesses: [problems/autographforge.md](problems/autographforge.md).
@@ -97,12 +108,13 @@ so they amount to far fewer than 158 separate ideas. Tables and witnesses: [prob
 
 ## Reproducing the results
 
-Python 3 is enough for the main results; `check_inertia_small.py` also needs `sympy`.
+Python 3 is enough for the main results; `check_inertia_small.py` and `check_partition_family.py` also need `sympy`.
 
 ```bash
 python verify/check_425e.py 'K_??ww[XJNNd' 'Ko?BBHe]JrNd'   # Theorem 2, the two graphs
 python verify/check_inertia_small.py 'KCOapYS^Txzr'         # Result 2, the 12-vertex graph
-python verify/check_a403966.py                              # Result 3
+python verify/check_partition_family.py results/partitions_29_8.json   # Result 3, the family of 439
+python verify/check_a403966.py                              # Result 4
 ```
 
 The proof that nothing smaller than 12 vertices works for 425e uses `src/wowii425e/` with `cadical` installed. Exhaustive graph searches need `nauty` and `g++`.
