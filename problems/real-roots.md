@@ -16,6 +16,10 @@ Root counts are exact (integer Sturm chains, `src/roots/gp.py`), checked against
 - Shapes overlapping in one column are exactly the posets of Braenden's 2004 counterexamples, which is how it was found here.
 - Already refuted by: Zenodo records 25475139 and 25564992 (December 2026), same size, 17.
 
+**Integral polymatroids** (Thawinrak, arXiv 2612.13314, Conj. 6.3): h* is always real-rooted.
+- About 88,000 random laminar polymatroids with h*-degree <= 34 were all fine here (`src/roots/polym.py`).
+- Zenodo 25173029 (14 December 2026) reports a disproof of this and of Conj. 6.1, building on the rank-two matroid counterexamples of arXiv 2609.37439, which have several hundred elements. Not rechecked here.
+
 ## No counterexample
 
 | Conjecture | Published range | Range here |
@@ -30,4 +34,4 @@ Root counts are exact (integer Sturm chains, `src/roots/gp.py`), checked against
 Interlacing claims in these conjectures were not tested.
 
 ## Next on this page
-Skew Schur Ehrhart polynomials (published range |lambda| <= 8, k <= 4), balanced arrays with r >= 3, key-polynomial numerators, integral polymatroids.
+Skew Schur Ehrhart polynomials (published range |lambda| <= 8, k <= 4), balanced arrays with r >= 3, key-polynomial numerators.

@@ -14,3 +14,5 @@ Job 3e740848 fires every 15 minutes while the session is open and idle.
   - Result: 113 more AutoGraphForge statements refuted and rechecked. Stopped the stalled setup job b43onnd9i. Next: back to conjectures posed by people.
 - 2026-12-24 06:56 EST: timer fired. Target: conjectures posed by people, tested only on small cases.
   - Result: two conjectures refuted here, both already refuted publicly; six others extended beyond their published ranges, no counterexample (problems/real-roots.md).
+- 2026-12-24 07:09 EST: timer fired. Target: least-tested open problems on the real-rootedness page, prior work first.
+  - Result: polymatroid conjecture already reported false by others. X-ray conjecture (June 2026) tested far past its published range, no counterexample; {1,2^8,3} and {2^9,3} still running (problems/xrays.md).
