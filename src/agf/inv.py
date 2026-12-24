@@ -98,3 +98,12 @@ class Inv(dict):
         if s['chordal'] or s['cograph'] or s['bipartite']:return s['independence_number']
         if s['triangle_free']:return s['edge_cover_number']
         return None
+    def rainbow(s,k): # graphcalc's version: a coloured vertex has ONE colour (differs from the textbook definition)
+        n=s.n;R=[];lo=[]
+        c=np.ones(n*k);O=np.zeros((n,n*k))
+        for v in range(n):O[v,[v*k+i for i in range(k)]]=-1
+        for i in range(k):
+            M=np.zeros((n,n*k));M[:,i::k]=s.A;R.append(M-O)   # sum_{u in N(v)} f(u,i) + coloured(v) >= 1
+        return ilp(c,np.vstack(R+[O]),np.r_[np.ones(n*k),-np.ones(n)])
+    f_two_rainbow_domination_number=lambda s:s.rainbow(2)
+    f_three_rainbow_domination_number=lambda s:s.rainbow(3)

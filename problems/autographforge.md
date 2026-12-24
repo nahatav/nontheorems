@@ -24,7 +24,7 @@ Caveats on novelty:
 - `src/agf/inv.py`, `fam.py`, `hunt.py`: exact values by integer programming on structured graphs with 12-48 vertices; matched brute force on 60 small graphs.
 - `src/agf/big.py`: certified lower and upper bounds on larger graphs, so a hit needs lower(LHS) > upper(RHS). Zero forcing uses Z >= Z+ >= treewidth >= (well-splitting - 1), with well-splitting bounded by Haemers' separation inequality. The eigenvalues are floating point with a safety margin; every other step is exact.
 - `src/agf/known.py`: index of statements already mentioned in public notes (1,013 of 6,522).
-- Only the inequalities were tested. The 3,845 sufficient-condition statements were not. Rainbow, 2-forcing, power and connected/total forcing invariants had no exact solver, only weak or no bounds.
+- Round 1 covered inequalities only. Round 2 (below) covers every statement form and the forcing-type invariants.
 
 ## Refuted statements
 
@@ -77,3 +77,132 @@ Graphs are in `results/agf_witnesses.jsonl` (sparse6). `[a,b]` is a certified in
 | `64db1ba9` | ((cubic)) ⇒ positive semidefinite zero forcing ≤ (diameter + 2) | 900 | random 3-regular n=900 seed 1 | positive semidefinite zero forcing = [24.0,900.0]; diameter = 13.0 |
 | `8082f1b1` | ((cubic)) ⇒ zero forcing ≤ (diameter + 3) | 900 | random 3-regular n=900 seed 1 | diameter = 13.0; zero forcing = [24.0,900.0] |
 | `76cfb8e7` | ((subcubic)) ⇒ zero forcing ≤ (3 · average shortest path length) | 900 | random 3-regular n=900 seed 1 | average shortest path length = 7.9124; zero forcing = [24.0,900.0] |
+
+## Round 2 (24 December 2026): 113 more
+
+98 sufficient-condition statements ("relation => class") and 15 inequalities, on 58 distinct graphs. All confirmed by `verify/check_agf2.py`, which has its own parser and bounds, with `verify/exact.cpp` as a second exact solver for graphs of at most 34 vertices (266 of 266 values agreed with the first solver on 14 random graphs).
+
+- **These are the weakest targets so far.** Many conditions only describe the size of the authors' test graphs, for example "87 <= size => not a tree".
+- 10 statements use rainbow domination in the source library's form, where a vertex gets at most one colour. The textbook definition allows sets of colours, so these refutations apply to the library's version only.
+- `bd307603` (Eulerian regular => annihilation = matching) was found again here, but `aarushbathula/graph-refutations` already reports it. It is not counted.
+- One candidate was dropped as unconfirmed: "23/12 two-rainbow + 1/6 < three-rainbow => not a tree". Another, "K4-free claw-free => three-rainbow <= 4 radius", is also unconfirmed. The second solver hit its limit on both.
+- Search: 5 workers for 7 minutes on graphs with 12-32 vertices, plus the large-graph pool with certified bounds. 3,910 statements were open at the start.
+- SciPy's solver crashes at random on some inputs. Workers restart with a new seed, and nothing rests on its values alone.
+
+Graphs are in `results/agf_witnesses2.jsonl`. `[a,b]` is a certified interval.
+
+| ID | Statement | n | Values |
+|---|---|---|---|
+| `bbbbd9fc` | ((((15/4) · sub total domination) + (-3/2)) < triameter) ⇒ ¬regular | 12 | sub total domination = 3; triameter = 10 |
+| `fc298cc2` | (((K 4 free)) ∧ (chordal)) ⇒ connected zero forcing ≤ (2 · vertex clique cover) | 12 | connected zero forcing = 9; vertex clique cover = 4 |
+| `94a61388` | (((K 4 free)) ∧ (claw free)) ⇒ connected zero forcing ≤ (2 · independence) | 12 | connected zero forcing = 9; independence = 4 |
+| `bc7b388a` | (((K 4 free)) ∧ (planar)) ⇒ connected zero forcing ≤ (2 · independence) | 12 | connected zero forcing = 9; independence = 4 |
+| `1ca97c15` | (((K 4 free)) ∧ (subcubic)) ⇒ connected zero forcing ≤ (2 · independence) | 12 | connected zero forcing = 9; independence = 4 |
+| `75520410` | (((K 4 free)) ∧ (subcubic)) ⇒ connected zero forcing ≤ (2 · vertex clique cover) | 12 | connected zero forcing = 9; vertex clique cover = 4 |
+| `41fedb83` | (((claw free)) ∧ (subcubic)) ⇒ connected zero forcing ≤ (2 · sub total domination) | 12 | connected zero forcing = 9; sub total domination = 4 |
+| `94cfa6f1` | (((claw free)) ∧ (eulerian)) ⇒ two forcing ≤ (largest laplacian eigenvalue + -2) | 15 | largest laplacian eigenvalue = [10.854091966249682,10.854…; two forcing = 9 |
+| `e7bfe25e` | (smallest adjacency eigenvalue ≤ ((-3/2) · residue)) ⇒ ¬chordal | 15 | residue = 2; smallest adjacency eigenvalue = [-3.3740004359483393,-3.37… |
+| `1f738762` | (positive semidefinite zero forcing ≤ (((1/17) · residue) + (16/17))) ⇒ connected & triangle free | 20 | positive semidefinite zero forcing = 2; residue = 18 |
+| `18daf2cb` | (positive semidefinite zero forcing ≤ (((1/17) · residue) + (16/17))) ⇒ planar & triangle free | 20 | positive semidefinite zero forcing = 2; residue = 18 |
+| `fb0a2f18` | (positive semidefinite zero forcing ≤ (((1/17) · residue) + (16/17))) ⇒ triangle free | 20 | positive semidefinite zero forcing = 2; residue = 18 |
+| `7d33b243` | (radius < (((1/6) · three rainbow domination) + (1/2))) ⇒ ¬regular | 20 | radius = 2; three rainbow domination = 10 |
+| `fe47c4e2` | (radius ≤ ((1/5) · three rainbow domination)) ⇒ ¬regular | 20 | radius = 2; three rainbow domination = 10 |
+| `0bda6975` | (((K 4 free)) ∧ (eulerian)) ⇒ two forcing ≤ (largest laplacian eigenvalue + -2) | 22 | largest laplacian eigenvalue = [6.907117095152983,6.90713…; two forcing = 5 |
+| `d852c954` | (((eulerian)) ∧ (regular)) ⇒ double roman domination ≤ (((3/2) · roman domination) + (1/2)) | 22 | double roman domination = 16; roman domination = 10 |
+| `e10a8cda` | ((((7/8) · roman domination) + (3/2)) ≤ two rainbow domination) ⇒ ¬cubic | 24 | roman domination = 12; two rainbow domination = 12 |
+| `b112d4be` | (((3/2) · slater) = chromatic) ⇒ K 4 free | 24 | chromatic = 6; slater = 4 |
+| `28eee0c2` | (((claw free)) ∧ (cubic)) ⇒ positive semidefinite zero forcing ≤ (((2/3) · diameter) + (7/3)) | 24 | diameter = 5; positive semidefinite zero forcing = 6 |
+| `4b1f3a5c` | (((claw free)) ∧ (cubic)) ⇒ two rainbow domination ≤ ((4 · burning) + -6) | 24 | burning = 4; two rainbow domination = 12 |
+| `da5c399e` | (clique = ((3/2) · slater)) ⇒ K 4 free | 24 | clique = 6; slater = 4 |
+| `81e12502` | (slater = (((3/4) · residue) + (-5/4))) ⇒ ¬claw free | 24 | residue = 7; slater = 4 |
+| `b3f205da` | (well splitting = (((1/4) · domination) + (1/2))) ⇒ ¬cubic | 24 | domination = 6; well splitting = 2 |
+| `7327277f` | (well splitting = (((1/4) · slater) + (1/2))) ⇒ ¬cubic | 24 | slater = 6; well splitting = 2 |
+| `cf067e13` | (((eulerian)) ∧ (regular)) ⇒ three rainbow domination ≤ ((4/3) · triameter) | 25 | three rainbow domination = 13; triameter = 9 |
+| `0ff1d429` | ((4 · radius) = annihilation) ⇒ ¬subcubic | 26 | annihilation = 16; radius = 4 |
+| `a31b7d0b` | (((eulerian)) ∧ (planar)) ⇒ two rainbow domination ≤ (2 · residue) | 27 | residue = 8; two rainbow domination = 18 |
+| `5f02a52f` | (((4 · radius) + -2) ≤ vertex clique cover) ⇒ ¬cubic | 28 | radius = 4; vertex clique cover = 14 |
+| `6a4b2cdd` | (((cubic)) ∧ (triangle free)) ⇒ two rainbow domination ≤ (((7/2) · radius) + -2) | 28 | radius = 4; two rainbow domination = 13 |
+| `f63e0022` | ((4 · well splitting) < burning) ⇒ ¬eulerian | 28 | burning = 5; well splitting = 1 |
+| `cedc82fd` | (average shortest path length < (((1/6) · vertex clique cover) + (5/6))) ⇒ ¬cubic | 28 | average shortest path length = 383/126; vertex clique cover = 14 |
+| `d420d373` | (burning < (((1/7) · two rainbow domination) + (12/7))) ⇒ ¬regular | 28 | burning = 3; two rainbow domination = 10 |
+| `09227000` | (minimum degree ≤ ((2/9) · vertex clique cover)) ⇒ ¬cubic | 28 | minimum degree = 3; vertex clique cover = 14 |
+| `adf1e30c` | (second largest adjacency eigenvalue < (((6/19) · vertex clique cover) + (-25/19))) ⇒ ¬cubic | 28 | second largest adjacency eigenvalue = [2.610891062284566,2.61091…; vertex clique cover = 14 |
+| `713e4e72` | ((((1/2) · total zero forcing) + (5/2)) ≤ average degree) ⇒ ¬triangle free | 29 | average degree = 150/29; total zero forcing = 5 |
+| `2873d93f` | ((((11/18) · zero forcing) + (37/18)) ≤ average degree) ⇒ ¬triangle free | 29 | average degree = 150/29; zero forcing = 5 |
+| `b40de688` | (((3/2) · average shortest path length) ≤ radius) ⇒ ¬tree | 29 | average shortest path length = 1040/203; radius = 8 |
+| `222a6739` | ((2 · average degree) ≤ clique) ⇒ ¬eulerian | 29 | average degree = 90/29; clique = 7 |
+| `bf21af7d` | (burning = (((1/7) · edge cover) + (10/7))) ⇒ ¬subcubic | 29 | burning = 4; edge cover = 18 |
+| `d2e9e1a8` | (positive semidefinite zero forcing ≤ (((1/16) · restrained domination) + (7/8))) ⇒ connected & triangle free | 29 | positive semidefinite zero forcing = 2; restrained domination = 18 |
+| `5fb39670` | (positive semidefinite zero forcing ≤ (((1/16) · restrained domination) + (7/8))) ⇒ planar & triangle free | 29 | positive semidefinite zero forcing = 2; restrained domination = 18 |
+| `2fda64c9` | (positive semidefinite zero forcing ≤ (((1/16) · restrained domination) + (7/8))) ⇒ triangle free | 29 | positive semidefinite zero forcing = 2; restrained domination = 18 |
+| `e23e0b6b` | (vertex clique cover = (((5/4) · min maximal matching) + (5/2))) ⇒ ¬regular | 29 | min maximal matching = 10; vertex clique cover = 15 |
+| `5f0f29c5` | ((((25/16) · clique) + (-9/8)) ≤ second largest adjacency eigenvalue) ⇒ K 4 free | 30 | clique = 4; second largest adjacency eigenvalue = [5.541445244171317,5.54146… |
+| `81873c16` | (((K 4 free)) ∧ (cubic)) ⇒ two rainbow domination ≤ ((4 · radius) + -3) | 30 | radius = 4; two rainbow domination = 14 |
+| `2828dd22` | (radius < (((3/11) · two rainbow domination) + (5/11))) ⇒ ¬cubic | 30 | radius = 4; two rainbow domination = 14 |
+| `b8b2870f` | (slater ≤ (((3/7) · vertex cover) + (-1/7))) ⇒ ¬tree | 30 | slater = 5; vertex cover = 12 |
+| `b01e6bf5` | ((chromatic + 2) < slater) ⇒ K 4 free | 31 | chromatic = 4; slater = 7 |
+| `491ae489` | (radius = ((1/4) · edge cover)) ⇒ ¬subcubic | 31 | edge cover = 16; radius = 4 |
+| `1d8d4fb7` | ((((2/3) · size) + 1) ≤ annihilation) ⇒ planar | 32 | annihilation = 26; size = 37 |
+| `c8a21b53` | (radius = ((1/4) · edge cover)) ⇒ ¬cubic | 32 | edge cover = 16; radius = 4 |
+| `63506bb1` | ((2 · positive semidefinite zero forcing) ≤ diameter) ⇒ ¬cubic | 36 | diameter = 10; positive semidefinite zero forcing = [3,4] |
+| `a4fb9596` | ((2 · positive semidefinite zero forcing) ≤ restrained domination) ⇒ ¬cubic | 36 | positive semidefinite zero forcing = [3,4]; restrained domination = [9,36] |
+| `7eb2537e` | (radius = (((2/7) · edge cover) + (-1/7))) ⇒ ¬cubic | 36 | edge cover = 18; radius = 5 |
+| `38681967` | (total domination = (((5/7) · matching) + (-6/7))) ⇒ ¬subcubic | 36 | matching = 18; total domination = 12 |
+| `6739d9c4` | (largest laplacian eigenvalue < (((1/9) · diameter) + (35/9))) ⇒ connected & planar | 42 | diameter = 11; largest laplacian eigenvalue = [4.999990000000002,5.00001… |
+| `125f92ec` | ((((7/6) · slater) + (11/3)) < residue) ⇒ ¬subcubic | 44 | residue = 17; slater = 11 |
+| `b1810681` | (positive semidefinite zero forcing ≤ ((2/3) · average shortest path length)) ⇒ connected & planar | 44 | average shortest path length = 263/43; positive semidefinite zero forcing = [3,4] |
+| `24a8d82c` | (average degree < (((1/17) · slater) + (16/17))) ⇒ ¬connected | 52 | average degree = 51/26; slater = 18 |
+| `b5f20c3f` | (average degree < (((1/17) · domination) + (16/17))) ⇒ ¬eulerian | 55 | average degree = 2; domination = [19,20] |
+| `21853858` | (radius < (((2/7) · residue) + (5/7))) ⇒ ¬regular | 60 | radius = 4; residue = 12 |
+| `2f809ff4` | (spectral radius < (((1/17) · zero adjacency eigenvalues count) + (32/17))) ⇒ ¬eulerian | 80 | spectral radius = [3.9999899999999946,4.0000…; zero adjacency eigenvalues count = 42 |
+| `45545c9a` | (largest laplacian eigenvalue < (((1/14) · residue) + (55/14))) ⇒ planar | 90 | largest laplacian eigenvalue = [4.999990000000012,5.00001…; residue = 23 |
+| `3c5a74cb` | (largest laplacian eigenvalue < (((1/14) · residue) + (55/14))) ⇒ planar & subcubic | 90 | largest laplacian eigenvalue = [4.999990000000012,5.00001…; residue = 23 |
+| `20097c97` | (largest laplacian eigenvalue < (((1/17) · independence) + (65/17))) ⇒ ¬cubic | 90 | independence = [30,36]; largest laplacian eigenvalue = [4.999990000000012,5.00001… |
+| `1f845bd7` | ((((10/3) · radius) + (-1/3)) < residue) ⇒ ¬subcubic | 100 | radius = 7; residue = 25 |
+| `d4a9c073` | ((((15/4) · radius) + (-11/4)) < independent domination) ⇒ ¬cubic | 100 | independent domination = [25,34]; radius = 7 |
+| `876d6cb8` | ((((15/4) · radius) + (-11/4)) < independent domination) ⇒ ¬subcubic | 100 | independent domination = [25,34]; radius = 7 |
+| `36ceea9d` | (((2 · minimum degree) + 1) ≤ well splitting) ⇒ ¬regular | 100 | minimum degree = 6; well splitting = [15,100] |
+| `da209e95` | (((4 · radius) + -3) < outer connected domination) ⇒ ¬regular | 100 | outer connected domination = [15,100]; radius = 4 |
+| `6485afbe` | ((2 · minimum degree) < well splitting) ⇒ ¬regular | 100 | minimum degree = 6; well splitting = [15,100] |
+| `73476071` | (87 ≤ size) ⇒ ¬tree | 100 | size = 99 |
+| `ef1ec915` | (average shortest path length < (((2/19) · independence) + (17/19))) ⇒ ¬cubic | 100 | average shortest path length = 23909/4950; independence = [45,48] |
+| `54391c4e` | (average shortest path length < (((2/19) · independence) + (17/19))) ⇒ ¬subcubic | 100 | average shortest path length = 23909/4950; independence = [45,48] |
+| `a0bd3ab4` | (average shortest path length ≤ (((1/5) · harmonic index) + (3/5))) ⇒ ¬tree | 100 | average shortest path length = 147/25; harmonic index = 4887/140 |
+| `7083f7be` | (burning < (((2/9) · residue) + (14/9))) ⇒ ¬regular | 100 | burning = 4; residue = 13 |
+| `ad0b028c` | (diameter < (((1/3) · residue) + (2/3))) ⇒ ¬regular | 100 | diameter = 8; residue = 25 |
+| `6f33b56d` | (diameter < (((1/3) · vertex cover) + (2/3))) ⇒ ¬tree | 100 | diameter = 8; vertex cover = 26 |
+| `aab66a4c` | (diameter < (((1/5) · independence) + (4/5))) ⇒ ¬cubic | 100 | diameter = 8; independence = [45,48] |
+| `595c06b2` | (diameter < (((1/6) · vertex cover) + (1/2))) ⇒ ¬cubic | 100 | diameter = 8; vertex cover = [52,55] |
+| `6438a5bb` | (diameter < (((1/6) · vertex cover) + (1/2))) ⇒ ¬subcubic | 100 | diameter = 8; vertex cover = [52,55] |
+| `2e13a625` | (diameter < (((5/14) · residue) + (9/14))) ⇒ ¬subcubic | 100 | diameter = 8; residue = 25 |
+| `b672acef` | (diameter ≤ ((1/3) · harmonic index)) ⇒ ¬tree | 100 | diameter = 8; harmonic index = 4887/140 |
+| `1a5c65f1` | (radius < (((2/13) · annihilation) + (7/13))) ⇒ ¬subcubic | 100 | annihilation = 50; radius = 7 |
+| `201b0a5a` | (radius < (((2/15) · vertex cover) + (3/5))) ⇒ ¬cubic | 100 | radius = 7; vertex cover = [52,55] |
+| `cef1d00d` | (radius < (((2/15) · vertex cover) + (3/5))) ⇒ ¬subcubic | 100 | radius = 7; vertex cover = [52,55] |
+| `fd66323d` | (radius < ((1/3) · residue)) ⇒ ¬regular | 100 | radius = 7; residue = 25 |
+| `1a65c66b` | (radius ≤ ((1/5) · vertex cover)) ⇒ ¬tree | 100 | radius = 4; vertex cover = 26 |
+| `91357758` | ((((18/5) · average degree) + (-17/5)) ≤ burning) ⇒ ¬cubic | 120 | average degree = 3; burning = [9,32] |
+| `5dda9813` | ((((5/13) · vertex cover) + (48/13)) < independent domination) ⇒ ¬cubic | 120 | independent domination = [30,40]; vertex cover = 60 |
+| `23709162` | (burning < (((1/4) · outer connected domination) + (3/2))) ⇒ ¬cubic | 120 | burning = [6,8]; outer connected domination = [30,120] |
+| `f83066b2` | (burning < (((1/9) · matching) + (16/9))) ⇒ ¬subcubic | 120 | burning = [6,8]; matching = 60 |
+| `8868ad92` | (burning ≤ (((2/17) · edge cover) + (26/17))) ⇒ ¬subcubic | 120 | burning = [6,8]; edge cover = 60 |
+| `c9821133` | ((((25/13) · sub total domination) + (15/13)) ≤ edge cover) ⇒ ¬subcubic | 127 | edge cover = 85; sub total domination = 43 |
+| `01fe8b6b` | ((((9/11) · total domination) + (26/11)) < residue) ⇒ ¬subcubic | 127 | residue = 48; total domination = [43,52] |
+| `f97e1945` | (burning ≤ ((1/6) · vertex cover)) ⇒ ¬tree | 127 | burning = [6,7]; vertex cover = 42 |
+| `21b55cc8` | ((3 · burning) ≤ residue) ⇒ ¬claw free | 150 | burning = [4,5]; residue = 17 |
+| `404a95ee` | (burning ≤ ((4/11) · residue)) ⇒ ¬claw free | 150 | burning = [4,5]; residue = 17 |
+| `86cd3e5f` | (diameter ≤ ((2/5) · residue)) ⇒ ¬claw free | 150 | diameter = 5; residue = 17 |
+| `42af6599` | ((((2/3) · sub total domination) + (11/3)) ≤ independent domination) ⇒ ¬cubic | 180 | independent domination = [45,56]; sub total domination = 60 |
+| `6a81e05a` | (average degree ≤ (((1/17) · domination) + (16/17))) ⇒ planar & K 4 free | 180 | average degree = 3; domination = [45,52] |
+| `4bfd0326` | (((2 · minimum degree) + 1) ≤ well splitting) ⇒ ¬cubic | 200 | minimum degree = 3; well splitting = [7,200] |
+| `04568d6c` | (burning < (((1/10) · vertex cover) + (17/10))) ⇒ ¬cubic | 200 | burning = [7,9]; vertex cover = [104,113] |
+| `12e15c22` | (burning < (((1/10) · vertex cover) + (17/10))) ⇒ ¬subcubic | 200 | burning = [7,9]; vertex cover = [104,113] |
+| `ef746bd3` | (burning < (((1/6) · restrained domination) + (5/3))) ⇒ ¬regular | 200 | burning = [5,6]; restrained domination = [34,200] |
+| `2262d4df` | (burning < (((3/17) · min maximal matching) + (28/17))) ⇒ ¬subcubic | 200 | burning = [7,9]; min maximal matching = [60,100] |
+| `153271d6` | (burning ≤ (((1/5) · outer connected domination) + (8/5))) ⇒ ¬cubic | 200 | burning = [7,9]; outer connected domination = [50,200] |
+| `d642f64c` | ((((1/8) · triameter) + (9/4)) < burning) ⇒ ¬tree | 256 | burning = 6; triameter = 28 |
+| `2f0aaee7` | ((3 · residue) < matching) ⇒ ¬planar | 289 | matching = 144; residue = 46 |
+| `8018107e` | (clique ≤ (((1/9) · connected zero forcing) + (17/9))) ⇒ connected & K 4 free | 300 | clique = 5; connected zero forcing = [29,300] |
+| `14877931` | (burning < (((1/4) · zero adjacency eigenvalues count) + (3/2))) ⇒ ¬cubic | 360 | burning = [10,16]; zero adjacency eigenvalues count = 60 |
+| `2c0ed6e6` | ((3 · minimum degree) ≤ well splitting) ⇒ ¬cubic | 400 | minimum degree = 3; well splitting = [11,400] |
+| `18089203` | (radius < ((2/3) · average shortest path length)) ⇒ ¬subcubic | 511 | average shortest path length = 526336/43435; radius = 8 |

@@ -5,7 +5,7 @@
 |---|---|---|---|
 | WOWII 425e | FALSE: 14 vertices, and an infinite family with unbounded gap | no earlier refutation found | [note and proof](problems/wowii-425e.md), `verify/check_425e.py` |
 | WOWII 267, 281, 287, 308, 399b, 401b, 422c, 425d | FALSE, found again here by hand | already published by others | [table](problems/wowii-rediscovered.md), `verify/wow2_independent.py` (all but 401b) |
-| AutoGraphForge (arXiv 2609.03478), 45 machine-made inequalities | FALSE, each with a stored graph of 20 to 900 vertices | no earlier refutation found for these 45, but 1 follows from a published graph and 9 have the same inequality discussed for another class | [notes and table](problems/autographforge.md), `verify/check_agf.py` |
+| AutoGraphForge (arXiv 2609.03478), 158 machine-made statements | FALSE, each with a stored graph | no earlier refutation found, with the caveats listed in the notes; low significance | [notes and tables](problems/autographforge.md), `verify/check_agf.py`, `verify/check_agf2.py` |
 
 ## Exhaustive searches with no counterexample
 | Problem | Range |
@@ -20,7 +20,7 @@
 WOWII 318 (hand proof) and 343 (computer-assisted, all trees): [notes](problems/wowii-leftovers.md)
 
 ## Next
-0. AutoGraphForge: add exact forcing, power-domination and rainbow solvers, then test the 3,845 sufficient-condition statements.
+0. Return to conjectures posed by people. AutoGraphForge still has about 3,800 open statements, but they are low value: run it only as background filler.
 1. Tree conjectures from recent papers: decide them for all sizes with the dynamic program of `src/local/tree343.py`.
 2. Conjectures whose authors tested only small cases AND whose claim is about large n (exhaustive search to 10 rarely breaks the others).
 3. Remaining rows of Table 1 in arXiv 2611.03879 at orders above 400.

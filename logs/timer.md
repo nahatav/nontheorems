@@ -10,3 +10,5 @@ Job 3e740848 fires every 15 minutes while the session is open and idle.
   - Result of the 06:19 firing: four conjectures from recent papers tested, no counterexample (problems/recent-papers.md).
 - 2026-12-24 06:27 EST: timer fired. Target: conjectures tested only at small sizes that could fail at large sizes.
   - Result of the 06:27 firing: cactus search to 34 vertices, no counterexample; 45 AutoGraphForge inequalities refuted and rechecked (problems/autographforge.md).
+- 2026-12-24 06:47 EST: timer fired. Target: AutoGraphForge sufficient-condition statements and forcing-type invariants.
+  - Result: 113 more AutoGraphForge statements refuted and rechecked. Stopped the stalled setup job b43onnd9i. Next: back to conjectures posed by people.
