@@ -42,3 +42,5 @@ Job 3e740848 fires every 15 minutes while the session is open and idle.
   - Result: no new counterexample. Three OEIS claims settled as true with short proofs (A072041, A394407, A256386). A346607 holds to 3*10^7, A210186 for n < 4699. First sieve run stopped (its output was buffered); restarted to 3*10^10.
 - 2026-12-24 15:39 EST: timer fired. Sieve results; rest of the uncovered OEIS claims.
   - Result: no new counterexample. Read the rest of the uncovered OEIS claims and made a shortlist. A215926 reduced to the open almost-perfect-number problem. Sieve still running, no hit so far.
+- 2026-12-24 16:24 EST: timer fired (three queued firings handled as one). Finished sieve for A050498 and A011774.
+  - Result: sieve finished to 3*10^10. A050498 (20,256 cases) and A011774 (44 cases) both hold. No new search started; the shortlist is untouched.

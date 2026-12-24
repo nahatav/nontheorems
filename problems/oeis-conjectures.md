@@ -66,11 +66,10 @@ Recheck with separate code: `verify/check_oeis_ca.py` (five of the eight entries
 | A394038 | a(n) > 0 for n > 861 | to 300,000 |
 | A346607 | a(n) >= 0 (entry: checked to 10^5) | to 3*10^7 |
 | A210186 | all terms prime and < n^2 | n < 4,699 (all m <= 10^6) |
+| A050498 | every n with phi(n) = phi(n+6) = phi(n+12) = phi(n+18) is a multiple of 6 | to 3*10^10; all 20,256 such n are multiples of 6 |
+| A011774 | every nonprime k > 1 dividing sigma(k) + phi(k) is Zumkeller | to 3*10^10; all 44 such k are Zumkeller (exact subset-sum test) |
 
 **A403235 comes down to Wall-Sun-Sun primes** (short argument, unreviewed). For odd k the condition reads L_k * L_{2j} = +-2 (mod k). With k = p^n, L_k = 1 (mod p), so L_{2j} = +-2 (mod p). Since L_{2j} -+ 2(-1)^j is 5F_j^2 or L_j^2, the same congruence holds mod p^2. Then L_p = 1 (mod p^2), which means p is a Wall-Sun-Sun prime. None is known, so searching here is pointless.
-
-## Running
-- `src/oeis/phisig.cpp` to 3*10^10 (output `~/hunt/out/ps.*.txt`): A050498, "every start of phi(n) = phi(n+6) = phi(n+12) = phi(n+18) is a multiple of 6" (lines `AP` would refute it), and A011774, "every nonprime k > 1 dividing sigma(k) + phi(k) is Zumkeller" (feed the `Z` lines to `src/oeis/zumk.py`). Both hold to 10^8. Part way through the long run: 37 terms of A011774, largest 2834395104, all Zumkeller; no `AP` line.
 
 ## Next
 All uncovered entries kept by the filter have now been read. Shortlist, chosen because the known checks are short or a heuristic predicts failure:
