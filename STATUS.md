@@ -11,16 +11,17 @@
 |---|---|
 | WOWII 40, 84, 189, 199 | all connected graphs, 3 to 11 vertices |
 | WOWII 133 | all connected C4-free graphs, 4 to 15 vertices |
+| Integral Cayley graphs, minimal forts n/3, primes ax+by, Laplacian energy N2b | see [recent papers](problems/recent-papers.md) |
 | Erdos 699 | to 2*10^6 (others reached 2*10^10); retired |
 
 ## Shown true here (not reviewed by anyone else)
 WOWII 318 (hand proof) and 343 (computer-assisted, all trees): [notes](problems/wowii-leftovers.md)
 
 ## Next
-1. New source outside WOWII, which is now heavily worked by others: choose one with a prior-work check first.
-2. Smallest order for 425e (12 or 13 possible?).
-3. Reuse the tree dynamic program of 343 on other open tree conjectures: it settles all sizes at once.
-4. WOWII 154; Erdos 151, 488, 617, 149.
+1. Tree conjectures from recent papers: decide them for all sizes with the dynamic program of `src/local/tree343.py`.
+2. Conjectures whose authors tested only small cases AND whose claim is about large n (exhaustive search to 10 rarely breaks the others).
+3. Remaining rows of Table 1 in arXiv 2611.03879 at orders above 400.
+4. Smallest order for 425e; WOWII 154; Erdos 151, 488, 617, 149.
 
 ## Lesson
 Search GitHub, Palomar, Zenodo, formal-conjectures and the AI Village log BEFORE building anything.
