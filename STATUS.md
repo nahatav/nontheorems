@@ -4,6 +4,7 @@
 | Problem | Result | Novelty | Evidence |
 |---|---|---|---|
 | WOWII 425e | FALSE: 14 vertices, and an infinite family with unbounded gap | no earlier refutation found | [note and proof](problems/wowii-425e.md), `verify/check_425e.py` |
+| Eigenvalues in (-1,0) and n-(G)+n-(co-G), arXiv 1709.04009 | Conjectures already withdrawn by their authors (counterexample on 31 vertices). NEW here: smallest counterexample has 12 vertices, and no constant below the trivial one can work | no earlier source found for either statement; proof not reviewed | [note and proof](problems/inertia-interval.md), `verify/check_inertia_small.py`, `verify/check_planes.py` |
 | WOWII 267, 281, 287, 308, 399b, 401b, 422c, 425d | FALSE, found again here by hand | already published by others | [table](problems/wowii-rediscovered.md), `verify/wow2_independent.py` (all but 401b) |
 | AutoGraphForge (arXiv 2609.03478), 158 machine-made statements | FALSE, each with a stored graph | no earlier refutation found, with the caveats listed in the notes; low significance | [notes and tables](problems/autographforge.md), `verify/check_agf.py`, `verify/check_agf2.py` |
 | Pandey's parity conjecture (arXiv 2601.03293); real-rooted ordinary descents on skew tableaux | FALSE, found here by independent reasoning | already published by others, some only days earlier | [notes](problems/real-roots.md), `verify/check_skew.py` |
@@ -30,6 +31,8 @@
 WOWII 318 (hand proof) and 343 (computer-assisted, all trees): [notes](problems/wowii-leftovers.md)
 
 ## Next
+- Inertia note: violations at every order >= 13? Growth of n minus the largest count in (-1,0)?
+- Method worth reusing: realise an integer symmetric matrix M as almost the whole spectrum of a graph (affine-plane blocks). Aim it at other conjectures about inertia or eigenvalue counts.
 0. Older conjectures (2008-2024) that no automated project covers. Filter by arXiv id against the file lists of lefttosolve2/open-math-agents, oneski/left-to-solve-dossiers, Javiops/open-lemma and kolinhuang0427/open-math-results, then code search. Dropped this way: 2010.11112 (monomial graphs, already disproved); 1711.10033 (proof claimed, jaredec/todayinai issue 170); 1309.0949 (1337isnot1337/solved-conjectures); 1709.06187 (partial proofs by njallskarp). December 2026 papers only as a last resort.
 1. Tree conjectures from recent papers: decide them for all sizes with the dynamic program of `src/local/tree343.py`.
 2. Conjectures whose authors tested only small cases AND whose claim is about large n (exhaustive search to 10 rarely breaks the others).

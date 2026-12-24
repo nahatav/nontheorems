@@ -28,3 +28,5 @@ Job 3e740848 fires every 15 minutes while the session is open and idle.
   - Result: Strong Target Conjecture (pebbling) holds for all connected graphs to 8 vertices with 2 pebbles wanted (31 skipped cases); n = 9 running. No counterexample. Prior-work filter against four automated projects set up.
 - 2026-12-24 08:44 EST: timer fired. Collect pebbling runs; next older conjecture.
   - Result: no counterexample. Random-subgraph chromatic conjecture (1811.02018) holds on all small critical graphs; edge-magic outerplanar conjecture (1207.2977) holds at orders 11 and 13; pebbling n = 7 with 4 wanted finished clean. Three unimodality conjectures dropped (handled by others). Fixed the 08:34 entry, which was labelled 13:34.
+- 2026-12-24 08:54 EST: timer fired. Target: eigenvalues in (-1,0), arXiv 1709.04009.
+  - Result: conjectures of 1709.04009 were already withdrawn (31-vertex counterexample). New here: a 12-vertex counterexample, proved smallest, and a proof that the trivial bounds are asymptotically sharp. No earlier source found. Pebbling n = 9 still running.
