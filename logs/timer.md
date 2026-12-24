@@ -52,3 +52,5 @@ Job 3e740848 fires every 15 minutes while the session is open and idle.
 - 2026-12-24 21:09 EST: timer fired. Permanents A403328 and A403329.
 - 2026-12-24 21:24 EST: timer fired. A402420 closed; A332665 beyond 4*10^9.
   - Result: A332665, all 26 listed values hold to 1.8*10^10. A402420 not extended. A403328 and A403329 already proved by others. No counterexample.
+- 2026-12-24 21:38 EST: timer fired. WOWII 425e: smallest order.
+  - Result: WOWII 425e has counterexamples on 12 vertices and none on 11 or fewer (SAT, encoding validated against brute force). No earlier refutation found on a fresh GitHub search.
