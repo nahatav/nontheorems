@@ -30,7 +30,7 @@
 
 ## Shown true here (not reviewed by anyone else)
 - Signature against cycles mod 4, -c3 <= p - n <= c5 (Ma, Yang, Li 2013): full proof written, unreviewed. **Another person claimed a proof first** (repository no longer reachable): [notes](problems/signature-cycles.md).
-WOWII 318 (hand proof) and 343 (computer-assisted, all trees): [notes](problems/wowii-leftovers.md)
+- WOWII 318 (hand proof) and 343 (computer-assisted, all trees): [notes](problems/wowii-leftovers.md)
 
 ## Next
 - Signature proof: an independent line-by-line check of L1, L2, L4 (see [notes](problems/signature-cycles.md)).
