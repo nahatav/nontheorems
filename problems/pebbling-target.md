@@ -24,4 +24,4 @@ The bound is met with equality often (about one demand in ten to one in five), s
 
 Checks: `verify/check_pebbling.py` (forward play from the definition) agrees on 150 random cases, n = 3-5; C5 = 5, C7 = 11, P5 = 16, Q3 = 8 reproduced.
 
-Running when written: n = 9, t = 2, in random order for up to 90 minutes.
+n = 9, t = 2: a random 320 of 400 parts, stopped early: 169,700 graphs, 6,094,224 demands, 416 skipped, no failure.

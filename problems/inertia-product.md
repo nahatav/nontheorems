@@ -1,4 +1,4 @@
-# n>=0(G) * n>=0(co-G) >= n (arXiv 2505.07305, Conjecture 4.3): no counterexample; true for n <= 15 and, it seems, for all large n
+# n>=0(G) * n>=0(co-G) >= n (arXiv 2505.07305, Conjecture 4.3): no counterexample; true for n <= 18 and, it seems, for all large n
 
 n>=0(G) = number of non-negative adjacency eigenvalues, with multiplicity; co-G = complement; n = order.
 
@@ -16,8 +16,8 @@ C(a,b) = graphs with n>=0(G) <= a and n>=0(co-G) <= b. Deleting a vertex cannot 
 | ab | 4 | 6 | 9 | 8 | 10 | 12 | 14 | 16 | 12 |
 | graphs of that order | 1 | 1 | 7 | 1 | 1 | 1 | 25 | 168 | 92 |
 
-If n>=0(G) = 1 then G has no two non-adjacent vertices, so G = K_n and the product is n. A violation of order n <= 15 with a <= b therefore has 2 <= a and ab <= 14, so it lies in one of the
-classes above. Hence **the conjecture holds for all n <= 15**. Classes (3,5) and (4,4), which would extend this to n <= 18, are being generated.
+If n>=0(G) = 1 then G has no two non-adjacent vertices, so G = K_n and the product is n. A violation of order n <= 18 with a <= b therefore has 2 <= a and ab <= 17, so it lies in one of the
+classes above or in (3,5), whose largest order is 14, or (4,4), whose largest order is 16 (8,154 graphs; none of order 17). Hence **the conjecture holds for all n <= 18**.
 
 Checks: independent count over all graphs of order 7 and 8 agrees (50, 23, 35, 36, 297 and 27, 17, 55, 72, 907); largest members rechecked with exact rational arithmetic
 (`verify/check_inertia_product.py`); in the generator, non-zero values stay above 0.02 and rounding noise below 1e-11.

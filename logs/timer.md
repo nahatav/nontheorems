@@ -32,3 +32,5 @@ Job 3e740848 fires every 15 minutes while the session is open and idle.
   - Result: conjectures of 1709.04009 were already withdrawn (31-vertex counterexample). New here: a 12-vertex counterexample, proved smallest, and a proof that the trivial bounds are asymptotically sharp. No earlier source found. Pebbling n = 9 still running.
 - 2026-12-24 09:09 EST: timer fired. Targets: inertia counterexamples at every order >= 12; other inertia conjectures.
   - Result: product conjecture of 2505.07305 (Conj. 4.3) has no counterexample to 15 vertices, and an integrality argument proves it for large n when the smaller count is >= 5. Violations of the withdrawn interval conjecture found at orders 14, 16, 23; none at 13. A bug in the first generator was caught by the exact recheck and fixed.
+- 2026-12-24 09:24 EST: timer fired. Collect classes (3,5), (4,4); next eigenvalue conjecture.
+  - Result: product conjecture now checked to 18 vertices. Two targets dropped (settled by others). Ma-Yang-Li signature conjecture (2013): no counterexample; reduced to one lemma. First version of the lemma was wrong (Petersen graph), corrected.
