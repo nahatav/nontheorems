@@ -20,6 +20,8 @@
 | WOWII 232, 325 | all connected graphs, 4 to 10 vertices: [notes](problems/wowii-leftovers-2.md) |
 | Ehrhart roots of hypersimplices (arXiv 1304.7587) | all n <= 66, exact: [scan notes](problems/arxiv-scan.md) |
 | Averaged matching polynomial real-rooted (arXiv 2612.29742) | all connected graphs, 4 to 9 vertices: [scan notes](problems/arxiv-scan.md) |
+| Some missing edge raises the mean subtree order (arXiv 1911.05794) | all connected graphs, 4 to 9 vertices: [scan notes](problems/arxiv-scan.md) |
+| Small counterexample to Zaker's greedy colouring conjecture (refuted by others for large degree) | 154 million clique blow-ups, plane graphs, cages: [notes](problems/grundy-c4-free.md) |
 | WOWII 133 | all connected C4-free graphs, 4 to 15 vertices |
 | Integral Cayley graphs, minimal forts n/3, primes ax+by, Laplacian energy N2b | see [recent papers](problems/recent-papers.md) |
 | Fewest connected induced subgraphs with c cut vertices (arXiv 2612.00029) | all cactus graphs to 34 vertices |

@@ -1,7 +1,7 @@
 # Scan of arXiv abstracts that state a conjecture
 
 25,875 abstracts harvested; 2,861 have authors stating their own conjecture (`src/scan/filter.py`).
-Two public projects (lefttosolve2/open-math-agents, oneski/left-to-solve-dossiers) already list about 3,400 arXiv papers. **Removing those leaves 1,884 candidates**; start there. About 190 of these have been listed so far.
+Two public projects (lefttosolve2/open-math-agents, oneski/left-to-solve-dossiers) already list about 3,400 arXiv papers. **Removing those leaves 1,884 candidates**; start there. About 420 of these have been listed so far.
 
 | Paper | Conjecture | Outcome |
 |---|---|---|
@@ -11,6 +11,16 @@ Two public projects (lefttosolve2/open-math-agents, oneski/left-to-solve-dossier
 | 2612.29742, Conj. 6.6 | averaged matching polynomial is real-rooted | no counterexample, all connected graphs with 4 to 9 vertices; deleting any vertex even interlaces (`src/tanhpoly/`). A proof candidate is mentioned in trureturing issue 46279 |
 | 0906.1126 | colouring squares of products of two cycles | settled by others: true except (7,11) |
 | 2303.17804 | triangular realisations of degree sequences | being worked on by others; not tested |
+| 2108.02729, Conj. 5.6 | most scattered palindromic subwords of a word | TRUE, short proof below; already proved by others (trureturing pull request 15641) |
+| 1911.05794, Conj. 1.2 | some missing edge always raises the mean subtree order | no counterexample, all connected graphs with 4 to 9 vertices (`src/subtree/scan.cpp`, floating point; smallest gain 0.018 at 8 vertices). arXiv 2609.14355 proves the weaker statement about complete graphs and leaves this open |
+| 1605.04267, Conj. 1 | greedy colouring without induced C4 | false for large degree, refuted by others two days before this check; no small example found: [notes](grundy-c4-free.md) |
+| 1309.0949 | (1+q^n) [m, n-1]_q unimodal for odd n | no counterexample, n <= 41, m <= 89 |
 
-Untested, uncovered and finite: 1902.02575 (tripartite graphs and Seidel spectrum), 2202.05897 (Rudin-Shapiro autocorrelations), 1012.2928 (uncoverings by spanning trees),
+**Proof for 2108.02729.** Let g(n) = 2^(n/2+1) - 1 for even n and 3*2^((n-1)/2) - 1 for odd n: the claimed maximum plus one for the empty word. Set g to 0 below 0; it is increasing and convex.
+A palindrome of length at least 2 is c x c, with x inside the part of the word strictly between the first and last c. If s letters occur at least twice and q letters occur in all, the count is at most
+1 + q + (sum over those s letters of g(n - l - r)), with l and r the positions of the first c from the left and the last c from the right. The l are distinct and so are the r, so any j of the sums l + r
+add up to at least j(j+1) = 2 + 4 + ... + 2j. By weak majorization the sum is at most g(n-2) + ... + g(n-2s). Also q + s <= n, and 1 + n - s + g(n-2) + ... + g(n-2s) is largest at s = floor(n/2), where it equals g(n).
+Equality forces q = (n+1)/2 for odd n, and q = n/2 or n/2 + 1 for even n. Exhaustive check to length 11: `verify/check_palindromes.py`.
+
+Untested, uncovered and finite: 2202.05897 (Rudin-Shapiro autocorrelations), 1012.2928 (uncoverings by spanning trees),
 2612.18870 (bonsai trees), 1609.09684 (planar triangulations), 1602.00935 (tournaments), 1308.6139 (self-complementary graphs), 1712.08666 (Euler numbers mod q).
