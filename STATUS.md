@@ -18,6 +18,8 @@
 | Five real-rootedness and extremal conjectures (cube slices, set partitions, unit interval orders, circulant energy, Glasby-Paseman) | see [real roots](problems/real-roots.md) |
 | X-rays of permutations, arXiv 2606.21532 Conj. 4.17 (implies two 2005 conjectures) | 52.5 million sequences to n = 20, and all n for small excess: [notes](problems/xrays.md) |
 | Stern Hankel determinants, arXiv 2612.26228 Conj. 5.1-5.3 | n <= 8000, shifts to 2^11: [notes](problems/december-2026.md) |
+| Toric line conjecture, arXiv 2612.21013 Conj. 1.3 | 10.2 million random overlays, 3-6 matchings: [notes](problems/december-2026.md) |
+| Sunflowers are optimal, arXiv 2612.27023 Conj. VII.14 | heuristic search, 238 parameter pairs: [notes](problems/december-2026.md) |
 | Erdos 699 | to 2*10^6 (others reached 2*10^10); retired |
 
 ## Shown true here (not reviewed by anyone else)
