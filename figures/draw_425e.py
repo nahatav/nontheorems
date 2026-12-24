@@ -4,7 +4,8 @@ G=nx.from_graph6_bytes(b'K_??ww[XJNNd');t=nx.triangles(G);N={v:set(G[v])|{v} for
 T=[v for v in G if t[v]==min(t.values())];D=[v for v in G if any(u!=v and N[u]<=N[v] for u in G)]
 S=min(nx.find_cliques(nx.complement(G)),key=lambda s:(len(s),sorted(s)))
 assert len(S)==5 and len(T)==1 and G.subgraph(D).number_of_edges()==0
-pos=nx.kamada_kawai_layout(G);fig,ax=plt.subplots(figsize=(7.2,4.6),dpi=200);nx.draw_networkx_edges(G,pos,ax=ax,edge_color='#8a94a3',width=1.1)
+pos=nx.kamada_kawai_layout(G);pos[10]=pos[10]+[.17,.05];pos[7]=pos[7]+[-.14,-.05];   # keep edges 8-9 and 4-7 clear of other vertices
+fig,ax=plt.subplots(figsize=(7.2,4.6),dpi=200);nx.draw_networkx_edges(G,pos,ax=ax,edge_color='#8a94a3',width=1.1)
 nx.draw_networkx_nodes(G,pos,ax=ax,node_size=430,node_color=['#1f5fa8' if v in S else 'white' for v in G],edgecolors=['#c8452d' if v in T else '#d99a1c' if v in D else '#2b3440' for v in G],linewidths=[3.2 if v in T+D else 1.3 for v in G])
 nx.draw_networkx_labels(G,pos,ax=ax,font_size=9,font_color='#2b3440',labels={v:v for v in G if v not in S});nx.draw_networkx_labels(G,pos,ax=ax,font_size=9,font_color='white',labels={v:v for v in S})
 h=[plt.Line2D([],[],ls='',marker='o',ms=9,mfc=f,mec=e,mew=w,label=l) for f,e,w,l in(('#1f5fa8','#2b3440',1.3,'a smallest independent dominating set (5 vertices)'),('white','#c8452d',3,'$T_{\\min}$: the one vertex in fewest triangles'),('white','#d99a1c',3,'$D$: the one neighbour dominator'))]
