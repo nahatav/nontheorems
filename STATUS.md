@@ -15,6 +15,7 @@
 | Problem | Range |
 |---|---|
 | WOWII 40, 84, 189, 199 | all connected graphs, 3 to 11 vertices |
+| WOWII 232, 325 | all connected graphs, 4 to 10 vertices: [notes](problems/wowii-leftovers-2.md) |
 | WOWII 133 | all connected C4-free graphs, 4 to 15 vertices |
 | Integral Cayley graphs, minimal forts n/3, primes ax+by, Laplacian energy N2b | see [recent papers](problems/recent-papers.md) |
 | Fewest connected induced subgraphs with c cut vertices (arXiv 2612.00029) | all cactus graphs to 34 vertices |
@@ -34,6 +35,7 @@
 ## Shown true here (not reviewed by anyone else)
 - OEIS A072041 (all conjectural "-1" values are right; complete description of attained counts), A394407, A256386: short proofs in the [notes](problems/oeis-conjectures.md), `verify/check_oeis_proved.py`.
 - Signature against cycles mod 4, -c3 <= p - n <= c5 (Ma, Yang, Li 2013): full proof written, unreviewed. **Another person claimed a proof first** (repository no longer reachable): [notes](problems/signature-cycles.md).
+- WOWII 397c, 412b, 412d, 418b and 436c (hand proofs, all still listed open): [notes](problems/wowii-leftovers-2.md)
 - WOWII 318 (hand proof) and 343 (computer-assisted, all trees): [notes](problems/wowii-leftovers.md)
 
 ## Next

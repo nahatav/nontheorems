@@ -56,3 +56,5 @@ Job 3e740848 fires every 15 minutes while the session is open and idle.
   - Result: WOWII 425e has counterexamples on 12 vertices and none on 11 or fewer (SAT, encoding validated against brute force). No earlier refutation found on a fresh GitHub search.
 - 2026-12-24 21:53 EST: timer fired. Favaron's bound; WOWII 154 with the SAT method.
   - Result: WOWII 154 is false (24-vertex graph built by hand), but others published a 15-vertex example on 28 November. The bound used for 425e is confirmed; credit corrected to Bollobas and Cockayne.
+- 2026-12-24 22:05 EST: user asked to keep working. Next targets for exact search.
+  - Result: five open WOWII entries (397c, 412b, 412d, 418b, 436c) look true, short unreviewed proofs written; 232 and 325 hold to 10 vertices. No counterexample. arXiv harvest running.
