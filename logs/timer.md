@@ -44,3 +44,6 @@ Job 3e740848 fires every 15 minutes while the session is open and idle.
   - Result: no new counterexample. Read the rest of the uncovered OEIS claims and made a shortlist. A215926 reduced to the open almost-perfect-number problem. Sieve still running, no hit so far.
 - 2026-12-24 16:24 EST: timer fired (three queued firings handled as one). Finished sieve for A050498 and A011774.
   - Result: sieve finished to 3*10^10. A050498 (20,256 cases) and A011774 (44 cases) both hold. No new search started; the shortlist is untouched.
+- 2026-12-24 16:54 EST: timer fired (two queued firings handled as one). No background jobs. Literature check for A166944.
+- 2026-12-24 20:39 EST: timer fired (fifteen queued firings handled as one). A182510.
+  - Result: A182510 still has exactly 8 zeros up to n = 10^10. A166944: nothing new in the literature. No counterexample.
