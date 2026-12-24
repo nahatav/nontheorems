@@ -43,9 +43,11 @@ A first run printed false "hits": sunflowers written with a symbol "shared" by o
 - arXiv 2612.37690 (area/bounce procedure): verified by the author to n = 14, proof announced.
 
 ## Total acquisition on the triangular grid (arXiv 2612.32412)
-Open case n = 13 decided in favour of the conjecture: see [triangular-acquisition](triangular-acquisition.md).
+False, but refuted by others a day earlier (rediscovered here at n = 23): see [triangular-acquisition](triangular-acquisition.md).
 
 ## Not yet examined
 2612.15484 (strong edge colouring of bipartite graphs, Ore-degree), 2612.18870 (bonsai trees determine a tree, checked to 26 vertices; read, low priority: the invariants carry far more information than there are trees), 2611.39941 (p-adic valuation of A392714), 2612.11603 (gcd of central binomials; an odd-row counterexample is already public, formal-conjectures issues 11179 and 9803).
 Added on 24 December: 2612.38194 (Lorentzian matrices, C(u_s) = 2^s), 2612.02839 (weighted burning, ceil(sqrt(n w_max)) rounds for trees), 2612.20358 (concurrence sum bound).
-No earlier claim found for 2612.15484, 2612.18870, 2612.32412, 2612.38194 and 2612.20358.
+The line "no earlier claim found" that stood here rested on issue search only. GitHub code search (24 December) shows active work by others on
+2612.15484 (lflowers01/bipartite-strong-edge-ore), 2612.18870 and 2612.02839 (rainwangphy/aftd), and 2612.20358 (DelicateNorman/pc-open-questions-20261216).
+Only listings were found for 2612.38194 and 2611.39941. The same search also shows others working on 2612.27023, 2612.21013, 2612.26228 and 2606.21532; not read yet.

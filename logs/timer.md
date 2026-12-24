@@ -22,3 +22,5 @@ Job 3e740848 fires every 15 minutes while the session is open and idle.
   - Result: toric line conjecture and sunflower optimality both survive; X-ray SAT sweep finished, every sequence realised. No counterexample.
 - 2026-12-24 12:59 EST: timer fired. Target: bonsai tree conjectures (arXiv 2612.18870), collisions beyond 28 vertices.
   - Result: triangular grid conjecture: open case n = 13 decided (26, as conjectured; second check running). Sides cost nothing, so large n stays suspicious. No counterexample.
+- 2026-12-24 13:18 EST: timer fired. Target: triangular grid acquisition for large n.
+  - Result: found a verified counterexample to the triangular grid formula (n = 23, 73 stacks against 74), then found it was published by others on 23 December. Rediscovery. Code search by arXiv id is now the first step.

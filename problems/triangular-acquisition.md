@@ -5,14 +5,25 @@ a_t(T_n), the least number of stacks left, is claimed to equal ceil((n^2+2n+10)/
 Equivalently: fewest parts in a partition of T_n into the 19 "constructible footprints" (Theorem 2.7 of the paper).
 
 **Known (v2, 22 December 2026).** Upper bound proved for n >= 7; equality for n <= 12 and n = 14. First open case: a_t(T_13) is 25 or 26.
-Prior work, searched 24 December: GitHub issues and Zenodo show no claim on this conjecture.
 
-## Result here: a_t(T_13) = 26 (the conjecture holds at n = 13)
+## The conjecture is FALSE, and others showed it first
+https://github.com/Baytowne/solved-problems (stacking-game/triangle-15 and large-triangles, public 23 December 2026; note 10.5281/zenodo.25555484) gives
+33 stacks for n = 15 (formula 34), solutions one below the formula for n = 18, 19, 20, 22, 23, 24, a written argument that the formula fails for every n >= 391,
+and a_t(T_13) = 26. We have not checked their other claims. **Everything below is a rediscovery, found independently one day later.**
+An earlier version of this note said there was no earlier claim. That was wrong: only GitHub issues and Zenodo had been searched, not GitHub code.
+
+## Rediscovered here: a_t(T_23) <= 73, formula 74
+`results/triangular/T23_73.txt` (the 73 footprints) and `T23_73_moves.txt` (456 moves). `verify/play_acq.py` (standard library only, no shared code) rebuilds the
+grid from corner points and replays every move under the game's rule: 73 stacks are left.
+How it was found: only tilings with 120-degree rotational symmetry (`fold.py`, `foldx.cpp`), which divides cells and allowed loss by three.
+Symmetric tilings below the formula were ruled out exactly for n = 16 (37 parts), 18 (45), 20 (55, 56), 21 (60), 22 (67), 24 (78), 25 (85); n = 27 (99) hit the time limit.
+
+## Also rediscovered: a_t(T_13) = 26
 `src/dec2026/acqexact.cpp` shows 25 parts are impossible. Method: linear-programming weights bound the loss of any partial tiling; everything over the allowed loss
 (K - weight of T_n, here 0.4540) is discarded, everything else is kept. 86,581 states at the peak, under a second.
 Controls: it reproduces the paper at n = 7-12 (K one below the value impossible for all six; K equal to the value possible for n = 7, 8, 9).
-Independent check `verify/check_acq.py` (other tile generator, integer weights, other scan order): agrees for n = 7, 8, 9.
-**Its n = 13 run had not finished when this was written, so the result has one program behind it.** Not reviewed by anyone else.
+Independent check `verify/check_acq.py` (other tile generator, integer weights, other scan order): agrees for n = 7, 8, 9, and rules out 25 parts for n = 13
+(25,477,032 states at the peak).
 
 ## Attempts to break it for large n
 The formula says the total deficit (sum of 4 - up cells over the parts) is about n/2. A smaller growth rate would refute it for all large n.
@@ -22,4 +33,4 @@ The formula says the total deficit (sum of 4 - up cells over the parts) is about
 - Beam search (`beam.cpp`, width 20,000): matches the conjecture for n = 8, 10, 12, 13, 15, 16; worse than it for n = 19, 20, 24, 27, 32. This says nothing about those n.
 - SAT (`acqsat.py`): timeouts at n = 19, 24, 32 one part below the conjecture.
 
-Running when written: exact search for n = 14 (29 parts, control), 17 (41), 15 (33), 16 (37).
+The exact searches for n = 14-17 were stopped unfinished: with the conjecture already refuted they no longer matter.

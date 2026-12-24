@@ -20,7 +20,7 @@
 | Stern Hankel determinants, arXiv 2612.26228 Conj. 5.1-5.3 | n <= 8000, shifts to 2^11: [notes](problems/december-2026.md) |
 | Toric line conjecture, arXiv 2612.21013 Conj. 1.3 | 10.2 million random overlays, 3-6 matchings: [notes](problems/december-2026.md) |
 | Sunflowers are optimal, arXiv 2612.27023 Conj. VII.14 | heuristic search, 238 parameter pairs: [notes](problems/december-2026.md) |
-| Triangular grid acquisition, arXiv 2612.32412 Conj. 5.21 | open case n = 13 decided: value 26, as conjectured (second check pending): [notes](problems/triangular-acquisition.md) |
+| Triangular grid acquisition, arXiv 2612.32412 Conj. 5.21 | FALSE, already refuted by others (23 December); rediscovered here at n = 23: [notes](problems/triangular-acquisition.md) |
 | Erdos 699 | to 2*10^6 (others reached 2*10^10); retired |
 
 ## Shown true here (not reviewed by anyone else)
@@ -32,6 +32,10 @@ WOWII 318 (hand proof) and 343 (computer-assisted, all trees): [notes](problems/
 2. Conjectures whose authors tested only small cases AND whose claim is about large n (exhaustive search to 10 rarely breaks the others).
 3. Remaining rows of Table 1 in arXiv 2611.03879 at orders above 400.
 4. Smallest order for 425e; WOWII 154; Erdos 151, 488, 617, 149.
+
+## Lesson from 24 December: search GitHub CODE too
+`gh search code "<arXiv id>"` finds repositories that issue search misses. The triangular grid conjecture was refuted publicly a day before our own counterexample;
+one code search would have shown it before anything was built. Run it first, every time. Fresh arXiv conjectures are crowded: prefer older, less visible ones.
 
 ## Lesson
 Search GitHub, Palomar, Zenodo, formal-conjectures and the AI Village log BEFORE building anything. A web search with the exact statement takes a minute: it caught both rediscoveries of the last firing, after the work was done.
