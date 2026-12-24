@@ -58,3 +58,5 @@ Job 3e740848 fires every 15 minutes while the session is open and idle.
   - Result: WOWII 154 is false (24-vertex graph built by hand), but others published a 15-vertex example on 28 November. The bound used for 425e is confirmed; credit corrected to Bollobas and Cockayne.
 - 2026-12-24 22:05 EST: user asked to keep working. Next targets for exact search.
   - Result: five open WOWII entries (397c, 412b, 412d, 418b, 436c) look true, short unreviewed proofs written; 232 and 325 hold to 10 vertices. No counterexample. arXiv harvest running.
+- 2026-12-24 22:14 EST: timer fired. Filtering the arXiv harvest.
+  - Result: arXiv harvest finished (25,875 abstracts). Two refutations of Oboudi's tree conjectures found, both already published. README rewritten, repository renamed finite-witnesses.

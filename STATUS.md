@@ -9,6 +9,7 @@
 | AutoGraphForge (arXiv 2609.03478), 158 machine-made statements | FALSE, each with a stored graph | no earlier refutation found, with the caveats listed in the notes; low significance | [notes and tables](problems/autographforge.md), `verify/check_agf.py`, `verify/check_agf2.py` |
 | OEIS A403966, "a(n) is squarefree for n >= 7" | FALSE: 1709^2 divides a(1589) | no earlier refutation found; conjecture two days old, low significance | [notes](problems/oeis-conjectures.md), `verify/check_a403966.py` |
 | Eight OEIS cellular automaton formulas (A267514, A28174x, A28594x and others) | FALSE, found again here | already published by others | [notes](problems/oeis-conjectures.md), `verify/check_oeis_ca.py` |
+| Oboudi's two tree ordering conjectures (arXiv 1303.3222) | FALSE (orders 8 and 10), found again here | already published by others | [notes](problems/tree-ordering.md), `verify/check_spiders.py` |
 | Pandey's parity conjecture (arXiv 2601.03293); real-rooted ordinary descents on skew tableaux | FALSE, found here by independent reasoning | already published by others, some only days earlier | [notes](problems/real-roots.md), `verify/check_skew.py` |
 
 ## Exhaustive searches with no counterexample
@@ -57,6 +58,11 @@
 ## Lesson from 24 December: search GitHub CODE too
 `gh search code "<arXiv id>"` finds repositories that issue search misses. The triangular grid conjecture was refuted publicly a day before our own counterexample;
 one code search would have shown it before anything was built. Run it first, every time. Fresh arXiv conjectures are crowded: prefer older, less visible ones.
+
+## Lesson from 24 December, evening: also run an extended web search
+GitHub code search missed a refutation that sat in a pull request; an extended web search found it at once. Do both before building, and again before calling anything new.
+Also dropped after a prior-work search: domination versus edge domination in regular graphs (1906.10420, refuted in 2609.10783); connected Peck posets (1905.06692, refuted in 2609.28983).
+The harvest of 25,875 arXiv abstracts is ranked by `src/scan/filter.py`; about 400 of roughly 2,000 candidates have been listed so far.
 
 ## Lesson: search for PROOFS as well as counterexamples
 The signature conjecture cost two rounds before a second web search showed an earlier claimed proof. Search "proof of <names> conjecture" and "<names> Lean" at the start.
