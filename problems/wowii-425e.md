@@ -1,0 +1,33 @@
+# WOWII 425e: counterexample (no earlier refutation found)
+
+**Statement** (Graffiti.pc, Written on the Wall II, 8 Dec 2010, listed open): for a connected graph G on n > 3 vertices
+with D its set of neighbour dominators, i(G) <= 4|T_min(G)| + |E(G[D])|.
+
+i = independent domination number. T_min(G) = the vertices lying in the fewest triangles (def. 51).
+v is a neighbour dominator if N[u] is contained in N[v] for some other vertex u (def. 120).
+
+**It is false, and the gap is unbounded.** Take the complete tripartite graph K_{m,m,m} with parts X, Y, Z (m >= 2)
+and attach one pendant vertex w to a vertex x of X.
+
+1. *T_min.* w is in no triangle; every other vertex is in at least one. So |T_min| = 1.
+2. *D.* N[w] = {w,x} is inside N[x], so x is in D. No other containment exists: for u != w, N[u] contains u and two
+   whole other parts, each of size m >= 2. If v is in u's part then u is not in N[v]; if v is in another part, N[u]
+   contains all of v's part but N[v] meets it only in v. And v = w fails since N[w] has 2 elements. So D = {x}, with no edges.
+3. *i(G) = m.* An independent dominating set S contains exactly one of w, x. If x is in S, S avoids Y and Z, so the rest
+   of X must be in S: S = X, size m. If w is in S, x is not, and S - w lies in one part. If that part is X, S = {w} + (X - x),
+   size m. If it is Y or Z, all of it is needed, size m + 1. S = {w} alone dominates nothing else.
+
+So i(G) = m while the bound is 4 + 0 = 4: false for every m >= 5 (first member: n = 16, m = 5).
+
+**Smaller example:** 14 vertices, 57 edges, graph6 `M?B~vrw~~~^{~w_??`, i = 5 > 4. Checked by `verify/check_425e.py`
+(standard library only, exhaustive over vertex subsets).
+
+**Smallest order:** unknown. Another project (evanmroche/graffiti-lean scout report) reports no violation of the count reading
+on its graphs with up to 11 vertices. Ten random local searches here found nothing below 14; that proves nothing about 12 or 13.
+
+**Reading.** T_min is read as a set of vertices because the statement writes |T_min(G)|. If it meant the smallest triangle
+count, the bound here is 0 and the statement fails as well.
+
+**Prior work searched, 24 Dec 2026:** official register (open, no submission), formal-conjectures issues and PRs (PR 9652 skips
+425e as undefined notation), Palomar, Zenodo, GitHub repositories and code search, AI Village log, web search. No refutation found.
+That is not proof that none exists. Nothing has been submitted anywhere.

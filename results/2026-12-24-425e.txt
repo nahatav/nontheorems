@@ -1,0 +1,2 @@
+M?B~vrw~~~^{~w_?? n=14 m=57 connected=True degrees=[1, 8, 8, 8, 8, 9, 9, 9, 9, 9, 9, 9, 9, 9] i=5 Tmin=0 attained by 1, D=[0], E(G[D])=0: count reading 5>4 True; value reading 5>0 True
+O?B~vrw}F~~}~{~{^}C?? n=16 m=76 connected=True degrees=[1, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 11] i=5 Tmin=0 attained by 1, D=[0], E(G[D])=0: count reading 5>4 True; value reading 5>0 True

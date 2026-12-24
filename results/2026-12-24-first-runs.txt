@@ -2,3 +2,5 @@ wowii n<=9  graphs=273191 hits=0 (tight84=45 near189=40 near199=99)
 wowii n=10  graphs=11716571 nontraceable=233999 withleaf=1908362 hits=0 (tight40=0 tight84=182 near189=31 near199=177)
 w133  n=4..12 hits=0; n=13 graphs=932260 hits=0; n=14 graphs=8596844 hits=0
 e699  n<=2000000 strict_exceptions=9 counterexamples=0
+
+WOWII 133, connected C4-free graphs, n=15: 400/400 chunks, 93,762,704 graphs, 0 hits, 653 tight.

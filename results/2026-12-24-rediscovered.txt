@@ -1,0 +1,8 @@
+CONFIRMED 267 n=35: girth>=5, unique min-degree vertex, average distance 205/34 > 6 >= gamma_t
+CONFIRMED 281 n=21: gamma_t > 10 = freq 1 + mu 9
+CONFIRMED 287 n=42: gamma_t >= 28 (each pendant P2 needs its own 2) > k 6 + floor(n/2) 21 >= k + mu(complement)
+CONFIRMED 308 n=15: gamma_t >= 10 > (alpha 7 + 12)/2, with maxine <= alpha
+CONFIRMED 399b n=12: gamma_2 > 4 = WP 4 + floor(3/4)
+CONFIRMED 422c n=35: i(G) > 2 = alpha 2 + 2*floor(2/3)
+CONFIRMED 425d n=16: i(G) >= 5 > 1+0+3
+CONFIRMED 425e n=16: i(G) >= 5 > 4*1+0
