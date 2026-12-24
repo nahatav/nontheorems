@@ -1,0 +1,5 @@
+*.g6
+*.o
+bin/
+__pycache__/
+*.tmp
