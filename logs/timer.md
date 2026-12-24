@@ -24,3 +24,5 @@ Job 3e740848 fires every 15 minutes while the session is open and idle.
   - Result: triangular grid conjecture: open case n = 13 decided (26, as conjectured; second check running). Sides cost nothing, so large n stays suspicious. No counterexample.
 - 2026-12-24 13:18 EST: timer fired. Target: triangular grid acquisition for large n.
   - Result: found a verified counterexample to the triangular grid formula (n = 23, 73 stacks against 74), then found it was published by others on 23 December. Rediscovery. Code search by arXiv id is now the first step.
+- 2026-12-24 13:34 EST: timer fired. Target: older, less visible conjectures; code search first.
+  - Result: Strong Target Conjecture (pebbling) holds for all connected graphs to 8 vertices with 2 pebbles wanted (31 skipped cases); n = 9 running. No counterexample. Prior-work filter against four automated projects set up.

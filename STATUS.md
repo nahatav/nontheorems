@@ -20,6 +20,7 @@
 | Stern Hankel determinants, arXiv 2612.26228 Conj. 5.1-5.3 | n <= 8000, shifts to 2^11: [notes](problems/december-2026.md) |
 | Toric line conjecture, arXiv 2612.21013 Conj. 1.3 | 10.2 million random overlays, 3-6 matchings: [notes](problems/december-2026.md) |
 | Sunflowers are optimal, arXiv 2612.27023 Conj. VII.14 | heuristic search, 238 parameter pairs: [notes](problems/december-2026.md) |
+| Strong Target Conjecture (graph pebbling), arXiv 2112.09753 | all connected graphs to 8 vertices with 2 pebbles wanted, 7 with 3, a few skipped; n = 9 running: [notes](problems/pebbling-target.md) |
 | Triangular grid acquisition, arXiv 2612.32412 Conj. 5.21 | FALSE, already refuted by others (23 December); rediscovered here at n = 23: [notes](problems/triangular-acquisition.md) |
 | Erdos 699 | to 2*10^6 (others reached 2*10^10); retired |
 
@@ -27,7 +28,7 @@
 WOWII 318 (hand proof) and 343 (computer-assisted, all trees): [notes](problems/wowii-leftovers.md)
 
 ## Next
-0. The unexamined December 2026 conjectures listed in [december-2026](problems/december-2026.md); then skew Schur Ehrhart and balanced arrays.
+0. Older conjectures (2008-2024) that no automated project covers. Filter by arXiv id against the file lists of lefttosolve2/open-math-agents, oneski/left-to-solve-dossiers, Javiops/open-lemma and kolinhuang0427/open-math-results, then code search. Dropped this way: 2010.11112 (monomial graphs, already disproved). December 2026 papers only as a last resort.
 1. Tree conjectures from recent papers: decide them for all sizes with the dynamic program of `src/local/tree343.py`.
 2. Conjectures whose authors tested only small cases AND whose claim is about large n (exhaustive search to 10 rarely breaks the others).
 3. Remaining rows of Table 1 in arXiv 2611.03879 at orders above 400.
