@@ -37,4 +37,4 @@ Job 3e740848 fires every 15 minutes while the session is open and idle.
 - 2026-12-24 09:47 EST: timer fired. Signed lemma for the signature conjecture: complete generation beyond 10 vertices, and proof.
   - Result: signed lemma proved by hand and confirmed by complete generation to order 16; the Ma-Yang-Li conjecture is then proved (unreviewed). A second literature search found an earlier claimed proof by someone else, page now 404. No counterexample.
 - 2026-12-24 10:03 EST: timer fired. New source: conjecture comments in OEIS entries.
-  - Result: OEIS A403966 ("always squarefree") is false, 1709^2 divides a(1589); no earlier refutation found. Eight cellular automaton formulas also fail, all already known. About 5,900 other formulas hold.
+  - Result: OEIS A403966 ("always squarefree") is false, 1709^2 divides a(1589); no earlier refutation found. Eight cellular automaton formulas also fail, all already known. 4,190 formulas agree with longer b-files.
