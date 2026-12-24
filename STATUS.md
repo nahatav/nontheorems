@@ -6,6 +6,7 @@
 | WOWII 425e | FALSE: 14 vertices, and an infinite family with unbounded gap | no earlier refutation found | [note and proof](problems/wowii-425e.md), `verify/check_425e.py` |
 | WOWII 267, 281, 287, 308, 399b, 401b, 422c, 425d | FALSE, found again here by hand | already published by others | [table](problems/wowii-rediscovered.md), `verify/wow2_independent.py` (all but 401b) |
 | AutoGraphForge (arXiv 2609.03478), 158 machine-made statements | FALSE, each with a stored graph | no earlier refutation found, with the caveats listed in the notes; low significance | [notes and tables](problems/autographforge.md), `verify/check_agf.py`, `verify/check_agf2.py` |
+| Pandey's parity conjecture (arXiv 2601.03293); real-rooted ordinary descents on skew tableaux | FALSE, found here by independent reasoning | already published by others, some only days earlier | [notes](problems/real-roots.md), `verify/check_skew.py` |
 
 ## Exhaustive searches with no counterexample
 | Problem | Range |
@@ -14,18 +15,19 @@
 | WOWII 133 | all connected C4-free graphs, 4 to 15 vertices |
 | Integral Cayley graphs, minimal forts n/3, primes ax+by, Laplacian energy N2b | see [recent papers](problems/recent-papers.md) |
 | Fewest connected induced subgraphs with c cut vertices (arXiv 2612.00029) | all cactus graphs to 34 vertices |
+| Five real-rootedness and extremal conjectures (cube slices, set partitions, unit interval orders, circulant energy, Glasby-Paseman) | see [real roots](problems/real-roots.md) |
 | Erdos 699 | to 2*10^6 (others reached 2*10^10); retired |
 
 ## Shown true here (not reviewed by anyone else)
 WOWII 318 (hand proof) and 343 (computer-assisted, all trees): [notes](problems/wowii-leftovers.md)
 
 ## Next
-0. Return to conjectures posed by people. AutoGraphForge still has about 3,800 open statements, but they are low value: run it only as background filler.
+0. Open real-rootedness problems with small published ranges: skew Schur Ehrhart (|lambda| <= 8), balanced arrays, key-polynomial numerators, polymatroids. AutoGraphForge only as background filler.
 1. Tree conjectures from recent papers: decide them for all sizes with the dynamic program of `src/local/tree343.py`.
 2. Conjectures whose authors tested only small cases AND whose claim is about large n (exhaustive search to 10 rarely breaks the others).
 3. Remaining rows of Table 1 in arXiv 2611.03879 at orders above 400.
 4. Smallest order for 425e; WOWII 154; Erdos 151, 488, 617, 149.
 
 ## Lesson
-Search GitHub, Palomar, Zenodo, formal-conjectures and the AI Village log BEFORE building anything.
+Search GitHub, Palomar, Zenodo, formal-conjectures and the AI Village log BEFORE building anything. A web search with the exact statement takes a minute: it caught both rediscoveries of the last firing, after the work was done.
 Nothing has been submitted or published outside this private repository.
