@@ -17,13 +17,14 @@
 | Fewest connected induced subgraphs with c cut vertices (arXiv 2612.00029) | all cactus graphs to 34 vertices |
 | Five real-rootedness and extremal conjectures (cube slices, set partitions, unit interval orders, circulant energy, Glasby-Paseman) | see [real roots](problems/real-roots.md) |
 | X-rays of permutations, arXiv 2606.21532 Conj. 4.17 (implies two 2005 conjectures) | 52.5 million sequences to n = 20, and all n for small excess: [notes](problems/xrays.md) |
+| Stern Hankel determinants, arXiv 2612.26228 Conj. 5.1-5.3 | n <= 8000, shifts to 2^11: [notes](problems/december-2026.md) |
 | Erdos 699 | to 2*10^6 (others reached 2*10^10); retired |
 
 ## Shown true here (not reviewed by anyone else)
 WOWII 318 (hand proof) and 343 (computer-assisted, all trees): [notes](problems/wowii-leftovers.md)
 
 ## Next
-0. X-ray automaton at larger excess with subset pruning; then skew Schur Ehrhart (|lambda| <= 8) and balanced arrays.
+0. The unexamined December 2026 conjectures listed in [december-2026](problems/december-2026.md); then skew Schur Ehrhart and balanced arrays.
 1. Tree conjectures from recent papers: decide them for all sizes with the dynamic program of `src/local/tree343.py`.
 2. Conjectures whose authors tested only small cases AND whose claim is about large n (exhaustive search to 10 rarely breaks the others).
 3. Remaining rows of Table 1 in arXiv 2611.03879 at orders above 400.

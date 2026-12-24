@@ -52,9 +52,16 @@ Prior-work search: web, GitHub, Zenodo, arXiv. No refutation or proof found.
    Runs that did not finish: 2s at K = 16 and 18, 2s with a 4 at K = 14, 2s with a 3 at K = 14.
 3. `src/xray/best.cpp`: best-first to K = 26 with at most 300 partial solutions per state. No failure, but it skips states, so it proves nothing.
 
+4. Two-cluster sequences (`src/xray/cluster.cpp`): the near-failures are values forming a few runs of consecutive integers, e.g. (8:2)(9:2)(10:2)(11:2)(19:2)(20:2)(21:2)(22:2),
+   which has excess 24 and exactly one solution (`src/xray/margin.cpp`). Up to two runs: {2^a} to n = 32, {2^a,4} to n = 26, {2^a,3} to n = 25, {1,2^a,3} to n = 24,
+   {1^a,5} to n = 23, {1^a,4} to n = 22. Up to three runs: {2^8,4}, {2^9,4}. No failure. The cases that hit the step cap were passed on:
+   10 of them (n = 22-26) were realised by `restart.cpp`, and all 24 for {2^14}, {2^15}, {2^16} by SAT (`sat.py`, CaDiCaL; every model is checked directly, and it proves the known failures impossible).
+   One more, for {1,2^10,3}, was realised by SAT, so every capped case is settled.
+   A random SAT sweep of clustered sequences with n = 24-40 was still running when this was written (`sweep.py`).
+
 ## Worth knowing
 With all values doubled, some sequence has exactly one realisation at every size tried, n = 6 to 16, for example (2,5,9,13,17,21,25,28).
 Its excess stays at 2. So this case is always one step from failing (`src/xray/fewest.cpp`).
 
 ## Next
-Larger K with subset pruning (drop a set that contains another with the same excess and last value).
+Low priority: the weakest-looking family passes easily by SAT up to n = 32. Larger K with subset pruning would be the next step.
