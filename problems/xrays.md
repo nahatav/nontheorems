@@ -58,7 +58,8 @@ Prior-work search: web, GitHub, Zenodo, arXiv. No refutation or proof found.
    10 of them (n = 22-26) were realised by `restart.cpp`, and all 24 for {2^14}, {2^15}, {2^16} by SAT (`sat.py`, CaDiCaL; every model is checked directly, and it proves the known failures impossible).
    One more, for {1,2^10,3}, was realised by SAT, so every capped case is settled.
    Random SAT sweep of clustered sequences with n = 24-40 (`sweep.py`): 34,908 tested, 34,902 realised at once. The other 6 (5 different sequences,
-   n = 38-40) hit the time limit and were all realised with a longer one. The exhaustive run for {1,2^8,3} timed out in at least 4 of its 5 parts, so it settles nothing.
+   n = 38-40) hit the time limit and were all realised with a longer one. Exhaustive runs: {2^9,3} (n = 21, 13.7 million sequences) complete, all realised.
+   {1,2^8,3} (n = 20): one part of five finished (15.4 million sequences, all realised), four timed out, so that shape is not settled.
 
 ## Worth knowing
 With all values doubled, some sequence has exactly one realisation at every size tried, n = 6 to 16, for example (2,5,9,13,17,21,25,28).

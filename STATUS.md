@@ -20,6 +20,7 @@
 | Stern Hankel determinants, arXiv 2612.26228 Conj. 5.1-5.3 | n <= 8000, shifts to 2^11: [notes](problems/december-2026.md) |
 | Toric line conjecture, arXiv 2612.21013 Conj. 1.3 | 10.2 million random overlays, 3-6 matchings: [notes](problems/december-2026.md) |
 | Sunflowers are optimal, arXiv 2612.27023 Conj. VII.14 | heuristic search, 238 parameter pairs: [notes](problems/december-2026.md) |
+| Triangular grid acquisition, arXiv 2612.32412 Conj. 5.21 | open case n = 13 decided: value 26, as conjectured (second check pending): [notes](problems/triangular-acquisition.md) |
 | Erdos 699 | to 2*10^6 (others reached 2*10^10); retired |
 
 ## Shown true here (not reviewed by anyone else)

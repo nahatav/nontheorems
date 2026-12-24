@@ -20,3 +20,5 @@ Job 3e740848 fires every 15 minutes while the session is open and idle.
   - Result: X-ray conjecture survives where it looked weakest (n to 32 by SAT). Stern Hankel conjectures extended to n = 8000. No counterexample.
 - 2026-12-24 07:38 EST: timer fired. Target: queued December 2026 conjectures, prior work first.
   - Result: toric line conjecture and sunflower optimality both survive; X-ray SAT sweep finished, every sequence realised. No counterexample.
+- 2026-12-24 12:59 EST: timer fired. Target: bonsai tree conjectures (arXiv 2612.18870), collisions beyond 28 vertices.
+  - Result: triangular grid conjecture: open case n = 13 decided (26, as conjectured; second check running). Sides cost nothing, so large n stays suspicious. No counterexample.

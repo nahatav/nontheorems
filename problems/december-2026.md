@@ -42,7 +42,10 @@ A first run printed false "hits": sunflowers written with a symbol "shared" by o
 - arXiv 2611.38934, Conj. 10.1 (partition parity bias): a proof of a parity-bias conjecture of this type is on Zenodo, and a GitHub issue covers the even case.
 - arXiv 2612.37690 (area/bounce procedure): verified by the author to n = 14, proof announced.
 
+## Total acquisition on the triangular grid (arXiv 2612.32412)
+Open case n = 13 decided in favour of the conjecture: see [triangular-acquisition](triangular-acquisition.md).
+
 ## Not yet examined
-2612.32412 (total acquisition on the triangular grid), 2612.15484 (strong edge colouring of bipartite graphs, Ore-degree), 2612.18870 (bonsai trees determine a tree, checked to 26 vertices), 2611.39941 (p-adic valuation of A392714), 2612.11603 (gcd of central binomials; an odd-row counterexample is already public, formal-conjectures issues 11179 and 9803).
+2612.15484 (strong edge colouring of bipartite graphs, Ore-degree), 2612.18870 (bonsai trees determine a tree, checked to 26 vertices; read, low priority: the invariants carry far more information than there are trees), 2611.39941 (p-adic valuation of A392714), 2612.11603 (gcd of central binomials; an odd-row counterexample is already public, formal-conjectures issues 11179 and 9803).
 Added on 24 December: 2612.38194 (Lorentzian matrices, C(u_s) = 2^s), 2612.02839 (weighted burning, ceil(sqrt(n w_max)) rounds for trees), 2612.20358 (concurrence sum bound).
 No earlier claim found for 2612.15484, 2612.18870, 2612.32412, 2612.38194 and 2612.20358.
