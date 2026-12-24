@@ -5,6 +5,7 @@
 |---|---|---|---|
 | WOWII 425e | FALSE: 14 vertices, and an infinite family with unbounded gap | no earlier refutation found | [note and proof](problems/wowii-425e.md), `verify/check_425e.py` |
 | WOWII 267, 281, 287, 308, 399b, 401b, 422c, 425d | FALSE, found again here by hand | already published by others | [table](problems/wowii-rediscovered.md), `verify/wow2_independent.py` (all but 401b) |
+| AutoGraphForge (arXiv 2609.03478), 45 machine-made inequalities | FALSE, each with a stored graph of 20 to 900 vertices | no earlier refutation found for these 45, but 1 follows from a published graph and 9 have the same inequality discussed for another class | [notes and table](problems/autographforge.md), `verify/check_agf.py` |
 
 ## Exhaustive searches with no counterexample
 | Problem | Range |
@@ -12,12 +13,14 @@
 | WOWII 40, 84, 189, 199 | all connected graphs, 3 to 11 vertices |
 | WOWII 133 | all connected C4-free graphs, 4 to 15 vertices |
 | Integral Cayley graphs, minimal forts n/3, primes ax+by, Laplacian energy N2b | see [recent papers](problems/recent-papers.md) |
+| Fewest connected induced subgraphs with c cut vertices (arXiv 2612.00029) | all cactus graphs to 34 vertices |
 | Erdos 699 | to 2*10^6 (others reached 2*10^10); retired |
 
 ## Shown true here (not reviewed by anyone else)
 WOWII 318 (hand proof) and 343 (computer-assisted, all trees): [notes](problems/wowii-leftovers.md)
 
 ## Next
+0. AutoGraphForge: add exact forcing, power-domination and rainbow solvers, then test the 3,845 sufficient-condition statements.
 1. Tree conjectures from recent papers: decide them for all sizes with the dynamic program of `src/local/tree343.py`.
 2. Conjectures whose authors tested only small cases AND whose claim is about large n (exhaustive search to 10 rarely breaks the others).
 3. Remaining rows of Table 1 in arXiv 2611.03879 at orders above 400.

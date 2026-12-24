@@ -16,3 +16,9 @@ Notes
   forts of trees from arXiv 2404.05963 (arXiv 2605.07298).
 - **Not searched:** C21s of arXiv 2611.03879 (E >= n-1+delta, A non-singular). A determinant estimate suggests only small near-complete
   graphs could fail, and the authors checked up to 11 vertices.
+
+## arXiv 2612.00029, Conjecture 1: fewest connected induced subgraphs with c cut vertices
+
+Claim: among connected graphs with n vertices and c cut vertices, only the chains Ch(a,c,b) attain the minimum. The authors checked n <= 12 and proved c <= 4 and c >= n-4.
+Result: `src/cutvertex/cacti.cpp` computes the exact minimum over all cactus graphs. It equals the chain value for every c up to n = 34. No counterexample.
+Not covered: graphs with a block that is not an edge or a cycle, and whether the minimiser is unique.

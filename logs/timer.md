@@ -8,3 +8,5 @@ Job 3e740848 fires every 15 minutes while the session is open and idle.
 - 2026-12-24: eight hand-built refutations checked against prior work (seven already known plus 401b); 425e has no known earlier refutation. w133 n=15 finished.
 - 2026-12-24 06:19 EST: timer fired (first confirmed firing). Looking for new sources outside WOWII.
   - Result of the 06:19 firing: four conjectures from recent papers tested, no counterexample (problems/recent-papers.md).
+- 2026-12-24 06:27 EST: timer fired. Target: conjectures tested only at small sizes that could fail at large sizes.
+  - Result of the 06:27 firing: cactus search to 34 vertices, no counterexample; 45 AutoGraphForge inequalities refuted and rechecked (problems/autographforge.md).
