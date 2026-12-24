@@ -99,6 +99,7 @@ so they amount to far fewer than 158 separate ideas. Tables and witnesses: [prob
 |---|---|
 | WOWII 397c, 412b, 412d, 418b, 436c | Hand proofs; 436c uses a published bound. [Notes](problems/wowii-leftovers-2.md) |
 | WOWII 318, 343 | Hand proof and computer-assisted proof. [Notes](problems/wowii-leftovers.md) |
+| A group's order divides its number of semicharacters (arXiv 1112.6125), for groups of nilpotency class at most 2 | Hand proof of this case only; the full conjecture is open. [Notes](problems/semicharacters.md) |
 | OEIS A072041, A394407, A256386 | [Notes](problems/oeis-conjectures.md) |
 
 **Rediscoveries.** We found these failures independently and then learned that others had published them first. They are not claimed as ours.

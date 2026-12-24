@@ -1,7 +1,7 @@
 # Scan of arXiv abstracts that state a conjecture
 
 25,875 abstracts harvested; 2,861 have authors stating their own conjecture (`src/scan/filter.py`).
-Two public projects (lefttosolve2/open-math-agents, oneski/left-to-solve-dossiers) already list about 3,400 arXiv papers. **Removing those leaves 1,884 candidates**; start there. About 420 of these have been listed so far.
+Two public projects (lefttosolve2/open-math-agents, oneski/left-to-solve-dossiers) already list about 3,400 arXiv papers. **Removing those leaves 1,884 candidates**; start there. About 800 of these have been listed so far.
 
 | Paper | Conjecture | Outcome |
 |---|---|---|
@@ -15,6 +15,12 @@ Two public projects (lefttosolve2/open-math-agents, oneski/left-to-solve-dossier
 | 1911.05794, Conj. 1.2 | some missing edge always raises the mean subtree order | no counterexample, all connected graphs with 4 to 9 vertices (`src/subtree/scan.cpp`, floating point; smallest gain 0.018 at 8 vertices). arXiv 2609.14355 proves the weaker statement about complete graphs and leaves this open |
 | 1605.04267, Conj. 1 | greedy colouring without induced C4 | false for large degree, refuted by others two days before this check; no small example found: [notes](grundy-c4-free.md) |
 | 1309.0949 | (1+q^n) [m, n-1]_q unimodal for odd n | no counterexample, n <= 41, m <= 89 |
+| 1112.6125, Conj. 1.1 | the group order divides the number of semicharacters | no counterexample; proved here for class at most 2: [notes](semicharacters.md) |
+| 1701.02716, Conj. 9 and 11 | graphs with least sum-Balaban index | no counterexample. Conj. 9: every n from 14 to 300, and some to 1000. Conj. 11 (also for the Balaban index): annealing at 15 sizes from 8 to 60, plus two-sided variants to n = 290. Table 1 of the paper is reproduced at n = 200 (`src/balaban/`, floating point) |
+| 1701.07915, Conj. 4.4, 7.1, 7.2 | unimodal overpartition binomials | no counterexample. 4.4: n <= 40, first 6n+400 coefficients. 7.1 and 7.2: all pairs with smaller index at most 39 and m + n < 86 (`src/overbinom/scan.py`, exact) |
+| 1401.6667, Conj. 17 | rank of the second p-adic digit of a matrix product | formula confirmed in 17 cases, p <= 13; a Zenodo record (23621444) states a correction for irregular primes and a proof of the bound |
+| 2103.02307, Conj. 4.1 | contracting an edge does not raise Wiener index minus total eccentricity | true, already proved in arXiv 2104.02930; checked to 9 vertices |
+| 2103.02307, Conj. 4.3 | paths maximise that difference when the radius is at least 4 | no counterexample: all connected graphs to 10 vertices, all trees with 12, 14, 16 or 18 vertices (`src/wiener-ecc/scan.cpp`) |
 
 **Proof for 2108.02729.** Let g(n) = 2^(n/2+1) - 1 for even n and 3*2^((n-1)/2) - 1 for odd n: the claimed maximum plus one for the empty word. Set g to 0 below 0; it is increasing and convex.
 A palindrome of length at least 2 is c x c, with x inside the part of the word strictly between the first and last c. If s letters occur at least twice and q letters occur in all, the count is at most

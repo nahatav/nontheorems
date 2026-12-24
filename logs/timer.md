@@ -65,3 +65,5 @@ Job 3e740848 fires every 15 minutes while the session is open and idle.
   - Clock note: entries before the 17:23 one that are marked EST were written in UTC, five hours ahead.
 - 2026-12-24 17:42 EST: timer fired. Next batch of uncovered conjectures.
   - Result: no new counterexample. Palindrome conjecture proved (others were first); mean subtree conjecture holds to 9 vertices; no small counterexample to Zaker's greedy colouring conjecture.
+- 2026-12-24 17:53 EST: timer fired. Next batch of unlisted conjectures.
+  - Result: no new counterexample. README rebuilt as a project page. Semicharacter conjecture proved for class at most 2, searched beyond; five other conjectures tested.
