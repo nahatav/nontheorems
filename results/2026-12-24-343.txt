@@ -1,0 +1,1 @@
+rounds 8 closed True states 55 best slack by (n,c) parity (>=0 would violate): {(1, 1): -2, (0, 1): -2, (0, 0): -2, (1, 0): -2} max finite entry 2

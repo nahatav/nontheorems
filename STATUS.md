@@ -13,8 +13,14 @@
 | WOWII 133 | all connected C4-free graphs, 4 to 15 vertices |
 | Erdos 699 | to 2*10^6 (others reached 2*10^10); retired |
 
+## Shown true here (not reviewed by anyone else)
+WOWII 318 (hand proof) and 343 (computer-assisted, all trees): [notes](problems/wowii-leftovers.md)
+
 ## Next
-WOWII 154, 318, 343, 389a, 392d, 401a, 413b, 418c, 448b; smallest order for 425e.
+1. New source outside WOWII, which is now heavily worked by others: choose one with a prior-work check first.
+2. Smallest order for 425e (12 or 13 possible?).
+3. Reuse the tree dynamic program of 343 on other open tree conjectures: it settles all sizes at once.
+4. WOWII 154; Erdos 151, 488, 617, 149.
 
 ## Lesson
 Search GitHub, Palomar, Zenodo, formal-conjectures and the AI Village log BEFORE building anything.
