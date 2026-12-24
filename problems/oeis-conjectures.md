@@ -38,6 +38,13 @@ Suppose m < p and phi(m)/tau(m) = (p-1)/2. If tau(m) >= 3 then phi(m) >= 3(p-1)/
 x*y + x + y with x, y > 1 means m + 1 is a product of two factors >= 3. The numbers without such a product are 1, 2, 4, 8, primes and doubled primes. So m > 8 is a term exactly when m-1, m, m+2, m+3 are each prime or twice a prime (or 8 = m-1, but 9 is not a term).
 If m were even, one of m, m+2 would be a multiple of 4 above 8, impossible. So m is odd, m and m+2 are prime, and (m-1)/2 and (m+3)/2 are prime. This also proves the formula by Ngom in the entry, checked there to 10^9.
 
+### A215926: "a(n) is 1, 3, or a power of 2" (reduced to a classical open problem)
+a(n) = smallest deficient k with k*n non-deficient (n >= 2). Write h(m) = sigma(m)/m.
+- n even, not a multiple of 3: h(3n) = (4/3)h(n) >= (4/3)(3/2) = 2, so a(n) <= 3. If n is a multiple of 6, a(n) = 1.
+- n odd: suppose a(n) = k with 2^a < k < 2^(a+1). Then 2^a * n is deficient, so h(k) >= 2/h(n) > h(2^a) = 2 - 1/2^a. With d = 2k - sigma(k) >= 1 this gives d < k/2^a < 2, so d = 1.
+
+So a counterexample needs an almost perfect number (sigma(k) = 2k - 1) that is not a power of 2. None is known, so searching here is pointless. Unreviewed.
+
 ## Rediscovered: cellular automaton formulas
 780 cellular automaton sequences recomputed (row values to stage 400 in 2D and 500 in 1D). No mismatch with any listed term. 1,694 conjectured formulas tested, 1,680 hold, 446 skipped. All failures were known already:
 
@@ -63,10 +70,16 @@ Recheck with separate code: `verify/check_oeis_ca.py` (five of the eight entries
 **A403235 comes down to Wall-Sun-Sun primes** (short argument, unreviewed). For odd k the condition reads L_k * L_{2j} = +-2 (mod k). With k = p^n, L_k = 1 (mod p), so L_{2j} = +-2 (mod p). Since L_{2j} -+ 2(-1)^j is 5F_j^2 or L_j^2, the same congruence holds mod p^2. Then L_p = 1 (mod p^2), which means p is a Wall-Sun-Sun prime. None is known, so searching here is pointless.
 
 ## Running
-- `src/oeis/phisig.cpp` to 3*10^10 (output `~/hunt/out/ps.*.txt`): A050498, "every start of phi(n) = phi(n+6) = phi(n+12) = phi(n+18) is a multiple of 6" (lines `AP` would refute it), and A011774, "every nonprime k > 1 dividing sigma(k) + phi(k) is Zumkeller" (feed the `Z` lines to `src/oeis/zumk.py`). Both hold to 10^8.
+- `src/oeis/phisig.cpp` to 3*10^10 (output `~/hunt/out/ps.*.txt`): A050498, "every start of phi(n) = phi(n+6) = phi(n+12) = phi(n+18) is a multiple of 6" (lines `AP` would refute it), and A011774, "every nonprime k > 1 dividing sigma(k) + phi(k) is Zumkeller" (feed the `Z` lines to `src/oeis/zumk.py`). Both hold to 10^8. Part way through the long run: 37 terms of A011774, largest 2834395104, all Zumkeller; no `AP` line.
 
 ## Next
-- 18,947 entry numbers are already handled by other projects (`oneski/left-to-solve-dossiers` alone has 18,603), leaving 2,982 entries. Filter against those lists first.
-- Squarefree claims read and dropped: A302109 (b) is obvious from its definition; A225239 and A096097 are marked false in the entries; A127317 would need a Wieferich prime.
-- Dropped: A103663 (zero-free powers). For exponents above 40 the expected number of bases beyond the checked range is about 10^-4.
+All uncovered entries kept by the filter have now been read. Shortlist, chosen because the known checks are short or a heuristic predicts failure:
+1. A245211 ("21 is the only n with sum of d*tau(d) over proper divisors equal to n") and A245212 ("a(n) = sigma(n) only for powers of 2"): both are multiplicative equations, so solve them by exponent pattern, not by plain search.
+2. A402420 (x^2 + y^3 + z^4 = w^5, "483 is the largest w without solutions"): extend w.
+3. A166944 and A261307 (gcd recurrences, "records are twin primes", "values after a zero are prime"): run with shortcuts.
+4. A100113, A352187, A182510 (greedy and XOR sequences): run further than the entries did.
+5. A403328, A403329 (permanents of Hessenberg-Toeplitz matrices, checked to n = 15 and 16).
+6. A332665 (checked to 4*10^9).
+- 18,947 entry numbers are already handled by other projects. Filter against those lists first.
 - The 57 formulas that contradict their displayed terms.
+- Dropped, with reasons: squarefree claims A302109, A225239, A096097 (settled in the entries), A127317 (needs a Wieferich prime); A103663 (about 10^-4 expected further bases).

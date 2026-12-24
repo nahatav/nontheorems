@@ -40,3 +40,5 @@ Job 3e740848 fires every 15 minutes while the session is open and idle.
   - Result: OEIS A403966 ("always squarefree") is false, 1709^2 divides a(1589); no earlier refutation found. Eight cellular automaton formulas also fail, all already known. 4,190 formulas agree with longer b-files.
 - 2026-12-24 15:23 EST: timer fired. Uncovered OEIS claims that a heuristic says should fail.
   - Result: no new counterexample. Three OEIS claims settled as true with short proofs (A072041, A394407, A256386). A346607 holds to 3*10^7, A210186 for n < 4699. First sieve run stopped (its output was buffered); restarted to 3*10^10.
+- 2026-12-24 15:39 EST: timer fired. Sieve results; rest of the uncovered OEIS claims.
+  - Result: no new counterexample. Read the rest of the uncovered OEIS claims and made a shortlist. A215926 reduced to the open almost-perfect-number problem. Sieve still running, no hit so far.
