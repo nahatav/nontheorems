@@ -21,6 +21,7 @@
 | Stern Hankel determinants, arXiv 2612.26228 Conj. 5.1-5.3 | n <= 8000, shifts to 2^11: [notes](problems/december-2026.md) |
 | Toric line conjecture, arXiv 2612.21013 Conj. 1.3 | 10.2 million random overlays, 3-6 matchings: [notes](problems/december-2026.md) |
 | Sunflowers are optimal, arXiv 2612.27023 Conj. VII.14 | heuristic search, 238 parameter pairs: [notes](problems/december-2026.md) |
+| Non-negative eigenvalues of G and its complement, product >= n, arXiv 2505.07305 Conj. 4.3 | complete to 15 vertices; argument for all large n (smaller count >= 5 by hand, 2-4 numerically): [notes](problems/inertia-product.md) |
 | Strong Target Conjecture (graph pebbling), arXiv 2112.09753 | all connected graphs to 8 vertices with 2 pebbles wanted, 7 with 3 or 4, a few skipped; n = 9 running: [notes](problems/pebbling-target.md) |
 | Expected chromatic number of random subgraphs, arXiv 1811.02018 Conj. 2 | edge-critical graphs: k = 4 to 11 vertices, k = 5 to 10, k = 6 to 9, plus sparse larger ones: [notes](problems/random-subgraph-chromatic.md) |
 | Edge-magic maximal outerplanar graphs, arXiv 1207.2977 | all graphs of order 11 and 13, 40 of order 17: [notes](problems/edge-magic-outerplanar.md) |
@@ -31,7 +32,8 @@
 WOWII 318 (hand proof) and 343 (computer-assisted, all trees): [notes](problems/wowii-leftovers.md)
 
 ## Next
-- Inertia note: violations at every order >= 13? Growth of n minus the largest count in (-1,0)?
+- Product conjecture 2505.07305 Conj. 4.3: finish the proof ([what is missing](problems/inertia-product.md)); collect classes (3,5), (4,4).
+- Inertia note: orders 15, 17, 19 undecided.
 - Method worth reusing: realise an integer symmetric matrix M as almost the whole spectrum of a graph (affine-plane blocks). Aim it at other conjectures about inertia or eigenvalue counts.
 0. Older conjectures (2008-2024) that no automated project covers. Filter by arXiv id against the file lists of lefttosolve2/open-math-agents, oneski/left-to-solve-dossiers, Javiops/open-lemma and kolinhuang0427/open-math-results, then code search. Dropped this way: 2010.11112 (monomial graphs, already disproved); 1711.10033 (proof claimed, jaredec/todayinai issue 170); 1309.0949 (1337isnot1337/solved-conjectures); 1709.06187 (partial proofs by njallskarp). December 2026 papers only as a last resort.
 1. Tree conjectures from recent papers: decide them for all sizes with the dynamic program of `src/local/tree343.py`.

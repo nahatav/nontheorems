@@ -62,5 +62,8 @@ Other small counterexamples found by search: orders 18, 20, 21, 22. All circulan
 - `verify/check_planes.py 13`: graph rebuilt from its adjacency rule, integers only: at least 264 > 253 and at least 770 > 759.
 - `src/inertia/pisot.py`: root counts for f = 3, 4, 5 by exact Sturm chains.
 
-## Open here
-Is there a violation at every order from 13 up? What is the largest n_(-1,0)(G) for given n (is n minus it at least a power of n)?
+## Which orders have a violation?
+Violations of (3), and so of (2): orders 12, 14, 16, 18, 20, 21, 22, 23, 31 (examples found) and all large orders. None below 12, and **none of order 13**: a violation needs 7 eigenvalues in (-1,0), or a
+negative sum of at least 19; both give n>=0(G) + n>=0(co-G) <= 7, so a product of at most 12, against the enumeration in [inertia-product](inertia-product.md). (By Step 1 the first case implies the second.)
+Order 14: `M~Chx|xlhKbK@uAx?`. Order 16: ``OCQa`ROY@gBSB[`mGZdA[``. Orders 15, 17 and 19 are undecided; a 15-minute search did not find one.
+How fast must n minus the largest count in (-1,0) grow? The product argument in inertia-product.md shows it is at least of order n / log n.
