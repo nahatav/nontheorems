@@ -34,3 +34,5 @@ Job 3e740848 fires every 15 minutes while the session is open and idle.
   - Result: product conjecture of 2505.07305 (Conj. 4.3) has no counterexample to 15 vertices, and an integrality argument proves it for large n when the smaller count is >= 5. Violations of the withdrawn interval conjecture found at orders 14, 16, 23; none at 13. A bug in the first generator was caught by the exact recheck and fixed.
 - 2026-12-24 09:24 EST: timer fired. Collect classes (3,5), (4,4); next eigenvalue conjecture.
   - Result: product conjecture now checked to 18 vertices. Two targets dropped (settled by others). Ma-Yang-Li signature conjecture (2013): no counterexample; reduced to one lemma. First version of the lemma was wrong (Petersen graph), corrected.
+- 2026-12-24 09:47 EST: timer fired. Signed lemma for the signature conjecture: complete generation beyond 10 vertices, and proof.
+  - Result: signed lemma proved by hand and confirmed by complete generation to order 16; the Ma-Yang-Li conjecture is then proved (unreviewed). A second literature search found an earlier claimed proof by someone else, page now 404. No counterexample.

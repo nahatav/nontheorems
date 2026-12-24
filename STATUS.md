@@ -21,7 +21,6 @@
 | Stern Hankel determinants, arXiv 2612.26228 Conj. 5.1-5.3 | n <= 8000, shifts to 2^11: [notes](problems/december-2026.md) |
 | Toric line conjecture, arXiv 2612.21013 Conj. 1.3 | 10.2 million random overlays, 3-6 matchings: [notes](problems/december-2026.md) |
 | Sunflowers are optimal, arXiv 2612.27023 Conj. VII.14 | heuristic search, 238 parameter pairs: [notes](problems/december-2026.md) |
-| Signature against cycles mod 4, -c3 <= p - n <= c5 (Ma, Yang, Li 2013) | reduced here to a lemma on 3-connected signed graphs; holds to 10 vertices and cyclomatic number 6 if the reduction is right: [notes](problems/signature-cycles.md) |
 | Non-negative eigenvalues of G and its complement, product >= n, arXiv 2505.07305 Conj. 4.3 | complete to 18 vertices; argument for all large n (smaller count >= 5 by hand, 2-4 numerically): [notes](problems/inertia-product.md) |
 | Strong Target Conjecture (graph pebbling), arXiv 2112.09753 | all connected graphs to 8 vertices with 2 pebbles wanted, 7 with 3 or 4, a few skipped; n = 9 about 80 percent: [notes](problems/pebbling-target.md) |
 | Expected chromatic number of random subgraphs, arXiv 1811.02018 Conj. 2 | edge-critical graphs: k = 4 to 11 vertices, k = 5 to 10, k = 6 to 9, plus sparse larger ones: [notes](problems/random-subgraph-chromatic.md) |
@@ -30,10 +29,11 @@
 | Erdos 699 | to 2*10^6 (others reached 2*10^10); retired |
 
 ## Shown true here (not reviewed by anyone else)
+- Signature against cycles mod 4, -c3 <= p - n <= c5 (Ma, Yang, Li 2013): full proof written, unreviewed. **Another person claimed a proof first** (repository no longer reachable): [notes](problems/signature-cycles.md).
 WOWII 318 (hand proof) and 343 (computer-assisted, all trees): [notes](problems/wowii-leftovers.md)
 
 ## Next
-- Signature conjecture: prove the signed lemma, adapting Lemma 5.4 of arXiv 2511.03085, or find a 3-connected exception with 11 or more vertices ([notes](problems/signature-cycles.md)).
+- Signature proof: an independent line-by-line check of L1, L2, L4 (see [notes](problems/signature-cycles.md)).
 - Product conjecture 2505.07305 Conj. 4.3: finish the proof ([what is missing](problems/inertia-product.md)).
 - Inertia note: orders 15, 17, 19 undecided.
 - Method worth reusing: realise an integer symmetric matrix M as almost the whole spectrum of a graph (affine-plane blocks). Aim it at other conjectures about inertia or eigenvalue counts.
@@ -50,6 +50,9 @@ WOWII 318 (hand proof) and 343 (computer-assisted, all trees): [notes](problems/
 ## Lesson from 24 December: search GitHub CODE too
 `gh search code "<arXiv id>"` finds repositories that issue search misses. The triangular grid conjecture was refuted publicly a day before our own counterexample;
 one code search would have shown it before anything was built. Run it first, every time. Fresh arXiv conjectures are crowded: prefer older, less visible ones.
+
+## Lesson: search for PROOFS as well as counterexamples
+The signature conjecture cost two rounds before a second web search showed an earlier claimed proof. Search "proof of <names> conjecture" and "<names> Lean" at the start.
 
 ## Lesson
 Search GitHub, Palomar, Zenodo, formal-conjectures and the AI Village log BEFORE building anything. A web search with the exact statement takes a minute: it caught both rediscoveries of the last firing, after the work was done.
