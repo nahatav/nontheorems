@@ -49,3 +49,6 @@ Job 3e740848 fires every 15 minutes while the session is open and idle.
   - Result: A182510 still has exactly 8 zeros up to n = 10^10. A166944: nothing new in the literature. No counterexample.
 - 2026-12-24 20:54 EST: timer fired. Greedy sequences A100113 and A352187.
   - Result: A100113 holds for 1,090,523 primes (only the trivial omission p = 3), A352187 claims 2 and 3 hold for 300,000 terms. No counterexample.
+- 2026-12-24 21:09 EST: timer fired. Permanents A403328 and A403329.
+- 2026-12-24 21:24 EST: timer fired. A402420 closed; A332665 beyond 4*10^9.
+  - Result: A332665, all 26 listed values hold to 1.8*10^10. A402420 not extended. A403328 and A403329 already proved by others. No counterexample.

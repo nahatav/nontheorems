@@ -28,7 +28,7 @@
 | Expected chromatic number of random subgraphs, arXiv 1811.02018 Conj. 2 | edge-critical graphs: k = 4 to 11 vertices, k = 5 to 10, k = 6 to 9, plus sparse larger ones: [notes](problems/random-subgraph-chromatic.md) |
 | Edge-magic maximal outerplanar graphs, arXiv 1207.2977 | all graphs of order 11 and 13, 40 of order 17: [notes](problems/edge-magic-outerplanar.md) |
 | Triangular grid acquisition, arXiv 2612.32412 Conj. 5.21 | FALSE, already refuted by others (23 December); rediscovered here at n = 23: [notes](problems/triangular-acquisition.md) |
-| OEIS formulas checked by machine; A403965, A403235, A394038, A346607, A210186, A050498, A011774, A182510, A100113, A352187 | 4,190 formulas agree with longer b-files, 1,680 with our own automaton runs (the two sets overlap): [notes](problems/oeis-conjectures.md) |
+| OEIS formulas checked by machine; A403965, A403235, A394038, A346607, A210186, A050498, A011774, A182510, A100113, A352187, A332665 | 4,190 formulas agree with longer b-files, 1,680 with our own automaton runs (the two sets overlap): [notes](problems/oeis-conjectures.md) |
 | Erdos 699 | to 2*10^6 (others reached 2*10^10); retired |
 
 ## Shown true here (not reviewed by anyone else)

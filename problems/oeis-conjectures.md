@@ -71,18 +71,18 @@ Recheck with separate code: `verify/check_oeis_ca.py` (five of the eight entries
 | A182510 | the sequence contains exactly 8 zeros | n <= 10^10; zeros only at n = 0, 6, 11, 23, 36, 42, 48, 54 (positions confirmed by separate code to 2*10^6) |
 | A100113 | a prime p is preceded by 2p and followed by 3p, except p = 2, 5, 13, 31 | first 2*10^7 terms, 1,090,523 primes. p = 3 is one more exception (6, 3, 15), missing from the entry's list because 9 is not squarefree: a slip, not counted as a counterexample |
 | A352187 | primes are the last numbers to appear (2); a new prime shows up as 2p, p, 3p (3) | first 300,000 terms (entry: 10,000 for claim 3), 13,761 primes |
+| A332665 | largest number that is not two squares + a 5th power + an n-th power, listed for n = 3..28 | all 26 listed values reproduced, none beaten up to 1.8*10^10 (entry: 4*10^9). Largest found for the next n: 1333539823 (29), 1902976671 (30), 2126879999 (31), 4243552248 (32); from n = 33 on the values keep growing with the range, so they are not settled |
+| A402420 | 483 is the largest w with no solution of x^2 + y^3 + z^4 = w^5 | listed terms reproduced; the entry already covers w <= 10^4 and the cost grows like w^2.5, so not extended |
 
 **A403235 comes down to Wall-Sun-Sun primes** (short argument, unreviewed). For odd k the condition reads L_k * L_{2j} = +-2 (mod k). With k = p^n, L_k = 1 (mod p), so L_{2j} = +-2 (mod p). Since L_{2j} -+ 2(-1)^j is 5F_j^2 or L_j^2, the same congruence holds mod p^2. Then L_p = 1 (mod p^2), which means p is a Wall-Sun-Sun prime. None is known, so searching here is pointless.
 
 ## Next
-All uncovered entries kept by the filter have now been read. Shortlist, chosen because the known checks are short or a heuristic predicts failure:
-1. A245211 ("21 is the only n with sum of d*tau(d) over proper divisors equal to n") and A245212 ("a(n) = sigma(n) only for powers of 2"): both are multiplicative equations, so solve them by exponent pattern, not by plain search.
-2. A402420 (x^2 + y^3 + z^4 = w^5, "483 is the largest w without solutions"): extend w.
-3. (A166944: one web search on 24 December found no proof and no counterexample. A166945 already lists record differences up to 94,014,363,763, so a plain simulation adds nothing.) A166944 and A261307 (gcd recurrences, "records are twin primes", "values after a zero are prime"): run with shortcuts.
-4. A100113, A352187 and A182510 are done (table above). `src/oeis/greedy.cpp` is too slow for A352187 beyond about 10^6 terms.
-   Its second claim, "more positive terms than negative", is not precise: negatives lead at n = 10, 10^2, 10^3 and 10^4, positives at every power of ten from 10^5 to 10^10. Not counted as a counterexample.
-5. A403328, A403329 (permanents of Hessenberg-Toeplitz matrices, checked to n = 15 and 16).
-6. A332665 (checked to 4*10^9).
+All uncovered entries kept by the filter have now been read. What is left of the shortlist:
+- A245211 ("21 is the only n with sum of d*tau(d) over proper divisors equal to n") and A245212 ("a(n) = sigma(n) only for powers of 2"): not tested.
+- A261307 ("values after a zero are prime"): reductions already exist in lefttosolve2/open-math-agents. Low priority.
+- A166944: one web search on 24 December found no proof and no counterexample. A166945 already lists records up to 94,014,363,763, so a plain simulation adds nothing.
+- Dropped, proved by others in December 2026: A403328 (McBratney; also isaack31/oeis-lean-proofs) and A403329 (Celeste; uniqueness by Shih).
+- A182510 also claims "more positive terms than negative". Not precise: negatives lead at n = 10 to 10^4, positives at powers of ten from 10^5 to 10^10. Not counted.
 - 18,947 entry numbers are already handled by other projects. Filter against those lists first.
 - The 57 formulas that contradict their displayed terms.
 - Dropped, with reasons: squarefree claims A302109, A225239, A096097 (settled in the entries), A127317 (needs a Wieferich prime); A103663 (about 10^-4 expected further bases).
