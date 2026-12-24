@@ -26,14 +26,15 @@ So i(G) = m while the bound is 4 + 0 = 4: false for every m >= 5 (first member: 
 
 Checked by `verify/check_425e.py` and separately with networkx. An earlier example on 14 vertices is `M?B~vrw~~~^{~w_??`.
 
-*Why nothing smaller works.* Connected graphs satisfy i <= n + 2 - 2 sqrt(n) (Favaron), so i <= 6 for n <= 11. A violation with
+*Why nothing smaller works.* Graphs without isolated vertices satisfy i <= n + 2 - 2 sqrt(n)
+(theorem of Bollobas and Cockayne, as cited by Glebov and Kostochka, https://kostochk.web.illinois.edu/docs/2000/dm1998Gleb.pdf), so i <= 6 for n <= 11. A violation with
 |T_min| >= 2 would need i >= 9, so |T_min| = 1, and with k edges inside D it needs i >= 5 + k. `src/wowii425e/sat.py` encodes
 "connected, |T_min| = 1, i >= 5 + k, at most k edges in D" for each k = 0, 1, 2 and each degree of the T_min vertex. CaDiCaL
 finds every case unsatisfiable for n = 6 to 11. For n <= 5, i <= n - (max degree) < 5.
 
 *Trust in the encoding.* With the constant 4 replaced by 1, 2, 3 it agrees with separate brute-force code (`brute.py`) on all
 connected graphs with 5 to 9 vertices, case by case. Orders 10 and 11 were repeated without symmetry breaking: same answer.
-The unsatisfiable answers rest on CaDiCaL; no proof certificates were checked. Favaron's bound is quoted from memory of the literature.
+The unsatisfiable answers rest on CaDiCaL; no proof certificates were checked.
 
 **Reading.** T_min is read as a set of vertices because the statement writes |T_min(G)|. If it meant the smallest triangle
 count, the bound here is 0 and the statement fails as well.

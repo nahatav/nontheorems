@@ -5,7 +5,7 @@
 |---|---|---|---|
 | WOWII 425e | FALSE: smallest counterexample has 12 vertices (computer-assisted), and an infinite family with unbounded gap | no earlier refutation found | [note and proof](problems/wowii-425e.md), `verify/check_425e.py` |
 | Eigenvalues in (-1,0) and n-(G)+n-(co-G), arXiv 1709.04009 | Conjectures already withdrawn by their authors (counterexample on 31 vertices). NEW here: smallest counterexample has 12 vertices, and no constant below the trivial one can work | no earlier source found for either statement; proof not reviewed | [note and proof](problems/inertia-interval.md), `verify/check_inertia_small.py`, `verify/check_planes.py` |
-| WOWII 267, 281, 287, 308, 399b, 401b, 422c, 425d | FALSE, found again here by hand | already published by others | [table](problems/wowii-rediscovered.md), `verify/wow2_independent.py` (all but 401b) |
+| WOWII 154, 267, 281, 287, 308, 399b, 401b, 422c, 425d | FALSE, found again here by hand | already published by others | [table](problems/wowii-rediscovered.md), `verify/wow2_independent.py` (all but 154 and 401b), [154](problems/wowii-leftovers.md) with `verify/check_154.py` |
 | AutoGraphForge (arXiv 2609.03478), 158 machine-made statements | FALSE, each with a stored graph | no earlier refutation found, with the caveats listed in the notes; low significance | [notes and tables](problems/autographforge.md), `verify/check_agf.py`, `verify/check_agf2.py` |
 | OEIS A403966, "a(n) is squarefree for n >= 7" | FALSE: 1709^2 divides a(1589) | no earlier refutation found; conjecture two days old, low significance | [notes](problems/oeis-conjectures.md), `verify/check_a403966.py` |
 | Eight OEIS cellular automaton formulas (A267514, A28174x, A28594x and others) | FALSE, found again here | already published by others | [notes](problems/oeis-conjectures.md), `verify/check_oeis_ca.py` |
@@ -46,7 +46,7 @@
 1. Tree conjectures from recent papers: decide them for all sizes with the dynamic program of `src/local/tree343.py`.
 2. Conjectures whose authors tested only small cases AND whose claim is about large n (exhaustive search to 10 rarely breaks the others).
 3. Remaining rows of Table 1 in arXiv 2611.03879 at orders above 400.
-4. WOWII 154; Erdos 151, 488, 617, 149.
+4. Erdos 151, 488, 617, 149.
 
 ## Already settled by others, dropped 24 December
 - Defective colouring of clique blow-ups (2411.06941): refuted in 2504.01548; best constant is exactly 2, claimed in 2609.17557.

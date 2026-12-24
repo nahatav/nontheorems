@@ -8,7 +8,7 @@
 | 389a | Floor-quartile version already refuted by others (11 vertices); ceiling version looks true from a counting estimate, not proved |
 | 401a, 448b | Already refuted in the AI Village log |
 | 413b | Fails on P3 and on K_{3,3} minus an edge as posted: probably a transcription error, not counted |
-| 154 | Unsettled. Only graphs with a radial circle of size 1 and L_s = largest radial circle can fail |
+| 154 | FALSE, already refuted by others: a 15-vertex graph (takumayellow/math-autoresearch p0010; Palomar entry of 28 November 2026; linked from formal-conjectures). Found again here by hand with 24 vertices, see below |
 | 418c | Unsettled: the posted text does not define I_c |
 
 These proofs have not been reviewed by anyone else.
@@ -34,3 +34,10 @@ Let v attain the maximum, n_i = number of vertices at distance i, so dist_even(v
   one lies inside, say p1 = s2, then s2-s3 is a complement edge and s1-p2-s3-s2-p3 is a 5-cycle. If two lie inside, up to relabelling
   p1 = s2 and p2 = s1, and s1-s3-s2-p3 is a 4-cycle; the other choices for two, or three inside, need an edge both present and absent.
   Every case contradicts the previous point, so all minimal total dominating sets have 2 vertices.
+
+## 154: L_s(G) >= (1 + M)/m, M and m the largest and smallest radial circle (rediscovered)
+A breadth-first tree from a center has its whole last layer as leaves, so L_s >= M, and only m = 1 with L_s = M can fail. Then
+every vertex above the last layer needs a private child, and removing c must disconnect those inner vertices. Following that structure gives this graph:
+path b-c-a-z-p; rows r1, r2 joined to b and r3 joined to a; columns s1..s4 joined to z; a cell for each row-column pair, joined
+to its row and its column; plus r1-s1 and r2-s2. Radius 3, the circle of c has 17 vertices, the circle of z is {b}, L_s = 17 < 18.
+`verify/check_154.py` (standard library) and networkx agree. The published example is smaller, so this adds nothing new.
