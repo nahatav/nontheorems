@@ -15,6 +15,29 @@ Check: `verify/check_a403966.py` (integers and fractions only). It reproduces th
 - Sister sequence **A403965** (Bernoulli(k, 0), "squarefree for n >= 1"): no counterexample in the same range. It should fail as well, but the expected number of hits grows only like log log p.
 - Novelty: no earlier refutation found (GitHub code search, web search, 24 December). Low significance: a two-day-old remark in an entry, and a failure that heuristics predict. Not reported to OEIS.
 
+## Settled as true here (short proofs, nobody else has reviewed them)
+
+### A072041: every "-1, no such number" value is correct
+a(n) = smallest N equal to k + reverse(k) for exactly n integers k. The entry calls its -1 values conjectural, with "a rather low degree of confirmation" (later checked for k <= 10^8).
+
+**Result.** For n >= 1 the value n is attained if and only if n is 7-smooth or n is one of the exceptional totals 67, 68, 521, 524, 528, 530, 536, 544, 641, 642, 664, 668, 4123, ... So all -1 terms listed (n <= 54) are right.
+
+1. Let k have d digits. The pair sums s_i = k_i + k_(d-1-i) lie in 0..18, form a palindrome, and N = sum s_i 10^i.
+2. For fixed d, N determines s. If s and t give the same N, then e = s - t is a palindrome with entries in [-18, 18] and e_0 divisible by 10. If |e_0| = 10, the outer entry contributes 10^d in absolute value, while the entries below it contribute at most 18(10^(d-1) - 1)/9 < 10^d. So e_0 = 0, and the argument repeats inwards.
+3. The number of k giving s is a product of digit-pair counts: at most 9 for the outer pair, at most 10 for the others, and 1 for a middle digit. Such a product is 7-smooth.
+4. N lies in [10^(d-1), 2*10^d), so at most two lengths d, d+1 are possible. The count is P or P + Q.
+5. Every 7-smooth n >= 2 is attained: write n as a product of digits 2..9 and use them as pair sums. There are no carries, the leading digit is at least 2, and so no other length works. n = 1 is attained by N = 0.
+6. Sums P + Q: both digit strings are read from the two ends at once. Only a carry, a high remainder and the last pair sum need remembering, so this is a finite automaton (`src/oeis/revsum.py`). With totals capped at 1000 it closes after 81 states and gives the list above. The first is 67 = 64 + 3 at N = 12221.
+
+Checked by brute force: k < 10^7 gives exactly 67, 68, 521, 641, 664, 668 as counts that are not 7-smooth, at the N the automaton predicts, and the 55 listed terms agree (`verify/check_oeis_proved.py`).
+
+### A394407: "all primes p != 3 are terms" (checked by others to 10^6)
+Suppose m < p and phi(m)/tau(m) = (p-1)/2. If tau(m) >= 3 then phi(m) >= 3(p-1)/2 >= p for p >= 3, impossible. If tau(m) = 2 then m is prime and m = p. If tau(m) = 1 then m = 1 and p = 3. For p = 2 the only m is 1, and 1 != 1/2.
+
+### A256386: "all terms > 8 are primes"
+x*y + x + y with x, y > 1 means m + 1 is a product of two factors >= 3. The numbers without such a product are 1, 2, 4, 8, primes and doubled primes. So m > 8 is a term exactly when m-1, m, m+2, m+3 are each prime or twice a prime (or 8 = m-1, but 9 is not a term).
+If m were even, one of m, m+2 would be a multiple of 4 above 8, impossible. So m is odd, m and m+2 are prime, and (m-1)/2 and (m+3)/2 are prime. This also proves the formula by Ngom in the entry, checked there to 10^9.
+
 ## Rediscovered: cellular automaton formulas
 780 cellular automaton sequences recomputed (row values to stage 400 in 2D and 500 in 1D). No mismatch with any listed term. 1,694 conjectured formulas tested, 1,680 hold, 446 skipped. All failures were known already:
 
@@ -34,10 +57,16 @@ Recheck with separate code: `verify/check_oeis_ca.py` (five of the eight entries
 |---|---|---|
 | A403235 | no prime power p^n (n >= 2, p != 5) is a term | to 40,000; see below |
 | A394038 | a(n) > 0 for n > 861 | to 300,000 |
+| A346607 | a(n) >= 0 (entry: checked to 10^5) | to 3*10^7 |
+| A210186 | all terms prime and < n^2 | n < 4,699 (all m <= 10^6) |
 
 **A403235 comes down to Wall-Sun-Sun primes** (short argument, unreviewed). For odd k the condition reads L_k * L_{2j} = +-2 (mod k). With k = p^n, L_k = 1 (mod p), so L_{2j} = +-2 (mod p). Since L_{2j} -+ 2(-1)^j is 5F_j^2 or L_j^2, the same congruence holds mod p^2. Then L_p = 1 (mod p^2), which means p is a Wall-Sun-Sun prime. None is known, so searching here is pointless.
 
+## Running
+- `src/oeis/phisig.cpp` to 3*10^10 (output `~/hunt/out/ps.*.txt`): A050498, "every start of phi(n) = phi(n+6) = phi(n+12) = phi(n+18) is a multiple of 6" (lines `AP` would refute it), and A011774, "every nonprime k > 1 dividing sigma(k) + phi(k) is Zumkeller" (feed the `Z` lines to `src/oeis/zumk.py`). Both hold to 10^8.
+
 ## Next
 - 18,947 entry numbers are already handled by other projects (`oneski/left-to-solve-dossiers` alone has 18,603), leaving 2,982 entries. Filter against those lists first.
-- Uncovered squarefree claims to try with the same argument: A302109 (b), A225239, A096097, A127317.
+- Squarefree claims read and dropped: A302109 (b) is obvious from its definition; A225239 and A096097 are marked false in the entries; A127317 would need a Wieferich prime.
+- Dropped: A103663 (zero-free powers). For exponents above 40 the expected number of bases beyond the checked range is about 10^-4.
 - The 57 formulas that contradict their displayed terms.

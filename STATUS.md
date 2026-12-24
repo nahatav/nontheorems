@@ -28,12 +28,16 @@
 | Expected chromatic number of random subgraphs, arXiv 1811.02018 Conj. 2 | edge-critical graphs: k = 4 to 11 vertices, k = 5 to 10, k = 6 to 9, plus sparse larger ones: [notes](problems/random-subgraph-chromatic.md) |
 | Edge-magic maximal outerplanar graphs, arXiv 1207.2977 | all graphs of order 11 and 13, 40 of order 17: [notes](problems/edge-magic-outerplanar.md) |
 | Triangular grid acquisition, arXiv 2612.32412 Conj. 5.21 | FALSE, already refuted by others (23 December); rediscovered here at n = 23: [notes](problems/triangular-acquisition.md) |
-| OEIS formulas checked by machine; A403965, A403235, A394038 | 4,190 formulas agree with longer b-files, 1,680 with our own automaton runs (the two sets overlap): [notes](problems/oeis-conjectures.md) |
+| OEIS formulas checked by machine; A403965, A403235, A394038, A346607, A210186 | 4,190 formulas agree with longer b-files, 1,680 with our own automaton runs (the two sets overlap): [notes](problems/oeis-conjectures.md) |
 | Erdos 699 | to 2*10^6 (others reached 2*10^10); retired |
 
 ## Shown true here (not reviewed by anyone else)
+- OEIS A072041 (all conjectural "-1" values are right; complete description of attained counts), A394407, A256386: short proofs in the [notes](problems/oeis-conjectures.md), `verify/check_oeis_proved.py`.
 - Signature against cycles mod 4, -c3 <= p - n <= c5 (Ma, Yang, Li 2013): full proof written, unreviewed. **Another person claimed a proof first** (repository no longer reachable): [notes](problems/signature-cycles.md).
 - WOWII 318 (hand proof) and 343 (computer-assisted, all trees): [notes](problems/wowii-leftovers.md)
+
+## Running
+- phi/sigma sieve to 3*10^10 for OEIS A050498 and A011774: see [notes](problems/oeis-conjectures.md).
 
 ## Next
 - OEIS: more uncovered claims where a heuristic predicts failure (squarefree, "always prime", "never zero"), see [notes](problems/oeis-conjectures.md).
