@@ -31,3 +31,5 @@ count, the bound here is 0 and the statement fails as well.
 **Prior work searched, 24 Dec 2026:** official register (open, no submission), formal-conjectures issues and PRs (PR 9652 skips
 425e as undefined notation), Palomar, Zenodo, GitHub repositories and code search, AI Village log, web search. No refutation found.
 That is not proof that none exists. Nothing has been submitted anywhere.
+
+**Rechecked 24 December 2026** with GitHub code search (the check that had been missing): no refutation of 425e found.
