@@ -16,7 +16,7 @@ GitHub issues, GitHub code, Zenodo, arXiv or the web.
 | n = 3-6, all | 2, 3, 4 | all | 1 (n = 6, t = 4) | 0 / 0 |
 | n = 7, all 853 | 2 | 17,892 | 1 | 0 / 0 |
 | n = 7, all 853 | 3 | 65,296 | 5 | 0 / 0 |
-| n = 7, 255 of 853 so far | 4 | 51,562 | 1 | 0 / 0 |
+| n = 7, all 853 | 4 | 167,475 | 28 | 0 / 0 |
 | n = 8, all 11,117 | 2 | 310,408 | 31 | 0 / 0 |
 
 "Skipped" counts graphs or demands over the size cap (60,000 minimal configurations, or more than about 125 pebbles on one vertex); those are NOT checked.
@@ -24,4 +24,4 @@ The bound is met with equality often (about one demand in ten to one in five), s
 
 Checks: `verify/check_pebbling.py` (forward play from the definition) agrees on 150 random cases, n = 3-5; C5 = 5, C7 = 11, P5 = 16, Q3 = 8 reproduced.
 
-Running when written: n = 9, t = 2, in random order for up to 90 minutes; the rest of n = 7, t = 4.
+Running when written: n = 9, t = 2, in random order for up to 90 minutes.
