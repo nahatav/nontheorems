@@ -1,30 +1,47 @@
-# Finite Witnesses
+<div align="center">
 
-**Explicit counterexamples to published conjectures in graph theory, combinatorics and number theory**
+# Counterexamples to Published Conjectures
 
-*Working research record. Last updated 24 December 2026. Not peer reviewed.*
+**A computational search for conjectures that fail**
+
+[Results](#main-results) &nbsp;•&nbsp; [Approach](#approach) &nbsp;•&nbsp; [Reproduce](#reproducing-the-results) &nbsp;•&nbsp; [Problem notes](problems/) &nbsp;•&nbsp; [Full status](STATUS.md)
+
+<img src="figures/wowii-425e.png" width="560" alt="A 12-vertex graph. A smallest independent dominating set of 5 vertices is filled in blue; the single vertex in fewest triangles and the single neighbour dominator are outlined.">
+
+<em><b>Figure 1.</b> One of the smallest counterexamples to a graph theory conjecture listed as open since 2010.<br>This 12-vertex graph needs five vertices (blue) where the conjecture allows at most four. <a href="#1-independent-domination-wowii-425e">Details</a></em>
+
+</div>
 
 ## Abstract
 
-Many published conjectures were tested only on small cases. This project looks for the ones that fail and records an explicit, machine-checkable
-witness for each. The main result is that conjecture 425e of *Written on the Wall II*, listed as open since 2010, is false: we give an infinite
-family with unbounded gap, and two counterexamples on 12 vertices, which is the smallest possible order. We also determine the smallest
-counterexample to a withdrawn conjecture on graph eigenvalues and show that its trivial bound is asymptotically best possible, find where two refuted
-conjectures on intersecting integer partitions first fail, refute a recent squarefreeness claim in the OEIS, and refute 158 machine-generated graph inequalities. Negative results and rediscoveries are recorded as well.
+Mathematicians often publish conjectures: statements they believe are true but have not proved. A single counterexample is enough to show that one is false.
+This project looks for those counterexamples. We read papers and problem lists, pick conjectures that can be tested on finite examples, and combine exhaustive computer search with
+mathematical reasoning to find cases where they fail. Each counterexample is written out explicitly and checked by separate code, so that anyone can verify it.
+We also record the conjectures that survived, the ones that turned out to be true, and the ones others had already settled.
 
-**Contents:** [Main results](#main-results) · [Other results](#other-results) · [Methods](#methods) · [Reproducing the results](#reproducing-the-results) · [Limitations](#limitations) · [Repository](#repository)
+## At a glance
+
+| Conjecture | What we found |
+|---|---|
+| [Independent domination in graphs](#1-independent-domination-wowii-425e) | False. The smallest counterexample has 12 vertices, and the gap can be as large as you like |
+| [Graph eigenvalues between -1 and 0](#2-eigenvalues-in-the-interval--1-0) | Smallest counterexample to a withdrawn conjecture, and a proof that its constant cannot be repaired |
+| [Intersecting integer partitions](#3-intersecting-integer-partitions) | Where two already refuted conjectures first fail |
+| [A squarefree integer sequence](#4-a-squarefreeness-claim-oeis-a403966) | False, with an explicit square factor |
+| [Machine-generated graph inequalities](#5-machine-generated-graph-inequalities) | 158 published statements refuted |
+
+*Research in progress, last updated 24 December 2026. Not peer reviewed.*
 
 ## Main results
 
 "New" below means that no earlier refutation was found in GitHub, Zenodo, arXiv and web searches made on 24 December 2026. It is not a guarantee of priority.
 
-| | Conjecture | Result | New? | Significance |
-|---|---|---|---|---|
-| [1](#1-independent-domination-wowii-425e) | WOWII 425e (Graffiti.pc, 2010) | False; smallest counterexample has 12 vertices; gap unbounded | Yes | Main result |
-| [2](#2-eigenvalues-in-the-interval--1-0) | Eigenvalues in $(-1,0)$, arXiv 1709.04009 | Smallest counterexample has 12 vertices; no better constant is possible | These additions, yes. The refutation itself is the authors' | Moderate |
-| [3](#3-intersecting-integer-partitions) | Borg's star conjectures, arXiv 1304.6563 | First failures: $n = 29$ with 8 parts (apart from the known $n = 8$), and $n = 57$ with any number of parts | These additions, yes. The refutation itself is [others'](https://arxiv.org/abs/2610.01747) | Low to moderate |
-| [4](#4-a-squarefreeness-claim-oeis-a403966) | OEIS A403966, "squarefree for $n \ge 7$" | False: $1709^2$ divides $a(1589)$ | Yes | Low |
-| [5](#5-machine-generated-graph-inequalities) | AutoGraphForge statements, arXiv 2609.03478 | 158 refuted, each with a stored graph | Yes, with [caveats](problems/autographforge.md) | Low |
+| Result | New? | Significance |
+|---|---|---|
+| 1. WOWII 425e (Graffiti.pc, 2010) | Yes | Main result |
+| 2. Eigenvalues in $(-1,0)$, arXiv 1709.04009 | These additions, yes. The refutation itself is the authors' | Moderate |
+| 3. Borg's star conjectures, arXiv 1304.6563 | These additions, yes. The refutation itself is [others'](https://arxiv.org/abs/2610.01747) | Low to moderate |
+| 4. OEIS A403966 | Yes | Low |
+| 5. AutoGraphForge statements, arXiv 2609.03478 | Yes, with [caveats](problems/autographforge.md) | Low |
 
 ### 1. Independent domination (WOWII 425e)
 
@@ -38,10 +55,7 @@ $D$ the set of vertices $v$ with $N[u] \subseteq N[v]$ for some $u \ne v$.
 Then $i(G) = m$, while $|T_{\min}| = 1$ and $G[D]$ has no edges, so the bound is $4$. It fails for every $m \ge 5$.
 
 **Theorem 2** (computer-assisted). *The smallest counterexamples have 12 vertices.* Two of them, in graph6 form, are `K_??ww[XJNNd` (27 edges) and
-`Ko?BBHe]JrNd` (29 edges). Both have $i(G) = 5 > 4$.
-
-<p align="center"><img src="figures/wowii-425e.png" width="560" alt="A 12-vertex graph. A smallest independent dominating set of 5 vertices is filled in blue; the single vertex in fewest triangles and the single neighbour dominator are outlined."></p>
-<p align="center"><em>Figure 1. The counterexample <code>K_??ww[XJNNd</code>: five vertices are needed, but the conjecture allows four.</em></p>
+`Ko?BBHe]JrNd` (29 edges). Both have $i(G) = 5 > 4$. The first is drawn in Figure 1.
 
 $T_{\min}$ is read as a set because the statement writes $|T_{\min}(G)|$. If it meant the smallest triangle count instead, both examples would still
 be counterexamples. Proof, method and checks: [problems/wowii-425e.md](problems/wowii-425e.md).
@@ -98,7 +112,7 @@ so they amount to far fewer than 158 separate ideas. Tables and witnesses: [prob
 
 **Searches without a counterexample** are listed with their exact ranges in [STATUS.md](STATUS.md).
 
-## Methods
+## Approach
 
 1. **Selection.** Read the original statement, its status and how far it was tested. Prefer claims checked only on small cases.
 2. **Prior work.** Search for earlier counterexamples *and* proofs before building anything, and again after a hit.
