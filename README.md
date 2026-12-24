@@ -2,34 +2,55 @@
 
 # Counterexamples to Published Conjectures
 
-**A computational search for conjectures that fail**
+**An AI-driven framework for finding, checking and recording conjectures that fail**
 
-[Results](#main-results) &nbsp;•&nbsp; [Approach](#approach) &nbsp;•&nbsp; [Reproduce](#reproducing-the-results) &nbsp;•&nbsp; [Problem notes](problems/) &nbsp;•&nbsp; [Full status](STATUS.md)
+[Framework](#framework) &nbsp;•&nbsp; [Main results](#main-results) &nbsp;•&nbsp; [Other results](#other-results) &nbsp;•&nbsp; [Reproduce](#reproducing-the-results) &nbsp;•&nbsp; [Problem notes](problems/)
 
-<img src="figures/wowii-425e.png" width="560" alt="A 12-vertex graph. A smallest independent dominating set of 5 vertices is filled in blue; the single vertex in fewest triangles and the single neighbour dominator are outlined.">
+<img src="figures/framework.png" width="860" alt="The framework in six steps. Collect conjectures from papers, problem lists and the OEIS. Screen them for earlier proofs or refutations. Think: try a proof and see where it breaks. Search with exhaustive generation, exact solvers, constructions and guided search, with near misses feeding back into step 3. Verify with separate code. Record the outcome as a counterexample, a proof, a conjecture that survived, or a rediscovery.">
 
-<em><b>Figure 1.</b> One of the smallest counterexamples to a graph theory conjecture listed as open since 2010.<br>This 12-vertex graph needs five vertices (blue) where the conjecture allows at most four. <a href="#1-independent-domination-wowii-425e">Details</a></em>
+<em><b>Figure 1.</b> The framework. An AI system (Claude) works through every step, and each conjecture ends in one of four recorded outcomes.</em>
 
 </div>
 
 ## Abstract
 
 Mathematicians often publish conjectures: statements they believe are true but have not proved. A single counterexample is enough to show that one is false.
-This project looks for those counterexamples. We read papers and problem lists, pick conjectures that can be tested on finite examples, and combine exhaustive computer search with
+This project looks for those counterexamples. An AI system reads papers and problem lists, picks conjectures that can be tested on finite examples, and combines computer search with
 mathematical reasoning to find cases where they fail. Each counterexample is written out explicitly and checked by separate code, so that anyone can verify it.
 We also record the conjectures that survived, the ones that turned out to be true, and the ones others had already settled.
 
-## At a glance
-
-| Conjecture | What we found |
-|---|---|
-| [Independent domination in graphs](#1-independent-domination-wowii-425e) | False. The smallest counterexample has 12 vertices, and the gap can be as large as you like |
-| [Graph eigenvalues between -1 and 0](#2-eigenvalues-in-the-interval--1-0) | Smallest counterexample to a withdrawn conjecture, and a proof that its constant cannot be repaired |
-| [Intersecting integer partitions](#3-intersecting-integer-partitions) | Where two already refuted conjectures first fail |
-| [A squarefree integer sequence](#4-a-squarefreeness-claim-oeis-a403966) | False, with an explicit square factor |
-| [Machine-generated graph inequalities](#5-machine-generated-graph-inequalities) | 158 published statements refuted |
-
 *Research in progress, last updated 24 December 2026. Not peer reviewed.*
+
+## Framework
+
+| Step | What happens | Why |
+|---|---|---|
+| **1. Collect** | We harvested 25,875 arXiv abstracts and kept 2,861 whose authors state a conjecture of their own. The open list *Written on the Wall II* and the OEIS are further sources. | Most conjectures sit in papers that few people revisit |
+| **2. Screen** | We read the exact statement and search papers, the web and GitHub for earlier proofs *and* refutations. | Avoids redoing settled problems; 1,884 papers were left after removing those on two large public lists |
+| **3. Think** | We try to prove the conjecture. The step that fails says what a counterexample must look like. | Often points to an infinite family that small searches would miss |
+| **4. Search** | Exhaustive generation (nauty), SAT solving (CaDiCaL), integer programming, explicit constructions, or guided search. | Different conjectures break in different ways |
+| **5. Verify** | A hit is only a candidate until separately written code confirms it. Then the literature is searched again. | Catches bugs and claims made by others in the meantime |
+| **6. Record** | Every outcome is kept, including failures and rediscoveries, with the exact range searched. | "No counterexample up to $N$" is never reported as a proof |
+
+### One conjecture, start to finish
+
+<table><tr><td width="50%" valign="top">
+
+**Collect and screen.** Conjecture 425e of *Written on the Wall II* bounds the independent domination number of a graph. It was listed as open since 2010, and we found no earlier refutation.
+
+**Think.** The bound stays at 4 if a single vertex lies in the fewest triangles and the vertices that dominate a neighbour have no edges between them. A complete tripartite graph with one pendant vertex does exactly that, while its independent domination number grows without limit. The conjecture is false.
+
+**Search.** How small can a counterexample be? A SAT solver ruled out everything up to 11 vertices and we found two examples on 12.
+
+**Verify and record.** A separate checker confirms both graphs. [Full note](problems/wowii-425e.md)
+
+</td><td width="50%" align="center">
+
+<img src="figures/wowii-425e.png" width="420" alt="A 12-vertex graph. A smallest independent dominating set of 5 vertices is filled in blue; the single vertex in fewest triangles and the single neighbour dominator are outlined.">
+
+<em><b>Figure 2.</b> One of the smallest counterexamples. It needs five vertices (blue) where the conjecture allows at most four.</em>
+
+</td></tr></table>
 
 ## Main results
 
@@ -55,7 +76,7 @@ $D$ the set of vertices $v$ with $N[u] \subseteq N[v]$ for some $u \ne v$.
 Then $i(G) = m$, while $|T_{\min}| = 1$ and $G[D]$ has no edges, so the bound is $4$. It fails for every $m \ge 5$.
 
 **Theorem 2** (computer-assisted). *The smallest counterexamples have 12 vertices.* Two of them, in graph6 form, are `K_??ww[XJNNd` (27 edges) and
-`Ko?BBHe]JrNd` (29 edges). Both have $i(G) = 5 > 4$. The first is drawn in Figure 1.
+`Ko?BBHe]JrNd` (29 edges). Both have $i(G) = 5 > 4$. The first is drawn in Figure 2.
 
 $T_{\min}$ is read as a set because the statement writes $|T_{\min}(G)|$. If it meant the smallest triangle count instead, both examples would still
 be counterexamples. Proof, method and checks: [problems/wowii-425e.md](problems/wowii-425e.md).
@@ -112,14 +133,6 @@ so they amount to far fewer than 158 separate ideas. Tables and witnesses: [prob
 | Eight OEIS cellular automaton formulas | [Notes](problems/oeis-conjectures.md) |
 
 **Searches without a counterexample** are listed with their exact ranges in [STATUS.md](STATUS.md).
-
-## Approach
-
-1. **Selection.** Read the original statement, its status and how far it was tested. Prefer claims checked only on small cases.
-2. **Prior work.** Search for earlier counterexamples *and* proofs before building anything, and again after a hit.
-3. **Search.** Exhaustive generation (nauty), exact SAT solving (CaDiCaL), integer programming, or constructions suggested by the point where a proof attempt breaks down.
-4. **Verification.** A hit is only a candidate until separately written code confirms it. Search programs are compared with brute force on small cases.
-5. **Reporting.** Failed searches and rediscoveries stay on the record. "No counterexample up to $N$" is never reported as a proof.
 
 ## Reproducing the results
 
