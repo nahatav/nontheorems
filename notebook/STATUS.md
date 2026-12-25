@@ -74,7 +74,7 @@
 - Perfect matching scheme, second eigenvalue (2510.17135): proofs claimed in lefttosolve2/open-math-agents and others.
 
 ## Running now
-- Signless Laplacian Brouwer bound with its claimed equality cases (arXiv 2609.31355), all graphs with 10 and 11 vertices (`qb10`, `qb11_*`); λ₂(D) ≤ n/2 − 2 (arXiv 1805.09661, Problem 4), connected graphs with 10 and 11 vertices (`d2b10`, `d2b11_*`). [Notes](../problems/spectral-sum-bounds.md).
+- Signless Laplacian Brouwer bound with its claimed equality cases (arXiv 2609.31355), all graphs with 10 and 11 vertices (`qb10`, `qb11_*`); λ₂(D) ≤ n/2 − 2 (arXiv 1805.09661, Problem 4), connected graphs with 10 and 11 vertices (`d2b10`, `d2b11_*`), and annealing at 13 to 30 vertices (`d2a_*`). [Notes](../problems/spectral-sum-bounds.md).
 - Erdős Problem 149 at Δ = 4 (strong edge colouring with 20 colours), all graphs with 14 vertices (`sec14_*`, [notes](../problems/erdos-149.md)).
 - Total colouring conjecture, connected graphs with 11 vertices in the open degree range (`tc10_*`, `tc11_*`, [notes](../problems/total-colouring.md)).
 - Overfull conjecture, all connected graphs with 11 vertices (`of11_*.txt`, [notes](../problems/overfull.md)).
