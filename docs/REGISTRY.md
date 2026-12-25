@@ -4,7 +4,7 @@ Generated from `registry/conjectures.yaml` by `python -m nontheorems tables`. Do
 
 Every entry is unreviewed. "Refuted" means a counterexample passed independent computer checks; "proved" means a proof was written here; neither has been examined by experts.
 
-dropped: 1 · open: 53 · proved: 4 · refuted: 18
+dropped: 1 · open: 54 · proved: 4 · refuted: 18
 
 ## Refuted
 
@@ -91,6 +91,7 @@ dropped: 1 · open: 53 · proved: 4 · refuted: 18
 | [Average eccentricity minus remoteness (AutoGraphiX)](../problems/agx-ecc-remoteness.md) | [M. Aouchiche and P. Hansen, Networks 58 (2011); Conjecture 2 in arXiv 1204.1184](https://arxiv.org/abs/1204.1184) | all connected graphs to 11 vertices, with at most n + 3 edges to 16 vertices and n + 2 edges to 18; unique extremal graph is the path for odd n, so the stated equality case fails for odd n | - |
 | [Signless Laplacian Brouwer bound and its claimed equality cases](../problems/spectral-sum-bounds.md) | [Ashraf, Omidi, Tayfeh-Rezaie (2013); proof and equality cases claimed in arXiv 2609.31355](https://arxiv.org/abs/2609.31355) | all graphs to 9 vertices, equality cases included; 10 and 11 queued | - |
 | [Second largest distance eigenvalue at most n/2 - 2](../problems/spectral-sum-bounds.md) | [arXiv arXiv 1805.09661, Problem 4](https://arxiv.org/abs/1805.09661) | all connected graphs to 9 vertices (two programs); 10 and 11 queued | - |
+| [Path maximises the second distance Laplacian eigenvalue (Aouchiche-Hansen Conjecture 5.3)](../problems/aouchiche-hansen-distance-laplacian.md) | [M. Aouchiche and P. Hansen, Linear Algebra Appl. 439 (2013); GERAD G-2011-77, Conjecture 5.3](https://www.gerad.ca/en/papers/G-2011-77.pdf) | all connected graphs to 9 vertices, trees to 20, unicyclic graphs to 14: the inequality holds; equality clause fails at n = 5 (spider S(1,1,2) ties P5 at dL2 = 10, exact) | - |
 | [The 1-2 conjecture](../problems/one-two-conjecture.md) | [J. Przybyło and M. Woźniak, On a 1,2 conjecture, DMTCS 12 (2010)](https://dmtcs.episciences.org/491) | all graphs with at most 11 vertices (1,006,700,565 connected at n = 11) | - |
 | [Total colouring conjecture](../problems/total-colouring.md) | [M. Behzad (1965); V. G. Vizing (1964); see the survey arXiv 1812.05833](https://arxiv.org/abs/1812.05833) | all graphs with at most 10 vertices (8,375,875 connected graphs in the open range 6 <= Delta < 3n/4 at n = 10); n = 11 queued | - |
 | [Erdős–Nešetřil strong edge colouring bound at maximum degree 4](../problems/erdos-149.md) | [Erdős Problem 149 (Erdős and Nešetřil)](https://www.erdosproblems.com/149) | all connected graphs with at most 13 vertices (37,111,262 with at least 21 edges at n = 13); 14 queued | - |

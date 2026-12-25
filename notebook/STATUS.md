@@ -74,6 +74,7 @@
 - Perfect matching scheme, second eigenvalue (2510.17135): proofs claimed in lefttosolve2/open-math-agents and others.
 
 ## Running now
+- Aouchiche–Hansen distance Laplacian Conjectures 5.1–5.3, all connected graphs with 10 and 11 vertices (`dlc10`, `dlc11_*`, [notes](../problems/aouchiche-hansen-distance-laplacian.md)).
 - Signless Laplacian Brouwer bound with its claimed equality cases (arXiv 2609.31355), all graphs with 10 and 11 vertices (`qb10`, `qb11_*`); λ₂(D) ≤ n/2 − 2 (arXiv 1805.09661, Problem 4), connected graphs with 10 and 11 vertices (`d2b10`, `d2b11_*`), and annealing at 13 to 30 vertices (`d2a_*`). [Notes](../problems/spectral-sum-bounds.md).
 - Erdős Problem 149 at Δ = 4 (strong edge colouring with 20 colours), all graphs with 14 vertices (`sec14_*`, [notes](../problems/erdos-149.md)).
 - Total colouring conjecture, connected graphs with 11 vertices in the open degree range (`tc10_*`, `tc11_*`, [notes](../problems/total-colouring.md)).
@@ -83,6 +84,7 @@ WSL queue: `~/hunt/out/runq.sh` starts the next line of `jobs.txt` whenever fewe
 - Probabilistic metric dimension variance (arXiv 2612.35538, Question 8.6), connected graphs n = 9, 10, `pdimv*.txt`. For n = 4 to 8 the largest standard variance is attained by exactly two graphs, K_n and the star, as the paper suggests.
 
 ## Finished 25 December
+- Aouchiche–Hansen Conjecture 5.3 (path maximises ∂ᴸ₂, n ≠ 7): holds for all graphs to 9 vertices, trees to 20 and unicyclic graphs to 14 (kite parts too), but the equality clause fails at n = 5, where the spider S(1,1,2) ties P5 exactly. A minor slip.
 - Signless Laplacian Brouwer bound (claimed proved in arXiv 2609.31355) and λ₂(D) ≤ n/2 − 2 (arXiv 1805.09661, Problem 4): both hold for all graphs to 9 vertices, with equality exactly where stated.
 - Seymour's second neighbourhood conjecture at 60 vertices (1 hour): one tight vertex at best. Aouchiche–Hansen ecc − ρ holds for sparse graphs with 18 vertices (314,209,951).
 - **Distance signless Laplacian Brouwer conjecture (Alhevaz, Baghipur, Ganie, Pirzada 2021; candidate, unreviewed):** fails from 6 vertices for graphs that are not paths, including two trees; exact recheck ([notes](../problems/distance-laplacian-brouwer.md)).
