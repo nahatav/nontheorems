@@ -78,11 +78,16 @@
 - Perfect matching scheme, second eigenvalue (2510.17135): proofs claimed in lefttosolve2/open-math-agents and others.
 
 ## Running now
-- Nothing. WSL restarted on its own at 18:19 on 25 December while C: had 3.6 GB free, which stopped every search; the queue stays off until C: has more than 5 GB free. Interrupted jobs are marked to run again.
+Local queue (8 threads):
+- Lin–Das–Wu theorems, all connected graphs with 11 vertices (`ldw11_*`, [notes](../problems/lin-das-wu-remoteness.md)), then the queue below.
+
+Extra machine (an 8-core Colab runtime, through `nontheorems/worker.py`):
+- DeLaViña–Waller annealing, one hour each at 23, 27, 33 and 35 vertices ([notes](../problems/delavina-waller-wiener.md)).
+- Total colouring conjecture, 11 vertices with maximum degree at most 8 (`tc11_*`).
+- Erdős–Nešetřil strong edge colouring at maximum degree 4, 14 vertices with 21–28 edges (`sec14_*`).
 
 ## Queued next
 - DeLaViña–Waller annealing at 19 to 41 vertices (`dwa_*`, rerun after the restart).
-- Lin–Das–Wu theorems, all connected graphs with 11 vertices (`ldw11_*`, [notes](../problems/lin-das-wu-remoteness.md)).
 WSL queue: `~/hunt/out/runq.sh` starts the next line of `jobs.txt` whenever fewer than 8 searches run (started lines go to `jobs.started`; each writes its own `.txt`).
 - Spectral radius against an induced subgraph (arXiv 2610.29048, a claimed proof), all graphs with 9 vertices (`indsub9_*`, [notes](../problems/induced-subgraph-spectral-radius.md)).
 - Mojallal's eigenvalue-sum bound and the pineapple (arXiv 2609.06442), all connected graphs with 10 and 11 vertices (`lek10`, `lek11_*`, [notes](../problems/mojallal-laplacian-energy.md)).
