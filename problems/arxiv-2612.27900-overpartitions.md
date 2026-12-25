@@ -21,4 +21,8 @@ authors). 7.2 to N = 2.4·10^7 (k = 5: n ≤ 356; k = 6: n ≤ 50; k = 7: n ≤ 
 **Result for 7.1 (25 December 2026).** Holds in every case checked: k = 4 for n ≤ 174, k = 5 for n ≤ 12, and k = 6 at
 n = 0 (P_{13,2}(19307235) ≡ 0 mod 13^6). Run time about 90 minutes for the series to 2·10^7 modulo 13^6.
 
+**Result for 7.2 (25 December 2026).** Holds in every case checked: k = 4 for n ≤ 2497 and k = 5 for n ≤ 355
+(mod 7^3), k = 6 for n ≤ 49 and k = 7 for n ≤ 6 (mod 7^4), and k = 8 at n = 0 (mod 7^5). The authors had checked k = 3 to
+6 for the first 160, 100, 25 and 5 values; k = 7 and 8 were not checked before.
+
 **Prior work.** 25 Dec 2026: GitHub code and issues for the paper number; nothing.

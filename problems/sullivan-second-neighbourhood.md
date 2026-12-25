@@ -19,6 +19,6 @@ Control: the strict version |N⁺⁺(v)| > |N⁻(v)| is false (the directed tria
 | 3–5 | 7, 42, 582 (Python brute force over labelled graphs agrees) | 0 |
 | 6 | 21,480 | 0 |
 | 7 | 2,142,288 | 0 |
-| 8 | 575,016,219 | running, 25 December 2026 |
+| 8 | 575,016,219 | 0 |
 
-Counts agree with OEIS A001174.
+Counts agree with OEIS A001174. So the conjecture holds for every oriented graph on at most 8 vertices (25 December 2026).

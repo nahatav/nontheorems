@@ -69,11 +69,10 @@
 - Perfect matching scheme, second eigenvalue (2510.17135): proofs claimed in lefttosolve2/open-math-agents and others.
 
 ## Running (25 December 2026)
-- Sullivan's second neighbourhood conjecture, all oriented graphs on 8 vertices: WSL `~/hunt/out/sull8_{0,1}.txt` (2 workers; any listed digraph is a candidate). Holds to n = 7.
+- 02:20: Sullivan holds for all oriented graphs on 8 vertices (575,016,219). `rop72` done, Conj. 7.2 holds (k = 4..8). Still running, `caz11` (5 workers, 101 min). C: down to 18 GB free; the growth is from the user's own training jobs, not this project (WSL image unchanged at 14.5 GB).
 - 02:05: `rop71` finished, Conj. 7.1 holds in every case run (k = 4, n <= 174; k = 5, n <= 12; k = 6, n = 0). `rop72` and `caz11` still running. 2605.29166 dropped (proved in the paper).
 - Check at 01:50: `rop` at 78 min and `caz11` at 71 min, still without output. 2604.00512 dropped (Conj. 5.1 proved in arXiv 2607.23081; Conj. 5.2 is asymptotic). C: 31 GB free.
 - Check at 01:35: `rop` runs at 63 min and `caz11` at 56 min, both still without output. Triage: 2603.26379 dropped (proof announced), 2606.10331 dropped (searched to 10^12), 2603.27242 dropped (refuted in its own paper); next is 2604.00512.
-- Alanazi–Saikia Conj. 7.1 and 7.2 (arXiv 2612.27900): WSL `~/hunt/out/rop71.txt`, `rop72.txt` (one line per check; "done" at the end).
   A failure is a candidate: recompute that coefficient with a second method before believing it.
 - Cazenave survivors N2, N2b, C21s, CH on all connected 11-vertex graphs: WSL `~/hunt/out/caz11_{0..4}.txt` (HIT lines are candidates).
 - Check at 01:20, 25 December: both `rop` runs still building the series after 50 min (no lines yet); `caz11` workers at 43 min CPU each, no output yet. C: has 25 GB free; this project's WSL files total 177 MB.

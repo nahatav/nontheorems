@@ -468,7 +468,7 @@
   statement: "Every oriented graph has a vertex v with |N++(v)| >= |N-(v)|, N++(v) the vertices at out-distance exactly 2 and N-(v) the in-neighbourhood."
   objects: digraphs
   status: open
-  checked: "all oriented graphs to n = 7 (2,142,288 at n = 7); n = 8 running"
+  checked: "all oriented graphs to n = 8 (575,016,219 at n = 8)"
   notes: problems/sullivan-second-neighbourhood.md
   code: [src/sullivan/sullivan.c, src/sullivan/check_small.py]
   prior_work: {date: 2026-12-25, searched: [arXiv, web], found: "proofs for special classes only; no small-order computation of this version"}
