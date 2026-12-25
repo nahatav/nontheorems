@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "nontheorems"
 version = "0.2.0"
-description = "Tools for searching for counterexamples to published conjectures: registry, verification harness and search helpers"
+description = "Tools for searching for counterexamples to conjectures with AI: registry, verification harness and search helpers"
 readme = "README.md"
 requires-python = ">=3.9"
 license = {text = "Apache-2.0"}

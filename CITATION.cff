@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use this repository, please cite it as below, and cite the original source of each conjecture."
-title: "Nontheorems: Searching for Counterexamples to Published Conjectures"
+title: "Nontheorems: Searching for Counterexamples to Conjectures with AI"
 abstract: "Code, search records and computer checks for counterexamples to published conjectures. The counterexamples reported have not yet been reviewed by specialists."
 type: software
 authors:

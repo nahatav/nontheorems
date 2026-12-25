@@ -85,7 +85,7 @@ def framework(c):
         D(812,365+44*k,5,f);T(826,370+44*k,s,15,'ink',500);T(826,388+44*k,t,14)
     mk=''.join(f'<marker id="{f}" viewBox="0 0 8 8" refX="6.5" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M1.5 1 L6.5 4 L1.5 7" fill="none" stroke="{c[f]}" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></marker>' for f in('grey','blue'))
     return 1004,542,f'<defs>{mk}</defs>'+''.join(o)
-def header(c):return 1004,150,f'<text x="502" y="76" font-size="68" letter-spacing="-1.6" fill="{c["ink"]}" text-anchor="middle" {FONT}>Nontheorems</text><text x="502" y="128" font-size="23" fill="{c["grey"]}" text-anchor="middle" {FONT}>Searching for counterexamples to published conjectures</text>'
+def header(c):return 1004,150,f'<text x="502" y="76" font-size="68" letter-spacing="-1.6" fill="{c["ink"]}" text-anchor="middle" {FONT}>Nontheorems</text><text x="502" y="128" font-size="23" fill="{c["grey"]}" text-anchor="middle" {FONT}>Searching for counterexamples to conjectures with AI</text>'
 def button(s,w):return lambda c:(w,40,f'<rect x="1" y="1" width="{w-2}" height="38" rx="19" fill="none" stroke="{c["border"]}" stroke-width="1.2"/><text x="{w/2}" y="25.4" font-size="15" font-weight="500" fill="{c["blue"]}" text-anchor="middle" {FONT}>{s}</text>')
 ITEMS=[('header',header),('framework',framework),('button-results',button('Results',100)),('button-methods',button('Methods',106)),('button-proofs',button('Details',96)),('button-log',button('Full log',102))]
 def render(t):                        # all graphics of one theme on one page, one screenshot, then cut apart
