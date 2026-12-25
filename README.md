@@ -23,6 +23,7 @@ Nontheorems is an open framework for finding counterexamples to published conjec
 | Conjecture | Source | What we found | Checked by |
 |:--|:--|:--|:--|
 | [**Independent domination**](notes/wowii-425e.md) | Written on the Wall II, no. 425e | Counterexample with 12 vertices, the smallest possible; the bound can fail by any amount. | Lean kernel; SAT for minimality |
+| [**Remoteness and distance eigenvalues**](notes/jia-song.md) | [Jia and Song 2018](https://doi.org/10.1186/s13660-018-1663-5), Conj. 3.8 | Fails from 5 vertices (two triangles sharing a vertex) and for an infinite family; the stated equality case does not fit the bound. | Exact arithmetic; exhaustive search to 10 vertices |
 | [**Unimodal intervals of graphs**](notes/smith-poset.md) | [arXiv 1806.01821](https://arxiv.org/abs/1806.01821), Conj. 5.2 | Counterexample for connected graphs at 7 vertices; for all graphs, the smallest has 8. | Lean kernel (connected case); nauty and a second program |
 | [**Eigenvalues between −1 and 0**](notes/wocjan-elphick.md) | [arXiv 1709.04009](https://arxiv.org/abs/1709.04009), withdrawn by its authors | Smaller counterexample, with 12 vertices, the smallest possible (the authors' had 31). | Exact rational inertia; factored characteristic polynomial |
 | [**Intersecting partitions**](notes/intersecting-partitions.md) | [arXiv 1304.6563](https://arxiv.org/abs/1304.6563), [refuted by others](https://arxiv.org/abs/2610.01747) | Smallest failure at 57, or at 29 with the number of parts fixed, apart from one known exception. | Two separate exact programs |

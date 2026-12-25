@@ -56,6 +56,10 @@ For all graphs the smallest failures have 8 vertices (rank sequence 1, 2, 3, 6, 
 (Stanton 1987; a 24-vertex graph is noted in [arXiv 2602.16355](https://arxiv.org/abs/2602.16355)), so the connected case is the new part.
 Details and both checking programs: [problems/graph-poset-unimodal.md](problems/graph-poset-unimodal.md).
 
+## 7. Remoteness and the second distance eigenvalue
+
+H. Jia and H. Song (J. Inequal. Appl. 2018, Conjecture 3.8; listed as open in the 2023 survey [arXiv 2310.12777](https://arxiv.org/abs/2310.12777)) conjectured that $\rho + \partial_2 \ge \frac{n}{n-1} + \frac{n-1-\sqrt{(n-1)^2+8}}{2}$ for connected graphs other than $K_n$ and $K_n - e$, where $\rho$ is the remoteness and $\partial_2$ the second largest distance eigenvalue. The bowtie (5 vertices) fails by $\sqrt{41}/2 - 3/4 - \sqrt6 \approx 0.002$, and joining one vertex to two copies of $K_k$ fails for every $k \ge 2$, with the gap tending to $1/6$. The stated equality case does not match the printed bound ($K_n - e$ meets it, $K_n$ minus two disjoint edges is above it), so the authors may have meant a different bound; the counterexamples also break the obvious alternative. Details: [problems/jia-song-remoteness.md](problems/jia-song-remoteness.md).
+
 ## Also in this repository
 
 *Proved here, not reviewed.* WOWII [318, 343](problems/wowii-leftovers.md) and [397c, 412b, 412d, 418b, 436c](problems/wowii-leftovers-2.md) (343 with computer assistance); [OEIS A072041, A394407, A256386](problems/oeis-conjectures.md); and one case of [Alon's semicharacter conjecture](problems/semicharacters.md) (arXiv 1112.6125), that a group's order divides its number of semicharacters, for groups of nilpotency class at most 2.

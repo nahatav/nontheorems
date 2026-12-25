@@ -33,6 +33,29 @@
     found: "Counterexample with 12 vertices, the smallest possible; the bound can fail by any amount."
     checked: "Lean kernel; SAT for minimality"
 
+- id: jia-song-remoteness
+  title: Remoteness plus the second distance eigenvalue
+  source: {kind: paper, ref: "H. Jia and H. Song, J. Inequal. Appl. 2018:69, Conjecture 3.8; Conjecture 1 in arXiv 2310.12777", url: "https://doi.org/10.1186/s13660-018-1663-5"}
+  statement: "For connected G other than K_n and K_n - e, n >= 4: rho + d2 >= n/(n-1) + (n-1-sqrt((n-1)^2+8))/2, with equality only for K_n minus two disjoint edges."
+  objects: graphs
+  status: refuted
+  novelty: new
+  result: "False from 5 vertices (the bowtie); K_1 joined to two copies of K_k fails for all k >= 2, by a gap tending to 1/6. The stated equality case does not fit the printed bound."
+  notes: problems/jia-song-remoteness.md
+  code: [src/remoteness/js.c]
+  verify:
+    - run: [verify/check_jia_song.py]
+      expect: "OK: the bowtie and both families are below the Jia–Song bound"
+      ci: true
+  prior_work: {date: 2026-12-25, searched: [web, arXiv, survey arXiv 2310.12777]}
+  headline:
+    name: Remoteness and distance eigenvalues
+    anchor: 7-remoteness-and-the-second-distance-eigenvalue
+    page: notes/jia-song.md
+    source: "[Jia and Song 2018](https://doi.org/10.1186/s13660-018-1663-5), Conj. 3.8"
+    found: "Fails from 5 vertices (two triangles sharing a vertex) and for an infinite family; the stated equality case does not fit the bound."
+    checked: "Exact arithmetic; exhaustive search to 10 vertices"
+
 - id: arxiv-1806.01821-c5.2
   title: Unimodal intervals in the poset of graphs
   source: {kind: arxiv, ref: "1806.01821", location: "Conjecture 5.2", url: "https://arxiv.org/abs/1806.01821"}
