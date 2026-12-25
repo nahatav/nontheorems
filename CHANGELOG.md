@@ -11,7 +11,8 @@
   conjecture (annealing to 60), the 1-2 conjecture (11 vertices), total colouring and overfull (10), Erdős Problem 149 at
   Δ = 4 (13), the distance antimagic and square-energy conjectures (11), Erdős 64 and 1082 small cases, Forsgård–Shapiro,
   A402360 (r ≤ 14), the signless Laplacian Brouwer bound of arXiv 2609.31355 and arXiv 1805.09661 Problem 4 (9 vertices),
-  Mojallal's eigenvalue-sum bound and the pineapple (arXiv 2609.06442, 9 vertices), Geneson Question 8.6 (10 vertices).
+  Mojallal's eigenvalue-sum bound and the pineapple (arXiv 2609.06442, 9 vertices), the induced-subgraph bound of
+  arXiv 2610.29048 with its equality cases (8 vertices), Geneson Question 8.6 (10 vertices).
 - Perfect restricted s-bases: many more groups settled negatively; several order-256 cases undecided at 3 hours.
 - Reader pages for the new results (`notes/`); the README uses the redrawn framework figure; CI retries the Lean download.
 - Oriented diameter conjecture (arXiv 2612.40225) holds for all graphs with minimum degree at least 3 on 11 vertices.

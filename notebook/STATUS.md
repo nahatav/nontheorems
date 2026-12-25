@@ -78,6 +78,7 @@
 
 ## Queued next
 WSL queue: `~/hunt/out/runq.sh` starts the next line of `jobs.txt` whenever fewer than 8 searches run (started lines go to `jobs.started`; each writes its own `.txt`).
+- Spectral radius against an induced subgraph (arXiv 2610.29048, a claimed proof), all graphs with 9 vertices (`indsub9_*`, [notes](../problems/induced-subgraph-spectral-radius.md)).
 - Mojallal's eigenvalue-sum bound and the pineapple (arXiv 2609.06442), all connected graphs with 10 and 11 vertices (`lek10`, `lek11_*`, [notes](../problems/mojallal-laplacian-energy.md)).
 - Aouchiche–Hansen distance Laplacian Conjectures 5.1–5.3, 10 and 11 vertices (`dlc10`, `dlc11_*`, [notes](../problems/aouchiche-hansen-distance-laplacian.md)).
 - λ₂(D) ≤ n/2 − 2 (arXiv 1805.09661, Problem 4): annealing at 13 to 30 vertices (`d2a_*`), then all graphs with 10 and 11 vertices (`d2b10`, `d2b11_*`); signless Laplacian Brouwer bound (arXiv 2609.31355), 10 and 11 vertices (`qb10`, `qb11_*`) ([notes](../problems/spectral-sum-bounds.md)).
@@ -85,6 +86,7 @@ WSL queue: `~/hunt/out/runq.sh` starts the next line of `jobs.txt` whenever fewe
 - The remaining perfect-basis cases of order 256, and order 562, last.
 
 ## Finished 25 December
+- arXiv 2610.29048 (claimed proof of Li–Wang–Guo): the bound and its equality characterisation hold for all graphs to 8 vertices and five values of α.
 - Mojallal (arXiv 2609.06442, a claimed proof): the eigenvalue-sum bound and the unique maximality of the pineapple for Laplacian energy hold for all connected graphs to 9 vertices.
 - Geneson Question 8.6 (variance of the probabilistic metric dimension): for 9 and 10 vertices the standard-notion maximisers are exactly K_n and the star, as the paper suggests ([notes](../problems/arxiv-2612.35538-pdim.md)).
 - Aouchiche–Hansen Conjecture 5.3 (path maximises ∂ᴸ₂, n ≠ 7): holds for all graphs to 9 vertices, trees to 20 and unicyclic graphs to 14 (kite parts too), but the equality clause fails at n = 5, where the spider S(1,1,2) ties P5 exactly. A minor slip.

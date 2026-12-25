@@ -4,7 +4,7 @@ Generated from `registry/conjectures.yaml` by `python -m nontheorems tables`. Do
 
 Every entry is unreviewed. "Refuted" means a counterexample passed independent computer checks; "proved" means a proof was written here; neither has been examined by experts.
 
-dropped: 1 · open: 55 · proved: 4 · refuted: 18
+dropped: 1 · open: 56 · proved: 4 · refuted: 18
 
 ## Refuted
 
@@ -93,6 +93,7 @@ dropped: 1 · open: 55 · proved: 4 · refuted: 18
 | [Second largest distance eigenvalue at most n/2 - 2](../problems/spectral-sum-bounds.md) | [arXiv arXiv 1805.09661, Problem 4](https://arxiv.org/abs/1805.09661) | all connected graphs to 9 vertices (two programs); 10 and 11 queued | - |
 | [Path maximises the second distance Laplacian eigenvalue (Aouchiche-Hansen Conjecture 5.3)](../problems/aouchiche-hansen-distance-laplacian.md) | [M. Aouchiche and P. Hansen, Linear Algebra Appl. 439 (2013); GERAD G-2011-77, Conjecture 5.3](https://www.gerad.ca/en/papers/G-2011-77.pdf) | all connected graphs to 9 vertices, trees to 20, unicyclic graphs to 14: the inequality holds; equality clause fails at n = 5 (spider S(1,1,2) ties P5 at dL2 = 10, exact) | - |
 | [Pineapple maximises Laplacian energy; eigenvalue-sum bound (claimed proof, Mojallal 2026)](../problems/mojallal-laplacian-energy.md) | [arXiv arXiv 2609.06442, main theorem and the Vinagre-Del-Vecchio-Justo-Trevisan conjecture](https://arxiv.org/abs/2609.06442) | all connected graphs to 9 vertices: no violation, equality only at the pineapple, unique LE maximiser for 5 <= n <= 9 | - |
+| [Spectral radius of D + alpha A against an induced subgraph with pendant edges (claimed proof of Li-Wang-Guo conjectures)](../problems/induced-subgraph-spectral-radius.md) | [arXiv arXiv 2610.29048, Theorems 1.3 and 1.5](https://arxiv.org/abs/2610.29048) | all graphs to 8 vertices, every vertex subset, alpha in {-1,-1/2,0,1/2,1}: no violation, no equality case outside (i) and (ii) | - |
 | [The 1-2 conjecture](../problems/one-two-conjecture.md) | [J. Przybyło and M. Woźniak, On a 1,2 conjecture, DMTCS 12 (2010)](https://dmtcs.episciences.org/491) | all graphs with at most 11 vertices (1,006,700,565 connected at n = 11) | - |
 | [Total colouring conjecture](../problems/total-colouring.md) | [M. Behzad (1965); V. G. Vizing (1964); see the survey arXiv 1812.05833](https://arxiv.org/abs/1812.05833) | all graphs with at most 10 vertices (8,375,875 connected graphs in the open range 6 <= Delta < 3n/4 at n = 10); n = 11 queued | - |
 | [Erdős–Nešetřil strong edge colouring bound at maximum degree 4](../problems/erdos-149.md) | [Erdős Problem 149 (Erdős and Nešetřil)](https://www.erdosproblems.com/149) | all connected graphs with at most 13 vertices (37,111,262 with at least 21 edges at n = 13); 14 queued | - |
