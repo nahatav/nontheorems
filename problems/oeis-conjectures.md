@@ -60,6 +60,13 @@ So a counterexample needs an almost perfect number (sigma(k) = 2k - 1) that is n
 
 Recheck with separate code: `verify/check_oeis_ca.py` (five of the eight entries).
 
+## Extended: A001034, orders of simple groups that are not Zumkeller
+The entry conjectures that every order of a noncyclic simple group is a Zumkeller number, and a later comment there already
+refutes it: a(175) = 138297600 = |PSp(4,7)| is a square, so sigma is odd, and it is "the only counterexample among the first
+457 terms". **Not ours.** Extending to the 10,000 b-file terms: 149 terms fail. The next one is a(458) = 7507189548 =
+|PSL(2,2467)|, then a(600) = |PSL(2,3547)| and a(721) = |PSL(2,4517)|; one term was left undecided. Recheck:
+`verify/check_a001034_zumkeller.py` (exact subset sums for a(175), a(458), a(600), a(721)).
+
 ## Formulas against longer b-files
 6,277 formulas read by machine; 57 contradict their own displayed terms (not examined, some are offset or reading problems). Of those with longer b-files, 4,190 were confirmed. Failures: A210247 and A285842, both already marked false in the entries. A285542 and A285543 looked false at n = 53 only because of floating point.
 
@@ -68,7 +75,7 @@ Recheck with separate code: `verify/check_oeis_ca.py` (five of the eight entries
 |---|---|---|
 | A403235 | no prime power p^n (n >= 2, p != 5) is a term | to 40,000; see below |
 | A394038 | a(n) > 0 for n > 861 | to 300,000 |
-| A346607 | a(n) >= 0 (entry: checked to 10^5) | to 3*10^7 |
+| A346607 | a(n) >= 0 (entry: checked to 10^5) | to 2*10^8 (`src/oeis/a346607.c`; definition matches the listed terms, brute force agrees to 20,000) |
 | A210186 | all terms prime and < n^2 | n < 4,699 (all m <= 10^6) |
 | A050498 | every n with phi(n) = phi(n+6) = phi(n+12) = phi(n+18) is a multiple of 6 | to 3*10^10; all 20,256 such n are multiples of 6 |
 | A011774 | every nonprime k > 1 dividing sigma(k) + phi(k) is Zumkeller | to 3*10^10; all 44 such k are Zumkeller (exact subset-sum test) |
@@ -76,6 +83,7 @@ Recheck with separate code: `verify/check_oeis_ca.py` (five of the eight entries
 | A100113 | a prime p is preceded by 2p and followed by 3p, except p = 2, 5, 13, 31 | first 2*10^7 terms, 1,090,523 primes. p = 3 is one more exception (6, 3, 15), missing from the entry's list because 9 is not squarefree: a slip, not counted as a counterexample |
 | A352187 | primes are the last numbers to appear (2); a new prime shows up as 2p, p, 3p (3) | first 300,000 terms (entry: 10,000 for claim 3), 13,761 primes |
 | A332665 | largest number that is not two squares + a 5th power + an n-th power, listed for n = 3..28 | all 26 listed values reproduced, none beaten up to 1.8*10^10 (entry: 4*10^9). Largest found for the next n: 1333539823 (29), 1902976671 (30), 2126879999 (31), 4243552248 (32); from n = 33 on the values keep growing with the range, so they are not settled |
+| A001599 | every harmonic (Ore) number > 1 is Zumkeller (entry: checked for n <= 50) | all 10,000 b-file terms (to 20 digits): each is practical with even sigma, hence Zumkeller |
 | A402420 | 483 is the largest w with no solution of x^2 + y^3 + z^4 = w^5 | listed terms reproduced; the entry already covers w <= 10^4 and the cost grows like w^2.5, so not extended |
 
 **A403235 comes down to Wall-Sun-Sun primes** (short argument, unreviewed). For odd k the condition reads L_k * L_{2j} = +-2 (mod k). With k = p^n, L_k = 1 (mod p), so L_{2j} = +-2 (mod p). Since L_{2j} -+ 2(-1)^j is 5F_j^2 or L_j^2, the same congruence holds mod p^2. Then L_p = 1 (mod p^2), which means p is a Wall-Sun-Sun prime. None is known, so searching here is pointless.

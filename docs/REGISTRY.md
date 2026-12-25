@@ -4,7 +4,7 @@ Generated from `registry/conjectures.yaml` by `python -m nontheorems tables`. Do
 
 Every entry is unreviewed. "Refuted" means a counterexample passed independent computer checks; "proved" means a proof was written here; neither has been examined by experts.
 
-dropped: 1 · open: 35 · proved: 4 · refuted: 14
+dropped: 1 · open: 36 · proved: 4 · refuted: 15
 
 ## Refuted
 
@@ -24,6 +24,7 @@ dropped: 1 · open: 35 · proved: 4 · refuted: 14
 | [Triangular grid acquisition](../problems/triangular-acquisition.md) | [arXiv 2612.32412, Conjecture 5.21](https://arxiv.org/abs/2612.32412) | already-known | Refuted by others on 23 December 2026; found again here at n = 23. | `verify/play_acq.py` |
 | [Claw-free graphs: zdmg <= 4 dmg (Davila)](../problems/arxiv-2607.16382-zombie.md) | [arXiv arXiv 2607.16382, Conjecture 22](https://arxiv.org/abs/2607.16382) | already-known | Refuted first by the-omega-institute/trureturing (16 Dec 2026, 15 vertices). Our addition: the smallest counterexamples have 9 vertices (151 graphs, dmg 2, zdmg 9); none on 8 or fewer. | `verify/check_zombie_damage.py` |
 | [Chordal graphs: dmg = zdmg <= floor(gamma_c/2) (Davila)](../problems/arxiv-2607.16382-zombie.md) | [arXiv arXiv 2607.16382, Conjecture 21](https://arxiv.org/abs/2607.16382) | already-known | Refuted by others (12-vertex chordal graph). Holds for all chordal graphs with n <= 9 in our search. | - |
+| [Orders of noncyclic simple groups are Zumkeller](../problems/oeis-conjectures.md) | [OEIS A001034](https://oeis.org/A001034) | already-known | Refuted in the entry by a(175) = 138297600 (only failure among the first 457 terms). Extended here: 149 failures among the 10,000 b-file terms, next a(458) = 7507189548 = |PSL(2,2467)|. | `verify/check_a001034_zumkeller.py` |
 
 ## Proved here (unreviewed)
 
@@ -73,6 +74,7 @@ dropped: 1 · open: 35 · proved: 4 · refuted: 14
 | [Oriented diameter of Hamiltonian graphs with given minimum degree](../problems/arxiv-2612.40225-oriented-diameter.md) | [arXiv arXiv 2612.40225, Section 6](https://arxiv.org/abs/2612.40225) | all connected graphs with minimum degree at least 3 to n = 11 (577,076,528 at n = 11); 4-regular to n = 15, 5-regular to n = 14 | - |
 | [Perfect restricted s-bases in finite abelian groups](../problems/arxiv-2211.13675-perfect-bases.md) | [arXiv B. Bajnok, C. Berson, H. A. Just, Involve 15 (2022); arXiv 2211.13675, Questions 6, 7, 10, 11](https://arxiv.org/abs/2211.13675) | exhaustive: Q6 at s = 5 (Z3 x Z21); Q7 for Z26, Z42, Z57; Q10 at s = 3 (all 11 groups of order 64); none found. Larger cases running | - |
 | [Positive coefficients in expansions of Habiro elements](../problems/arxiv-2204.02628-habiro-positivity.md) | [arXiv Goswami, Jha, Kim, Osburn, Math. Z. 304 (2023); arXiv 2204.02628, Conjecture 4.1 (2), (3)](https://arxiv.org/abs/2204.02628) | exact coefficients n <= 40 for m <= 10 (all l) and k <= 15: all positive | - |
+| [Harmonic numbers are Zumkeller](../problems/oeis-conjectures.md) | [OEIS A001599](https://oeis.org/A001599) | all 10,000 b-file terms (to 20 digits): each is practical with even sigma, hence Zumkeller | - |
 
 ## Dropped
 
