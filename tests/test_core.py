@@ -54,6 +54,17 @@ def test_invariants_against_networkx():
     assert I.violates("alpha <= n/2", n, adj) and not I.violates("chi <= Delta + 1", n, adj)
     assert I.margin_function("alpha <= n/2")(n, adj) == 0.5
 
+def test_scan_statements():
+    from nontheorems.scan import statements, features
+    text = ("We checked by computer that it holds for all n <= 10. Conjecture 4.2 (Smith). Every connected graph G on n vertices "
+            "satisfies alpha(G) <= n - 1. Theorem 4.3. Something else entirely, which is proved. "
+            "As the Conjecture of Erdos suggests, more is true.")
+    st = statements(text)
+    assert [s["label"] for s in st] == ["Conjecture 4.2"] and st[0]["name"] == "Smith"
+    assert "Theorem" not in st[0]["statement"] and st[0]["evidence"]
+    score, feats = features(st[0])
+    assert "small_evidence" in feats and "universal" in feats and score >= 8
+
 if __name__ == "__main__":
     for k, f in list(globals().items()):
         if k.startswith("test_"):

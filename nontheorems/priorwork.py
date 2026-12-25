@@ -8,9 +8,17 @@ import xml.etree.ElementTree as ET
 
 UA = {"User-Agent": "nontheorems-priorwork/0.1"}
 
-def _get(url, timeout=30):
-    with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=timeout) as r:
-        return r.read().decode("utf8", "replace")
+def _get(url, timeout=40, tries=4):
+    """GET with backoff: arXiv answers 429 when requests come too fast."""
+    import urllib.error
+    for k in range(tries):
+        try:
+            with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=timeout) as r:
+                return r.read().decode("utf8", "replace")
+        except urllib.error.HTTPError as x:
+            if x.code not in (429, 503) or k == tries - 1:
+                raise
+            time.sleep(10 * (k + 1))
 
 def arxiv(query, n=10):
     q = urllib.parse.quote(f'all:"{query}"')

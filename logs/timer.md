@@ -84,3 +84,4 @@ Job 3e740848 fires every 15 minutes while the session is open and idle.
   21:41: framework restructured for outside use (registry + schema, nontheorems package and CLI, playbooks, AGENTS.md, CI, Docker, licenses, benchmark).
 - 2026-12-24 21:44 EST: timer fired. Moebius runs to n = 9; next conjecture via the framework tools.
   Result (22:00): Moebius 4.16 holds to n = 9, 4.17 to n = 8 (n = 9 stopped for memory). A358354 dropped (terms too large for a repeat). New tools: scan/rank (full-text conjecture harvest), graphcheck with exact invariants and --optimise. 300-paper scan running.
+  22:11: scanner run on 200 math.CO + 100 math.NT papers; first harvested target (2612.40225, oriented diameter) holds for n <= 9; n = 10, 11 running.

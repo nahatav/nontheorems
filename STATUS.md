@@ -86,3 +86,8 @@ The signature conjecture cost two rounds before a second web search showed an ea
 ## Lesson
 Search GitHub, Palomar, Zenodo, formal-conjectures and the AI Village log BEFORE building anything. A web search with the exact statement takes a minute: it caught both rediscoveries of the last firing, after the work was done.
 Nothing has been submitted or published outside this private repository.
+
+## Running
+| Target | State | Notes |
+|---|---|---|
+| arXiv 2612.40225 (oriented diameter, Hamiltonian graphs, posted 24 Dec 2026) | holds for all n <= 9; n = 10 (delta >= 4) and n = 11 (delta >= 6) running in WSL, ~/hunt/out/odiam10.txt, odiam11.txt | problems/arxiv-2612.40225.md |

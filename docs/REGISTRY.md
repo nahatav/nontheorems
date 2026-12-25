@@ -4,7 +4,7 @@ Generated from `registry/conjectures.yaml` by `python -m nontheorems tables`. Do
 
 Every entry is unreviewed. "Refuted" means a counterexample passed independent computer checks; "proved" means a proof was written here; neither has been examined by experts.
 
-dropped: 1 · open: 19 · proved: 3 · refuted: 12
+dropped: 1 · open: 20 · proved: 3 · refuted: 12
 
 ## Refuted
 
@@ -54,6 +54,7 @@ dropped: 1 · open: 19 · proved: 3 · refuted: 12
 | [Strong Target Conjecture (graph pebbling)](../problems/pebbling-target.md) | arXiv 2112.09753 | all connected graphs to 8 vertices with 2 pebbles wanted, 7 with 3 or 4 | - |
 | [Expected chromatic number of random subgraphs](../problems/random-subgraph-chromatic.md) | arXiv 1811.02018, Conjecture 2 | edge-critical graphs, k = 4 to 11 vertices, k = 5 to 10, k = 6 to 9 | - |
 | [Edge-magic maximal outerplanar graphs](../problems/edge-magic-outerplanar.md) | arXiv 1207.2977 | all graphs of order 11 and 13, 40 of order 17 | - |
+| [Oriented diameter of Hamiltonian graphs with minimum degree delta](../problems/arxiv-2612.40225.md) | arXiv arXiv 2612.40225, final Conjecture (Chang, Dankelmann, Mafunda, Zhang, 24 Dec 2026) | all Hamiltonian graphs with n <= 9 (n = 10, 11 running) | - |
 
 ## Dropped
 

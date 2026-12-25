@@ -15,9 +15,17 @@ LABEL = re.compile(r"\b(Conjecture|Question|Open [Pp]roblem|Problem)\s*(\d+(?:\.
 STOP = re.compile(r"\b(Proof|Theorem|Lemma|Proposition|Corollary|Definition|Remark|Example|Conjecture|Question|Problem)\s*\d|\s(\d+(\.\d+)*\s+[A-Z][a-z]+ [A-Z]?[a-z]+)\s")
 EVIDENCE = re.compile(r"[^.]*\b(verif(?:y|ied)|checked|computer|computation(?:al|s)?|numerical(?:ly)?|exhaustive|brute[- ]force|search(?:ed)?|holds? for all|true for all|up to|for (?:all )?n\s*(?:\\leq|<=|≤|<))[^.]*\.", re.I)
 
-def _get(url, timeout=40):
-    with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=timeout) as r:
-        return r.read().decode("utf8", "replace")
+def _get(url, timeout=40, tries=4):
+    """GET with backoff: arXiv answers 429 when requests come too fast."""
+    import urllib.error
+    for k in range(tries):
+        try:
+            with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=timeout) as r:
+                return r.read().decode("utf8", "replace")
+        except urllib.error.HTTPError as x:
+            if x.code not in (429, 503) or k == tries - 1:
+                raise
+            time.sleep(10 * (k + 1))
 
 def list_recent(category, n):
     q = urllib.parse.quote(f"cat:{category}")
@@ -39,8 +47,10 @@ def statements(text, span=700):
         body = text[m.end(): m.end() + span]
         cut = STOP.search(body, 40)
         body = body[: cut.start()] if cut else body
-        if len(body.strip()) < 25:
+        if len(body.strip()) < 25 or "Skip to main content" in body:
             continue
+        if not m.group(2) and not re.match(r"\s*[.:(]", text[m.end(1): m.end(1) + 3]):
+            continue                  # an unnumbered "Conjecture" mid-sentence or in a title, not a statement
         before = text[max(0, m.start() - 1200): m.start()]; after = text[m.end() + len(body): m.end() + len(body) + 900]
         ev = [e.group(0).strip() for e in EVIDENCE.finditer(before + " " + after)][:3]
         out.append({"label": (m.group(1) + " " + (m.group(2) or "")).strip(), "name": m.group(3), "statement": " ".join(body.split()), "evidence": ev})

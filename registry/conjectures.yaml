@@ -268,3 +268,14 @@
 - {id: arxiv-1811.02018, title: Expected chromatic number of random subgraphs, source: {kind: arxiv, ref: "1811.02018", location: "Conjecture 2"}, statement: "Expected chromatic number of a random subgraph.", objects: graphs, status: open, checked: "edge-critical graphs, k = 4 to 11 vertices, k = 5 to 10, k = 6 to 9", notes: problems/random-subgraph-chromatic.md}
 - {id: arxiv-1207.2977, title: Edge-magic maximal outerplanar graphs, source: {kind: arxiv, ref: "1207.2977"}, statement: "Edge-magic labellings of maximal outerplanar graphs.", objects: graphs, status: open, checked: "all graphs of order 11 and 13, 40 of order 17", notes: problems/edge-magic-outerplanar.md}
 - {id: oeis-A358354, title: "A358354 is squarefree after n = 60", source: {kind: oeis, ref: A358354, url: "https://oeis.org/A358354"}, statement: "For n > 60, a(n) is squarefree (De Vlieger, 2025).", objects: integers, status: dropped, result: "A term fails only if its radical was already used; terms grow exponentially (about 10^48 at n = 750), so a repeat is essentially impossible and factoring past the b-file is infeasible. No counterexample is plausible.", code: [src/oeis/a358354.py], prior_work: {date: 2026-12-25, searched: [OEIS]}}
+
+- id: arxiv-2612.40225
+  title: "Oriented diameter of Hamiltonian graphs with minimum degree delta"
+  source: {kind: arxiv, ref: "arXiv 2612.40225, final Conjecture (Chang, Dankelmann, Mafunda, Zhang, 24 Dec 2026)"}
+  statement: "Every simple Hamiltonian graph G of order n and minimum degree delta has oriented diameter at most floor(3n/(delta+1))."
+  objects: graphs
+  status: open
+  checked: "all Hamiltonian graphs with n <= 9 (n = 10, 11 running)"
+  notes: problems/arxiv-2612.40225.md
+  code: [src/orient/odiam.py]
+  prior_work: {date: 2026-12-25, searched: [arXiv, OEIS, GitHub code, GitHub issues], found: nothing}

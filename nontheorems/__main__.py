@@ -16,6 +16,10 @@ import argparse, sys
 from . import registry, verify as V, tables as T
 
 def main(argv=None):
+    try:
+        sys.stdout.reconfigure(errors="replace")
+    except AttributeError:
+        pass
     ap = argparse.ArgumentParser(prog="nontheorems", description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd", required=True)
     sub.add_parser("validate")
