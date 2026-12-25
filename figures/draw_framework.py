@@ -32,21 +32,21 @@ def framework(c):
     for i,s in enumerate(('claim','step','step','step','','proved')):D(X[i],y,7,'grey' if i<4 else 'zone','grey' if i<4 else 'edge',1.6);T(X[i],y+29,s,14.5,'grey',400,'middle')
     T(m,y-20,'fails here',14.5,'red',500,'middle')
     T(312,160,'What kind of object makes this step fail?',15.5,'ink',500);T(312,182,'Its properties describe a possible counterexample.')
-    arrow('M566 212 V290','blue');arrow('M648 290 V212','blue')
-    for k,s in enumerate(('shape of a','counterexample')):T(554,246+18*k,s,14.5,'blue',500,'end')
-    for k,s in enumerate(('patterns in','small cases')):T(658,246+18*k,s,14.5,'blue',500)
+    arrow('M588 212 V290','blue');arrow('M640 290 V212','blue')
+    for k,s in enumerate(('shape of a','counterexample')):T(576,246+18*k,s,14.5,'blue',500,'end')
+    for k,s in enumerate(('patterns in','small cases')):T(652,246+18*k,s,14.5,'blue',500)
     # estimate: a schematic curve of expected failures against size, and where it passes one
     H(290,330,'Estimate');gx=lambda u:300+158*u;gy=lambda v:488-v*74;fn=lambda u:1.62*u**1.25;t=(1/1.62)**.8
     L('M300 356 V488 H458','edge');L(f'M300 {gy(1)} H458','edge',1.2,'stroke-dasharray="3 4"')
     L('M'+' L'.join(f'{gx(u):.1f} {gy(fn(u)):.1f}' for u in np.linspace(0,1,60)),'ink',2);L(f'M{gx(t):.1f} 488 V{gy(1):.1f}','blue',1.2,'stroke-dasharray="3 4"');D(gx(t),gy(1),5.5,'blue')
-    T(308,366,'expected failures',13.5);T(308,gy(1)-6,'one',13.5);T(gx(t),509,'search to here',14,'blue',500,'middle')
+    T(308,366,'expected failures',13.5);T(464,492,'size',13.5);T(308,gy(1)-6,'one',13.5);T(gx(t),509,'search to here',14,'blue',500,'middle')
     arrow('M474 422 H518','blue');T(494,410,'how far',14.5,'blue',500,'middle')
     # search: every small case, families, guided search
     H(536,330,'Search');h=False
     for r in range(6):
         for k in range(r+1):hit=(r,k)==(5,3);D(566+(k-r/2)*10,366+10.5*r,4 if hit else 2.9,'blue' if hit else 'edge')
     for m,x0,yy,r in ((3,623,384,8),(4,638,404,10.5),(6,658,376,14.5)):
-        pt=[(x0-3+r*math.sin(2*math.pi*v/m),yy-r*math.cos(2*math.pi*v/m)) for v in range(m)];f='blue' if m==6 else 'edge'
+        pt=[(x0-9+r*math.sin(2*math.pi*v/m),yy-r*math.cos(2*math.pi*v/m)) for v in range(m)];f='blue' if m==6 else 'edge'
         for i in range(m):
             for j in range(i):L(f'M{pt[i][0]:.1f} {pt[i][1]:.1f} L{pt[j][0]:.1f} {pt[j][1]:.1f}',f,.9)
         for v in pt:D(*v,2,f)
@@ -58,13 +58,14 @@ def framework(c):
     T(536,489,'SAT, integer programming,',13.5);T(536,508,'matching, annealing',13.5)
     arrow('M754 212 H792')
     # verify: two separate programs, then the literature
-    H(806,22,'Verify');D(902,58,8,'blue')
-    for x in (848,956):L(f'M{902+(x-902)*.2:.1f} 67 L{x} 104','grey',1.5);L(f'M{x} 154 L{902+(x-902)*.24:.1f} 190','grey',1.5)
-    T(912+4,56,'candidate',14.5,'ink',500)
-    for x,s in ((848,('search','program')),(956,('separate','program'))):
-        for k,l in enumerate(s):T(x,124+18*k,l,14.5,'ink',400,'middle')
-    D(902,198,14,'bg','grey',1.5);L('M896 195 H908 M896 201 H908','grey',1.7);T(925,195,'exactly');T(925,212,'equal')
-    arrow('M902 216 V246');T(902,268,'literature searched again',14.5,'ink',400,'middle');arrow('M902 280 V310')
+    H(806,22,'Verify');C=905
+    T(C,58,'candidate',15,'ink',500,'middle')
+    for x,lab in ((853,('search','program')),(957,('separate','program'))):
+        L(f'M{C+(x-C)*.25:.1f} 68 L{x} 96','grey',1.5);L(f'M{x} 146 L{C+(x-C)*.3:.1f} 174','grey',1.5)
+        for k,l in enumerate(lab):T(x,116+18*k,l,14.5,'ink',400,'middle')
+    D(C,188,13,'bg','grey',1.5);L(f'M{C-6} 185 H{C+6} M{C-6} 191 H{C+6}','grey',1.7)
+    T(C,224,'must agree exactly',14.5,'grey',400,'middle');arrow(f'M{C} 234 V258')
+    T(C,280,'literature searched again',14.5,'ink',400,'middle');arrow(f'M{C} 292 V316')
     H(806,338,'Record')
     for k,(f,s,t) in enumerate((('red','Refuted','example stored'),('blue','Proved','proof written'),('grey','Still open','range stated'),('edge','Already known','source credited'))):
         D(812,365+44*k,5,f);T(826,370+44*k,s,15,'ink',500);T(826,388+44*k,t,14)
