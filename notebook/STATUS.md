@@ -74,6 +74,7 @@
 - Cazenave survivors N2, N2b, C21s, CH on all connected 11-vertex graphs: WSL `~/hunt/out/caz11_{0..4}.txt` (HIT lines are candidates).
 
 ## Done 25 December (later)
+- OpenConjecture dataset triaged: [problems/openconjecture-triage.md](../problems/openconjecture-triage.md).
 - Caporossi–Hansen bound: no violation among 14,109 structured-family graphs up to 260 vertices.
 - Median eigenvalue Conj. 6.4 (arXiv 2603.27434) holds for every graph whose components have at most 8 vertices.
 - Geneson Conj. 8.1 (arXiv 2612.35538) holds for all connected graphs with n <= 10; C_10 is the unique minimiser.
