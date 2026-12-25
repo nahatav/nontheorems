@@ -16,8 +16,9 @@ Harborth, and a 42-point one posted on the forum. **Those refutations are not ou
 **Small cases (from published classifications, not new).** With k distances a counterexample needs n ≥ 2k + 2 points.
 The largest planar k-distance sets have 5, 7, 9, 12 and 13 points for k = 2, …, 6 (Erdős and Fishburn; Shinohara; Wei,
 [EJC 2012](https://www.combinatorics.org/ojs/index.php/eljc/article/view/2917)). So k ≤ 6 leaves only the 12-point
-5-distance set, which is unique up to similarity and lies in the triangular lattice. Its largest distance is 3, so it
-meets at most 4 parallel lattice lines and one of them holds 3 of its 12 points: it is not in general position. Hence a
+5-distance set, which is unique up to similarity and lies in the triangular lattice. `src/erdos1082/lattice_check.py`
+finds every 12-point subset of the lattice (within squared distance 16 of a point) using only 5 of the 9 smallest
+distances: each one has three collinear points, so the extremal set is not in general position. Hence a
 counterexample needs at least 7 distances and at least 16 points. The size of the largest 7-distance set is not known.
 
 Status: open, no counterexample found. Unreviewed.
