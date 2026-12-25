@@ -32,7 +32,7 @@ Controls, matching the paper: bases exist in Z4, Z7, Z2² × Z4, Z2⁴ (s = 2) a
 | Q7 | 4 | 8 | 163 | Z163 | none |
 | Q11 | 3 | 8 | 93 | Z93 | none |
 | Q11 | 3 | 9 | 130 | Z130 | none |
-| Q11 | 3 | 10 | 176 | Z176, Z4 × Z44 | Z2 × Z2 × Z44 also none; Z2 × Z88 undecided (3 h limit); Z2 × Z2 × Z2 × Z22 running |
+| Q11 | 3 | 10 | 176 | Z176, Z4 × Z44 | Z2 × Z2 × Z44 also none; Z2 × Z88 and Z2 × Z2 × Z2 × Z22 undecided (3 h limit) |
 | Q7 | 5 | 8 | 219 | Z219 | undecided (3 h limit) |
 | Q7 | 6 | 8 | 247 | Z247 | undecided (3 h limit) |
 | Q11 | 4 | 10 | 386 | Z386 | undecided (3 h limit) |

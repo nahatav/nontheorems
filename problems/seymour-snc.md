@@ -12,7 +12,8 @@ on 7 vertices, the directed triangle and a directed path.
 | n | Result |
 |---|---|
 | 16, 30 (40 s) | best: a single vertex with d⁺⁺ = d⁺, every other vertex has d⁺⁺ < d⁺ |
-| 15, 16, 18, 20, 24, 30, 40, 60 | queued, 1 hour each (`~/hunt/out/snc_*.txt`) |
+| 15 (1 hour, 51,872 restarts) | best: one tight vertex, never zero |
+| 16, 18, 20, 24, 30, 40, 60 | queued, 1 hour each (`~/hunt/out/snc_*.txt`) |
 
 One tight vertex is the usual near-miss: the conjecture says it cannot be removed. Sullivan's variant (N⁻ in place of
 N⁺) is in [sullivan-second-neighbourhood.md](sullivan-second-neighbourhood.md). Unreviewed.

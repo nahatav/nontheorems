@@ -12,7 +12,7 @@ every colouring it finds. Controls (`tc all`): K₄, C₄ and C₅ need Δ + 2, 
 |---|---|
 | 8 | all 4,731 connected graphs with Δ ≥ 6 have a (Δ + 2)-total colouring |
 | 9 | all 185,380 connected graphs with Δ ≥ 6 have one (the open range here is Δ = 6) |
-| 10 | Δ = 6, 7 (the open range): queued (`~/hunt/out/tc10_*.txt`) |
+| 10 | all 8,375,875 connected graphs with Δ = 6 or 7 (the open range) have one |
 | 11 | Δ = 6, 7, 8: queued (`~/hunt/out/tc11_*.txt`) |
 
 Unreviewed.
