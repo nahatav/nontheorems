@@ -8,8 +8,9 @@ Checked so far:
 |---|---|---|
 | A403966 | a(n) squarefree for n ≥ 7 | **false**: 1709² divides a(1589) (see oeis-conjectures.md) |
 | A403965 | a(n) squarefree for n ≥ 1 | no counterexample, primes p ≤ 65,500 |
-| A403235 | no prime power p^e (e ≥ 2, p ≠ 5) is a term | holds for every prime power ≤ 10^6 (10^7 running); the checker reproduces all 62 listed terms (`src/oeis/a403235.cpp`) |
+| A403235 | no prime power p^e (e ≥ 2, p ≠ 5) is a term | holds for all 555 prime powers ≤ 10^7; the checker reproduces all 62 listed terms (`src/oeis/a403235.cpp`) |
+| A403651 | #{n : a(n) ≤ 12·2^m − 1} = 9·2^m − F(m), checked by the entry for m ≤ 23 | holds for m ≤ 29 (4.8·10^9 terms; `src/oeis/a403651.cpp`, which uses that the forbidden value always exceeds the new term; `verify/check_a403651.py` runs the entry's unsimplified rule and agrees for m ≤ 16) |
 | A402918 | closed form for the 90° spirolateral areas | holds for n ≤ 600 (k ≤ 800), matching all listed data (`src/oeis/a402918.py`) |
 
-Open leads: A403651 (a counting formula checked for m ≤ 23), A400093 (monotone from n = 15, checked to 20,000), A403522 (Grundy
+Open leads: A400093 (monotone from n = 15, checked to 20,000), A403522 (Grundy
 values, a(2n+1) = 1, data to n = 20).

@@ -91,3 +91,5 @@ Job 3e740848 fires every 15 minutes while the session is open and idle.
   22:43: 2612.32121 Conj. 5.1 holds uniquely n = 4, 6, 8; n = 10 launched. Wenger SAT 124-128 ended without output (stopped). zd16 at 635 graphs, all full.
   23:15: prior-work recheck of six results (no new prior refutations; 425e corroborated by graffiti-lean to n <= 11); Lean certificates for 425e and 1806.01821; outreach drafts (not sent); Liu-Sun-Das holds n = 10; r-good primes search launched.
   23:22: slow-coloring 2612.32287 (proved by others, our check agrees); r-good primes to ~200 no exception; OEIS keyword:new sweep (40 entries): A403235 holds to 1e6, A402918 to n=45; plan updated (fresh arXiv saturated; OEIS-new and speculations next).
+- 2026-12-24 23:23 timer: collect r-good, A403235, zd16, scans; next OEIS lead
+  23:24: A403235 holds to 1e7; A403651 count formula holds m <= 29 (entry 23), independent check to 16; r-good no exception to p ~ 283 (r=2).
