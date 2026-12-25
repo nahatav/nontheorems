@@ -3,7 +3,7 @@
 Statements from the list of surviving conjectures published with AutoGraphForge (arXiv 2609.03478), by their own
 statement IDs. Each one below fails on the graph found for it.
 
-A single number is an exact value. An interval [a, b] is a certified range, used for large graphs, and the statement
+A single number is an exact value. An interval $`[a, b]`$ is a certified range, used for large graphs, and the statement
 fails because one side's range lies entirely beyond the other.
 
 The graphs are in [agf_witnesses.jsonl](../results/agf_witnesses.jsonl) and
