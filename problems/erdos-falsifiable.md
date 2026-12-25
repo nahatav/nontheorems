@@ -33,7 +33,7 @@ Survey of 25 December 2026. Source list: the community database (github.com/teor
 | 993 | Tree independence polynomials unimodal | all trees n ≤ 32 checked; PatternBoost sampling to 101 | skip |
 | 1020 | Erdős matching conjecture | many ranges proved | skip |
 | 1041 | Lemniscate path between roots | disproved (degree 7, forum) | done by others |
-| 1082 | Distinct distances, no three collinear | single-point version disproved (8 points) | done by others |
+| 1082 | Distinct distances, no three collinear | single-point version disproved (8 points); main question open | searched ([notes](erdos-1082.md)) |
 | 1160 | g(n) ≤ g(2^m) for n ≤ 2^m | holds where g is known | skip |
 
 **Possible targets**, each with low odds: #149 at Δ = 4 (a 5-colourable-type search over graphs with maximum degree 4), #743 tree packing for n = 10–12 by SAT, #114 by numerical optimisation over monic polynomials, #677 by direct search.

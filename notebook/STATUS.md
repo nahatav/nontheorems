@@ -73,6 +73,7 @@
 - Perfect matching scheme, second eigenvalue (2510.17135): proofs claimed in lefttosolve2/open-math-agents and others.
 
 ## Running now
+- Erdős–Gyárfás conjecture (Erdős Problem 64): annealing over cubic graphs on 50 to 120 vertices, minimising 4-, 8- and 16-cycles (`eg_*.txt`, [notes](../problems/erdos-64.md)).
 - Brouwer annealing at 13, 14, 16, 18, 20, 24, 30 vertices (2 hours each).
 - **Brouwer's Laplacian conjecture** ([notes](../problems/brouwer.md)): simulated annealing for n = 12 to 30, 2 hours each, `brouwer_*.txt` (first in the queue). Verified by others to 11 vertices; open.
 WSL queue: `~/hunt/out/runq.sh` starts the next line of `jobs.txt` whenever fewer than 8 searches run (started lines go to `jobs.started`; each writes its own `.txt` with an `exit` or `done` line).
