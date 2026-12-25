@@ -1,0 +1,54 @@
+# Registry
+
+Generated from `registry/conjectures.yaml` by `python -m nontheorems tables`. Do not edit by hand.
+
+open: 19 · proved: 3 · refuted: 12
+
+## Refuted
+
+| Conjecture | Source | Novelty | Result | Verified by |
+|---|---|---|---|---|
+| [Independent domination against neighbour dominators](../problems/wowii-425e.md) | [WOWII 425e](http://cms.uhd.edu/faculty/delavinae/research/wowII/) | new | False. The smallest counterexamples have 12 vertices (computer-assisted), and the gap can be made arbitrarily large. | `verify/check_425e.py` |
+| [Unimodal intervals in the poset of graphs](../problems/graph-poset-unimodal.md) | [arXiv 1806.01821, Conjecture 5.2](https://arxiv.org/abs/1806.01821) | new | False for connected graphs; smallest counterexample has 7 vertices (rank sequence 1,1,1,3,2,3,1). For all graphs the smallest have 8 vertices; that half already followed from Stanton (1987). | `verify/check_graph_poset.py`, `verify/check_graph_poset.py` |
+| [Eigenvalues in (-1, 0)](../problems/inertia-interval.md) | [arXiv 1709.04009](https://arxiv.org/abs/1709.04009) | smallest-known | Withdrawn by its authors after a 31-vertex counterexample. Smallest counterexample: 12 vertices. | `verify/check_inertia_small.py` |
+| [Borg's star conjecture for intersecting partitions](../problems/intersecting-partitions.md) | [arXiv 1304.6563](https://arxiv.org/abs/1304.6563) | smallest-known | Already refuted in arXiv 2610.01747. First failures: (n, k) = (29, 8) apart from (8, 3); n = 57 with any number of parts. | `verify/check_partition_family.py` |
+| [A squarefree sequence](../problems/oeis-conjectures.md) | [OEIS A403966](https://oeis.org/A403966) | new | False: 1709^2 divides a(1589). | `verify/check_a403966.py` |
+| [Machine-generated graph inequalities (AutoGraphForge)](../problems/autographforge.md) | [arXiv 2609.03478](https://arxiv.org/abs/2609.03478) | new | 158 refuted, each with a stored graph; many fail for the same few reasons. | `verify/check_agf.py` |
+| [WOWII 154, 267, 281, 287, 308, 399b, 401b, 422c, 425d](../problems/wowii-rediscovered.md) | WOWII 154, 267, 281, 287, 308, 399b, 401b, 422c, 425d | already-known | Counterexamples built here, all published earlier by others. | `verify/wow2_independent.py` |
+| [3^(3^n) + 2 is squarefree](../problems/oeis-conjectures.md) | [OEIS A083020](https://oeis.org/A083020) | already-known | 31^2 divides it for every n = 18 (mod 60). Refuted earlier in lefttosolve2/open-math-agents and VikramMenon09/oeis-counterexamples. | - |
+| [Eight OEIS cellular automaton recurrences](../problems/oeis-conjectures.md) | OEIS A267514, A281739-A281742, A285842, A285945, A285946 | already-known | All fail; each failure was already noted in the entries or in lefttosolve2/open-math-agents. | `verify/check_oeis_ca.py` |
+| [Oboudi's orderings of trees](../problems/tree-ordering.md) | [arXiv 1303.3222](https://arxiv.org/abs/1303.3222) | already-known | False at orders 8 and 10; found earlier by Beaton and Cameron (arXiv 2006.05511) and in the-omega-institute/trureturing. | `verify/check_spiders.py` |
+| [Pandey's parity conjecture; descents on skew tableaux](../problems/real-roots.md) | [arXiv 2601.03293](https://arxiv.org/abs/2601.03293) | already-known | Both fail; others published the failures first, some only days earlier. | `verify/check_skew.py` |
+| [Triangular grid acquisition](../problems/triangular-acquisition.md) | [arXiv 2612.32412, Conjecture 5.21](https://arxiv.org/abs/2612.32412) | already-known | Refuted by others on 23 December 2026; found again here at n = 23. | `verify/check_acq.py` |
+
+## Proved here (unreviewed)
+
+| Conjecture | Source | Result | Verified by |
+|---|---|---|---|
+| [OEIS A072041, A394407, A256386](../problems/oeis-conjectures.md) | OEIS A072041, A394407, A256386 | Short proofs written; not reviewed. | `verify/check_oeis_proved.py` |
+| [Signature against cycles mod 4 (Ma, Yang, Li 2013)](../problems/signature-cycles.md) | Ma, Yang, Li (2013) | Full proof written, unreviewed; another person claimed a proof first. | - |
+| [WOWII 318, 343, 397c, 412b, 412d, 418b, 436c](../problems/wowii-leftovers-2.md) | WOWII 318, 343, 397c, 412b, 412d, 418b, 436c | Hand proofs (343 computer-assisted on trees); unreviewed. | - |
+
+## Open, with the range checked
+
+| Conjecture | Source | Range checked | Verified by |
+|---|---|---|---|
+| [WOWII 40, 84, 189, 199, 232, 325](../problems/wowii-leftovers-2.md) | WOWII 40, 84, 189, 199, 232, 325 | all connected graphs to 11 vertices (232, 325: to 10) | - |
+| [WOWII 133](../problems/wowii.md) | WOWII 133 | all connected C4-free graphs, 4 to 15 vertices | - |
+| [Ehrhart roots of hypersimplices](../problems/arxiv-scan.md) | arXiv 1304.7587 | all n <= 66, exact | - |
+| [Averaged matching polynomial real-rooted](../problems/arxiv-scan.md) | arXiv 2612.29742 | all connected graphs, 4 to 9 vertices | - |
+| [Adding an edge raises the mean subtree order](../problems/arxiv-scan.md) | arXiv 1911.05794 | all connected graphs, 4 to 9 vertices | - |
+| [Small counterexample to Zaker's greedy colouring conjecture](../problems/grundy-c4-free.md) | Zaker | 154 million clique blow-ups, plane graphs, cages | - |
+| [Semicharacters divisible by the group order](../problems/semicharacters.md) | arXiv 1112.6125 | about 13,000 random p-groups and 43,000 glued cases; proved for class at most 2 | - |
+| [Even perfect numbers as sums of three cubes](../problems/arxiv-scan.md) | arXiv 1504.07322 | exponents 3 to 31 | - |
+| [Moebius values on path intervals (Schroder numbers)](../problems/graph-poset-unimodal.md) | arXiv 1806.01821, Conjecture 4.16 | all n <= 8 | - |
+| [Moebius values on house intervals (Catalan numbers)](../problems/graph-poset-unimodal.md) | arXiv 1806.01821, Conjecture 4.17 | n <= 6 | - |
+| [Numerical semigroups, s_m >= c + d - e](../problems/arxiv-scan.md) | arXiv 1002.1744, Conjecture 3.5 | all 21.3 million semigroups of genus <= 31 | - |
+| [Largest permanent of a bipartite tournament](../problems/arxiv-scan.md) | arXiv 1310.5634, Conjecture 11 | annealing meets the value exactly at n = 9 and 11 (heuristic) | - |
+| [Fewest connected induced subgraphs with c cut vertices](../problems/recent-papers.md) | arXiv 2612.00029 | all cactus graphs to 34 vertices | - |
+| [X-rays of permutations](../problems/xrays.md) | arXiv 2606.21532, Conjecture 4.17 | 52.5 million sequences to n = 20 | - |
+| [Stern Hankel determinants](../problems/december-2026.md) | arXiv 2612.26228, Conjectures 5.1-5.3 | n <= 8000, shifts to 2^11 | - |
+| [Non-negative eigenvalues of G and its complement](../problems/inertia-product.md) | arXiv 2505.07305, Conjecture 4.3 | complete to 18 vertices | - |
+| [Strong Target Conjecture (graph pebbling)](../problems/pebbling-target.md) | arXiv 2112.09753 | all connected graphs to 8 vertices with 2 pebbles wanted, 7 with 3 or 4 | - |
+| [Expected chromatic number of random subgraphs](../problems/random-subgraph-chromatic.md) | arXiv 1811.02018, Conjecture 2 | edge-critical graphs, k = 4 to 11 vertices, k = 5 to 10, k = 6 to 9 | - |
+| [Edge-magic maximal outerplanar graphs](../problems/edge-magic-outerplanar.md) | arXiv 1207.2977 | all graphs of order 11 and 13, 40 of order 17 | - |

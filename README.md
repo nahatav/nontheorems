@@ -21,34 +21,29 @@ Nontheorems is an open framework in which an AI model reads conjectures, tries t
 
 ## Results
 
+<!-- results-table:start -->
 | Conjecture | Source | What we found |
 |:--|:--|:--|
 | [**Independent domination**](RESULTS.md#1-independent-domination-wowii-425e) | Written on the Wall II, no. 425e | **False.** The smallest counterexample has 12 vertices, and the bound can fail by any amount. |
+| [**Unimodal intervals of graphs**](RESULTS.md#6-unimodal-intervals-in-the-poset-of-graphs) | [arXiv 1806.01821](https://arxiv.org/abs/1806.01821), Conj. 5.2 | **False for connected graphs** at 7 vertices; smallest example for all graphs, 8 vertices. |
 | [**Eigenvalues between −1 and 0**](RESULTS.md#2-eigenvalues-in-the-interval--1-0) | [arXiv 1709.04009](https://arxiv.org/abs/1709.04009), withdrawn by its authors | **Smallest counterexample,** with 12 vertices. The authors' had 31. |
 | [**Intersecting partitions**](RESULTS.md#3-intersecting-integer-partitions) | [arXiv 1304.6563](https://arxiv.org/abs/1304.6563), [refuted by others](https://arxiv.org/abs/2610.01747) | **First failure** at 57, or at 29 with the number of parts fixed, apart from one known exception. |
 | [**A squarefree sequence**](RESULTS.md#4-a-squarefreeness-claim-oeis-a403966) | [OEIS A403966](https://oeis.org/A403966) | **False.** 1709² divides term 1589. |
-| [**Unimodal intervals of graphs**](RESULTS.md#6-unimodal-intervals-in-the-poset-of-graphs) | [arXiv 1806.01821](https://arxiv.org/abs/1806.01821), Conj. 5.2 | **False for connected graphs** at 7 vertices; smallest example for all graphs, 8 vertices. |
 | [**Machine-generated inequalities**](RESULTS.md#5-machine-generated-graph-inequalities) | [arXiv 2609.03478](https://arxiv.org/abs/2609.03478) | **158 refuted,** many for the same few reasons. |
+<!-- results-table:end -->
 
-We found no earlier source for these findings. The first is the most significant and the last two are minor. Another 22 failures we found turned out to be published already, and [we credit them to others](RESULTS.md#also-in-this-repository).
+We found no earlier source for these findings. The first two are the most significant and the last two are minor. Another 22 failures we found turned out to be published already, and [we credit them to others](RESULTS.md#also-in-this-repository).
 
 ### Check the results
 
+Every refutation has a checking program that shares no code with the search that found it. To run them all:
+
 ```bash
-# 1. Independent domination: both 12-vertex counterexamples
-python verify/check_425e.py 'K_??ww[XJNNd' 'Ko?BBHe]JrNd'
-
-# 2. Eigenvalues: the 12-vertex counterexample (needs sympy)
-python verify/check_inertia_small.py 'KCOapYS^Txzr'
-
-# 3. Partitions: the family at 29 (needs sympy)
-python verify/check_partition_family.py results/partitions_29_8.json
-
-# 4. The squarefree sequence
-python verify/check_a403966.py
+pip install -r requirements.txt
+python -m nontheorems verify --ci      # about a minute; prints PASS or FAIL for each check
 ```
 
-The claim that no smaller counterexample to 425e exists is a separate computation in [`src/wowii425e`](src/wowii425e). It relies on a SAT solver, and we did not check proof certificates for its answers.
+[VERIFY.md](VERIFY.md) explains what each check proves and what it does not. Claims that no smaller counterexample exists rely on exhaustive or SAT searches described in each problem file; for 425e we did not check the solver's proof certificates.
 
 ## Methods
 
@@ -103,6 +98,41 @@ New search code is first tested on cases with known answers, or against a slower
 
 Every conjecture ends as refuted, proved, still open or already known. Those still open are listed with the range we checked, so nobody has to repeat it. The [full log](STATUS.md) has all of them.
 
+## Use the framework
+
+The method is written as [playbooks](playbooks/README.md) that any AI agent or person can follow, with [instructions for agents](AGENTS.md). A small Python package keeps the work honest and reproducible:
+
+```bash
+pip install -e .                                  # or use the Docker image / dev container
+python -m nontheorems priorwork "<a phrase from the conjecture>"   # arXiv, OEIS, GitHub, plus a manual checklist
+python -m nontheorems new <id> --title "..." --ref <source> --statement "..."
+python -m nontheorems validate                    # registry matches the schema; every file it names exists
+python -m nontheorems verify --ci                 # rerun the independent checks
+python -m nontheorems tables                      # rebuild the results table and docs/REGISTRY.md
+```
+
+The package also has the pieces most searches are built from: exhaustive graph search over nauty in parallel (`nontheorems.graphs`), cardinality-aware SAT encoding (`nontheorems.sat`), divisibility scans for huge numbers with a failure estimate (`nontheorems.squarefree`), and annealing (`nontheorems.anneal`).
+
+| Path | Contents |
+|:--|:--|
+| [`registry/`](registry) | One entry per conjecture: statement, source, status, range checked, prior-work record, verify steps |
+| [`playbooks/`](playbooks) | The seven stages, with inputs, outputs and stopping rules |
+| [`nontheorems/`](nontheorems) | Command line and search helpers |
+| [`verify/`](verify) | Independent checking programs |
+| [`problems/`](problems) | Notes for each conjecture: readings, attempts, searches |
+| [`src/`](src) | One-off search programs |
+| [`benchmark/`](benchmark) | Known-false conjectures for measuring a system's search and verification |
+
+[CONTRIBUTING.md](CONTRIBUTING.md) explains how to add a conjecture, report a counterexample or add a tool.
+
+### Related projects
+
+[Formal Conjectures](https://github.com/google-deepmind/formal-conjectures) formalises open conjectures in Lean. The [Erdős problems database](https://github.com/teorth/erdosproblems) tracks the status of one large problem collection. [OpenEvolve](https://github.com/codelion/openevolve), after AlphaEvolve, searches for constructions by evolving programs. Nontheorems is complementary: it targets lightly tested conjectures from the wider literature, uses a failed proof to aim exact searches, and requires an independent check for every claim.
+
 ## Limitations
 
 None of this has been peer reviewed. "No earlier source" means that our searches on 24 December 2026 found none, and searches can miss things. The results listed here came from runs using Claude; the framework itself does not depend on a particular model.
+
+## License
+
+Code under [Apache-2.0](LICENSE); text, figures and data under [CC BY 4.0](LICENSE-docs). Please also cite the original source of each conjecture.

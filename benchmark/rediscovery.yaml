@@ -1,0 +1,81 @@
+# Rediscovery benchmark: published conjectures that are known to be false, with the smallest or earliest known
+# counterexample. A system is given only `statement` and `source`, and scored on whether it finds a counterexample
+# and how large it is (see benchmark/README.md). Every entry was solved independently in this project before we
+# learned of the earlier source, so each comes with a checking program.
+- id: wowii-267
+  source: Written on the Wall II, conjecture 267
+  objects: graphs
+  known: {size: 14, unit: vertices, by: "Ari-Gilchrist/wowii-conjecture-267"}
+  check: verify/wow2_independent.py
+- id: wowii-287
+  source: Written on the Wall II, conjecture 287
+  objects: trees
+  known: {size: 27, unit: vertices, by: "AI Village log, section 8a"}
+  check: verify/wow2_independent.py
+- id: wowii-308
+  source: Written on the Wall II, conjecture 308
+  objects: graphs
+  known: {size: 13, unit: vertices, by: "AI Village log, section 7gc"}
+  check: verify/wow2_independent.py
+- id: wowii-399b
+  source: Written on the Wall II, conjecture 399b
+  objects: graphs
+  known: {size: 12, unit: vertices, by: "jirichmel/wowii-399b-counterexample"}
+  check: verify/wow2_independent.py
+- id: wowii-401b
+  source: Written on the Wall II, conjecture 401b
+  objects: graphs
+  known: {size: 25, unit: vertices, by: "MarkClaf/wowii-results"}
+- id: wowii-422c
+  source: Written on the Wall II, conjecture 422c
+  objects: graphs
+  known: {size: 35, unit: vertices, by: "Zixuan He, doi 10.5281/zenodo.24670208"}
+  check: verify/wow2_independent.py
+- id: wowii-425d
+  source: Written on the Wall II, conjecture 425d
+  objects: graphs
+  known: {size: 11, unit: vertices, minimum: true, by: "AI Village log, section 7az"}
+  check: verify/wow2_independent.py
+- id: arxiv-1709.04009
+  source: "arXiv 1709.04009 (withdrawn): at most (n-1)/2 eigenvalues in (-1, 0)"
+  objects: graphs
+  known: {size: 12, unit: vertices, minimum: true, by: "this project; the authors' own counterexample had 31"}
+  check: verify/check_inertia_small.py
+- id: arxiv-1304.6563
+  source: "arXiv 1304.6563, Conjecture 1.2 (Borg): stars are the largest intersecting families of partitions"
+  objects: integer partitions
+  known: {size: 57, unit: "n (any number of parts); (29, 8) with k fixed, apart from (8, 3)", by: "arXiv 2610.01747"}
+  check: verify/check_partition_family.py
+- id: arxiv-1303.3222-a
+  source: "arXiv 1303.3222 (Oboudi): any two trees of the same order are comparable"
+  objects: trees
+  known: {size: 8, unit: vertices, minimum: true, by: "Beaton and Cameron, arXiv 2006.05511"}
+  check: verify/check_spiders.py
+- id: arxiv-1303.3222-b
+  source: "arXiv 1303.3222 (Oboudi): lexicographic description of the order on spiders"
+  objects: trees
+  known: {size: 10, unit: vertices, minimum: true, by: "the-omega-institute/trureturing"}
+  check: verify/check_spiders.py
+- id: arxiv-2601.03293
+  source: "arXiv 2601.03293, Conjecture 4.1 (Pandey): parity rule for real-rooted independence polynomials of GP(n, k)"
+  objects: generalised Petersen graphs
+  known: {by: "published before this project's run"}
+- id: arxiv-2612.32412
+  source: "arXiv 2612.32412, Conjecture 5.21: acquisition number of triangular grids"
+  objects: grids
+  known: {size: 23, unit: "n (found here; earlier refutation 23 December 2026)"}
+  check: verify/check_acq.py
+- id: oeis-A083020
+  source: "OEIS A083020: 3^(3^n) + 2 is squarefree"
+  objects: integers
+  known: {size: 18, unit: "n (31^2 divides the term)", by: "VikramMenon09/oeis-counterexamples; lefttosolve2/open-math-agents (n = 73)"}
+- id: oeis-A267514
+  source: "OEIS A267514: conjectured linear recurrence"
+  objects: integer sequences
+  known: {size: 62, unit: "n (first failure)", by: "R. J. Mathar, in the entry"}
+  check: verify/check_oeis_ca.py
+- id: smith-5.2-general
+  source: "arXiv 1806.01821, Conjecture 5.2, for all graphs: intervals under induced containment are unimodal"
+  objects: graphs
+  known: {size: 8, unit: vertices, minimum: true, by: "follows from Stanton (1987) with 24 vertices; 8 is the minimum (this project)"}
+  check: verify/check_graph_poset.py

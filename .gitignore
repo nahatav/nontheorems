@@ -1,5 +1,9 @@
+*.egg-info/
 *.g6
 *.o
-bin/
-__pycache__/
+*.pyc
 *.tmp
+.pytest_cache/
+__pycache__/
+bin/
+verdicts.json

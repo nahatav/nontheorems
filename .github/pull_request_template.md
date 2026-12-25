@@ -1,0 +1,4 @@
+- [ ] `python -m nontheorems validate` passes
+- [ ] `python -m nontheorems tables` was run
+- [ ] New refutations have a second, independent checking program in `verify/` and a `verify` step in the registry
+- [ ] Prior-work search recorded (date and places searched); earlier sources credited

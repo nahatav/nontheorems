@@ -1,0 +1,6 @@
+pyyaml>=5
+networkx>=2.6
+sympy>=1.9
+numpy>=1.21
+jsonschema>=3.2
+pytest>=7

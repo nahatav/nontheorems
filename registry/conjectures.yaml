@@ -1,0 +1,269 @@
+# The registry: one entry per conjecture this project has worked on. Schema: registry/schema.json.
+# `python -m nontheorems validate` checks it, `python -m nontheorems verify` runs every `verify` step,
+# and `python -m nontheorems tables` rebuilds the README results table and docs/REGISTRY.md from it.
+
+# ---------------------------------------------------------------- refuted, not found earlier
+- id: wowii-425e
+  title: Independent domination against neighbour dominators
+  source: {kind: wowii, ref: "425e", url: "http://cms.uhd.edu/faculty/delavinae/research/wowII/"}
+  statement: "For a connected graph G, i(G) <= 4|Tmin(G)| + |E(G[D])|, where D is the set of neighbour dominators."
+  objects: graphs
+  status: refuted
+  novelty: new
+  result: "False. The smallest counterexamples have 12 vertices (computer-assisted), and the gap can be made arbitrarily large."
+  notes: problems/wowii-425e.md
+  code: [src/wowii425e]
+  verify:
+    - run: [verify/check_425e.py, "K_??ww[XJNNd", "Ko?BBHe]JrNd"]
+      expect: "count reading 5>4 True"
+      ci: true
+  prior_work: {date: 2026-12-24, searched: [WOWII page, arXiv, web, GitHub code, GitHub issues, Zenodo, AI Village log]}
+  headline:
+    name: Independent domination
+    anchor: 1-independent-domination-wowii-425e
+    source: Written on the Wall II, no. 425e
+    found: "**False.** The smallest counterexample has 12 vertices, and the bound can fail by any amount."
+
+- id: arxiv-1806.01821-c5.2
+  title: Unimodal intervals in the poset of graphs
+  source: {kind: arxiv, ref: "1806.01821", location: "Conjecture 5.2", url: "https://arxiv.org/abs/1806.01821"}
+  statement: "Every interval of the poset of graphs under induced containment, and of its subposet of connected graphs, has a unimodal rank sequence."
+  objects: graphs
+  status: refuted
+  novelty: new
+  result: "False for connected graphs; smallest counterexample has 7 vertices (rank sequence 1,1,1,3,2,3,1). For all graphs the smallest have 8 vertices; that half already followed from Stanton (1987)."
+  notes: problems/graph-poset-unimodal.md
+  code: [src/graphposet/unimodal.cpp]
+  verify:
+    - run: [verify/check_graph_poset.py, "FEhf?"]
+      expect: "connected induced subgraph classes by order: \\[1, 1, 1, 3, 2, 3, 1\\]"
+      ci: true
+    - run: [verify/check_graph_poset.py, "G?zVf_"]
+      expect: "all induced subgraph classes by order: \\[1, 2, 3, 6, 5, 6, 2, 1\\]"
+      ci: true
+  prior_work: {date: 2026-12-24, searched: [arXiv, web, GitHub code, GitHub issues], found: "Stanton 1987 and arXiv 2602.16355 settle the general case, not the connected case."}
+  headline:
+    name: Unimodal intervals of graphs
+    anchor: 6-unimodal-intervals-in-the-poset-of-graphs
+    source: "[arXiv 1806.01821](https://arxiv.org/abs/1806.01821), Conj. 5.2"
+    found: "**False for connected graphs** at 7 vertices; smallest example for all graphs, 8 vertices."
+
+- id: arxiv-1709.04009
+  title: Eigenvalues in (-1, 0)
+  source: {kind: arxiv, ref: "1709.04009", url: "https://arxiv.org/abs/1709.04009"}
+  statement: "A graph on n vertices has at most (n-1)/2 eigenvalues in (-1, 0); also n^-(G) + n^-(complement) <= 3(n-1)/2."
+  objects: graphs
+  status: refuted
+  novelty: smallest-known
+  result: "Withdrawn by its authors after a 31-vertex counterexample. Smallest counterexample: 12 vertices."
+  notes: problems/inertia-interval.md
+  verify:
+    - run: [verify/check_inertia_small.py, "KCOapYS^Txzr"]
+      expect: "violated True"
+      ci: true
+  prior_work: {date: 2026-12-24, searched: [arXiv, web, GitHub code]}
+  headline:
+    name: Eigenvalues between −1 and 0
+    anchor: 2-eigenvalues-in-the-interval--1-0
+    source: "[arXiv 1709.04009](https://arxiv.org/abs/1709.04009), withdrawn by its authors"
+    found: "**Smallest counterexample,** with 12 vertices. The authors' had 31."
+
+- id: arxiv-1304.6563
+  title: Borg's star conjecture for intersecting partitions
+  source: {kind: arxiv, ref: "1304.6563", url: "https://arxiv.org/abs/1304.6563"}
+  statement: "The largest intersecting family of k-part partitions of n is a star (all partitions containing 1)."
+  objects: integer partitions
+  status: refuted
+  novelty: smallest-known
+  result: "Already refuted in arXiv 2610.01747. First failures: (n, k) = (29, 8) apart from (8, 3); n = 57 with any number of parts."
+  notes: problems/intersecting-partitions.md
+  verify:
+    - run: [verify/check_partition_family.py, results/partitions_29_8.json]
+      expect: "larger than star True"
+      ci: true
+  prior_work: {date: 2026-12-24, searched: [arXiv, web, GitHub code]}
+  headline:
+    name: Intersecting partitions
+    anchor: 3-intersecting-integer-partitions
+    source: "[arXiv 1304.6563](https://arxiv.org/abs/1304.6563), [refuted by others](https://arxiv.org/abs/2610.01747)"
+    found: "**First failure** at 57, or at 29 with the number of parts fixed, apart from one known exception."
+
+- id: oeis-A403966
+  title: A squarefree sequence
+  source: {kind: oeis, ref: A403966, url: "https://oeis.org/A403966"}
+  statement: "a(n) = n# * sum_{k<n} k# B(k,1) is squarefree for n >= 7."
+  objects: integers
+  status: refuted
+  novelty: new
+  result: "False: 1709^2 divides a(1589)."
+  notes: problems/oeis-conjectures.md
+  verify:
+    - run: [verify/check_a403966.py]
+      expect: "a mod 1709\\^2 = 0"
+      ci: true
+  prior_work: {date: 2026-12-24, searched: [OEIS, web, GitHub code, GitHub issues]}
+  headline:
+    name: A squarefree sequence
+    anchor: 4-a-squarefreeness-claim-oeis-a403966
+    source: "[OEIS A403966](https://oeis.org/A403966)"
+    found: "**False.** 1709² divides term 1589."
+
+- id: arxiv-2609.03478
+  title: Machine-generated graph inequalities (AutoGraphForge)
+  source: {kind: arxiv, ref: "2609.03478", url: "https://arxiv.org/abs/2609.03478"}
+  statement: "158 machine-generated inequalities between graph invariants, each listed as a conjecture."
+  objects: graphs
+  status: refuted
+  novelty: new
+  result: "158 refuted, each with a stored graph; many fail for the same few reasons."
+  notes: problems/autographforge.md
+  verify:
+    - run: [verify/check_agf.py]
+      ci: false
+  prior_work: {date: 2026-12-24, searched: [arXiv, web, GitHub code]}
+  headline:
+    name: Machine-generated inequalities
+    anchor: 5-machine-generated-graph-inequalities
+    source: "[arXiv 2609.03478](https://arxiv.org/abs/2609.03478)"
+    found: "**158 refuted,** many for the same few reasons."
+
+# ---------------------------------------------------------------- refuted, others were first
+- id: wowii-rediscovered
+  title: WOWII 154, 267, 281, 287, 308, 399b, 401b, 422c, 425d
+  source: {kind: wowii, ref: "154, 267, 281, 287, 308, 399b, 401b, 422c, 425d"}
+  statement: "Nine Graffiti.pc conjectures from Written on the Wall II."
+  objects: graphs
+  status: refuted
+  novelty: already-known
+  result: "Counterexamples built here, all published earlier by others."
+  notes: problems/wowii-rediscovered.md
+  verify:
+    - run: [verify/wow2_independent.py]
+      ci: false
+  prior_work: {date: 2026-12-24, searched: [GitHub code, AI Village log, Zenodo], found: "see notes"}
+
+- id: oeis-A083020
+  title: "3^(3^n) + 2 is squarefree"
+  source: {kind: oeis, ref: A083020, url: "https://oeis.org/A083020"}
+  statement: "3^(3^n) + 2 is squarefree for all n."
+  objects: integers
+  status: refuted
+  novelty: already-known
+  result: "31^2 divides it for every n = 18 (mod 60). Refuted earlier in lefttosolve2/open-math-agents and VikramMenon09/oeis-counterexamples."
+  notes: problems/oeis-conjectures.md
+  code: [src/oeis/a083020.cpp]
+  prior_work: {date: 2026-12-24, searched: [web, GitHub code, GitHub issues], found: "lefttosolve2/open-math-agents; VikramMenon09/oeis-counterexamples"}
+
+- id: oeis-cellular-automata
+  title: Eight OEIS cellular automaton recurrences
+  source: {kind: oeis, ref: "A267514, A281739-A281742, A285842, A285945, A285946"}
+  statement: "Conjectured linear recurrences for automaton sequences."
+  objects: integer sequences
+  status: refuted
+  novelty: already-known
+  result: "All fail; each failure was already noted in the entries or in lefttosolve2/open-math-agents."
+  notes: problems/oeis-conjectures.md
+  verify:
+    - run: [verify/check_oeis_ca.py]
+      expect: "first fails at 62"
+      ci: true
+  prior_work: {date: 2026-12-24, searched: [OEIS, GitHub code]}
+
+- id: arxiv-1303.3222
+  title: Oboudi's orderings of trees
+  source: {kind: arxiv, ref: "1303.3222", url: "https://arxiv.org/abs/1303.3222"}
+  statement: "Any two trees of the same order are comparable in Oboudi's order; and a lexicographic description of that order."
+  objects: trees
+  status: refuted
+  novelty: already-known
+  result: "False at orders 8 and 10; found earlier by Beaton and Cameron (arXiv 2006.05511) and in the-omega-institute/trureturing."
+  notes: problems/tree-ordering.md
+  verify:
+    - run: [verify/check_spiders.py]
+      ci: true
+  prior_work: {date: 2026-12-24, searched: [arXiv, GitHub code, GitHub issues]}
+
+- id: arxiv-2601.03293
+  title: Pandey's parity conjecture; descents on skew tableaux
+  source: {kind: arxiv, ref: "2601.03293", url: "https://arxiv.org/abs/2601.03293"}
+  statement: "For n >= 2k+1 the independence polynomial of GP(n,k) is real-rooted iff k is even; ordinary descent polynomials of skew tableaux are real-rooted."
+  objects: graphs, tableaux
+  status: refuted
+  novelty: already-known
+  result: "Both fail; others published the failures first, some only days earlier."
+  notes: problems/real-roots.md
+  verify:
+    - run: [verify/check_skew.py]
+      expect: "non-real"
+      ci: true
+  prior_work: {date: 2026-12-24, searched: [arXiv, web]}
+
+- id: arxiv-2612.32412
+  title: Triangular grid acquisition
+  source: {kind: arxiv, ref: "2612.32412", location: "Conjecture 5.21", url: "https://arxiv.org/abs/2612.32412"}
+  statement: "Acquisition number of the triangular grid T_n."
+  objects: grids
+  status: refuted
+  novelty: already-known
+  result: "Refuted by others on 23 December 2026; found again here at n = 23."
+  notes: problems/triangular-acquisition.md
+  verify:
+    - run: [verify/check_acq.py]
+      ci: false
+  prior_work: {date: 2026-12-24, searched: [arXiv, web]}
+
+# ---------------------------------------------------------------- proved here (unreviewed)
+- id: oeis-proofs
+  title: OEIS A072041, A394407, A256386
+  source: {kind: oeis, ref: "A072041, A394407, A256386"}
+  statement: "Conjectured descriptions in the three entries."
+  objects: integers
+  status: proved
+  novelty: new
+  result: "Short proofs written; not reviewed."
+  notes: problems/oeis-conjectures.md
+  verify:
+    - run: [verify/check_oeis_proved.py]
+      expect: "equal to the prime description"
+      ci: true
+
+- id: signature-cycles
+  title: Signature against cycles mod 4 (Ma, Yang, Li 2013)
+  source: {kind: paper, ref: "Ma, Yang, Li (2013)"}
+  statement: "-c3 <= p - n <= c5."
+  objects: graphs
+  status: proved
+  novelty: already-known
+  result: "Full proof written, unreviewed; another person claimed a proof first."
+  notes: problems/signature-cycles.md
+
+- id: wowii-proved
+  title: WOWII 318, 343, 397c, 412b, 412d, 418b, 436c
+  source: {kind: wowii, ref: "318, 343, 397c, 412b, 412d, 418b, 436c"}
+  statement: "Seven Graffiti.pc conjectures listed as open."
+  objects: graphs
+  status: proved
+  novelty: new
+  result: "Hand proofs (343 computer-assisted on trees); unreviewed."
+  notes: problems/wowii-leftovers-2.md
+
+# ---------------------------------------------------------------- open, checked to a stated range
+- {id: wowii-small, title: "WOWII 40, 84, 189, 199, 232, 325", source: {kind: wowii, ref: "40, 84, 189, 199, 232, 325"}, statement: "Graffiti.pc conjectures.", objects: graphs, status: open, checked: "all connected graphs to 11 vertices (232, 325: to 10)", notes: problems/wowii-leftovers-2.md}
+- {id: wowii-133, title: WOWII 133, source: {kind: wowii, ref: "133"}, statement: "Graffiti.pc conjecture 133.", objects: graphs, status: open, checked: "all connected C4-free graphs, 4 to 15 vertices", notes: problems/wowii.md}
+- {id: arxiv-1304.7587, title: Ehrhart roots of hypersimplices, source: {kind: arxiv, ref: "1304.7587"}, statement: "Location of the roots of Ehrhart polynomials of hypersimplices.", objects: polynomials, status: open, checked: "all n <= 66, exact", notes: problems/arxiv-scan.md}
+- {id: arxiv-2612.29742, title: Averaged matching polynomial real-rooted, source: {kind: arxiv, ref: "2612.29742"}, statement: "The averaged matching polynomial is real-rooted.", objects: graphs, status: open, checked: "all connected graphs, 4 to 9 vertices", notes: problems/arxiv-scan.md}
+- {id: arxiv-1911.05794, title: Adding an edge raises the mean subtree order, source: {kind: arxiv, ref: "1911.05794"}, statement: "Some missing edge raises the mean subtree order.", objects: graphs, status: open, checked: "all connected graphs, 4 to 9 vertices", notes: problems/arxiv-scan.md}
+- {id: zaker-grundy, title: Small counterexample to Zaker's greedy colouring conjecture, source: {kind: paper, ref: Zaker}, statement: "Grundy number bounds for C4-free graphs (refuted by others for large degree).", objects: graphs, status: open, checked: "154 million clique blow-ups, plane graphs, cages", notes: problems/grundy-c4-free.md}
+- {id: arxiv-1112.6125, title: Semicharacters divisible by the group order, source: {kind: arxiv, ref: "1112.6125"}, statement: "The number of semicharacters of a finite group is divisible by its order.", objects: groups, status: open, checked: "about 13,000 random p-groups and 43,000 glued cases; proved for class at most 2", notes: problems/semicharacters.md}
+- {id: arxiv-1504.07322, title: Even perfect numbers as sums of three cubes, source: {kind: arxiv, ref: "1504.07322"}, statement: "Every even perfect number other than 28 is a sum of three positive cubes in a prescribed way.", objects: integers, status: open, checked: "exponents 3 to 31", notes: problems/arxiv-scan.md}
+- {id: arxiv-1806.01821-c4.16, title: "Moebius values on path intervals (Schroder numbers)", source: {kind: arxiv, ref: "1806.01821", location: "Conjecture 4.16"}, statement: "mu(1^n_p, 5^x 4^y_p) = (-1)^y T(n, x) for x + y = n.", objects: graphs, status: open, checked: "all n <= 8", notes: problems/graph-poset-unimodal.md, code: [src/graphposet/pathmobius.py]}
+- {id: arxiv-1806.01821-c4.17, title: "Moebius values on house intervals (Catalan numbers)", source: {kind: arxiv, ref: "1806.01821", location: "Conjecture 4.17"}, statement: "mu(1^n_p, H^n) = C_n for the house graph H.", objects: graphs, status: open, checked: "n <= 6", notes: problems/graph-poset-unimodal.md, code: [src/graphposet/housemobius.py]}
+- {id: arxiv-1002.1744, title: "Numerical semigroups, s_m >= c + d - e", source: {kind: arxiv, ref: "1002.1744", location: "Conjecture 3.5"}, statement: "Oneto and Tamone's bound on the last drop of the Feng-Rao count.", objects: numerical semigroups, status: open, checked: "all 21.3 million semigroups of genus <= 31", notes: problems/arxiv-scan.md, code: [src/semigroup/sm.cpp]}
+- {id: arxiv-1310.5634, title: Largest permanent of a bipartite tournament, source: {kind: arxiv, ref: "1310.5634", location: "Conjecture 11"}, statement: "For odd n > 7 the maximum is (n+1)/2 D_((n+1)/2) ((n-1)/2)!^3.", objects: 0-1 matrices, status: open, checked: "annealing meets the value exactly at n = 9 and 11 (heuristic)", notes: problems/arxiv-scan.md, code: [src/perm/bipt.cpp]}
+- {id: arxiv-2612.00029, title: Fewest connected induced subgraphs with c cut vertices, source: {kind: arxiv, ref: "2612.00029"}, statement: "Extremal graphs for connected induced subgraph counts.", objects: graphs, status: open, checked: "all cactus graphs to 34 vertices", notes: problems/recent-papers.md}
+- {id: arxiv-2606.21532, title: X-rays of permutations, source: {kind: arxiv, ref: "2606.21532", location: "Conjecture 4.17"}, statement: "Implies two 2005 conjectures on X-rays.", objects: permutations, status: open, checked: "52.5 million sequences to n = 20", notes: problems/xrays.md}
+- {id: arxiv-2612.26228, title: Stern Hankel determinants, source: {kind: arxiv, ref: "2612.26228", location: "Conjectures 5.1-5.3"}, statement: "Hankel determinants of the Stern sequence.", objects: integer sequences, status: open, checked: "n <= 8000, shifts to 2^11", notes: problems/december-2026.md}
+- {id: arxiv-2505.07305, title: "Non-negative eigenvalues of G and its complement", source: {kind: arxiv, ref: "2505.07305", location: "Conjecture 4.3"}, statement: "The product of the numbers of non-negative eigenvalues of G and its complement is at least n.", objects: graphs, status: open, checked: "complete to 18 vertices", notes: problems/inertia-product.md}
+- {id: arxiv-2112.09753, title: Strong Target Conjecture (graph pebbling), source: {kind: arxiv, ref: "2112.09753"}, statement: "Strong Target Conjecture.", objects: graphs, status: open, checked: "all connected graphs to 8 vertices with 2 pebbles wanted, 7 with 3 or 4", notes: problems/pebbling-target.md}
+- {id: arxiv-1811.02018, title: Expected chromatic number of random subgraphs, source: {kind: arxiv, ref: "1811.02018", location: "Conjecture 2"}, statement: "Expected chromatic number of a random subgraph.", objects: graphs, status: open, checked: "edge-critical graphs, k = 4 to 11 vertices, k = 5 to 10, k = 6 to 9", notes: problems/random-subgraph-chromatic.md}
+- {id: arxiv-1207.2977, title: Edge-magic maximal outerplanar graphs, source: {kind: arxiv, ref: "1207.2977"}, statement: "Edge-magic labellings of maximal outerplanar graphs.", objects: graphs, status: open, checked: "all graphs of order 11 and 13, 40 of order 17", notes: problems/edge-magic-outerplanar.md}

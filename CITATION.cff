@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "If you use this framework or its results, please cite it as below, and cite the original source of each conjecture."
+title: "Nontheorems: finding counterexamples to published conjectures"
+type: software
+authors:
+  - name: "Nontheorems contributors"
+version: 0.1.0
+date-released: "2026-12-24"
+license: Apache-2.0
+keywords: [counterexamples, conjectures, combinatorics, graph theory, number theory, AI for mathematics]

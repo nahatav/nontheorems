@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "nontheorems"
+version = "0.1.0"
+description = "A framework for finding counterexamples to published conjectures: registry, verification harness and search helpers"
+readme = "README.md"
+requires-python = ">=3.9"
+license = {text = "Apache-2.0"}
+authors = [{name = "Nontheorems contributors"}]
+dependencies = ["pyyaml>=5", "networkx>=2.6", "sympy>=1.9", "numpy>=1.21"]
+
+[project.optional-dependencies]
+full = ["jsonschema>=3.2", "python-sat>=0.1.8", "scipy>=1.7"]
+test = ["pytest>=7", "jsonschema>=3.2"]
+
+[project.scripts]
+nontheorems = "nontheorems.__main__:main"
+
+[tool.setuptools]
+packages = ["nontheorems"]
