@@ -6,7 +6,7 @@ induced containment, has a unimodal rank sequence.
 
 ## The graph
 
-![A 6-cycle with one vertex joined to every other cycle vertex](figures/smith-poset.png)
+<img src="figures/smith-poset.png" width="380" alt="A 6-cycle with one vertex joined to every other cycle vertex">
 
 A 6-cycle 0–3–1–5–2–4–0 with a seventh vertex, 6, joined to 0, 1 and 2. Edges: 0–3, 0–4, 0–6, 1–3, 1–5, 1–6, 2–4, 2–5, 2–6.
 
@@ -21,7 +21,7 @@ Counted up to isomorphism, by number of vertices:
 So the interval from the one-vertex graph to this graph, in the poset of connected graphs, has rank sequence
 1, 1, 1, 3, 2, 3, 1. All of them are drawn below.
 
-![The connected induced subgraphs by size](figures/smith-poset-subgraphs.png)
+<img src="figures/smith-poset-subgraphs.png" width="340" alt="The connected induced subgraphs by size">
 
 No connected graph on 6 or fewer vertices gives a non-unimodal interval of this kind (checked by exhaustive search).
 

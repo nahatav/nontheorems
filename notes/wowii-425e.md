@@ -9,7 +9,7 @@ D is the set of vertices v for which N[u] ⊆ N[v] for some other vertex u. (Wri
 
 ## The graph
 
-![The 12-vertex graph](figures/wowii-425e.png)
+<img src="figures/wowii-425e.png" width="380" alt="The 12-vertex graph">
 
 12 vertices, 27 edges: 0–1, 1–9, 1–10, 1–11, 2–9, 2–10, 2–11, 3–6, 3–7, 3–8, 3–11, 4–6, 4–7, 4–8, 4–11, 5–6, 5–7, 5–8, 5–9, 5–10, 5–11, 6–10, 7–10, 8–9, 8–10, 8–11, 10–11.
 

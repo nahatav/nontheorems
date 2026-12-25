@@ -5,7 +5,7 @@ adjacency eigenvalues strictly between −1 and 0. Their note reports a 31-verte
 
 ## The graph
 
-![The 12-vertex graph](figures/wocjan-elphick.png)
+<img src="figures/wocjan-elphick.png" width="380" alt="The 12-vertex graph">
 
 12 vertices, 33 edges: 0–3, 0–8, 0–10, 0–11, 1–4, 1–6, 1–9, 1–11, 2–5, 2–7, 2–9, 2–10, 3–6, 3–8, 3–9, 3–10, 3–11, 4–6, 4–7, 4–9, 4–10, 4–11, 5–7, 5–8, 5–9, 5–10, 5–11, 6–11, 7–9, 8–10, 9–10, 9–11, 10–11.
 
