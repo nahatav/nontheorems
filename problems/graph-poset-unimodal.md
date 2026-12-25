@@ -33,8 +33,22 @@ their containment relation, and the rank sizes of every interval [H, G] and [H, 
 | <= 6 | 205 | 4,271 | 0 | 0 |
 | 7 | 1,044 | 47,084 | 0 | 5 |
 | 8 | 12,346 | 1,118,169 | 4 | 15 |
+| 9 | 274,668 | 52,648,634 | 0 | 12 |
 
 Independent check: `verify/check_graph_poset.py` recounts the classes with networkx's isomorphism test (no nauty) and gives the same sequences.
+
+## The same paper's other two conjectures: no counterexample
+
+- **Conjecture 4.16**: for x + y = n, mu(1^n_p, 5^x 4^y_p) = (-1)^y T(n, x), with T the Schroder triangle (OEIS A088617).
+- **Conjecture 4.17**: mu(1^n_p, H^n) = Catalan C_n, for H the house graph.
+
+`src/graphposet/pathmobius.py` represents a graph of disjoint paths as a multiset of path orders (P_a contains disjoint paths b_1..b_k
+induced iff sum b + k - 1 <= a), lists the interval, and computes the Moebius function directly. It reproduces the paper's Table 1 exactly.
+`src/graphposet/housemobius.py` does the same for copies of any small connected graph (pieces inside one copy must form an induced subgraph of it);
+run on copies of P5 it gives the Catalan numbers, matching Theorem 4.1.
+
+Both conjectures hold in every case checked: 4.16 for all x + y = n <= 8 (and n = 9 so far), 4.17 for n <= 6, with more running.
+No later proof or refutation found (web search, 24 December 2026).
 
 ## Prior work
 

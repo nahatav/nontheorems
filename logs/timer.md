@@ -79,3 +79,5 @@ Job 3e740848 fires every 15 minutes while the session is open and idle.
 - 2026-12-24 20:54 EST: timer fired. Recording permanent n = 13 and the A083020 sweep; next batch of uncovered arXiv conjectures.
 - 2026-12-24 21:10 EST: timer fired. Disk check; permanent n = 13 final; next uncovered arXiv batch.
   Result (21:16): arXiv 1806.01821 Conj. 5.2 FALSE for connected graphs (7 vertices, smallest; appears new); general case fails from 8 vertices but already follows from Stanton 1987. Framework figure: middle panel 'tightened' version chosen by the user. 9-vertex scan running.
+- 2026-12-24 21:24 EST: timer fired. Graph-poset 9-vertex scan; Smith Conj. 4.16/4.17 (Moebius on path intervals).
+  Result (21:28): graph-poset scan to 9 vertices (12 more connected counterexamples, none for all graphs at n = 9). Smith Conj. 4.16 holds for n <= 8 and 4.17 for n <= 6; runs to n = 9 continue.
