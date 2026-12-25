@@ -15,7 +15,7 @@ all: $(BINS)
 define rule
 $(call name,$(1)): $(1)
 	@mkdir -p bin
-	$$(CXX) $$(CXXFLAGS) -fopenmp -o $$@ $$< $$(LDLIBS) $(if $(findstring graphposet,$(1)),-lnauty)
+	$$(CXX) $$(CXXFLAGS) -fopenmp -o $$@ $$< $$(LDLIBS) $(if $(findstring graphposet,$(1)),-I/usr/include/nauty -lnauty)
 endef
 $(foreach s,$(SRCS),$(eval $(call rule,$(s))))
 

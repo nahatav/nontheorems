@@ -49,7 +49,43 @@ def registry_page(entries):
             out.append(f"| {name} | {_link(e)} | {nov}{e.get(col, '')} | {ver} |")
     return "\n".join(out) + "\n"
 
+def certificate(e):
+    """One page per headline result: everything a reviewer needs, in a fixed order."""
+    h, pw = e["headline"], e.get("prior_work", {})
+    steps = e.get("verify", [])
+    objs = sorted({a for st in steps for a in st["run"][1:] if not a.startswith(("lean/", "-")) and "/" not in a})
+    out = [f"# {h['name']}", "",
+           "Generated from `registry/conjectures.yaml` by `python -m nontheorems tables`. Do not edit by hand.", "",
+           "| | |", "|:--|:--|",
+           f"| **Conjecture** | {e['statement']} |",
+           f"| **Source** | {_link(e)} |",
+           f"| **Finding** | {h['found']} |",
+           f"| **Novelty** | {e.get('novelty', '')} |",
+           f"| **Checked by** | {h.get('checked', '')} |",
+           f"| **Prior-work search** | {pw.get('date', '')}: {', '.join(pw.get('searched', []))}" + (f". Found: {pw['found']}" if pw.get("found") else ". Nothing earlier found") + " |",
+           "| **Expert review** | Not yet reviewed |"]
+    if objs:
+        out.append("| **Objects** | " + ", ".join(f"`{o}`" for o in objs) + " |")
+    out += ["", "## Check it", "", "```bash", f"python -m nontheorems verify {e['id']}      # every step below", "```", ""]
+    for st in steps:
+        out.append(f"- `python {' '.join(st['run'])}`" + (f" prints a line matching `{st['expect']}`" if st.get("expect") else ""))
+    out += ["", f"Proofs and discussion: [RESULTS.md](../RESULTS.md#{h['anchor']}); working notes: [{e['notes']}](../{e['notes']})."]
+    if e.get("code"):
+        out.append("Search code: " + ", ".join(f"[`{c}`](../{c})" for c in e["code"]) + ".")
+    return "\n".join(out) + "\n"
+
+def certificate_pages(entries):
+    pages = {f"{e['id']}.md": certificate(e) for e in entries if e.get("headline")}
+    idx = ["# Certificates", "", "One page per result, generated from the registry: the statement, source, finding, how it was",
+           "checked, the dated prior-work search, review status, and the commands that recheck it.", ""]
+    idx += [f"- [{e['headline']['name']}]({e['id']}.md): {_link(e)}" for e in entries if e.get("headline")]
+    pages["README.md"] = "\n".join(idx) + "\n"
+    return pages
+
 def write_all(entries):
+    (ROOT / "certificates").mkdir(exist_ok=True)
+    for name, text in certificate_pages(entries).items():
+        (ROOT / "certificates" / name).write_text(text, encoding="utf8", newline="\n")
     (ROOT / "docs").mkdir(exist_ok=True)
     (ROOT / "docs" / "REGISTRY.md").write_text(registry_page(entries), encoding="utf8", newline="\n")
     return update_readme(entries)

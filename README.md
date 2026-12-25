@@ -79,6 +79,8 @@ lean lean/Nontheorems/Wowii425e.lean                # a Lean certificate (core l
 | [`nontheorems/`](nontheorems) | Command line; graph search over nauty, SAT encoding, invariant library, squarefree scans, annealing |
 | [`playbooks/`](playbooks), [`problems/`](problems) | The stages, and notes for each conjecture |
 | [`src/`](src), [`verify/`](verify), [`lean/`](lean) | Search programs, independent checks, and Lean certificates |
+| [`certificates/`](certificates) | One page per result: statement, source, how it was checked, prior-work date, review status, commands |
+| [`notebook/`](notebook) | Working log and plans, kept as written |
 | [`benchmark/`](benchmark) | Known-false conjectures for measuring a system |
 
 To add a conjecture, a counterexample or a tool, see [CONTRIBUTING.md](CONTRIBUTING.md). [Related work](docs/related-work.md)

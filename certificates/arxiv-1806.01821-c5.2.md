@@ -1,0 +1,27 @@
+# Unimodal intervals of graphs
+
+Generated from `registry/conjectures.yaml` by `python -m nontheorems tables`. Do not edit by hand.
+
+| | |
+|:--|:--|
+| **Conjecture** | Every interval of the poset of graphs under induced containment, and of its subposet of connected graphs, has a unimodal rank sequence. |
+| **Source** | [arXiv 1806.01821, Conjecture 5.2](https://arxiv.org/abs/1806.01821) |
+| **Finding** | Counterexample for connected graphs at 7 vertices; for all graphs, the smallest has 8. |
+| **Novelty** | new |
+| **Checked by** | Lean kernel (connected case); nauty and a second program |
+| **Prior-work search** | 2026-12-24: arXiv, web, GitHub code, GitHub issues. Found: Stanton 1987 and arXiv 2602.16355 settle the general case, not the connected case. |
+| **Expert review** | Not yet reviewed |
+| **Objects** | `FEhf?`, `G?zVf_` |
+
+## Check it
+
+```bash
+python -m nontheorems verify arxiv-1806.01821-c5.2      # every step below
+```
+
+- `python verify/check_graph_poset.py FEhf?` prints a line matching `connected induced subgraph classes by order: \[1, 1, 1, 3, 2, 3, 1\]`
+- `python verify/check_graph_poset.py G?zVf_` prints a line matching `all induced subgraph classes by order: \[1, 2, 3, 6, 5, 6, 2, 1\]`
+- `python verify/check_lean.py lean/Nontheorems/GraphPoset.lean` prints a line matching `checked by the Lean kernel`
+
+Proofs and discussion: [RESULTS.md](../RESULTS.md#6-unimodal-intervals-in-the-poset-of-graphs); working notes: [problems/graph-poset-unimodal.md](../problems/graph-poset-unimodal.md).
+Search code: [`src/graphposet/unimodal.cpp`](../src/graphposet/unimodal.cpp).

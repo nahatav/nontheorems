@@ -15,7 +15,8 @@
 - New solvers: exact zombie damage, slow colouring game, r-good primes.
 - Scanner strips email addresses; only an index of scanned statements is published (`scans/index.csv`).
 - README results table gains a "Checked by" column; citation file and BibTeX entry.
-- Working notes moved to `notebook/`.
+- Working notes moved to `notebook/`; one generated certificate page per result (`certificates/`).
+- `make` builds every C++ program; CI builds them, checks the Lean certificates, and runs more tests against known answers.
 
 ## 0.1.0, 24 December 2026
 First version: registry and schema, verification harness, playbooks for the seven stages, graph search over nauty, SAT

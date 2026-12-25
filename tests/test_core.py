@@ -65,6 +65,50 @@ def test_scan_statements():
     score, feats = features(st[0])
     assert "small_evidence" in feats and "universal" in feats and score >= 8
 
+def _run(*args):
+    import subprocess, sys
+    from nontheorems.registry import ROOT
+    p = subprocess.run([sys.executable, *args], cwd=ROOT, capture_output=True, text=True, timeout=300)
+    return p.returncode, p.stdout + p.stderr
+
+def test_scan_strips_emails():
+    from nontheorems.scan import statements
+    st = statements("Conjecture 1. Every graph G has a property. Contact: a.b@uni.edu.cn for details.")
+    assert st and "@" not in st[0]["statement"] and "[email]" in st[0]["statement"]
+
+def test_index_dedupes(tmp_path):
+    import json, csv
+    from nontheorems.scan import index
+    f = tmp_path / "s.jsonl"
+    rows = [{"arxiv": "1", "label": "Conjecture 2", "score": 5}, {"arxiv": "1", "label": "Conjecture 2", "score": 5},
+            {"arxiv": "2", "label": "Problem", "score": 3, "settled": "refuted"}]
+    f.write_text("\n".join(json.dumps(r) for r in rows) + "\n", encoding="utf8")
+    assert index([f], tmp_path / "i.csv") == 2
+    assert list(csv.reader(open(tmp_path / "i.csv", encoding="utf8")))[2] == ["2", "Problem", "3", "refuted"]
+
+def test_425e_check_accepts_a_graph_that_satisfies_the_bound():
+    # the 4-cycle C4 satisfies the bound, so the checker must not report a counterexample
+    code, out = _run("verify/check_425e.py", "Cr")
+    assert code == 0 and "5>4 True" not in out
+
+def test_graph_poset_check_known_answer():
+    # the path on 3 vertices: one connected class of each order 1, 2, 3
+    code, out = _run("verify/check_graph_poset.py", "Bg")
+    assert code == 0 and "[1, 1, 1]" in out
+
+def test_a083020_check():
+    code, out = _run("verify/check_a083020.py")
+    assert code == 0 and "n = 18 mod 60" in out
+
+def test_certificates_cover_every_headline():
+    from nontheorems.registry import load
+    from nontheorems.tables import certificate_pages
+    entries = load(); pages = certificate_pages(entries)
+    for e in entries:
+        if e.get("headline"):
+            page = pages[e["id"] + ".md"]
+            assert "Not yet reviewed" in page and f"verify {e['id']}" in page and e["statement"] in page
+
 if __name__ == "__main__":
     for k, f in list(globals().items()):
         if k.startswith("test_"):

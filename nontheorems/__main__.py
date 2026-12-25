@@ -95,6 +95,9 @@ def main(argv=None):
             page = T.registry_page(entries); cur = (registry.ROOT / "docs" / "REGISTRY.md")
             changed = T.update_readme(entries); readme.write_text(before, encoding="utf8", newline="\n")
             stale = changed or not cur.exists() or cur.read_text(encoding="utf8") != page
+            for name, text in T.certificate_pages(entries).items():
+                f = registry.ROOT / "certificates" / name
+                stale = stale or not f.exists() or f.read_text(encoding="utf8") != text
             print("tables out of date: run python -m nontheorems tables" if stale else "tables up to date"); return 1 if stale else 0
         T.write_all(entries); print("wrote README results table and docs/REGISTRY.md"); return 0
     if a.cmd == "stats":
