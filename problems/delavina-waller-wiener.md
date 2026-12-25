@@ -15,7 +15,7 @@ W(G) ≤ W(C_{2d+1}) = n(n² − 1)/8, where W is the sum of all distances.
 |---|---|---|---|
 | 7 | all connected | 42, by C₇ and the double star S(2, 3) | 42 |
 | 9 | all connected | 90, by C₉ and one tree (H?AB?qB) | 90 |
-| 11 | connected, at most 16 edges | 165, by C₁₁ only | 165 |
+| 11 | all 1,006,700,565 connected | 165, by C₁₁ only | 165 |
 | 13 | connected, at most 18 edges | 273, by C₁₃ only; next 270 (a tree) | 273 |
 | 15 | connected, at most 15 edges | 420, by C₁₅ only | 420 |
 
@@ -26,5 +26,5 @@ drops as edges are added (at n = 13: 273 with at most 14 edges, 267 with 15–16
 
 **Local search** (`src/wiener/dwanneal.c`): annealing over edge toggles that keep the graph connected with diameter exactly
 d, from random trees of diameter d. In 20-second tests it finds the ties at n = 7 and 9 and nothing above the bound up to
-n = 21. Queued: all connected graphs with 11 vertices (`dw11_*`), 13 vertices with 19–20 edges, and 30-minute runs at
+n = 21. Queued: 13 vertices with 19–20 edges, and 30-minute runs at
 n = 13 to 41 (`dwa_*`). Unreviewed.

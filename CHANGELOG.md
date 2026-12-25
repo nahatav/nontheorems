@@ -5,8 +5,8 @@
   distance eigenvalue) fails from 5 vertices and for two infinite families; the Brouwer-type conjecture for the distance
   signless Laplacian (Alhevaz, Baghipur, Ganie, Pirzada 2021) fails from 6 vertices; Theorem 3.2 of Alali, Rani, Mir and
   Nisar (AIMS Math. 2026) fails for the 10-vertex comb; the distance Laplacian Brouwer analog fails for P4 as quoted.
-- Equality cases misstated: Aouchiche–Hansen ecc − ρ (path, not cycle, for odd n) and Conjecture 5.3 of their distance
-  Laplacian paper (a spider ties P5).
+- Equality cases misstated: Aouchiche–Hansen ecc − ρ (path, not cycle, for odd n), Conjecture 5.3 of their distance
+  Laplacian paper (a spider ties P5), and Theorem 3.2 of Lin, Das and Wu (the star meets the bound).
 - Searches with no counterexample: Brouwer's conjecture (annealing to 40 vertices), Seymour's second neighbourhood
   conjecture (annealing to 60), the 1-2 conjecture (11 vertices), total colouring and overfull (10), Erdős Problem 149 at
   Δ = 4 (13), the distance antimagic and square-energy conjectures (11), Erdős 64 and 1082 small cases, Forsgård–Shapiro,
@@ -14,7 +14,7 @@
   Mojallal's eigenvalue-sum bound and the pineapple (arXiv 2609.06442, 9 vertices), the induced-subgraph bound of
   arXiv 2610.29048 with its equality cases (8 vertices), Geneson Question 8.6 (10 vertices).
 - New target: the DeLaViña–Waller conjecture (2008) on Wiener index and diameter; holds on all graphs with 7 and 9
-  vertices, sparse graphs to 15 and all trees to 21 (`src/wiener/`).
+  vertices, all graphs on 11, sparse graphs to 15 and all trees to 21 (`src/wiener/`).
 - Perfect restricted s-bases: many more groups settled negatively; several order-256 cases undecided at 3 hours.
 - README table and RESULTS.md now include the caterpillar theorem and the distance signless Laplacian conjecture
   (sections 8 and 9), the misstated equality cases, all 26 results others published first, and a table of named

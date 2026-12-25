@@ -12,7 +12,7 @@
 | Alali, Rani, Mir, Nisar (AIMS Math. 2026) Theorem 3.2, Brouwer-type bound for uniform caterpillars | FALSE: the 10-vertex comb (diameter 6) and combs to diameter 10 | no earlier refutation found; a published theorem | [notes](../problems/distance-laplacian-brouwer.md), `src/remoteness/dlb.c`, `verify/check_dl_brouwer.py` |
 | Alhevaz–Baghipur–Ganie–Pirzada 2021, distance signless Laplacian Brouwer-type conjecture | FALSE from 6 vertices (6 graphs, 2 of them trees; 231 at 9 vertices) | no earlier refutation found | [notes](../problems/distance-laplacian-brouwer.md), `verify/check_dl_brouwer.py` |
 | Zhou–Wang–Chai 2025, distance Laplacian Brouwer-type conjecture, as quoted by three papers | FALSE as quoted (P4 already); original paper not read, so not counted | open question whether the original adds conditions | [notes](../problems/distance-laplacian-brouwer.md) |
-| Aouchiche–Hansen: ecc − ρ bound; Conjecture 5.3 on ∂ᴸ₂ | equality clauses wrong (path for odd n; a spider ties P5); inequalities hold as far as checked | no earlier statement found; minor | [ecc − ρ](../problems/agx-ecc-remoteness.md), [5.3](../problems/aouchiche-hansen-distance-laplacian.md) |
+| Aouchiche–Hansen: ecc − ρ bound; Conjecture 5.3 on ∂ᴸ₂; Lin–Das–Wu (DAM 2016) Theorem 3.2 | equality clauses wrong (path for odd n; a spider ties P5; the star meets Theorem 3.2); inequalities hold as far as checked | no earlier statement found; minor | [ecc − ρ](../problems/agx-ecc-remoteness.md), [5.3](../problems/aouchiche-hansen-distance-laplacian.md), [Lin–Das–Wu](../problems/lin-das-wu-remoteness.md) |
 | OEIS A403966, "a(n) is squarefree for n >= 7" | FALSE: 1709^2 divides a(1589) | no earlier refutation found; conjecture two days old, low significance | [notes](../problems/oeis-conjectures.md), `verify/check_a403966.py` |
 | arXiv 1806.01821 Conj. 5.2, unimodal intervals of graphs under induced containment | FALSE for connected graphs (7 vertices, smallest); all graphs fail from 8 vertices | connected case new; the general case follows from Stanton 1987 | [notes](../problems/graph-poset-unimodal.md), `src/graphposet/unimodal.cpp`, `verify/check_graph_poset.py` |
 | OEIS A083020, 3^(3^n) + 2 squarefree | FALSE: 31^2 divides it for n = 18 (mod 60) | already published by others | [notes](../problems/oeis-conjectures.md), `src/oeis/a083020.cpp` |
@@ -78,10 +78,10 @@
 - Perfect matching scheme, second eigenvalue (2510.17135): proofs claimed in lefttosolve2/open-math-agents and others.
 
 ## Running now
-- DeLaViña–Waller conjecture (Wiener index against diameter), all connected graphs with 11 vertices (`dw11_*`, [notes](../problems/delavina-waller-wiener.md)); two perfect-basis cases of order 256 finishing.
+- DeLaViña–Waller annealing at 13 to 41 vertices (`dwa_*`) and 13-vertex graphs with 19–20 edges (`dw13_19_20`, [notes](../problems/delavina-waller-wiener.md)).
 
 ## Queued next
-- DeLaViña–Waller: 13 vertices with 19–20 edges and 30-minute annealing at 13 to 41 vertices (`dw13_19_20`, `dwa_*`).
+- Lin–Das–Wu theorems, all connected graphs with 11 vertices (`ldw11_*`, [notes](../problems/lin-das-wu-remoteness.md)).
 WSL queue: `~/hunt/out/runq.sh` starts the next line of `jobs.txt` whenever fewer than 8 searches run (started lines go to `jobs.started`; each writes its own `.txt`).
 - Spectral radius against an induced subgraph (arXiv 2610.29048, a claimed proof), all graphs with 9 vertices (`indsub9_*`, [notes](../problems/induced-subgraph-spectral-radius.md)).
 - Mojallal's eigenvalue-sum bound and the pineapple (arXiv 2609.06442), all connected graphs with 10 and 11 vertices (`lek10`, `lek11_*`, [notes](../problems/mojallal-laplacian-energy.md)).
@@ -91,6 +91,8 @@ WSL queue: `~/hunt/out/runq.sh` starts the next line of `jobs.txt` whenever fewe
 - The remaining perfect-basis cases of order 256, and order 562, last.
 
 ## Finished 25 December
+- DeLaViña–Waller holds for all 1,006,700,565 connected graphs on 11 vertices; C₁₁ is the unique maximiser.
+- Lin–Das–Wu (arXiv 1507.07083, DAM 2016): Theorems 1.1(i), 3.2 and 3.6 hold for all connected graphs to 10 vertices, but the star meets the bound of Theorem 3.2 for every n, against its equality clause (exact proof in the notes).
 - **DeLaViña–Waller conjecture (open since 2008):** holds for all graphs on 7 and 9 vertices (a tree ties the cycle at both), sparse graphs on 11, 13 and 15 vertices, and all trees to 21; the closest miss is a tree at 13 vertices (270 against 273).
 - Perfect bases: orders 232, 256 (Z256, Z2 × Z128), 299, 382, 386 and 466 undecided at the 3-hour limit.
 - arXiv 2610.29048 (claimed proof of Li–Wang–Guo): the bound and its equality characterisation hold for all graphs to 8 vertices and five values of α.
