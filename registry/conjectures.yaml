@@ -418,3 +418,13 @@
   status: open
   checked: "known theorems cover every n <= 24; ring-of-cliques constructions shown unable to reach the threshold (notes)"
   notes: problems/kashima-2connected.md
+- id: arxiv-2612.35538-c8.1
+  title: Cycle minimises the probabilistic mixed metric dimension
+  source: {kind: arxiv, ref: "arXiv 2612.35538, Conjecture 8.1", url: "https://arxiv.org/abs/2612.35538"}
+  statement: "For every connected graph G of order n >= 4, pdim_m(G) >= pdim_m(C_n), with equality only for the cycle."
+  objects: graphs
+  status: open
+  checked: "all connected graphs, n = 4 to 9 (reproduces the paper); n = 10 running"
+  notes: problems/arxiv-2612.35538-pdim.md
+  code: [src/pdim/pdim.cpp]
+  prior_work: {date: 2026-12-25, searched: [arXiv, GitHub code, GitHub issues], found: nothing}

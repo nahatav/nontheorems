@@ -68,6 +68,10 @@
 - Defective colouring of clique blow-ups (2411.06941): refuted in 2504.01548; best constant is exactly 2, claimed in 2609.17557.
 - Perfect matching scheme, second eigenvalue (2510.17135): proofs claimed in lefttosolve2/open-math-agents and others.
 
+## Running (25 December 2026)
+- Geneson Conj. 8.1 (arXiv 2612.35538), n = 10: WSL `~/hunt/out/pdim10_{0..5}.txt` (lines other than the cycle are candidates; "done" at the end).
+- Minimality recheck for arXiv 1709.04009 with exact nullities, orders 9 and 10: background task in this session (scratch script min9.py).
+
 ## Repository made public, 25 December
 The owner made the repository public so that commit dates record when each result was found. Before that: commit
 authors use the GitHub no-reply address; author email addresses were scrubbed from scan files, and the scanner now strips them.
