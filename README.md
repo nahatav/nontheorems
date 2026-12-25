@@ -1,4 +1,4 @@
-<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="figures/header-dark.png"><img src="figures/header-light.png" alt="Nontheorems. Searching for counterexamples to conjectures with AI" width="100%"></picture></p>
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="figures/title-dark.png"><img src="figures/title-light.png" alt="Nontheorems. Searching for counterexamples to conjectures with AI" width="100%"></picture></p>
 
 <p align="center">
 <a href="#results-so-far"><picture><source media="(prefers-color-scheme: dark)" srcset="figures/button-results-dark.png"><img src="figures/button-results-light.png" alt="Results" width="100"></picture></a>&nbsp;
