@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "C:\Users\Valmi\AppData\Roaming\Claude\scratch-workspaces\7baf0c8e-43b2-4dde-a287-9d8a7f6fc829\89a6d54c-c5f8-4501-8d50-11e5a0733bff\scratch-2026-12-24-b03035\counterexample-hunt\nontheorems\__main__.py", line 100, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "C:\Users\Valmi\AppData\Roaming\Claude\scratch-workspaces\7baf0c8e-43b2-4dde-a287-9d8a7f6fc829\89a6d54c-c5f8-4501-8d50-11e5a0733bff\scratch-2026-12-24-b03035\counterexample-hunt\nontheorems\__main__.py", line 45, in main
+    if os.path.exists(a.out):
+       ^^
+NameError: name 'os' is not defined

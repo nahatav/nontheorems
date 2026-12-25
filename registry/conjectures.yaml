@@ -275,7 +275,7 @@
   statement: "Every simple Hamiltonian graph G of order n and minimum degree delta has oriented diameter at most floor(3n/(delta+1))."
   objects: graphs
   status: open
-  checked: "all Hamiltonian graphs with n <= 9 (n = 10, 11 running)"
+  checked: "all Hamiltonian graphs with n <= 9; n = 10 with delta >= 4 (n = 11 with delta >= 6 running)"
   notes: problems/arxiv-2612.40225.md
   code: [src/orient/odiam.py]
   prior_work: {date: 2026-12-25, searched: [arXiv, OEIS, GitHub code, GitHub issues], found: nothing}
@@ -286,7 +286,7 @@
   statement: "Every graph G of order n >= 5 has max{lambda2(G), lambda2(complement of G)} >= 2/(n-1), where lambda2 is the second smallest normalized Laplacian eigenvalue."
   objects: graphs
   status: open
-  checked: "all graphs with n <= 9; near-extremal graphs to n = 13 (n = 10 running)"
+  checked: "all graphs with n <= 10 (12,005,168 at n = 10); near-extremal graphs to n = 13"
   notes: problems/arxiv-2612.39064-fkk.md
   code: [src/spectral/ng_normlap.py, src/spectral/ng_local.py]
   prior_work: {date: 2026-12-25, searched: [source paper], found: "proved for n >= 488 in arXiv 2612.39064"}
@@ -301,3 +301,14 @@
   notes: problems/arxiv-2612.38329-wenger.md
   code: [src/wenger/cycles.py, src/wenger/satcycle.py]
   prior_work: {date: 2026-12-25, searched: [source paper], found: "proved for k <= (2q+1)q^(n-1) and for large q"}
+
+- id: arxiv-2612.14686-c6.12
+  title: "Divisor sum c(2^n) mod 4 is periodic (Sarmah-Kalita)"
+  source: {kind: arxiv, ref: "arXiv 2612.14686, Conjecture 6.12 (Sarmah, Kalita)"}
+  statement: "For n >= 2, c(2^n) is 2, 1, 0, 1 mod 4 according as n is 2, 3, 0, 1 mod 4, where c(N) = sum_{1 <= k <= sqrt(N-1)} (-1)^k d(N - k^2)."
+  objects: integers
+  status: open
+  checked: "2 <= n <= 52 (authors: n <= 30)"
+  notes: problems/arxiv-2612.14686-c6.12.md
+  code: [src/partitions/c2n.cpp, src/partitions/c2n_check.py]
+  prior_work: {date: 2026-12-25, searched: [source paper, arXiv 2612.30858, arXiv 2612.39719], found: "verified for n <= 30 by the authors"}

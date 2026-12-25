@@ -20,11 +20,11 @@ We found no report of a computation for small n.
 | Range | Tool | Result |
 |---|---|---|
 | all graphs, n = 5..9 | `src/spectral/ng_normlap.py` (numpy, batched) | holds; minimum of the max equals 2/(n−1) for odd n (K₁ ∪ K_{s,s}); for n = 6, 8 it is 0.4265, 0.2959 (K₁ ∪ K_{s,s+1}) |
-| all graphs, n = 10 (12,005,168) | same | running |
+| all graphs, n = 10 (12,005,168) | same | holds; minimum 0.227157 (bound 0.222222) |
 | all graphs within two edge flips of K₁ ∪ K_{a,b} and K₁ ∨ (K_a ∪ K_b), n ≤ 13; one flip, n ≤ 13 | `src/spectral/ng_local.py` | holds; the seeds are the minima |
 | annealing over graphs, n = 11, 13 | `graphcheck --optimise` | holds (best margins −0.09, −0.12: annealing from random graphs does not reach the extremal graphs) |
 
 ## Outcome
 
-Open; holds for n ≤ 9 exhaustively. The exhaustive minima equal the proved extremal family, which suggests the conjecture
+Open; holds for n ≤ 10 exhaustively. The exhaustive minima equal the proved extremal family, which suggests the conjecture
 is true for small n as well.

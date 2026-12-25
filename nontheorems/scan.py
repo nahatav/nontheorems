@@ -27,9 +27,9 @@ def _get(url, timeout=40, tries=4):
                 raise
             time.sleep(10 * (k + 1))
 
-def list_recent(category, n):
+def list_recent(category, n, start=0):
     q = urllib.parse.quote(f"cat:{category}")
-    xml = _get(f"https://export.arxiv.org/api/query?search_query={q}&sortBy=submittedDate&sortOrder=descending&max_results={n}")
+    xml = _get(f"https://export.arxiv.org/api/query?search_query={q}&sortBy=submittedDate&sortOrder=descending&start={start}&max_results={n}")
     ns = {"a": "http://www.w3.org/2005/Atom"}
     return [(e.find("a:id", ns).text.rsplit("/", 1)[-1].split("v")[0], " ".join(e.find("a:title", ns).text.split()))
             for e in ET.fromstring(xml).findall("a:entry", ns)]
@@ -37,9 +37,24 @@ def list_recent(category, n):
 def text_of(arxiv_id):
     raw = _get(f"https://arxiv.org/html/{arxiv_id}")
     raw = re.sub(r"(?s)<(script|style|nav|header|footer)[^>]*>.*?</\1>", " ", raw)
-    raw = re.sub(r"<math[^>]*alttext=\"([^\"]*)\"[^>]*>.*?</math>", lambda m: " $" + H.unescape(m.group(1)) + "$ ", raw, flags=re.S)
-    raw = re.sub(r"</(p|div|h\d|li|section)>", "\n\n", raw)
+    raw = re.sub(r"<math[^>]*alttext=\"([^\"]*)\"[^>]*>.*?</math>", lambda m: " $" + m.group(1) + "$ ", raw, flags=re.S)
+    raw = re.sub(r"</(p|div|h\d|li|section)>", "\n\n", raw)   # math alttext stays escaped until the tags are gone,
+                                                              # so a "<" inside a formula is not taken for a tag
     return re.sub(r"[ \t]+", " ", H.unescape(re.sub(r"<[^>]+>", " ", raw)))
+
+SETTLE = re.compile(r"\b(we (prove|confirm|establish|settle|resolve|disprove|refute)|counterexample|is false|fails)\b", re.I)
+
+def _settled(text, label):
+    """Does the paper say it settles this statement? Looks for 'we prove/disprove ... <label>' near the abstract and near
+    each mention of the label. Returns 'proved', 'refuted', or None. A hint for triage only."""
+    if not label[-1].isdigit():
+        return None
+    lab = r"\s+".join(map(re.escape, label.split())) + r"(?![\d.]*\d)"
+    for m in re.finditer(r"([^.]{0,200})" + lab + r"([^.]{0,120})", text):
+        ctx = (m.group(1) + " " + m.group(2)).lower()
+        if re.search(r"disprove|refute|counterexample|is false|fails", ctx): return "refuted"
+        if re.search(r"\b(prove|proves|proved|proving|confirm|confirms|confirmed|establish|settle|resolve)\b|proof of|is true", ctx): return "proved"
+    return None
 
 def statements(text, span=700):
     out = []
@@ -53,7 +68,9 @@ def statements(text, span=700):
             continue                  # an unnumbered "Conjecture" mid-sentence or in a title, not a statement
         before = text[max(0, m.start() - 1200): m.start()]; after = text[m.end() + len(body): m.end() + len(body) + 900]
         ev = [e.group(0).strip() for e in EVIDENCE.finditer(before + " " + after)][:3]
-        out.append({"label": (m.group(1) + " " + (m.group(2) or "")).strip(), "name": m.group(3), "statement": " ".join(body.split()), "evidence": ev})
+        label = (m.group(1) + " " + (m.group(2) or "")).strip()
+        settled = _settled(text, label)
+        out.append({"label": label, "name": m.group(3), "statement": " ".join(body.split()), "evidence": ev, "settled": settled})
     seen, uniq = set(), []
     for s in out:                     # the same label is often repeated in the text (statement, then references to it)
         k = s["label"] if s["label"].split()[-1][0].isdigit() else s["statement"][:80]
@@ -75,7 +92,10 @@ def features(st):
     t = (st["statement"] + " " + " ".join(st["evidence"])).lower()
     hits = {k: bool(re.search(p, t)) for k, (w, p) in FEATURES.items()}
     score = sum(FEATURES[k][0] for k, v in hits.items() if v) + (2 if st["label"].startswith("Conjecture") else 0)
-    return score, [k for k, v in hits.items() if v]
+    feats = [k for k, v in hits.items() if v]
+    if st.get("settled"):
+        score -= 2; feats.append("settled_in_paper:" + st["settled"])
+    return score, feats
 
 def scan(ids, out, log=print):
     n = 0

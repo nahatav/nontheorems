@@ -27,7 +27,7 @@ is at small n, where the floor and the "+C" of the general theorem matter most (
 |---|---|---|
 | all connected graphs with δ ≥ 3, n ≤ 9 (84,242 at n = 9), Hamiltonian ones tested | `src/orient/odiam.py` (exact SAT: an orientation with all directed distances ≤ B) | holds |
 | same, rerun with a local-search prefilter (SAT only when the search fails) | same | holds; agrees |
-| n = 10, δ ≥ 4 (1,249,972 graphs) | same | running |
+| n = 10, δ ≥ 4 (1,249,972 graphs) | same | holds |
 | n = 11, δ ≥ 6 (868,311 graphs) | same | queued |
 
 Checks of the tool: od(K4) = 3, od(K5) = 2, od(C6) = 5, od(Petersen) = 6, od(K3,3) = 3, all known values.

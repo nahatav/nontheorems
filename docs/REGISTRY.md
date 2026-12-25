@@ -4,7 +4,7 @@ Generated from `registry/conjectures.yaml` by `python -m nontheorems tables`. Do
 
 Every entry is unreviewed. "Refuted" means a counterexample passed independent computer checks; "proved" means a proof was written here; neither has been examined by experts.
 
-dropped: 1 · open: 22 · proved: 3 · refuted: 12
+dropped: 1 · open: 23 · proved: 3 · refuted: 12
 
 ## Refuted
 
@@ -54,9 +54,10 @@ dropped: 1 · open: 22 · proved: 3 · refuted: 12
 | [Strong Target Conjecture (graph pebbling)](../problems/pebbling-target.md) | arXiv 2112.09753 | all connected graphs to 8 vertices with 2 pebbles wanted, 7 with 3 or 4 | - |
 | [Expected chromatic number of random subgraphs](../problems/random-subgraph-chromatic.md) | arXiv 1811.02018, Conjecture 2 | edge-critical graphs, k = 4 to 11 vertices, k = 5 to 10, k = 6 to 9 | - |
 | [Edge-magic maximal outerplanar graphs](../problems/edge-magic-outerplanar.md) | arXiv 1207.2977 | all graphs of order 11 and 13, 40 of order 17 | - |
-| [Oriented diameter of Hamiltonian graphs with minimum degree delta](../problems/arxiv-2612.40225.md) | arXiv arXiv 2612.40225, final Conjecture (Chang, Dankelmann, Mafunda, Zhang, 24 Dec 2026) | all Hamiltonian graphs with n <= 9 (n = 10, 11 running) | - |
-| [Nordhaus-Gaddum bound for normalized algebraic connectivity (small n)](../problems/arxiv-2612.39064-fkk.md) | arXiv Faught, Kempton, Knudson, Appl. Math. Comput. 480 (2024), Conjecture 1; open for n < 488 after arXiv 2612.39064 | all graphs with n <= 9; near-extremal graphs to n = 13 (n = 10 running) | - |
+| [Oriented diameter of Hamiltonian graphs with minimum degree delta](../problems/arxiv-2612.40225.md) | arXiv arXiv 2612.40225, final Conjecture (Chang, Dankelmann, Mafunda, Zhang, 24 Dec 2026) | all Hamiltonian graphs with n <= 9; n = 10 with delta >= 4 (n = 11 with delta >= 6 running) | - |
+| [Nordhaus-Gaddum bound for normalized algebraic connectivity (small n)](../problems/arxiv-2612.39064-fkk.md) | arXiv Faught, Kempton, Knudson, Appl. Math. Comput. 480 (2024), Conjecture 1; open for n < 488 after arXiv 2612.39064 | all graphs with n <= 10 (12,005,168 at n = 10); near-extremal graphs to n = 13 | - |
 | [Wang-Lazebnik-Thomason cycle lengths in Wenger graphs (small fields)](../problems/arxiv-2612.38329-wenger.md) | arXiv Wang, Lazebnik, Thomason; as stated in arXiv 2612.38329, Conjecture 1 | W_2(3), W_1(4), W_1(5) complete; W_2(4) up to half-length 61 (62, 63 running) | - |
+| [Divisor sum c(2^n) mod 4 is periodic (Sarmah-Kalita)](../problems/arxiv-2612.14686-c6.12.md) | arXiv arXiv 2612.14686, Conjecture 6.12 (Sarmah, Kalita) | 2 <= n <= 52 (authors: n <= 30) | - |
 
 ## Dropped
 

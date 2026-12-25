@@ -12,7 +12,7 @@
   graphcheck "EXPR" --orders 3-9 [--connected] [--geng FLAGS] [--workers 4]
                            test a relation between graph invariants on every graph in range (needs nauty); invariants: --list
   stats                    counts by status and novelty"""
-import argparse, sys
+import json, os, argparse, sys
 from . import registry, verify as V, tables as T
 
 def main(argv=None):
@@ -28,7 +28,7 @@ def main(argv=None):
     n = sub.add_parser("new"); n.add_argument("id"); n.add_argument("--title", required=True); n.add_argument("--kind", default="arxiv")
     n.add_argument("--ref", required=True); n.add_argument("--statement", required=True); n.add_argument("--objects", default="graphs")
     p = sub.add_parser("priorwork"); p.add_argument("query"); p.add_argument("--only", nargs="*", choices=["arxiv", "oeis", "github"])
-    sc = sub.add_parser("scan"); sc.add_argument("--category"); sc.add_argument("--max", type=int, default=50); sc.add_argument("--ids", nargs="*"); sc.add_argument("--out", required=True)
+    sc = sub.add_parser("scan"); sc.add_argument("--category"); sc.add_argument("--max", type=int, default=50); sc.add_argument("--start", type=int, default=0); sc.add_argument("--ids", nargs="*"); sc.add_argument("--out", required=True)
     rk = sub.add_parser("rank"); rk.add_argument("file"); rk.add_argument("--top", type=int, default=40); rk.add_argument("--min", type=int, default=5)
     gc = sub.add_parser("graphcheck"); gc.add_argument("expr", nargs="?"); gc.add_argument("--orders", default="3-8"); gc.add_argument("--connected", action="store_true")
     gc.add_argument("--geng", default=""); gc.add_argument("--workers", type=int, default=4); gc.add_argument("--list", action="store_true"); gc.add_argument("--show", type=int, default=5)
@@ -40,12 +40,17 @@ def main(argv=None):
         report(a.query, tuple(a.only) if a.only else ("arxiv", "oeis", "github")); return 0
     if a.cmd == "scan":
         from . import scan as S
-        ids = a.ids or [i for i, _ in S.list_recent(a.category, a.max)]
+        ids = a.ids or [i for i, _ in S.list_recent(a.category, a.max, a.start)]
+        done = set()
+        if os.path.exists(a.out):
+            done = {json.loads(l)["arxiv"] for l in open(a.out, encoding="utf8")}
+        ids = [i for i in ids if i not in done]
         print(f"{S.scan(ids, a.out)} statements written to {a.out}"); return 0
     if a.cmd == "rank":
         from .scan import rank
         for r in rank(a.file, a.top, a.min):
-            print(f"{r['score']:3}  {r['arxiv']:12} {r['label']:16} {r['statement'][:150]}")
+            flag = " [settled in paper: " + r["settled"] + "]" if r.get("settled") else ""
+            print(f"{r['score']:3}  {r['arxiv']:12} {r['label']:16} {r['statement'][:150]}{flag}")
             for e in r["evidence"][:1]:
                 print(f"      evidence: {e[:160]}")
         return 0

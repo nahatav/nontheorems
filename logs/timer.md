@@ -85,3 +85,4 @@ Job 3e740848 fires every 15 minutes while the session is open and idle.
 - 2026-12-24 21:44 EST: timer fired. Moebius runs to n = 9; next conjecture via the framework tools.
   Result (22:00): Moebius 4.16 holds to n = 9, 4.17 to n = 8 (n = 9 stopped for memory). A358354 dropped (terms too large for a repeat). New tools: scan/rank (full-text conjecture harvest), graphcheck with exact invariants and --optimise. 300-paper scan running.
   22:11: scanner run on 200 math.CO + 100 math.NT papers; first harvested target (2612.40225, oriented diameter) holds for n <= 9; n = 10, 11 running.
+  22:28: Sarmah-Kalita Conj. 6.12 holds n <= 52 (was 30); FKK holds n <= 10; oriented diameter n = 10 (delta >= 4) holds; scanner keeps < in formulas and flags statements the paper settles.
