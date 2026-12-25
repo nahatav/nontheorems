@@ -12,5 +12,7 @@ Checked so far:
 | A403651 | #{n : a(n) ≤ 12·2^m − 1} = 9·2^m − F(m), checked by the entry for m ≤ 23 | holds for m ≤ 29 (4.8·10^9 terms; `src/oeis/a403651.cpp`, which uses that the forbidden value always exceeds the new term; `verify/check_a403651.py` runs the entry's unsimplified rule and agrees for m ≤ 16) |
 | A402918 | closed form for the 90° spirolateral areas | holds for n ≤ 600 (k ≤ 800), matching all listed data (`src/oeis/a402918.py`) |
 
-Open leads: A400093 (monotone from n = 15, checked to 20,000), A403522 (Grundy
+| A400093 | a(n+1) > a(n) for n ≥ 15 (entry: checked to 20,000) | holds for n ≤ 100,000, and a(n) > n for 8 ≤ n ≤ 100,000 (exact integers; `src/oeis/a400093.py`) |
+
+Open leads: A403522 (Grundy
 values, a(2n+1) = 1, data to n = 20).

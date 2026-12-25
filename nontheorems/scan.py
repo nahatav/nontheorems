@@ -56,7 +56,10 @@ def _settled(text, label):
         if re.search(r"\b(prove|proves|proved|proving|confirm|confirms|confirmed|establish|settle|resolve)\b|proof of|is true", ctx): return "proved"
     return None
 
+EMAIL = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}")
+
 def statements(text, span=700):
+    text = EMAIL.sub("[email]", text)  # do not republish author addresses
     out = []
     for m in LABEL.finditer(text):
         body = text[m.end(): m.end() + span]
