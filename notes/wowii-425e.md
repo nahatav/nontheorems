@@ -2,7 +2,8 @@
 
 ## Conjecture
 
-Graffiti.pc, *Written on the Wall II* (E. DeLaViña), conjecture 425e, listed as open. For every connected graph $`G`$ on $`n > 3`$ vertices,
+From Graffiti.pc, *Written on the Wall II*, maintained by E. DeLaViña, conjecture 425e. For every connected graph
+$`G`$ on $`n > 3`$ vertices,
 
 ```math
 i(G) \le 4\,\lvert T_{\min}(G)\rvert + \lvert E(G[D])\rvert,
@@ -11,22 +12,28 @@ i(G) \le 4\,\lvert T_{\min}(G)\rvert + \lvert E(G[D])\rvert,
 where $`i(G)`$ is the independent domination number, $`T_{\min}(G)`$ is the set of vertices in the fewest triangles,
 and $`D`$ is the set of vertices $`v`$ with $`N[u] \subseteq N[v]`$ for some vertex $`u \ne v`$.
 
+**Status.** Listed as open.
+
 ## Counterexample
 
 <img src="figures/wowii-425e.png" width="380" alt="The 12-vertex graph">
 
-This graph has 12 vertices and 27 edges.
+A graph with 12 vertices and 27 edges.
 
 - $`i(G) = 5`$, for example with $`\{0, 2, 3, 4, 5\}`$.
 - $`T_{\min}(G) = \{0\}`$ and $`D = \{1\}`$, so the right-hand side is $`4 \cdot 1 + 0 = 4`$.
 
-No graph on 11 or fewer vertices is a counterexample. Adding one pendant vertex to $`K_{m,m,m}`$ gives $`i(G) = m`$
-while the right-hand side stays $`4`$, so the gap is unbounded.
+**Smallest.** No graph on 11 or fewer vertices is a counterexample. The gap can also be made as large as you like:
+adding a pendant vertex to $`K_{m,m,m}`$ gives $`i(G) = m`$, while the right-hand side stays 4.
 
 ## Checks
 
-The 12-vertex case is proved in Lean 4 ([Wowii425e.lean](../lean/Nontheorems/Wowii425e.lean)), and a SAT search rules
-out smaller graphs. To rerun, `python verify/recheck_425e.py`.
+The values for the 12-vertex graph are proved in Lean 4 ([Wowii425e.lean](../lean/Nontheorems/Wowii425e.lean)), and a
+SAT search rules out every smaller graph.
+
+```
+python verify/recheck_425e.py
+```
 
 <details><summary>Edge list and graph6</summary>
 

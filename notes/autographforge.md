@@ -1,30 +1,38 @@
-# AutoGraphForge surviving conjectures
+# AutoGraphForge conjectures
 
 ## Conjecture
 
-AutoGraphForge, arXiv 2609.03478. The paper publishes machine-generated statements about graph
-invariants that survived its own tests on 348,207 graphs. Each row below is one of them, under its own statement ID and
-with the invariant names used in its code.
+From AutoGraphForge, [arXiv 2609.03478](https://arxiv.org/abs/2609.03478). The paper publishes machine-generated
+statements about graph invariants, each of which survived its own tests on 348,207 graphs. They appear below under their
+own statement IDs, with the invariant names used in its code.
+
+**Status.** Published as surviving conjectures.
 
 ## Counterexamples
 
 <img src="figures/autographforge.png" width="380" alt="A triangle with a triangle hanging from each corner">
 
-One example, `94a61388`: if $`G`$ is $`K_4`$-free and claw-free, then its connected zero forcing number is at most twice
-its independence number. This 12-vertex graph is $`K_4`$-free and claw-free, with independence number 4 and connected
-zero forcing number 9, more than $`2 \cdot 4 = 8`$.
+For example, statement `94a61388` says that if $`G`$ is $`K_4`$-free and claw-free, its connected zero forcing number
+is at most twice its independence number. This 12-vertex graph, a triangle with a triangle hanging from each corner, is
+$`K_4`$-free and claw-free.
 
-The table lists all 158 statements that fail, each with the two values on the graph found for it. A single number is an
-exact value. An interval $`[a, b]`$ is a certified range, used for large graphs: the statement fails because one side's
-range lies entirely beyond the other. Many of the statements overlap or fail for the same few reasons.
+- Independence number 4.
+- Connected zero forcing number 9, more than $`2 \cdot 4 = 8`$.
+
+**All 158.** The table at the bottom lists every statement that fails, with the two values on the graph found for it. A
+single number is exact. An interval $`[a, b]`$ is a certified range, used for large graphs, and the statement fails
+because one side's range lies entirely beyond the other. Many of the statements overlap or fail for the same few reasons.
 
 ## Checks
 
-Every value is computed by two separate programs, with exact solvers for the small graphs. To rerun,
-`python verify/check_agf.py` for the first 45 and
-`cd verify && python check_agf2.py ../results/agf_witnesses2.jsonl out.jsonl` for the other 113. The graphs are in
-[agf_witnesses.jsonl](../results/agf_witnesses.jsonl) and [agf_witnesses2.jsonl](../results/agf_witnesses2.jsonl)
-(sparse6, one line per ID).
+Every value is computed by two separate programs, with exact solvers for the small graphs. The graphs are in
+[agf_witnesses.jsonl](../results/agf_witnesses.jsonl) (the first 45) and
+[agf_witnesses2.jsonl](../results/agf_witnesses2.jsonl) (the other 113), in sparse6, one line per ID.
+
+```
+python verify/check_agf.py
+cd verify && python check_agf2.py ../results/agf_witnesses2.jsonl out.jsonl
+```
 
 <details><summary>Edge list and graph6 of the example</summary>
 

@@ -2,29 +2,37 @@
 
 ## Conjecture
 
-P. Wocjan and C. Elphick, arXiv 1709.04009. Every graph on $`n`$ vertices has at most $`(n-1)/2`$ adjacency
-eigenvalues in the interval $`(-1, 0)`$. The authors withdrew this in 2019 after finding a circulant graph on 31
-vertices with more.
+From P. Wocjan and C. Elphick, [arXiv 1709.04009](https://arxiv.org/abs/1709.04009). Every graph on $`n`$ vertices has
+at most $`(n-1)/2`$ adjacency eigenvalues in the interval $`(-1, 0)`$. A companion conjecture in the same note says
+$`n^-(G) + n^-(\overline{G}) \le \tfrac32 (n-1)`$, where $`n^-`$ counts negative eigenvalues and $`\overline{G}`$ is
+the complement.
 
-## Smallest counterexample
+**Status.** Withdrawn by the authors in 2019, after they found a circulant graph on 31 vertices with more.
+
+## Counterexample
 
 <img src="figures/wocjan-elphick.png" width="380" alt="The 12-vertex graph">
 
-This graph has 12 vertices and 33 edges, and characteristic polynomial
+A graph with 12 vertices and 33 edges, and characteristic polynomial
 
 ```math
 (x^4 - 2x^3 - 20x^2 - 20x - 4)\,(x^4 + x^3 - 5x^2 - 5x - 1)^2 .
 ```
 
-Six of its eigenvalues lie in $`(-1, 0)`$, while $`(n-1)/2 = 5.5`$. No graph on 11 or fewer vertices has more than
-$`(n-1)/2`$, so 12 vertices is the smallest possible.
-The same graph also breaks the companion bound in the note, $`n^-(G) + n^-(\overline{G}) \le \tfrac32 (n-1)`$, with
-$`17 > 16.5`$, where $`n^-`$ counts negative eigenvalues and $`\overline{G}`$ is the complement.
+- 6 eigenvalues lie in $`(-1, 0)`$, against $`(n-1)/2 = 5.5`$.
+- $`n^-(G) + n^-(\overline{G}) = 17`$, against $`16.5`$.
+
+**Smallest.** No graph on 11 or fewer vertices breaks either bound.
 
 ## Checks
 
-The count is exact, from the factored polynomial in rational arithmetic. Smaller graphs are ruled out by an exhaustive search up
-to 9 vertices and an interlacing argument for 10 and 11. To rerun, `python verify/recheck_inertia_charpoly.py`.
+Both counts are exact, by counting real roots of the characteristic polynomials of the graph and its complement in
+rational arithmetic. Smaller graphs are ruled out by an
+exhaustive search up to 9 vertices and an interlacing argument for 10 and 11.
+
+```
+python verify/recheck_inertia_charpoly.py
+```
 
 <details><summary>Eigenvalues, edge list and graph6</summary>
 

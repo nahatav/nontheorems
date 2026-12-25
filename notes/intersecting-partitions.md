@@ -2,34 +2,39 @@
 
 ## Conjecture
 
-P. Borg, *Intersecting integer partitions*, arXiv 1304.6563. Two partitions of $`n`$ intersect if they have a part in
-common. Among all partitions of $`n`$, and among the partitions of $`n`$ into exactly $`k`$ parts, the partitions that
-contain a 1 form a largest intersecting family. The journal version excludes $`(n, k) = (8, 3)`$.
+From P. Borg, *Intersecting integer partitions*, [arXiv 1304.6563](https://arxiv.org/abs/1304.6563). Two partitions of
+$`n`$ intersect if they have a part in common. Among all partitions of $`n`$, and among the partitions of $`n`$ into
+exactly $`k`$ parts, the partitions that contain a 1 form a largest intersecting family. The journal version excludes
+$`(n, k) = (8, 3)`$.
 
-Y. Person and T. Schweser ([arXiv 2610.01747](https://arxiv.org/abs/2610.01747)) found counterexamples to both
-versions, at $`(n, k) = (31, 8)`$ and at $`n = 57`$. The results below are the smallest cases.
+**Status.** Refuted by Y. Person and T. Schweser ([arXiv 2610.01747](https://arxiv.org/abs/2610.01747)), with examples
+at $`(n, k) = (31, 8)`$ and at $`n = 57`$. What is new here is the smallest cases.
 
-## Smallest counterexamples
-
-Take the partitions that contain 1 and at least one of 2, 3, 4, together with the partitions that contain all of 2, 3
-and 4. Any two of them share a part.
+## Counterexamples
 
 <img src="figures/intersecting-partitions.png" width="560" alt="The 30 partitions of 29 into 8 parts that contain 2, 3 and 4 but no 1">
 
-- **Exactly $`k`$ parts.** At $`(n, k) = (29, 8)`$ this family has 439 members, while the partitions containing a 1
-  number 436. It gains the 30 partitions drawn above, which contain 2, 3 and 4 but no 1, and loses 27.
-- **Any number of parts.** At $`n = 57`$ the same family has 527,254 members, against 526,823.
+The family: partitions that contain 1 and at least one of 2, 3, 4, together with partitions that contain all of 2, 3
+and 4. Any two of them share a part.
 
-Apart from $`(8, 3)`$, no smaller case fails: the conjecture holds for every $`(n, k)`$ with $`n \le 28`$, and for every
-$`n \le 56`$ without a fixed number of parts. At $`n = 57`$, 527,254 is the largest possible, so the family in
-arXiv 2610.01747 is a largest one.
+- **Exactly $`k`$ parts.** At $`(n, k) = (29, 8)`$ the family has 439 members, against 436 partitions that contain a 1.
+  It gains the 30 partitions drawn above and loses 27.
+- **Any number of parts.** At $`n = 57`$ it has 527,254 members, against 526,823. This is the largest possible, so the
+  family in arXiv 2610.01747 is a largest one.
+
+**Smallest.** Apart from $`(8, 3)`$, the conjecture holds for every $`(n, k)`$ with $`n \le 28`$, and for every
+$`n \le 56`$ without a fixed number of parts.
 
 ## Checks
 
 Smaller cases are ruled out by matching each partition without a 1 to a disjoint partition with a 1, which bounds any
-intersecting family by the star, with the few remaining cases solved exactly. To rerun,
-`python verify/recheck_partitions_stars.py`, `python verify/check_partition_minimality.py 2 28` and
-`python verify/check_partition_minimality.py all 3 57`.
+intersecting family by the star. The few remaining cases are solved exactly.
+
+```
+python verify/recheck_partitions_stars.py
+python verify/check_partition_minimality.py 2 28
+python verify/check_partition_minimality.py all 3 57
+```
 
 <details><summary>Largest families where the star loses, n ≤ 35</summary>
 
