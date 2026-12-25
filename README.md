@@ -2,34 +2,39 @@
 
 # Nontheorems
 
-**Counterexamples to published conjectures, found with AI**
+A framework that uses AI to find counterexamples to published conjectures
 
-[Results in detail](RESULTS.md) · [Problem notes](problems/) · [Everything we tried](STATUS.md) · [Check it yourself](#check-it-yourself)
+[Results and proofs](RESULTS.md) · [Everything tried](STATUS.md) · [Problem notes](problems/) · [Project page](docs/index.html)
+
+<img src="figures/framework.svg" width="100%" alt="The framework. Collect: 25,875 arXiv abstracts, 2,861 that state a new conjecture, 1,884 on neither of two large public lists, plus open problem lists and the OEIS. Filter: can it fail on a finite example, how well was it tested, is it still open. Attack: prove, estimate and search, each feeding the others. Verify: independent code, exact arithmetic, the literature again. Record every outcome: refuted, proved, still standing or already known.">
 
 </div>
 
-Many conjectures in papers have only been checked on small cases, and one counterexample is enough to settle them. We use an AI system (Claude) to read conjectures in combinatorics, graph theory and number theory, work out where they might fail, and search for the example that breaks them.
+## Abstract
+
+Many published conjectures were only ever checked on small cases, and a single counterexample settles one. The hard part is choosing where to look. Our framework has an AI system (Claude) read conjectures at scale, discard the ones already settled, and attack the rest from three sides at once: a proof attempt, an estimate of how likely failure is, and a computer search. Every counterexample is checked by separately written code, and every outcome is recorded, including failures.
+
+## How each step pays off
+
+**Filter.** Many conjectures that look open are already settled. Even with this step, 22 of the failures we found turned out to be published already. They are listed as rediscoveries, not results.
+
+**Prove.** A bound on independent domination in graphs, listed as open since 2010, fell to a failed proof. The step that broke pointed straight at an infinite family of counterexamples.
+
+**Estimate.** A sequence was claimed to be squarefree. A probability estimate said such claims should eventually fail, and a targeted search then found the square factor 1709².
+
+**Search.** For intersecting integer partitions, matching certificates proved the conjecture for every size up to 56, which makes 57 exactly the first failure.
 
 ## Results
 
 | Conjecture | What we found | |
 |---|---|---|
 | **Independent domination in graphs**<br>*Written on the Wall II*, no. 425e, listed as open since 2010 | **False.** The smallest counterexample has 12 vertices, and the bound can fail by any amount | [Proof](RESULTS.md#1-independent-domination-wowii-425e) |
-| **Graph eigenvalues between −1 and 0**<br>[arXiv 1709.04009](https://arxiv.org/abs/1709.04009), withdrawn by its authors | **Smallest counterexample:** 12 vertices, where theirs had 31. No better constant can save the bound | [Proof](RESULTS.md#2-eigenvalues-in-the-interval--1-0) |
+| **Graph eigenvalues between −1 and 0**<br>[arXiv 1709.04009](https://arxiv.org/abs/1709.04009), withdrawn by its authors | **Smallest counterexample:** 12 vertices, where theirs had 31. No better constant can save the conjecture | [Proof](RESULTS.md#2-eigenvalues-in-the-interval--1-0) |
 | **Intersecting integer partitions**<br>[arXiv 1304.6563](https://arxiv.org/abs/1304.6563), [refuted by others](https://arxiv.org/abs/2610.01747) | **Where it first fails:** at 57, or at 29 if the number of parts is fixed (apart from one known exception) | [Details](RESULTS.md#3-intersecting-integer-partitions) |
 | **A sequence claimed to be squarefree**<br>[OEIS A403966](https://oeis.org/A403966), December 2026 | **False.** 1709² divides term 1589 | [Details](RESULTS.md#4-a-squarefreeness-claim-oeis-a403966) |
 | **Machine-generated graph inequalities**<br>[arXiv 2609.03478](https://arxiv.org/abs/2609.03478) | **158 refuted,** each with a stored graph. Many fail for the same reasons | [Details](RESULTS.md#5-machine-generated-graph-inequalities) |
 
 The first result is the main one, and the last two are minor. We found no earlier source for these findings, but none has been peer reviewed.
-
-## Framework
-
-<p align="center"><img src="figures/method.png" width="100%" alt="The four steps, shown on conjecture 425e. 1, Read: take the exact statement and look for earlier proofs and refutations. 2, Try to prove it: the proof breaks on a complete tripartite graph with one extra vertex, where the bound stays at 4 and the left side grows. 3, Search: a SAT solver excludes 6 to 11 vertices and a counterexample is found at 12. 4, Check: separate code confirms that the graph needs five vertices where four are allowed."></p>
-<p align="center"><em>The four steps, shown on conjecture 425e.</em></p>
-
-The second step matters most: the place where a proof gets stuck usually shows what a counterexample must look like. When it does not, we search with exhaustive generation (nauty), SAT solving (CaDiCaL), integer programming or annealing. Every outcome is written down, including the conjectures that held and the ones that others had already settled.
-
-So far we have collected 25,875 arXiv abstracts. In 2,861 of them the authors state a conjecture of their own, and 1,884 of those are on neither of the two large public lists we compared with. We are working through these, along with *Written on the Wall II* and the OEIS.
 
 ## Check it yourself
 
