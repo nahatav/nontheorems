@@ -87,3 +87,5 @@ Job 3e740848 fires every 15 minutes while the session is open and idle.
   22:11: scanner run on 200 math.CO + 100 math.NT papers; first harvested target (2612.40225, oriented diameter) holds for n <= 9; n = 10, 11 running.
   22:28: Sarmah-Kalita Conj. 6.12 holds n <= 52 (was 30); FKK holds n <= 10; oriented diameter n = 10 (delta >= 4) holds; scanner keeps < in formulas and flags statements the paper settles.
   22:41: README consolidated; survey of competing pipelines -> docs/plan.md; Davila Conj. 22 refuted (smallest 9 vertices) but already refuted by others 16 Dec; Conj. 24 holds n <= 14; oriented diameter n = 11 (delta >= 6) holds.
+- 2026-12-24 22:41 timer: collect zd16 and scans; next target with prior work first
+  22:43: 2612.32121 Conj. 5.1 holds uniquely n = 4, 6, 8; n = 10 launched. Wenger SAT 124-128 ended without output (stopped). zd16 at 635 graphs, all full.

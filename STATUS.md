@@ -92,6 +92,8 @@ Search GitHub, Palomar, Zenodo, formal-conjectures and the AI Village log BEFORE
 Nothing has been submitted or published outside this private repository.
 
 ## Running
+- Liu–Sun–Das Conj. 5.1 (2612.32121), n = 10: WSL `~/hunt/out/ngsum10.txt`. Holds and unique for n = 4, 6, 8.
+- Davila Conj. 24, bridgeless cubic n = 16: `~/hunt/out/zd16.txt` (635 graphs so far, all full).
 | Target | State | Notes |
 |---|---|---|
 | arXiv 2612.40225 (oriented diameter, Hamiltonian graphs, posted 24 Dec 2026) | holds for all n <= 9; n = 10 (delta >= 4) and n = 11 (delta >= 6) running in WSL, ~/hunt/out/odiam10.txt, odiam11.txt | problems/arxiv-2612.40225.md |

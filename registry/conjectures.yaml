@@ -345,3 +345,13 @@
   notes: problems/arxiv-2607.16382-zombie.md
   code: [src/damage/damage.cpp]
   prior_work: {date: 2026-12-25, searched: [GitHub code, GitHub issues, web], found: nothing for this conjecture}
+- id: arxiv-2612.32121-c5.1
+  title: "Even-order minimizer of normalized lambda2(G) + lambda2(complement) (Liu-Sun-Das)"
+  source: {kind: arxiv, ref: "arXiv 2612.32121, Conjecture 5.1", url: "https://arxiv.org/abs/2612.32121"}
+  statement: "For every s >= 1, K1 v (K_s u K_{s+1}) uniquely minimizes lambda2(G) + lambda2(complement G) over connected graphs of order 2s+2 (normalized Laplacian)."
+  objects: graphs
+  status: open
+  checked: "all connected graphs with n = 4, 6, 8 (unique minimizer confirmed); n = 10 running"
+  notes: problems/arxiv-2612.32121.md
+  code: [src/spectral/ng_sum.py]
+  prior_work: {date: 2026-12-25, searched: [arXiv, OEIS, GitHub code, GitHub issues], found: nothing}

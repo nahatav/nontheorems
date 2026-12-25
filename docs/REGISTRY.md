@@ -4,7 +4,7 @@ Generated from `registry/conjectures.yaml` by `python -m nontheorems tables`. Do
 
 Every entry is unreviewed. "Refuted" means a counterexample passed independent computer checks; "proved" means a proof was written here; neither has been examined by experts.
 
-dropped: 1 · open: 24 · proved: 3 · refuted: 14
+dropped: 1 · open: 25 · proved: 3 · refuted: 14
 
 ## Refuted
 
@@ -61,6 +61,7 @@ dropped: 1 · open: 24 · proved: 3 · refuted: 14
 | [Wang-Lazebnik-Thomason cycle lengths in Wenger graphs (small fields)](../problems/arxiv-2612.38329-wenger.md) | arXiv Wang, Lazebnik, Thomason; as stated in arXiv 2612.38329, Conjecture 1 | W_2(3), W_1(4), W_1(5) complete; W_2(4) up to half-length 61 (62, 63 running) | - |
 | [Divisor sum c(2^n) mod 4 is periodic (Sarmah-Kalita)](../problems/arxiv-2612.14686-c6.12.md) | arXiv arXiv 2612.14686, Conjecture 6.12 (Sarmah, Kalita) | 2 <= n <= 52 (authors: n <= 30) | - |
 | [Bridgeless cubic graphs have full zombie damage (Davila)](../problems/arxiv-2607.16382-zombie.md) | [arXiv arXiv 2607.16382, Conjecture 24](https://arxiv.org/abs/2607.16382) | all bridgeless cubic graphs with n = 10, 12, 14 (n = 16 running) | - |
+| [Even-order minimizer of normalized lambda2(G) + lambda2(complement) (Liu-Sun-Das)](../problems/arxiv-2612.32121.md) | [arXiv arXiv 2612.32121, Conjecture 5.1](https://arxiv.org/abs/2612.32121) | all connected graphs with n = 4, 6, 8 (unique minimizer confirmed); n = 10 running | - |
 
 ## Dropped
 
