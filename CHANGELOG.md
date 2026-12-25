@@ -14,6 +14,8 @@
 - New targets: the four survivors of the Cazenave campaign (none fail on connected graphs with 10 vertices) and Conjecture 6.4
   of arXiv 2603.27434 (median eigenvalues; holds on all graphs with up to 9 vertices, and on every graph whose
   components have at most 8 vertices).
+- `graphcheck` comparisons involving approximate invariants allow a relative tolerance of 1e-9, so equality cases (for
+  example even paths for the Caporossi–Hansen bound) are not reported as violations.
 - Playbooks updated: where to collect (new OEIS entries, finite claims in passing), prior work in code repositories first,
   Lean and minimality certificates, recheck before outreach.
 

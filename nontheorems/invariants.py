@@ -163,8 +163,13 @@ _OPS = {ast.Add: operator.add, ast.Sub: operator.sub, ast.Mult: operator.mul, as
 def names_in(expr):
     return sorted({x.id for x in ast.walk(ast.parse(expr, mode="eval")) if isinstance(x, ast.Name) and x.id not in FUNCS})
 
-def evaluate(expr, env):
-    """Evaluate a comparison like 'alpha <= n - nu' safely (numbers, invariant names, + - * / **, min/max/floor/ceil/sqrt/log/abs, and/or)."""
+_TOL = {ast.Lt: lambda a, b, e: a < b + e, ast.LtE: lambda a, b, e: a <= b + e, ast.Gt: lambda a, b, e: a + e > b,
+        ast.GtE: lambda a, b, e: a + e >= b, ast.Eq: lambda a, b, e: abs(a - b) <= e, ast.NotEq: lambda a, b, e: abs(a - b) > e}
+
+def evaluate(expr, env, tol=1e-9):
+    """Evaluate a comparison like 'alpha <= n - nu' safely (numbers, invariant names, + - * / **, min/max/floor/ceil/sqrt/log/abs, and/or).
+    When either side of a comparison is a float (approximate invariants, sqrt, log), the comparison allows a relative tolerance
+    tol, so exact equality cases such as R = rad + sqrt(2) - 3/2 on even paths are not reported as violations."""
     def ev(x):
         if isinstance(x, ast.Expression): return ev(x.body)
         if isinstance(x, ast.Constant): return Fraction(x.value) if isinstance(x.value, int) else x.value
@@ -176,7 +181,10 @@ def evaluate(expr, env):
             left = ev(x.left)
             for op, r in zip(x.ops, x.comparators):
                 right = ev(r)
-                if not _OPS[type(op)](left, right): return False
+                if isinstance(left, float) or isinstance(right, float):
+                    e = tol * (1 + abs(float(left)) + abs(float(right)))
+                    if not _TOL[type(op)](float(left), float(right), e): return False
+                elif not _OPS[type(op)](left, right): return False
                 left = right
             return True
         if isinstance(x, ast.BoolOp):

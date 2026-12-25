@@ -124,3 +124,12 @@ def test_families_find_the_binary_tree_counterexample():
     assert not I.violates("R <= diam*mu1", 15, kary_tree(2, 3))
     names = {name for name, n, _ in families(40)}
     assert {"P40", "T2^4", "Q5", "spider3x13", "dumbbell5+30"} <= names
+
+
+def test_equality_on_even_paths_is_not_a_violation():
+    # Caporossi-Hansen: R = rad + sqrt(2) - 3/2 holds with equality on even paths; floating point must not flag it.
+    from nontheorems.families import path
+    from nontheorems import invariants as I
+    for n in (4, 10, 56):
+        assert not I.violates("R >= rad + sqrt(2) - 3/2", n, path(n))
+    assert I.violates("R >= rad + sqrt(2) - 1.4", 10, path(10))

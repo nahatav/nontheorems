@@ -23,3 +23,7 @@ appears not to have been checked before.
 **Families sweep calibrated (25 Dec 2026).** `graphcheck --families 260` on the report's false example R <= diam * mu1 finds
 the complete binary tree with 255 vertices (R = 116.05, as reported) and also the complete 5-ary tree of depth 3
 (156 vertices), among 14,109 family members, in about 7 minutes.
+
+**CH on structured families (25 Dec 2026).** The first families sweep (up to 260 vertices) flagged only even paths, where
+R = rad + sqrt(2) - 3/2 holds with equality: R(P_n) = (n-3)/2 + sqrt(2) and rad = n/2. The flags came from floating-point
+rounding; comparisons involving approximate invariants now allow a relative tolerance of 1e-9 (with a test). Rerun pending.
