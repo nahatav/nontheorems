@@ -83,7 +83,10 @@ What still pays:
   quotient matrix of an equitable partition gives a sound lower bound for the spectral side and the exact value of the
   local side, over graphs of every size at once. It rediscovered 30 known refutations of the Brankov–Hansen–Stevanović
   list in seconds. Reuse it on other automatically generated local-degree bounds: signless Laplacian index bounds
-  (AutoGraphiX, Hansen and Lucas 2010) and the adjacency and distance analogues.
+  (AutoGraphiX, Hansen and Lucas 2010) and the adjacency and distance analogues. Hansen and Lucas (Linear Algebra Appl. 432
+  (2010)) left 18 of 152 cases open (q₁ against clique, chromatic, independence, domination and matching numbers, girth,
+  diameter, radius, Randić index, distances). The GERAD preprint PDF is gone (404), so rebuild the open list from citing
+  papers on arXiv (Abreu–Nikiforov 1209.3214 proved one, Alencar–Lima refuted two, Ning–Peng 1601.03511 on Randić).
 - **Graffiti spectral conjectures left open by Monte Carlo search** ([arXiv 2409.18626](https://arxiv.org/abs/2409.18626),
   Table 1): 290, 284, 195, 21, 39, 143, 154, 20, 40, 254, 262, 712, 198, 714, 219, 322, 292, 295, 129, 698, 252, searched
   only by tree search up to 50 or 100 vertices, never exhaustively at small n. Two cautions before any run: the list is
