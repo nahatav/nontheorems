@@ -77,3 +77,17 @@ What still pays:
   trend of the smallest margin with n: a margin that shrinks toward zero is the signal to push harder or find the family.
 - **Structured families after local search**: read the extremal graphs the search finds, guess the family, and compute that
   family at much larger n directly (square energy: cycles with hanging paths up to 300 vertices).
+
+## Leads, 25 December (night)
+- **Equitable partitions as a search space** (`src/laplacian/eqp.c`). For any bound built from local degree data, the
+  quotient matrix of an equitable partition gives a sound lower bound for the spectral side and the exact value of the
+  local side, over graphs of every size at once. It rediscovered 30 known refutations of the Brankov–Hansen–Stevanović
+  list in seconds. Reuse it on other automatically generated local-degree bounds: signless Laplacian index bounds
+  (AutoGraphiX, Hansen and Lucas 2010) and the adjacency and distance analogues.
+- **Graffiti spectral conjectures left open by Monte Carlo search** ([arXiv 2409.18626](https://arxiv.org/abs/2409.18626),
+  Table 1): 290, 284, 195, 21, 39, 143, 154, 20, 40, 254, 262, 712, 198, 714, 219, 322, 292, 295, 129, 698, 252, searched
+  only by tree search up to 50 or 100 vertices, never exhaustively at small n. Two cautions before any run: the list is
+  out of date (Kumar and Pragada, [arXiv 2607.19817](https://arxiv.org/abs/2607.19817), resolve 20 and 21), and the
+  coded statements in their repository (RoucairolMilo/refutationGBR) are not all faithful (their 262 can never fail and
+  their 698 uses negative Laplacian eigenvalues). Take each statement from *Written on the Wall* itself and check its
+  status first.
