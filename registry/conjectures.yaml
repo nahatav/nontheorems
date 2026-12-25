@@ -136,6 +136,7 @@
   headline:
     name: A squarefree sequence
     anchor: 4-a-squarefreeness-claim-oeis-a403966
+    page: notes/oeis-a403966.md
     source: "[OEIS A403966](https://oeis.org/A403966)"
     found: "1709² divides term 1589, so the term is not squarefree."
     checked: "Exact integer arithmetic, two methods"
