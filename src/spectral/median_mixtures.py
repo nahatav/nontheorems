@@ -14,16 +14,16 @@ for line in sys.stdin:
             if (ord(s[1 + k // 6]) - 63) >> (5 - k % 6) & 1: A[i, j] = A[j, i] = 1
             k += 1
     graphs.append((s, n, int(A.sum()) // 2, np.linalg.eigvalsh(A)))
-ts = sorted({round(abs(x), 9) for _, _, _, ev in graphs for x in ev if abs(x) > 1 + 1e-9})
+ts = sorted({round(abs(x), 7) for _, _, _, ev in graphs for x in ev if abs(x) > 1 + 1e-9})
+N = max(g[1] for g in graphs); E = np.full((len(graphs), N), np.nan)
+for r, g in enumerate(graphs): E[r, :g[1]] = g[3]
+nv = np.array([g[1] for g in graphs], float); mv = np.array([g[2] for g in graphs], float)
 best = None
 for side in (-1, 1):
     for t in ts:
-        tt = t - 1e-9
-        a = []; b = []
-        for s, n, m, ev in graphs:
-            k = int(np.sum(ev <= -tt)) if side < 0 else int(np.sum(ev >= tt))
-            a.append(k - n / 2); b.append((1 + t * t) * n - 2 * m)
-        a = np.array(a); b = np.array(b)
+        tt = t - 1e-7
+        k = np.sum(E <= -tt, axis=1) if side < 0 else np.sum(E >= tt, axis=1)
+        a = k - nv / 2; b = (1 + t * t) * nv - 2 * mv
         single = np.where((a >= 0) & (b > 1e-9))[0]
         if len(single): print("single", side, t, graphs[single[0]][0]); continue
         P = np.where((a > 0) & (b <= 1e-9))[0]; Q = np.where((a < 0) & (b > 1e-9))[0]
@@ -32,4 +32,5 @@ for side in (-1, 1):
         gap = r2[j] - r1[i]
         if best is None or gap > best[0]: best = (gap, side, t, graphs[P[i]][0], graphs[Q[j]][0])
         if gap > 1e-9: print("PAIR side", side, "t", t, graphs[P[i]][0], graphs[Q[j]][0], "gap", gap)
+print("thresholds tried:", len(ts))
 print("closest pair: gap %.6g side %d t %.6f %s + %s" % best if best else "no pair candidates")

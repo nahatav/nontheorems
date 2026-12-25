@@ -454,7 +454,7 @@
   statement: "For every real d >= 2, the median eigenvalues of any graph of average degree at most d are at most sqrt(d-1) in absolute value."
   objects: graphs
   status: open
-  checked: "all graphs to n = 9; two-component unions of connected graphs to 8 vertices running"
+  checked: "all graphs to n = 9; every graph whose components have at most 8 vertices"
   notes: problems/arxiv-2603.27434-median.md
   code: [src/spectral/median_avgdeg.cpp, src/spectral/median_mixtures.py]
   prior_work: {date: 2026-12-25, searched: [arXiv], found: nothing}

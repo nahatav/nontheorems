@@ -12,7 +12,8 @@
   OpenConjecture, SAT-then-simplify) and what we borrow from each; playbooks gained a statement-versus-request test, a
   fidelity check, conjecture datasets as a source, false-control calibration and the families sweep.
 - New targets: the four survivors of the Cazenave campaign (none fail on connected graphs with 10 vertices) and Conjecture 6.4
-  of arXiv 2603.27434 (median eigenvalues; none fail on graphs with up to 9 vertices).
+  of arXiv 2603.27434 (median eigenvalues; holds on all graphs with up to 9 vertices, and on every graph whose
+  components have at most 8 vertices).
 - Playbooks updated: where to collect (new OEIS entries, finite claims in passing), prior work in code repositories first,
   Lean and minimality certificates, recheck before outreach.
 
