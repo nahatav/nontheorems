@@ -63,3 +63,17 @@ What still pays:
 - Pre-2020 "verified for small n" conjectures: harvest with the `small_evidence` feature over older listings (`--start` paging).
 - Open items in the registry that only need more compute: Davila Conjecture 24 at n = 16, 18; Wenger W₂(4) half-lengths 62, 63
   (SAT with symmetry breaking).
+
+## Sources and methods added 25 December (from other projects)
+- **AIM problem lists** (aimpl.org, 164 lists): lesser-known named problems with precise statements. 19 combinatorics and
+  polynomial lists harvested; continue with the rest (probability, analysis, number theory lists have finite cases too).
+- **count-ex-machina** (Sra, arXiv 2608.29595) and the AIMath list of AI proofs and disproofs: prior-work indexes to check
+  before calling anything new. Their cases show where counterexamples are falling now: matrix inequalities, real-stable and
+  real-rooted polynomials, Schur positivity, determinantal processes. These are continuous problems: search numerically
+  (random restarts plus hill climbing on parameters), then certify with exact rational arithmetic or interval bounds.
+  Floating point alone gives false hits on ill-conditioned inputs (Fisk search, 25 December), so the exact step is mandatory.
+- **Local search past the exhaustive range** (Wagner 2021, PatternBoost): for conjectures that hold to 10 or 11 vertices,
+  anneal over larger graphs with the conjectured inequality as the objective (Brouwer, square energy 9.1 so far). Watch the
+  trend of the smallest margin with n: a margin that shrinks toward zero is the signal to push harder or find the family.
+- **Structured families after local search**: read the extremal graphs the search finds, guess the family, and compute that
+  family at much larger n directly (square energy: cycles with hanging paths up to 300 vertices).
