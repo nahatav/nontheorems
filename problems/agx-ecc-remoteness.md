@@ -16,8 +16,8 @@ records only the tree case, and a search on 25 December 2026 found no proof for 
 Conjecture 3 (ρ − r) was proved for all graphs by Hua, Chen and Das (Discrete Appl. Math. 2015), and by Wu and Zhang.
 
 **Checked here** (`src/remoteness/agx.c`, exact integer arithmetic):
-- all connected graphs with at most 10 vertices (11,716,571 at n = 10); n = 11 queued (`agx11_*`);
-- all connected graphs with 11 to 14 vertices and at most n + 3 edges (11,324,052 at n = 14); 15 to 18 queued (`agxs_*`).
+- all connected graphs with at most 11 vertices (1,006,700,565 at n = 11);
+- all connected graphs with 11 to 16 vertices and at most n + 3 edges (176,177,728 at n = 16), and with 17 vertices and at most n + 2 edges (91,661,623); 18 running.
 
 No violation. Exactly one graph meets the bound at each n: the cycle for even n, but **the path for odd n**. So
 for odd n the stated equality case is wrong. The odd bound is the value at Pₙ, and Cₙ gives only (n − 3)/4. This

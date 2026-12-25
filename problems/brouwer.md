@@ -25,8 +25,8 @@ it is recomputed exactly.
 | 18 | 2 hours, 24,247 runs, 4.6 × 10⁸ graphs: best slack 0 |
 | 20 | 2 hours, 19,047 runs, 3.6 × 10⁸ graphs: best slack 0 |
 | 24 | 2 hours, 12,559 runs, 2.4 × 10⁸ graphs: best slack 0 |
-| 30 | first run: no hit printed, but its summary was lost (a 64-byte buffer overflowed on exit; fixed); rerun queued |
-| 40 | queued |
+| 30 | 2 hours, 8,252 runs, 1.6 × 10⁸ graphs: best slack 0 (an earlier run lost its summary to a buffer overflow, since fixed) |
+| 40 | 2 hours, 4,191 runs, 8.2 × 10⁷ graphs: best slack 0 |
 
 Heuristic search finding nothing is weak evidence; earlier reinforcement-learning attempts at this conjecture also found
 no counterexample. Unreviewed.
