@@ -82,3 +82,5 @@ Job 3e740848 fires every 15 minutes while the session is open and idle.
 - 2026-12-24 21:24 EST: timer fired. Graph-poset 9-vertex scan; Smith Conj. 4.16/4.17 (Moebius on path intervals).
   Result (21:28): graph-poset scan to 9 vertices (12 more connected counterexamples, none for all graphs at n = 9). Smith Conj. 4.16 holds for n <= 8 and 4.17 for n <= 6; runs to n = 9 continue.
   21:41: framework restructured for outside use (registry + schema, nontheorems package and CLI, playbooks, AGENTS.md, CI, Docker, licenses, benchmark).
+- 2026-12-24 21:44 EST: timer fired. Moebius runs to n = 9; next conjecture via the framework tools.
+  Result (22:00): Moebius 4.16 holds to n = 9, 4.17 to n = 8 (n = 9 stopped for memory). A358354 dropped (terms too large for a repeat). New tools: scan/rank (full-text conjecture harvest), graphcheck with exact invariants and --optimise. 300-paper scan running.

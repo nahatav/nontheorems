@@ -26,7 +26,7 @@
 | Small counterexample to Zaker's greedy colouring conjecture (refuted by others for large degree) | 154 million clique blow-ups, plane graphs, cages: [notes](problems/grundy-c4-free.md) |
 | Number of semicharacters divisible by the group order (arXiv 1112.6125) | about 13,000 random p-groups and 43,000 glued cases; proved here for class at most 2: [notes](problems/semicharacters.md) |
 | Even perfect numbers as sums of three cubes (arXiv 1504.07322) | exponents 3 to 31, complete; half of all exponents proved, already known: [scan notes](problems/arxiv-scan.md) |
-| Moebius values on path and house intervals (arXiv 1806.01821 Conj. 4.16, 4.17) | 4.16 for all n <= 8, 4.17 for n <= 6: [notes](problems/graph-poset-unimodal.md) |
+| Moebius values on path and house intervals (arXiv 1806.01821 Conj. 4.16, 4.17) | 4.16 for all n <= 9, 4.17 for n <= 8: [notes](problems/graph-poset-unimodal.md) |
 | Numerical semigroups, s_m >= c + d - e (arXiv 1002.1744 Conj. 3.5) | all 21.3 million semigroups of genus <= 31: [scan notes](problems/arxiv-scan.md) |
 | Largest permanent of a bipartite tournament, odd n (arXiv 1310.5634 Conj. 11) | annealing meets the conjectured value exactly at n = 9 and 11: [scan notes](problems/arxiv-scan.md) |
 | Least sum-Balaban index; unimodal overpartition binomials; Wiener index minus eccentricity | ranges in the [scan notes](problems/arxiv-scan.md) |
@@ -67,6 +67,9 @@
 ## Already settled by others, dropped 24 December
 - Defective colouring of clique blow-ups (2411.06941): refuted in 2504.01548; best constant is exactly 2, claimed in 2609.17557.
 - Perfect matching scheme, second eigenvalue (2510.17135): proofs claimed in lefttosolve2/open-math-agents and others.
+
+## Lesson from 25 December: watch memory, not just disk
+A Python Moebius run with an unbounded cache reached about 6 GB; Windows grew the page file by 5 GB and C: fell to 0.4 GB free. Cap caches, prefer streaming, and check free memory when a run passes a few minutes.
 
 ## Lesson from 24 December: search GitHub CODE too
 `gh search code "<arXiv id>"` finds repositories that issue search misses. The triangular grid conjecture was refuted publicly a day before our own counterexample;

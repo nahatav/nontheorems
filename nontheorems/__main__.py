@@ -6,6 +6,11 @@
   new ID --title ... --kind arxiv --ref 1806.01821 --statement ... --objects graphs
                            start a problem file and a registry entry
   priorwork "QUERY"        search arXiv, OEIS and GitHub for earlier work, and print the manual checklist
+  scan --category math.CO --max 100 --out FILE | scan --ids ID ... --out FILE
+                           harvest labelled conjectures and questions from arXiv full texts, with nearby evidence and a triage score
+  rank FILE [--top 40]     list harvested statements by triage score
+  graphcheck "EXPR" --orders 3-9 [--connected] [--geng FLAGS] [--workers 4]
+                           test a relation between graph invariants on every graph in range (needs nauty); invariants: --list
   stats                    counts by status and novelty"""
 import argparse, sys
 from . import registry, verify as V, tables as T
@@ -19,11 +24,48 @@ def main(argv=None):
     n = sub.add_parser("new"); n.add_argument("id"); n.add_argument("--title", required=True); n.add_argument("--kind", default="arxiv")
     n.add_argument("--ref", required=True); n.add_argument("--statement", required=True); n.add_argument("--objects", default="graphs")
     p = sub.add_parser("priorwork"); p.add_argument("query"); p.add_argument("--only", nargs="*", choices=["arxiv", "oeis", "github"])
+    sc = sub.add_parser("scan"); sc.add_argument("--category"); sc.add_argument("--max", type=int, default=50); sc.add_argument("--ids", nargs="*"); sc.add_argument("--out", required=True)
+    rk = sub.add_parser("rank"); rk.add_argument("file"); rk.add_argument("--top", type=int, default=40); rk.add_argument("--min", type=int, default=5)
+    gc = sub.add_parser("graphcheck"); gc.add_argument("expr", nargs="?"); gc.add_argument("--orders", default="3-8"); gc.add_argument("--connected", action="store_true")
+    gc.add_argument("--geng", default=""); gc.add_argument("--workers", type=int, default=4); gc.add_argument("--list", action="store_true"); gc.add_argument("--show", type=int, default=5)
+    gc.add_argument("--optimise", type=int, metavar="N", help="instead of enumerating, anneal over graphs on N vertices"); gc.add_argument("--steps", type=int, default=20000); gc.add_argument("--seeds", type=int, default=4)
     sub.add_parser("stats")
     a = ap.parse_args(argv)
     if a.cmd == "priorwork":
         from .priorwork import report
         report(a.query, tuple(a.only) if a.only else ("arxiv", "oeis", "github")); return 0
+    if a.cmd == "scan":
+        from . import scan as S
+        ids = a.ids or [i for i, _ in S.list_recent(a.category, a.max)]
+        print(f"{S.scan(ids, a.out)} statements written to {a.out}"); return 0
+    if a.cmd == "rank":
+        from .scan import rank
+        for r in rank(a.file, a.top, a.min):
+            print(f"{r['score']:3}  {r['arxiv']:12} {r['label']:16} {r['statement'][:150]}")
+            for e in r["evidence"][:1]:
+                print(f"      evidence: {e[:160]}")
+        return 0
+    if a.cmd == "graphcheck":
+        from . import invariants as I
+        if a.list or not a.expr:
+            for k, (f, exact, d) in I.INVARIANTS.items(): print(f"  {k:8} {d}{'' if exact else '  [approximate]'}")
+            return 0
+        if a.optimise:
+            best = max(I.optimise(a.expr, a.optimise, a.steps, seed, a.connected) for seed in range(a.seeds))
+            print(f"best margin {best[0]:.6g} on {a.optimise} vertices: {best[1]}" + ("  <- candidate counterexample: confirm exactly" if best[0] > 0 else "  (no violation found; heuristic search)"))
+            return 0
+        from functools import partial
+        from .graphs import search, parse_graph6
+        lo, hi = (int(x) for x in a.orders.split("-"))
+        pred = partial(I.violates, a.expr); flags = (a.geng + (" -c" if a.connected else "")).strip()
+        res = search(range(lo, hi + 1), pred, geng_args=flags, workers=a.workers)
+        approx = any(not I.INVARIANTS[k][1] for k in I.names_in(a.expr) if k in I.INVARIANTS)
+        total = sum(len(h) for _, h in res.values())
+        for n, (cnt, hits) in res.items():
+            for g6 in hits[: a.show]:
+                print(f"  counterexample n={n} {g6}  " + "  ".join(f"{k}={v}" for k, v in I.values(a.expr, *parse_graph6(g6)).items()))
+        print(f"{total} counterexamples" + (" (approximate invariants: confirm exactly)" if approx and total else "") + f" to {a.expr} on graphs of order {a.orders}" + (" (connected)" if a.connected else ""))
+        return 0
     if a.cmd == "new":
         from .new import scaffold
         print("created", scaffold(a.id, a.title, a.kind, a.ref, a.statement, a.objects)); return 0

@@ -29,7 +29,8 @@ def _link(e):
     return f"[{label}]({s['url']})" if s.get("url") else label
 
 def registry_page(entries):
-    out = ["# Registry", "", "Generated from `registry/conjectures.yaml` by `python -m nontheorems tables`. Do not edit by hand.", ""]
+    out = ["# Registry", "", "Generated from `registry/conjectures.yaml` by `python -m nontheorems tables`. Do not edit by hand.", "",
+           "Every entry is unreviewed. \"Refuted\" means a counterexample passed independent computer checks; \"proved\" means a proof was written here; neither has been examined by experts.", ""]
     counts = {}
     for e in entries:
         counts[e["status"]] = counts.get(e["status"], 0) + 1

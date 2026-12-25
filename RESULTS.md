@@ -2,7 +2,7 @@
 
 [Back to the front page](README.md)
 
-"New" means that searches of arXiv, Zenodo, GitHub and the web on 24 December 2026 found nothing earlier. They can miss things. "Computer-assisted" means that part of the argument is a computation. Nothing here has been peer reviewed.
+"New" means that searches of arXiv, Zenodo, GitHub and the web on 24 December 2026 found nothing earlier. They can miss things. "Computer-assisted" means that part of the argument is a computation. **Nothing here has been peer reviewed.** Each counterexample is a computer-checked candidate: two independent programs agree on it, but an expert still needs to confirm that we read the conjecture as its authors meant it.
 
 <p align="center"><img src="figures/wowii-425e.png" width="520" alt="A 12-vertex graph. A smallest independent dominating set of 5 vertices is filled in blue; the single vertex in fewest triangles and the single neighbour dominator are outlined."></p>
 <p align="center"><b>Figure 1.</b> A smallest counterexample to conjecture 425e. It needs five vertices (blue) where the conjecture allows four.</p>

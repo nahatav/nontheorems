@@ -2,7 +2,9 @@
 
 Generated from `registry/conjectures.yaml` by `python -m nontheorems tables`. Do not edit by hand.
 
-open: 19 · proved: 3 · refuted: 12
+Every entry is unreviewed. "Refuted" means a counterexample passed independent computer checks; "proved" means a proof was written here; neither has been examined by experts.
+
+dropped: 1 · open: 19 · proved: 3 · refuted: 12
 
 ## Refuted
 
@@ -41,8 +43,8 @@ open: 19 · proved: 3 · refuted: 12
 | [Small counterexample to Zaker's greedy colouring conjecture](../problems/grundy-c4-free.md) | Zaker | 154 million clique blow-ups, plane graphs, cages | - |
 | [Semicharacters divisible by the group order](../problems/semicharacters.md) | arXiv 1112.6125 | about 13,000 random p-groups and 43,000 glued cases; proved for class at most 2 | - |
 | [Even perfect numbers as sums of three cubes](../problems/arxiv-scan.md) | arXiv 1504.07322 | exponents 3 to 31 | - |
-| [Moebius values on path intervals (Schroder numbers)](../problems/graph-poset-unimodal.md) | arXiv 1806.01821, Conjecture 4.16 | all n <= 8 | - |
-| [Moebius values on house intervals (Catalan numbers)](../problems/graph-poset-unimodal.md) | arXiv 1806.01821, Conjecture 4.17 | n <= 6 | - |
+| [Moebius values on path intervals (Schroder numbers)](../problems/graph-poset-unimodal.md) | arXiv 1806.01821, Conjecture 4.16 | all x + y = n <= 9 | - |
+| [Moebius values on house intervals (Catalan numbers)](../problems/graph-poset-unimodal.md) | arXiv 1806.01821, Conjecture 4.17 | n <= 8 | - |
 | [Numerical semigroups, s_m >= c + d - e](../problems/arxiv-scan.md) | arXiv 1002.1744, Conjecture 3.5 | all 21.3 million semigroups of genus <= 31 | - |
 | [Largest permanent of a bipartite tournament](../problems/arxiv-scan.md) | arXiv 1310.5634, Conjecture 11 | annealing meets the value exactly at n = 9 and 11 (heuristic) | - |
 | [Fewest connected induced subgraphs with c cut vertices](../problems/recent-papers.md) | arXiv 2612.00029 | all cactus graphs to 34 vertices | - |
@@ -52,3 +54,9 @@ open: 19 · proved: 3 · refuted: 12
 | [Strong Target Conjecture (graph pebbling)](../problems/pebbling-target.md) | arXiv 2112.09753 | all connected graphs to 8 vertices with 2 pebbles wanted, 7 with 3 or 4 | - |
 | [Expected chromatic number of random subgraphs](../problems/random-subgraph-chromatic.md) | arXiv 1811.02018, Conjecture 2 | edge-critical graphs, k = 4 to 11 vertices, k = 5 to 10, k = 6 to 9 | - |
 | [Edge-magic maximal outerplanar graphs](../problems/edge-magic-outerplanar.md) | arXiv 1207.2977 | all graphs of order 11 and 13, 40 of order 17 | - |
+
+## Dropped
+
+| Conjecture | Source | Result | Verified by |
+|---|---|---|---|
+| A358354 is squarefree after n = 60 | [OEIS A358354](https://oeis.org/A358354) | A term fails only if its radical was already used; terms grow exponentially (about 10^48 at n = 750), so a repeat is essentially impossible and factoring past the b-file is infeasible. No counterexample is plausible. | - |

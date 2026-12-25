@@ -13,6 +13,8 @@ Many published conjectures have only been checked on small cases, and one counte
 
 Nontheorems is an open framework in which an AI model reads conjectures, tries to prove them, and uses the point where a proof fails to direct an exact computer search. Every counterexample is confirmed by separate code, and every outcome is recorded.
 
+What it produces are **candidates for experts to check**: computer-verified counterexamples and search ranges, none of them peer reviewed yet. A candidate becomes a result only when the community accepts it.
+
 <br>
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="figures/framework-dark.png"><img src="figures/framework-light.png" alt="The framework. Collect: 25,875 arXiv abstracts, of which 2,861 state a conjecture and 1,884 of those are not on public lists; kept if a finite example could refute it and it is still open. Prove: a chain of steps from claim to proof; where a step fails, ask what kind of object makes it fail. This gives the search the shape of a counterexample, and the search returns patterns in small cases. Estimate: expected failures grow with size, and the search should reach the size where they pass one. Search: every small case, growing families and guided descent, using SAT, integer programming, matching and annealing. Verify: two separate programs must agree exactly, then the literature is searched again. Record: refuted, proved, still open or already known." width="100%"></picture>
@@ -32,7 +34,7 @@ Nontheorems is an open framework in which an AI model reads conjectures, tries t
 | [**Machine-generated inequalities**](RESULTS.md#5-machine-generated-graph-inequalities) | [arXiv 2609.03478](https://arxiv.org/abs/2609.03478) | **158 refuted,** many for the same few reasons. |
 <!-- results-table:end -->
 
-We found no earlier source for these findings. The first two are the most significant and the last two are minor. Another 22 failures we found turned out to be published already, and [we credit them to others](RESULTS.md#also-in-this-repository).
+All of these are unreviewed: each counterexample passes an independent computer check, but no expert has examined the readings of the statements or the write-ups. We found no earlier source for these findings. The first two are the most significant and the last two are minor. Another 22 failures we found turned out to be published already, and [we credit them to others](RESULTS.md#also-in-this-repository).
 
 ### Check the results
 
@@ -104,7 +106,11 @@ The method is written as [playbooks](playbooks/README.md) that any AI agent or p
 
 ```bash
 pip install -e .                                  # or use the Docker image / dev container
+python -m nontheorems scan --category math.CO --max 200 --out scans/co.jsonl   # harvest conjectures from full texts
+python -m nontheorems rank scans/co.jsonl          # reading list, ordered by triage features
 python -m nontheorems priorwork "<a phrase from the conjecture>"   # arXiv, OEIS, GitHub, plus a manual checklist
+python -m nontheorems graphcheck "gamma <= n/2" --orders 3-10 --connected   # test a graph inequality on every graph
+python -m nontheorems graphcheck "..." --optimise 30 --connected           # or optimise the violation on larger graphs
 python -m nontheorems new <id> --title "..." --ref <source> --statement "..."
 python -m nontheorems validate                    # registry matches the schema; every file it names exists
 python -m nontheorems verify --ci                 # rerun the independent checks
@@ -127,11 +133,11 @@ The package also has the pieces most searches are built from: exhaustive graph s
 
 ### Related projects
 
-[Formal Conjectures](https://github.com/google-deepmind/formal-conjectures) formalises open conjectures in Lean. The [Erdős problems database](https://github.com/teorth/erdosproblems) tracks the status of one large problem collection. [OpenEvolve](https://github.com/codelion/openevolve), after AlphaEvolve, searches for constructions by evolving programs. Nontheorems is complementary: it targets lightly tested conjectures from the wider literature, uses a failed proof to aim exact searches, and requires an independent check for every claim.
+[Formal Conjectures](https://github.com/google-deepmind/formal-conjectures) formalises open conjectures in Lean. The [Erdős problems database](https://github.com/teorth/erdosproblems) tracks the status of one large problem collection. [OpenEvolve](https://github.com/codelion/openevolve), after AlphaEvolve, searches for constructions by evolving programs. [docs/related-work.md](docs/related-work.md) lists what we borrowed from each. Nontheorems is complementary: it targets lightly tested conjectures from the wider literature, uses a failed proof to aim exact searches, and requires an independent check for every claim.
 
 ## Limitations
 
-None of this has been peer reviewed. "No earlier source" means that our searches on 24 December 2026 found none, and searches can miss things. The results listed here came from runs using Claude; the framework itself does not depend on a particular model.
+None of this has been peer reviewed. The framework finds and checks candidates; it does not replace expert review, and a wrong reading of a statement would defeat every computer check. "No earlier source" means that our searches on 24 December 2026 found none, and searches can miss things. The results listed here came from runs using Claude; the framework itself does not depend on a particular model.
 
 ## License
 

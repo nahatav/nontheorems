@@ -47,7 +47,7 @@ induced iff sum b + k - 1 <= a), lists the interval, and computes the Moebius fu
 `src/graphposet/housemobius.py` does the same for copies of any small connected graph (pieces inside one copy must form an induced subgraph of it);
 run on copies of P5 it gives the Catalan numbers, matching Theorem 4.1.
 
-Both conjectures hold in every case checked: 4.16 for all x + y = n <= 8 (and n = 9 so far), 4.17 for n <= 6, with more running.
+Both conjectures hold in every case checked: 4.16 for all x + y = n <= 9, 4.17 for n <= 8. (The n = 9 run for 4.17 was stopped: the interval-by-interval method used about 6 GB of memory.)
 No later proof or refutation found (web search, 24 December 2026).
 
 ## Prior work

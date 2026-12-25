@@ -1,0 +1,33 @@
+# Related work, and what this framework borrows
+
+Many groups search for counterexamples and constructions by computer, increasingly with AI. This page lists the approaches
+we learned from, what each does well, and what we took. Corrections are welcome.
+
+## Searching for counterexamples and constructions
+
+| Work | Idea | What we borrowed |
+|---|---|---|
+| Wagner, *Constructions in combinatorics via neural networks* (arXiv 2104.14516) | Score each graph by how badly it violates a conjectured inequality, and optimise that score; refuted several published graph conjectures | `graphcheck --optimise`: anneal over graphs to maximise the violation margin when exhaustive search runs out |
+| AutoGraphiX (Caporossi and Hansen) | Variable neighbourhood search over graphs to find extremal graphs and refute conjectures between invariants | The invariant library and the idea of a single command for "test this relation" |
+| PatternBoost (Charton, Ellenberg, Wagner, Williamson, arXiv 2411.00566) | Alternate local search with a model trained on the best objects found so far | Planned: seed annealing from patterns in small counterexamples |
+| FunSearch and AlphaEvolve (Google DeepMind), OpenEvolve | A language model evolves programs that build objects, scored by an evaluator | The evaluator-first discipline: every search here starts from an exact scoring function |
+| SAT-based mathematics (Heule and others) | Encode a finite question as clauses; publish proof certificates | `nontheorems.sat`, and the rule that minimality claims need DRAT certificates |
+| Graffiti, TxGraffiti, AutoGraphForge | Generate conjectures automatically from data | A target source: generated conjectures are numerous and lightly tested |
+
+## Tracking open problems and results
+
+| Work | Idea | What we borrowed |
+|---|---|---|
+| Erdős problems database (teorth/erdosproblems) | One structured file with a schema; status per problem, generated statistics | `registry/conjectures.yaml` with `registry/schema.json`, and generated tables |
+| Formal Conjectures (google-deepmind/formal-conjectures) | Precise statements in Lean, with agent instructions and a dev container | `AGENTS.md`, the dev container; planned: Lean statements for our refutations |
+| Left to Solve / Open Math Agents | Public registry with a "verify it yourself" guide and machine-readable verdicts | `VERIFY.md`, JSON verdicts from `nontheorems verify --json` |
+| OEIS counterexample collections | Each disproof shipped with a checking program and, often, a Lean proof | Independent `verify/` programs for every refutation |
+
+## Where this framework differs
+
+- **Targets.** It looks for lightly tested conjectures across the literature (full texts, not just abstracts; sequence databases;
+  generated conjectures), rather than one curated list.
+- **Aim from failed proofs.** The prove step turns the first unjustified step of a proof attempt into the shape of a counterexample.
+- **Estimate before searching.** A search range is chosen so that finding nothing would mean something.
+- **Honest status.** Every result is a computer-checked candidate until experts review it; earlier work is credited even when it
+  appeared during our search.

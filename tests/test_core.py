@@ -40,6 +40,20 @@ def test_verify_detects_failure():
     assert run_step({"run": ["verify/check_graph_poset.py", "FEhf?"], "expect": "classes by order: \\[1, 1, 1, 3, 2, 3, 1\\]"})["verdict"] == "pass"
     assert run_step({"run": ["verify/check_graph_poset.py", "FEhf?"], "expect": "this text is not printed"})["verdict"] == "fail"
 
+def test_invariants_against_networkx():
+    import random, itertools, networkx as nx
+    from nontheorems import invariants as I
+    rng = random.Random(5)
+    for _ in range(60):
+        n = rng.randint(1, 7); G = nx.gnp_random_graph(n, rng.random(), seed=rng.randint(0, 10**6))
+        adj = [sum(1 << u for u in G[v]) for v in range(n)]
+        assert I.INVARIANTS["alpha"][0](n, adj) == max(len(c) for c in nx.find_cliques(nx.complement(G)))
+        assert I.domination(n, adj) == min(len(S) for k in range(1, n + 1) for S in itertools.combinations(range(n), k) if nx.is_dominating_set(G, S))
+        assert I.girth(n, adj) == nx.girth(G)
+    n, adj = graphs.parse_graph6("FEhf?")
+    assert I.violates("alpha <= n/2", n, adj) and not I.violates("chi <= Delta + 1", n, adj)
+    assert I.margin_function("alpha <= n/2")(n, adj) == 0.5
+
 if __name__ == "__main__":
     for k, f in list(globals().items()):
         if k.startswith("test_"):
