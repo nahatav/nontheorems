@@ -11,7 +11,7 @@ jobs:
       - run: sudo apt-get update && sudo apt-get install -y nauty cadical && (sudo apt-get install -y libnauty-dev || sudo apt-get install -y libnauty2-dev)
       - name: Install Lean (the version in lean/lean-toolchain)
         run: |
-          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          curl -sSfL --retry 5 --retry-delay 10 --retry-all-errors https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
       - name: Every C++ program builds
         run: make -k -j4
