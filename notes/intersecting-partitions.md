@@ -2,25 +2,36 @@
 
 ## Conjecture
 
-P. Borg, arXiv 1304.6563. Two partitions of $`n`$ intersect if they have a part in common. Among all partitions of
-$`n`$, and among the partitions of $`n`$ into exactly $`k`$ parts, the partitions that contain a 1 form a largest
-intersecting family. The journal version excludes $`(n, k) = (8, 3)`$.
+P. Borg, *Intersecting integer partitions*, arXiv 1304.6563. Two partitions of $`n`$ intersect if they have a part in
+common. Among all partitions of $`n`$, and among the partitions of $`n`$ into exactly $`k`$ parts, the partitions that
+contain a 1 form a largest intersecting family. The journal version excludes $`(n, k) = (8, 3)`$.
 
 Y. Person and T. Schweser ([arXiv 2610.01747](https://arxiv.org/abs/2610.01747)) found counterexamples to both
 versions, at $`(n, k) = (31, 8)`$ and at $`n = 57`$. The results below are the smallest cases.
 
 ## Smallest counterexamples
 
-**Exactly $`k`$ parts.** Apart from $`(8, 3)`$, the first failure is at $`(n, k) = (29, 8)`$: the largest intersecting
-family has 439 members, while the partitions containing a 1 number 436. Every other $`(n, k)`$ with $`n \le 29`$ is fine.
+Take the partitions that contain 1 and at least one of 2, 3, 4, together with the partitions that contain all of 2, 3
+and 4. Any two of them share a part.
 
-**Any number of parts.** The conjecture holds for every $`n \le 56`$. At $`n = 57`$ the largest intersecting family has
-exactly 527,254 members, against 526,823, so the family in arXiv 2610.01747 is a largest one.
+<img src="figures/intersecting-partitions.png" width="560" alt="The 30 partitions of 29 into 8 parts that contain 2, 3 and 4 but no 1">
 
-The family is the same in both cases: partitions that contain 1 and at least one of 2, 3, 4, together with partitions
-that contain all of 2, 3 and 4. Any two of them share a part.
+- **Exactly $`k`$ parts.** At $`(n, k) = (29, 8)`$ this family has 439 members, while the partitions containing a 1
+  number 436. It gains the 30 partitions drawn above, which contain 2, 3 and 4 but no 1, and loses 27.
+- **Any number of parts.** At $`n = 57`$ the same family has 527,254 members, against 526,823.
 
-Largest families where the star loses, for $`n \le 35`$:
+Apart from $`(8, 3)`$, no smaller case fails: the conjecture holds for every $`(n, k)`$ with $`n \le 28`$, and for every
+$`n \le 56`$ without a fixed number of parts. At $`n = 57`$, 527,254 is the largest possible, so the family in
+arXiv 2610.01747 is a largest one.
+
+## Checks
+
+Smaller cases are ruled out by matching each partition without a 1 to a disjoint partition with a 1, which bounds any
+intersecting family by the star, with the few remaining cases solved exactly. To rerun,
+`python verify/recheck_partitions_stars.py`, `python verify/check_partition_minimality.py 2 28` and
+`python verify/check_partition_minimality.py all 3 57`.
+
+<details><summary>Largest families where the star loses, n ≤ 35</summary>
 
 | $`n`$ | $`k`$ | partitions containing 1 | largest family |
 |---|---|---|---|
@@ -33,13 +44,12 @@ Largest families where the star loses, for $`n \le 35`$:
 | 34 | 8 / 9 | 1009 / 1090 | 1023 / 1104 |
 | 35 | 8 / 9 / 10 | 1175 / 1297 / 1291 | 1195 / 1317 / 1299 |
 
-## Checks
+Rows with $`n \ge 30`$ come from a single program.
+</details>
 
-Smaller cases are ruled out by matching each partition without a 1 to a disjoint partition with a 1: an intersecting
-family holds at most one of each pair, so a complete matching shows the star is largest. Where the matching leaves
-$`d`$ partitions unmatched, no family beats the star by more than $`d`$; at $`n = 57`$, $`d = 431`$, which the family
-above attains. The remaining small cases were solved exactly. Rows with $`n \ge 30`$ come from a single program.
+<details><summary>The partitions gained and lost at (29, 8)</summary>
 
-To rerun, `python verify/recheck_partitions_stars.py` (the 29, 8 family),
-`python verify/check_partition_minimality.py 2 28` and `python verify/check_partition_minimality.py all 3 57`.
-More detail is in [problems/intersecting-partitions.md](../problems/intersecting-partitions.md).
+Gained (no 1; 2, 3 and 4 all present): 12+4+3+2+2+2+2+2, 11+4+3+3+2+2+2+2, 10+4+4+3+2+2+2+2, 10+4+3+3+3+2+2+2, 9+5+4+3+2+2+2+2, 9+4+4+3+3+2+2+2, 9+4+3+3+3+3+2+2, 8+6+4+3+2+2+2+2, 8+5+4+3+3+2+2+2, 8+4+4+4+3+2+2+2, 8+4+4+3+3+3+2+2, 8+4+3+3+3+3+3+2, 7+7+4+3+2+2+2+2, 7+6+4+3+3+2+2+2, 7+5+4+4+3+2+2+2, 7+5+4+3+3+3+2+2, 7+4+4+4+3+3+2+2, 7+4+4+3+3+3+3+2, 6+6+4+4+3+2+2+2, 6+6+4+3+3+3+2+2, 6+5+5+4+3+2+2+2, 6+5+4+4+3+3+2+2, 6+5+4+3+3+3+3+2, 6+4+4+4+4+3+2+2, 6+4+4+4+3+3+3+2, 5+5+5+4+3+3+2+2, 5+5+4+4+4+3+2+2, 5+5+4+4+3+3+3+2, 5+4+4+4+4+3+3+2, 4+4+4+4+4+4+3+2
+
+Lost (a 1, but none of 2, 3, 4): 22+1+1+1+1+1+1+1, 18+5+1+1+1+1+1+1, 17+6+1+1+1+1+1+1, 16+7+1+1+1+1+1+1, 15+8+1+1+1+1+1+1, 14+9+1+1+1+1+1+1, 14+5+5+1+1+1+1+1, 13+10+1+1+1+1+1+1, 13+6+5+1+1+1+1+1, 12+11+1+1+1+1+1+1, 12+7+5+1+1+1+1+1, 12+6+6+1+1+1+1+1, 11+8+5+1+1+1+1+1, 11+7+6+1+1+1+1+1, 10+9+5+1+1+1+1+1, 10+8+6+1+1+1+1+1, 10+7+7+1+1+1+1+1, 10+5+5+5+1+1+1+1, 9+9+6+1+1+1+1+1, 9+8+7+1+1+1+1+1, 9+6+5+5+1+1+1+1, 8+8+8+1+1+1+1+1, 8+7+5+5+1+1+1+1, 8+6+6+5+1+1+1+1, 7+7+6+5+1+1+1+1, 7+6+6+6+1+1+1+1, 6+5+5+5+5+1+1+1
+</details>
