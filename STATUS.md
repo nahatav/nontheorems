@@ -68,6 +68,11 @@
 - Defective colouring of clique blow-ups (2411.06941): refuted in 2504.01548; best constant is exactly 2, claimed in 2609.17557.
 - Perfect matching scheme, second eigenvalue (2510.17135): proofs claimed in lefttosolve2/open-math-agents and others.
 
+## Repository made public, 25 December
+The owner made the repository public so that commit dates record when each result was found. Before that: commit
+authors use the GitHub no-reply address; author email addresses were scrubbed from scan files, and the scanner now strips them.
+Keep personal paths, emails and other people's addresses out of every commit from now on.
+
 ## Done 25 December
 - Liu–Sun–Das Conj. 5.1 holds, unique minimizer, for n = 4, 6, 8, 10.
 - Lean certificates (`lean/`) for WOWII 425e and the connected case of 1806.01821 Conj. 5.2.
