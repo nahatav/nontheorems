@@ -1,0 +1,24 @@
+# Brouwer's Laplacian conjecture
+
+**Statement.** For every graph G with m edges and every k, the sum of the k largest Laplacian eigenvalues satisfies
+$`S_k(G) \le m + \binom{k+1}{2}`$.
+
+**Known.** Checked by computer for all graphs with at most 10 vertices (Brouwer) and at most 11 (cited in arXiv 2003.03447).
+Proved for trees, unicyclic, bicyclic, threshold, regular and split graphs, for k = 1, 2, n−3, n−2, n−1, and for
+k ≤ ⌊matching number / 2⌋ (arXiv 2609.12673). Equality holds exactly for threshold graphs with clique number k + 1, given
+the conjecture itself (Cui and Chen, arXiv 2607.03388; the "full" form of Li and Guo, checked by them to 9 vertices).
+Open in general.
+
+**Search here.** Exhaustive search at 12 vertices (about 1.65 × 10^11 graphs) is out of reach, so `src/brouwer/anneal.c`
+runs simulated annealing on edge flips for n = 12 to 30, maximising max_k (S_k − m − C(k+1, 2)). Starts alternate between
+random graphs and perturbed threshold graphs, since a counterexample would most likely sit near the equality cases.
+Eigenvalues: Householder reduction and QL; values checked against numpy. Any positive slack is only a candidate until
+it is recomputed exactly.
+
+| n | result |
+|---|---|
+| 6, 8, 10 (controls) | best slack 0 (equality graphs found), never positive |
+| 12, 13, 14, 16, 18, 20, 24, 30 | running, 2 hours each (`~/hunt/out/brouwer_*.txt`) |
+
+Heuristic search finding nothing is weak evidence; earlier reinforcement-learning attempts at this conjecture also found
+no counterexample. Unreviewed.

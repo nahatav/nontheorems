@@ -4,7 +4,7 @@ Generated from `registry/conjectures.yaml` by `python -m nontheorems tables`. Do
 
 Every entry is unreviewed. "Refuted" means a counterexample passed independent computer checks; "proved" means a proof was written here; neither has been examined by experts.
 
-dropped: 1 · open: 36 · proved: 4 · refuted: 15
+dropped: 1 · open: 37 · proved: 4 · refuted: 15
 
 ## Refuted
 
@@ -75,6 +75,7 @@ dropped: 1 · open: 36 · proved: 4 · refuted: 15
 | [Perfect restricted s-bases in finite abelian groups](../problems/arxiv-2211.13675-perfect-bases.md) | [arXiv B. Bajnok, C. Berson, H. A. Just, Involve 15 (2022); arXiv 2211.13675, Questions 6, 7, 10, 11](https://arxiv.org/abs/2211.13675) | exhaustive: Q6 at s = 5 (Z3 x Z21); Q7 for Z26, Z42, Z57; Q10 at s = 3 (all 11 groups of order 64); none found. Larger cases running | - |
 | [Positive coefficients in expansions of Habiro elements](../problems/arxiv-2204.02628-habiro-positivity.md) | [arXiv Goswami, Jha, Kim, Osburn, Math. Z. 304 (2023); arXiv 2204.02628, Conjecture 4.1 (2), (3)](https://arxiv.org/abs/2204.02628) | exact coefficients n <= 40 for m <= 10 (all l) and k <= 15: all positive | - |
 | [Harmonic numbers are Zumkeller](../problems/oeis-conjectures.md) | [OEIS A001599](https://oeis.org/A001599) | all 10,000 b-file terms (to 20 digits): each is practical with even sigma, hence Zumkeller | - |
+| [Brouwer's Laplacian conjecture](../problems/brouwer.md) | A. E. Brouwer, as stated in Brouwer and Haemers, Spectra of Graphs; see arXiv 2609.12673 and 2607.03388 | by others to 11 vertices; here simulated annealing for n = 12 to 30 (running) | - |
 
 ## Dropped
 

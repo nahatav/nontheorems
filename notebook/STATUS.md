@@ -73,6 +73,7 @@
 - Perfect matching scheme, second eigenvalue (2510.17135): proofs claimed in lefttosolve2/open-math-agents and others.
 
 ## Running now
+- **Brouwer's Laplacian conjecture** ([notes](../problems/brouwer.md)): simulated annealing for n = 12 to 30, 2 hours each, `brouwer_*.txt` (first in the queue). Verified by others to 11 vertices; open.
 WSL queue: `~/hunt/out/runq.sh` starts the next line of `jobs.txt` whenever fewer than 8 searches run (started lines go to `jobs.started`; each writes its own `.txt` with an `exit` or `done` line).
 - Perfect restricted s-bases ([notes](../problems/arxiv-2211.13675-perfect-bases.md)), `pb_*.txt`, 3 hours each at most: order 176 (s = 3, m = 10, noncyclic groups), 219, 247, 382, 386, 466; then Q10 at s = 4 (the 20 abelian groups of order 256 other than Z2^8 and Z2^6 x Z4), orders 232, 299, 562.
 - Oriented diameter, all graphs with minimum degree 4 on 12 vertices, `od12d4_*.txt`.
