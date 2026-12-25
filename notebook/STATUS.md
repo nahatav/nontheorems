@@ -87,13 +87,13 @@ Extra machine (an 8-core Colab runtime, through `nontheorems/worker.py`):
 - Erdős–Nešetřil strong edge colouring at maximum degree 4, 14 vertices with 21–28 edges (`sec14_*`).
 
 ## Queued next
-- DeLaViña–Waller annealing at 19 to 41 vertices (`dwa_*`, rerun after the restart).
 WSL queue: `~/hunt/out/runq.sh` starts the next line of `jobs.txt` whenever fewer than 8 searches run (started lines go to `jobs.started`; each writes its own `.txt`).
+- DeLaViña–Waller annealing at 19 to 41 vertices (`dwa_*`, rerun after the restart).
 - Spectral radius against an induced subgraph (arXiv 2610.29048, a claimed proof), all graphs with 9 vertices (`indsub9_*`, [notes](../problems/induced-subgraph-spectral-radius.md)).
 - Mojallal's eigenvalue-sum bound and the pineapple (arXiv 2609.06442), all connected graphs with 10 and 11 vertices (`lek10`, `lek11_*`, [notes](../problems/mojallal-laplacian-energy.md)).
 - Aouchiche–Hansen distance Laplacian Conjectures 5.1–5.3, 10 and 11 vertices (`dlc10`, `dlc11_*`, [notes](../problems/aouchiche-hansen-distance-laplacian.md)).
 - λ₂(D) ≤ n/2 − 2 (arXiv 1805.09661, Problem 4): annealing at 13 to 30 vertices (`d2a_*`), then all graphs with 10 and 11 vertices (`d2b10`, `d2b11_*`); signless Laplacian Brouwer bound (arXiv 2609.31355), 10 and 11 vertices (`qb10`, `qb11_*`) ([notes](../problems/spectral-sum-bounds.md)).
-- Total colouring (`tc11_*`), overfull (`of11_*`) and Erdős Problem 149 at Δ = 4 (`sec14_*`), 11 to 14 vertices ([total colouring](../problems/total-colouring.md), [overfull](../problems/overfull.md), [Erdős 149](../problems/erdos-149.md)).
+- Overfull conjecture, all graphs with 11 vertices (`of11_*`, [notes](../problems/overfull.md)).
 - The remaining perfect-basis cases of order 256, and order 562, last.
 
 ## Finished 25 December
