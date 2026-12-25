@@ -1,68 +1,19 @@
-<div align="center">
+# Counterexamples to published conjectures
 
-# Counterexamples to Published Conjectures
+**Abstract.** A conjecture in a paper has often been checked only on small cases, and one counterexample is enough to settle it. We look for such
+counterexamples in combinatorics, graph theory and number theory, by computer search and by hand. This page gives the new results; the conjectures
+that survived, and those that others had already settled, are in the [status table](STATUS.md). The searching, programming and proofs were done
+with an AI system (Claude), and nothing here has been peer reviewed.
 
-**An AI-driven framework for finding, checking and recording conjectures that fail**
+*24 December 2026, work in progress.*
 
-[Framework](#framework) &nbsp;•&nbsp; [Main results](#main-results) &nbsp;•&nbsp; [Other results](#other-results) &nbsp;•&nbsp; [Reproduce](#reproducing-the-results) &nbsp;•&nbsp; [Problem notes](problems/)
+<p align="center"><img src="figures/wowii-425e.png" width="520" alt="A 12-vertex graph. A smallest independent dominating set of 5 vertices is filled in blue; the single vertex in fewest triangles and the single neighbour dominator are outlined."></p>
+<p align="center"><b>Figure 1.</b> A smallest counterexample to conjecture 425e of <em>Written on the Wall II</em>.<br>It needs five vertices (blue) where the conjecture allows four.</p>
 
-<img src="figures/framework.png" width="860" alt="The framework in six steps. Collect conjectures from papers, problem lists and the OEIS. Screen them for earlier proofs or refutations. Think: try a proof and see where it breaks. Search with exhaustive generation, exact solvers, constructions and guided search, with near misses feeding back into step 3. Verify with separate code. Record the outcome as a counterexample, a proof, a conjecture that survived, or a rediscovery.">
+## Results
 
-<em><b>Figure 1.</b> The framework. An AI system (Claude) works through every step, and each conjecture ends in one of four recorded outcomes.</em>
-
-</div>
-
-## Abstract
-
-Mathematicians often publish conjectures: statements they believe are true but have not proved. A single counterexample is enough to show that one is false.
-This project looks for those counterexamples. An AI system reads papers and problem lists, picks conjectures that can be tested on finite examples, and combines computer search with
-mathematical reasoning to find cases where they fail. Each counterexample is written out explicitly and checked by separate code, so that anyone can verify it.
-We also record the conjectures that survived, the ones that turned out to be true, and the ones others had already settled.
-
-*Research in progress, last updated 24 December 2026. Not peer reviewed.*
-
-## Framework
-
-| Step | What happens | Why |
-|---|---|---|
-| **1. Collect** | We harvested 25,875 arXiv abstracts and kept 2,861 whose authors state a conjecture of their own. The open list *Written on the Wall II* and the OEIS are further sources. | Most conjectures sit in papers that few people revisit |
-| **2. Screen** | We read the exact statement and search papers, the web and GitHub for earlier proofs *and* refutations. | Avoids redoing settled problems; 1,884 papers were left after removing those on two large public lists |
-| **3. Think** | We try to prove the conjecture. The step that fails says what a counterexample must look like. | Often points to an infinite family that small searches would miss |
-| **4. Search** | Exhaustive generation (nauty), SAT solving (CaDiCaL), integer programming, explicit constructions, or guided search. | Different conjectures break in different ways |
-| **5. Verify** | A hit is only a candidate until separately written code confirms it. Then the literature is searched again. | Catches bugs and claims made by others in the meantime |
-| **6. Record** | Every outcome is kept, including failures and rediscoveries, with the exact range searched. | "No counterexample up to $N$" is never reported as a proof |
-
-### One conjecture, start to finish
-
-<table><tr><td width="50%" valign="top">
-
-**Collect and screen.** Conjecture 425e of *Written on the Wall II* bounds the independent domination number of a graph. It was listed as open since 2010, and we found no earlier refutation.
-
-**Think.** The bound stays at 4 if a single vertex lies in the fewest triangles and the vertices that dominate a neighbour have no edges between them. A complete tripartite graph with one pendant vertex does exactly that, while its independent domination number grows without limit. The conjecture is false.
-
-**Search.** How small can a counterexample be? A SAT solver ruled out everything up to 11 vertices and we found two examples on 12.
-
-**Verify and record.** A separate checker confirms both graphs. [Full note](problems/wowii-425e.md)
-
-</td><td width="50%" align="center">
-
-<img src="figures/wowii-425e.png" width="420" alt="A 12-vertex graph. A smallest independent dominating set of 5 vertices is filled in blue; the single vertex in fewest triangles and the single neighbour dominator are outlined.">
-
-<em><b>Figure 2.</b> One of the smallest counterexamples. It needs five vertices (blue) where the conjecture allows at most four.</em>
-
-</td></tr></table>
-
-## Main results
-
-"New" below means that no earlier refutation was found in GitHub, Zenodo, arXiv and web searches made on 24 December 2026. It is not a guarantee of priority.
-
-| Result | New? | Significance |
-|---|---|---|
-| 1. WOWII 425e (Graffiti.pc, 2010) | Yes | Main result |
-| 2. Eigenvalues in $(-1,0)$, arXiv 1709.04009 | These additions, yes. The refutation itself is the authors' | Moderate |
-| 3. Borg's star conjectures, arXiv 1304.6563 | These additions, yes. The refutation itself is [others'](https://arxiv.org/abs/2610.01747) | Low to moderate |
-| 4. OEIS A403966 | Yes | Low |
-| 5. AutoGraphForge statements, arXiv 2609.03478 | Yes, with [caveats](problems/autographforge.md) | Low |
+"New" means that searches of arXiv, Zenodo, GitHub and the web on 24 December 2026 found nothing earlier. They can miss things.
+Section 1 is the main result. Sections 2 and 3 add to refutations by other people, and 4 and 5 are minor.
 
 ### 1. Independent domination (WOWII 425e)
 
@@ -76,7 +27,7 @@ $D$ the set of vertices $v$ with $N[u] \subseteq N[v]$ for some $u \ne v$.
 Then $i(G) = m$, while $|T_{\min}| = 1$ and $G[D]$ has no edges, so the bound is $4$. It fails for every $m \ge 5$.
 
 **Theorem 2** (computer-assisted). *The smallest counterexamples have 12 vertices.* Two of them, in graph6 form, are `K_??ww[XJNNd` (27 edges) and
-`Ko?BBHe]JrNd` (29 edges). Both have $i(G) = 5 > 4$. The first is drawn in Figure 2.
+`Ko?BBHe]JrNd` (29 edges). Both have $i(G) = 5 > 4$. Figure 1 shows the first.
 
 $T_{\min}$ is read as a set because the statement writes $|T_{\min}(G)|$. If it meant the smallest triangle count instead, both examples would still
 be counterexamples. Proof, method and checks: [problems/wowii-425e.md](problems/wowii-425e.md).
@@ -104,64 +55,46 @@ Proof and tables: [problems/intersecting-partitions.md](problems/intersecting-pa
 
 ### 4. A squarefreeness claim (OEIS A403966)
 
-The entry, dated 22 December 2026, conjectured that $a(n)$ is squarefree for $n \ge 7$. **It is not: $1709^2$ divides $a(1589)$**, a number with 4,469 digits.
+The entry, dated 22 December 2026, conjectured that $a(n)$ is squarefree for $n \ge 7$. It is not: $1709^2$ divides $a(1589)$, a number with 4,469 digits.
 We do not claim that 1589 is the smallest such $n$. Details: [problems/oeis-conjectures.md](problems/oeis-conjectures.md).
 
 ### 5. Machine-generated graph inequalities
 
 AutoGraphForge published statements that had survived its own tests on 348,207 graphs. We refute 158 of them. Several overlap, and many fail for the same few reasons,
-so they amount to far fewer than 158 separate ideas. Tables and witnesses: [problems/autographforge.md](problems/autographforge.md).
+so they amount to far fewer than 158 separate ideas. Tables, witnesses and caveats: [problems/autographforge.md](problems/autographforge.md).
 
-## Other results
+## Also in this repository
 
-**Conjectures that appear to be true.** Short proofs, reviewed by nobody else.
+*Proved here, not reviewed.* WOWII [318, 343](problems/wowii-leftovers.md) and [397c, 412b, 412d, 418b, 436c](problems/wowii-leftovers-2.md) (343 with computer assistance);
+[OEIS A072041, A394407, A256386](problems/oeis-conjectures.md); and one case of [Alon's semicharacter conjecture](problems/semicharacters.md) (arXiv 1112.6125),
+that a group's order divides its number of semicharacters, for groups of nilpotency class at most 2.
 
-| Statement | Notes |
-|---|---|
-| WOWII 397c, 412b, 412d, 418b, 436c | Hand proofs; 436c uses a published bound. [Notes](problems/wowii-leftovers-2.md) |
-| WOWII 318, 343 | Hand proof and computer-assisted proof. [Notes](problems/wowii-leftovers.md) |
-| A group's order divides its number of semicharacters (arXiv 1112.6125), for groups of nilpotency class at most 2 | Hand proof of this case only; the full conjecture is open. [Notes](problems/semicharacters.md) |
-| OEIS A072041, A394407, A256386 | [Notes](problems/oeis-conjectures.md) |
+*Refuted here, but others were first.* WOWII [154](problems/wowii-leftovers.md) and [267, 281, 287, 308, 399b, 401b, 422c, 425d](problems/wowii-rediscovered.md);
+[Oboudi's two tree orderings](problems/tree-ordering.md) (arXiv 1303.3222); [triangular grid acquisition](problems/triangular-acquisition.md);
+[Pandey's parity conjecture and descents on skew tableaux](problems/real-roots.md); [eight OEIS automaton formulas](problems/oeis-conjectures.md).
 
-**Rediscoveries.** We found these failures independently and then learned that others had published them first. They are not claimed as ours.
+*Searched without success.* The [status table](STATUS.md) lists these conjectures and how far each was checked.
 
-| Statement | Notes |
-|---|---|
-| WOWII 154, 267, 281, 287, 308, 399b, 401b, 422c, 425d | [154](problems/wowii-leftovers.md), [the rest](problems/wowii-rediscovered.md) |
-| Oboudi's two ordering conjectures for trees, arXiv 1303.3222 | [Notes](problems/tree-ordering.md) |
-| Triangular grid acquisition; Pandey's parity conjecture; descents on skew tableaux | [Notes](problems/triangular-acquisition.md), [notes](problems/real-roots.md) |
-| Eight OEIS cellular automaton formulas | [Notes](problems/oeis-conjectures.md) |
+## How the search works
 
-**Searches without a counterexample** are listed with their exact ranges in [STATUS.md](STATUS.md).
+Conjectures come from *Written on the Wall II*, the OEIS and arXiv. From 25,875 arXiv abstracts we kept 2,861 whose authors state a conjecture of their own, and
+set aside the ones two large public projects already cover, which left 1,884 to read. For each one we take the exact statement from the paper and look for earlier proofs and refutations.
 
-## Reproducing the results
+Then we try to prove it. Where the proof gets stuck usually shows what a counterexample must look like, and Theorem 1 came from there. If that gives nothing we search:
+all small graphs with nauty, SAT with CaDiCaL, integer programming, or annealing. Whatever a search finds is checked again by a separately written program.
 
-Python 3 is enough for the main results; `check_inertia_small.py` and `check_partition_family.py` also need `sympy`.
+## Checking the results
+
+Python 3 is enough, plus `sympy` for the second and third lines.
 
 ```bash
-python verify/check_425e.py 'K_??ww[XJNNd' 'Ko?BBHe]JrNd'   # Theorem 2, the two graphs
-python verify/check_inertia_small.py 'KCOapYS^Txzr'         # Result 2, the 12-vertex graph
-python verify/check_partition_family.py results/partitions_29_8.json   # Result 3, the family of 439
-python verify/check_a403966.py                              # Result 4
+python verify/check_425e.py 'K_??ww[XJNNd' 'Ko?BBHe]JrNd'              # Theorem 2, both graphs
+python verify/check_inertia_small.py 'KCOapYS^Txzr'                    # Section 2, the 12-vertex graph
+python verify/check_partition_family.py results/partitions_29_8.json   # Section 3, the family of 439
+python verify/check_a403966.py                                         # Section 4
 ```
 
-The proof that nothing smaller than 12 vertices works for 425e uses `src/wowii425e/` with `cadical` installed. Exhaustive graph searches need `nauty` and `g++`.
+That no graph on fewer than 12 vertices refutes 425e is a separate computation (`src/wowii425e/`, needs CaDiCaL). It rests on the solver's
+"unsatisfiable" answers, for which we did not check proof certificates. The counterexamples do not depend on it.
 
-## Limitations
-
-- Nothing here has been peer reviewed or submitted anywhere.
-- The code, searches and proofs were produced with an AI system (Claude) and should be checked with that in mind.
-- The minimality claim in Theorem 2 relies on the solver's "unsatisfiable" answers; no proof certificates were checked. The counterexamples themselves do not depend on it.
-- Novelty rests on literature searches, which can miss things.
-
-## Repository
-
-| Path | Contents |
-|---|---|
-| [problems/](problems/) | One note per problem: exact statement, sources, prior work, method, result |
-| [src/](src/) | Search programs |
-| [verify/](verify/) | Independent checkers |
-| [results/](results/) | Stored witnesses and run summaries |
-| [figures/](figures/) | Figures and the scripts that draw them |
-| [STATUS.md](STATUS.md) | Full results table, search ranges, next steps |
-| [logs/timer.md](logs/timer.md) | Work log |
+Each problem has a note in [problems/](problems/); search programs are in [src/](src/), checkers in [verify/](verify/), stored examples in [results/](results/).

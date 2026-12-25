@@ -69,3 +69,4 @@ Job 3e740848 fires every 15 minutes while the session is open and idle.
   - Result: no new counterexample. README rebuilt as a project page. Semicharacter conjecture proved for class at most 2, searched beyond; five other conjectures tested.
 - 2026-12-24 18:12 EST: timer fired. Rest of the third batch of unlisted conjectures.
 - 2026-12-24 18:39 EST: timer fired. README rebuilt around the framework; next candidates.
+  - Result: framework figure and step table removed at the user's request; README rewritten as a short research note.
