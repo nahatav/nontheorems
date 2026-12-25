@@ -73,6 +73,7 @@
 - Perfect matching scheme, second eigenvalue (2510.17135): proofs claimed in lefttosolve2/open-math-agents and others.
 
 ## Running now
+- D-antimagic conjecture (distance sets other than {1}), connected graphs with 10 and 11 vertices (`damD*.txt`).
 - Square-energy refinements, all connected graphs with 11 vertices (`sqen11_*.txt`).
 - **Brouwer's Laplacian conjecture** ([notes](../problems/brouwer.md)): simulated annealing for n = 12 to 30, 2 hours each, `brouwer_*.txt` (first in the queue). Verified by others to 11 vertices; open.
 WSL queue: `~/hunt/out/runq.sh` starts the next line of `jobs.txt` whenever fewer than 8 searches run (started lines go to `jobs.started`; each writes its own `.txt` with an `exit` or `done` line).

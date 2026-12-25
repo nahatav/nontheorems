@@ -4,7 +4,9 @@
    ("Only if" is clear.) Reported checked for all graphs with at most 8 vertices.
    For each graph (graph6 on stdin, connected or not) with distinct open neighbourhoods: random labelings first, then an
    exhaustive backtracking search. A graph with no labeling is printed as COUNTEREXAMPLE (the search is complete).
-   usage: geng n | dam */
+   usage: geng n | dam            (D = {1}, open neighbourhoods)
+          geng -c n | dam D      (D-antimagic, D given as digits, e.g. 01 for {0,1}, 12 for {1,2}; connected graphs;
+                                  the D-neighbourhood of v is {u : d(u,v) in D}; Simanjuntak et al. 2021 conjecture) */
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -45,13 +47,21 @@ static int dfs(int d){
   }
   return 0;
 }
-int main(void){
+int main(int argc, char **argv){
+  int Dm = 2; if (argc > 1){ Dm = 0; for (char *c = argv[1]; *c; c++) Dm |= 1 << (*c - '0'); }
   char line[256]; long ng = 0, eligible = 0, hard = 0, cex = 0; srand(12345);
   while (fgets(line, sizeof line, stdin)){
     line[strcspn(line, "\r\n")] = 0; if (!line[0]) continue;
     n = line[0] - 63; memset(nb, 0, sizeof nb); int bit = 0;
     for (int j = 1; j < n; j++) for (int i = 0; i < j; i++){ if ((line[1 + bit/6] - 63) >> (5 - bit%6) & 1){ nb[i] |= 1u << j; nb[j] |= 1u << i; } bit++; }
     ng++;
+    if (Dm != 2){                                     /* replace adjacency by D-neighbourhoods via BFS distances */
+      u32 adj0[32]; memcpy(adj0, nb, sizeof adj0); u32 dn[32];
+      for (int s = 0; s < n; s++){ int dist[32]; for (int i = 0; i < n; i++) dist[i] = -1; dist[s] = 0; int q[32], h = 0, t = 0; q[t++] = s;
+        while (h < t){ int x = q[h++]; for (u32 m = adj0[x]; m; m &= m - 1){ int y = __builtin_ctz(m); if (dist[y] < 0){ dist[y] = dist[x] + 1; q[t++] = y; } } }
+        dn[s] = 0; for (int i = 0; i < n; i++) if (dist[i] >= 0 && dist[i] < 31 && (Dm >> dist[i] & 1)) dn[s] |= 1u << i; }
+      memcpy(nb, dn, sizeof nb);
+    }
     int distinct = 1; for (int i = 0; i < n && distinct; i++) for (int j = i + 1; j < n; j++) if (nb[i] == nb[j]){ distinct = 0; break; }
     if (!distinct) continue;
     eligible++;

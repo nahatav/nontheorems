@@ -10,6 +10,11 @@ neighbourhood. Reported checked for all graphs with at most 8 vertices ("Another
 205,914, 10,014,882 and 912,908,876 with distinct neighbourhoods); every one has a labeling. `src/antimagic/dam.c`: random labelings, then a complete backtracking search
 (tested on its own for n ≤ 8).
 
+The same paper (Simanjuntak and coauthors) states the general D-antimagic form: for a distance set D, a connected graph is
+D-antimagic iff no two vertices have the same D-neighbourhood {u : d(u, v) ∈ D}, checked there to order 8. `dam D` handles
+this case. All connected graphs with at most 9 vertices satisfy it for D = {0,1}, {1,2}, {2}, {0,2}, {1,3}, {3}, {2,3},
+{0,1,2}; n = 10 for thirteen distance sets and n = 11 for {0,1} and {1,2} are queued.
+
 ## Vishnyakova (list "Stability and hyperbolicity", 8.1)
 p_n(z) = Σ_{k ≤ n} (−1)^k (2k+1) z^{k(k+1)} has no real zeros for even n and exactly two for odd n. With x = z² these are
 partial sums of Jacobi's identity Σ (−1)^k (2k+1) x^{k(k+1)/2} = ∏ (1 − x^j)³. Sign-change scan at 60 digits on 3,000 points
