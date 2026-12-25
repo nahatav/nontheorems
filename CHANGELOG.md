@@ -1,6 +1,10 @@
 # Changelog
 
 ## Unreleased
+- Reader pages: a new page for intersecting partitions, plain-sentence statements on the AutoGraphForge page, and clearer
+  statements on the WOWII and eigenvalue pages. `verify/check_agf2.py` now rechecks the stored round-2 graphs directly
+  (113 of 113 confirmed).
+- arXiv 2605.13003 Conj. 5.38 (q,t-Catalan flat middle) holds for all n <= 20, but it was already proved (arXiv 2609.21403).
 - New target: Sullivan's second neighbourhood conjecture. It holds for every oriented graph on at most 7 vertices
   (`src/sullivan/`, with a brute-force cross-check and a false-variant control), and on 8 vertices (575,016,219 graphs).
 - Alanazi–Saikia Conjecture 7.1 (arXiv 2612.27900) holds past the authors' range: k = 4 for n <= 174, k = 5 for n <= 12,

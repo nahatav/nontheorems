@@ -2,7 +2,7 @@
 
 ## Conjecture
 
-For every connected graph $`G`$ on $`n > 3`$ vertices,
+Graffiti.pc, *Written on the Wall II* (E. DeLaViña), conjecture 425e, listed as open. For every connected graph $`G`$ on $`n > 3`$ vertices,
 
 ```math
 i(G) \le 4\,\lvert T_{\min}(G)\rvert + \lvert E(G[D])\rvert,

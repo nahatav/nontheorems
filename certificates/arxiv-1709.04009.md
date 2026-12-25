@@ -6,7 +6,7 @@ Generated from `registry/conjectures.yaml` by `python -m nontheorems tables`. Do
 |:--|:--|
 | **Conjecture** | A graph on n vertices has at most (n-1)/2 eigenvalues in (-1, 0); also n^-(G) + n^-(complement) <= 3(n-1)/2. |
 | **Source** | [arXiv 1709.04009](https://arxiv.org/abs/1709.04009) |
-| **Finding** | Smaller counterexample, with 12 vertices, the smallest possible. The authors' had 31. |
+| **Finding** | Smaller counterexample, with 12 vertices, the smallest possible (the authors' had 31). |
 | **Novelty** | smallest-known |
 | **Checked by** | Exact rational inertia; factored characteristic polynomial |
 | **Prior-work search** | 2026-12-24: arXiv, web, GitHub code. Nothing earlier found |

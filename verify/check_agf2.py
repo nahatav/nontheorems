@@ -1,4 +1,4 @@
-"""check_agf2.py CANDIDATES.json OUT.jsonl : independent recheck (own parser, own bounds, verify/exact.cpp for graphs with at most 34 vertices)."""
+"""check_agf2.py CANDIDATES.json OUT.jsonl : independent recheck. To recheck the stored results, pass results/agf_witnesses2.jsonl as CANDIDATES (with any OUT path) (own parser, own bounds, verify/exact.cpp for graphs with at most 34 vertices)."""
 import json,sys,re,hashlib,subprocess,math,random,numpy as np,networkx as nx
 from fractions import Fraction as F
 sys.argv,av=sys.argv[:1],sys.argv;import check_agf as c1;sys.argv=av
@@ -138,7 +138,7 @@ class P(c1.Q):
         return r
 EX='domination total_domination independent_domination restrained_domination roman_domination double_roman_domination two_rainbow_domination three_rainbow_domination zero_forcing positive_semidefinite_zero_forcing connected_zero_forcing total_zero_forcing two_forcing power_domination well_splitting outer_connected_domination independence min_maximal_matching burning'.split()
 if __name__=='__main__':
-    C=json.load(open(sys.argv[1],encoding='utf8'));Gs={h[3]:nx.convert_node_labels_to_integers(nx.Graph(nx.from_sparse6_bytes(h[3].encode()))) for hs in C.values() for h in hs};g6={k:nx.to_graph6_bytes(G,header=False).decode().strip() for k,G in Gs.items()};need=set()
+    C={json.loads(l)['statement']:[[json.loads(l)['n'],json.loads(l)['graph'],None,json.loads(l)['sparse6']]] for l in open(sys.argv[1],encoding='utf8') if l.strip()} if sys.argv[1].endswith('.jsonl') else json.load(open(sys.argv[1],encoding='utf8'));Gs={h[3]:nx.convert_node_labels_to_integers(nx.Graph(nx.from_sparse6_bytes(h[3].encode()))) for hs in C.values() for h in hs};g6={k:nx.to_graph6_bytes(G,header=False).decode().strip() for k,G in Gs.items()};need=set()
     for s,hs in C.items():
         for h in hs:
             if h[0]<=34:need|={g6[h[3]]+' '+k for k in re.findall(r'[a-z][a-z_]{3,}',s) if k.replace('_number','') in EX}|({g6[h[3]]+' independence_number'} if 'vertex_c' in s else set())
