@@ -491,7 +491,7 @@
   statement: "Are there perfect restricted s-bases (every element a unique sum of at most s distinct elements of A, |A| = m) in a noncyclic group with m = s+1 (Q6), with s+2 <= m <= 2s (Q7), of order 2^(2s) with m = 2s+1 other than Z2^(2s) and Z2^(2s-2) x Z4 (Q10), or with m >= 2s+2 (Q11)?"
   objects: groups
   status: open
-  checked: "exhaustive: Q6 at s = 5 (Z3 x Z21); Q7 for Z26, Z42, Z57; Q10 at s = 3 (all 11 groups of order 64); none found. Larger cases running"
+  checked: "exhaustive, no new basis: Q6 Z3 x Z21; Q7 orders 26, 42, 57, 99, 120, 163; Q10 all groups of order 64 at s = 3; Q11 orders 93, 130, 176 (Z176, Z4 x Z44). Orders 219, 247, 386 undecided at 3 h; more running"
   notes: problems/arxiv-2211.13675-perfect-bases.md
   code: [src/perfectbasis/search.c]
   prior_work: {date: 2026-12-25, searched: [arXiv, OEIS, GitHub, the citing paper arXiv 2612.41269], found: "the authors searched small cases by computer without stating the range; 2612.41269 treats exact middle sums for large n only"}

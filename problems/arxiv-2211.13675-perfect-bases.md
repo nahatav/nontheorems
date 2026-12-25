@@ -27,9 +27,18 @@ Controls, matching the paper: bases exist in Z4, Z7, Z2² × Z4, Z2⁴ (s = 2) a
 | Q7 | 3 | 6 | 42 | Z42 | none |
 | Q7 | 4 | 6 | 57 | Z57 | none |
 | Q10 | 3 | 7 | 64 | all 11 abelian groups of order 64 | only Z2⁶ and Z2⁴ × Z4 (the known ones) |
+| Q7 | 4 | 7 | 99 | Z99, Z3 × Z33 | none |
+| Q7 | 5 | 7 | 120 | Z120, Z2 × Z60, Z2 × Z2 × Z30 | none |
+| Q7 | 4 | 8 | 163 | Z163 | none |
+| Q11 | 3 | 8 | 93 | Z93 | none |
+| Q11 | 3 | 9 | 130 | Z130 | none |
+| Q11 | 3 | 10 | 176 | Z176, Z4 × Z44 | none (Z2 × Z88, Z2 × Z2 × Z44, Z2 × Z2 × Z2 × Z22 running) |
+| Q7 | 5 | 8 | 219 | Z219 | undecided (3 h limit) |
+| Q7 | 6 | 8 | 247 | Z247 | undecided (3 h limit) |
+| Q11 | 4 | 10 | 386 | Z386 | undecided (3 h limit) |
 
 Orders 2^(s+1) − 1 for s = 3, 4, 6, 7, 8, 9, 10 are squarefree or prime, so the next noncyclic case of Q6 is s = 11 (order 4095, Z3 × Z1365).
 
-Running (3 hours each at most): Q7 for orders 99 (s = 4, m = 7; Z99, Z3 × Z33), 120 (s = 5, m = 7; three groups) and 163 (s = 4, m = 8); Q11 for orders 93 (s = 3, m = 8), 130 (s = 3, m = 9) and 176 (s = 3, m = 10; five groups).
+Running or queued (3 hours each at most): Q7 for orders 382 and 466; Q10 at s = 4 (the 20 abelian groups of order 256 other than Z2⁸ and Z2⁶ × Z4); Q11 for orders 232, 299 and 562. Exhaustive search slows sharply past order 200, so the undecided cases need symmetry reduction or a SAT encoding.
 
 So far every answer is negative, which agrees with what the authors expected. Unreviewed.

@@ -77,7 +77,6 @@
 - **Brouwer's Laplacian conjecture** ([notes](../problems/brouwer.md)): simulated annealing for n = 12 to 30, 2 hours each, `brouwer_*.txt` (first in the queue). Verified by others to 11 vertices; open.
 WSL queue: `~/hunt/out/runq.sh` starts the next line of `jobs.txt` whenever fewer than 8 searches run (started lines go to `jobs.started`; each writes its own `.txt` with an `exit` or `done` line).
 - Perfect restricted s-bases ([notes](../problems/arxiv-2211.13675-perfect-bases.md)), `pb_*.txt`, 3 hours each at most: order 176 (s = 3, m = 10, noncyclic groups), 219, 247, 382, 386, 466; then Q10 at s = 4 (the 20 abelian groups of order 256 other than Z2^8 and Z2^6 x Z4), orders 232, 299, 562.
-- Oriented diameter, all graphs with minimum degree 4 on 12 vertices, `od12d4_*.txt`.
 - Probabilistic metric dimension variance (arXiv 2612.35538, Question 8.6), connected graphs n = 9, 10, `pdimv*.txt`. For n = 4 to 8 the largest standard variance is attained by exactly two graphs, K_n and the star, as the paper suggests.
 
 ## Finished 25 December
@@ -86,7 +85,8 @@ WSL queue: `~/hunt/out/runq.sh` starts the next line of `jobs.txt` whenever fewe
 - Oriented diameter (arXiv 2612.40225): holds for all 577,076,528 graphs with minimum degree 3 on 11 vertices, 4-regular to 15, 5-regular to 14.
 - Cazenave survivors N2, N2b, C21s, CH (arXiv 2611.03879): no violation on all 1,006,700,565 connected graphs with 11 vertices.
 - Goswami-Jha-Kim-Osburn Conj. 4.1 (2), (3): all 140 series positive to n = 40 ([notes](../problems/arxiv-2204.02628-habiro-positivity.md)).
-- Perfect bases: none in Z26, Z42, Z57, Z3 x Z21, Z93, Z130, Z99, Z3 x Z33, Z120, Z2 x Z60, Z2 x Z2 x Z30, order 64 beyond the known two.
+- Oriented diameter at 12 vertices (minimum degree 4) stopped after 4 hours: about 10^11 graphs, out of reach.
+- Perfect bases: none in Z176, Z4 x Z44, Z163, Z26, Z42, Z57, Z3 x Z21, Z93, Z130, Z99, Z3 x Z33, Z120, Z2 x Z60, Z2 x Z2 x Z30, order 64 beyond the known two.
 - Sullivan's conjecture holds for all oriented graphs on 8 vertices; overpartition Conj. 7.1 and 7.2 (arXiv 2612.27900) hold in every case run; Geneson Conj. 8.1 holds to n = 10; median eigenvalue Conj. 6.4 to 8 vertices; Davila Conj. 24 at n = 16; Liu-Sun-Das Conj. 5.1 for n = 4 to 10; r-good primes for r = 2..5.
 - Erdos survey ([notes](../problems/erdos-falsifiable.md)): the falsifiable problems are already searched far past laptop range. OpenConjecture dataset triaged ([notes](../problems/openconjecture-triage.md)).
 - Dropped because already settled: q,t-Catalan Conj. 5.38, 2603.26379, 2603.27242, 2604.00512, 2605.29166, 2606.10331, slow coloring of Ferrers rook graphs (proved for claw-free graphs by others).
