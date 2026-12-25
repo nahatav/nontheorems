@@ -22,7 +22,11 @@ it is recomputed exactly.
 | 13 | 2 hours, 49,912 runs, 9.2 × 10⁸ graphs evaluated: best slack 0 (equality) |
 | 14 | 2 hours, 42,179 runs, 7.8 × 10⁸ graphs: best slack 0 |
 | 16 | 2 hours, 31,029 runs, 5.8 × 10⁸ graphs: best slack 0 |
-| 18, 20, 24, 30 | running, 2 hours each (`~/hunt/out/brouwer_*.txt`) |
+| 18 | 2 hours, 24,247 runs, 4.6 × 10⁸ graphs: best slack 0 |
+| 20 | 2 hours, 19,047 runs, 3.6 × 10⁸ graphs: best slack 0 |
+| 24 | 2 hours, 12,559 runs, 2.4 × 10⁸ graphs: best slack 0 |
+| 30 | first run: no hit printed, but its summary was lost (a 64-byte buffer overflowed on exit; fixed); rerun queued |
+| 40 | queued |
 
 Heuristic search finding nothing is weak evidence; earlier reinforcement-learning attempts at this conjecture also found
 no counterexample. Unreviewed.

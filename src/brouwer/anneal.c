@@ -79,7 +79,7 @@ static void random_start(void){
 }
 int main(int c, char **v){
   n = atoi(v[1]); double secs = atof(v[2]); srand(atoi(v[3]));
-  time_t t0 = time(0); double gbest = -1e9; char gb[64] = "", buf[64]; long evals = 0; int kb = 0, gk = 0, runs = 0;
+  time_t t0 = time(0); double gbest = -1e9; char gb[512] = "", buf[512]; long evals = 0; int kb = 0, gk = 0, runs = 0;
   while (difftime(time(0), t0) < secs){
     random_start(); runs++; double cur = slack(&kb), T = 0.5;
     for (int it = 0; it < 20000; it++, T *= 0.9996){
