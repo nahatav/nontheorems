@@ -79,12 +79,14 @@
 
 ## Running now
 Local queue (8 threads):
-- Lin–Das–Wu theorems, all connected graphs with 11 vertices (`ldw11_*`, [notes](../problems/lin-das-wu-remoteness.md)), then the queue below.
+- Lin–Das–Wu theorems, all connected graphs with 11 vertices (`ldw11_*`, [notes](../problems/lin-das-wu-remoteness.md)).
+- Laplacian spectral radius Bounds 44 and 46 (the last two open of 68), all connected graphs with 10 and 11 vertices (`bhs10`, `bhs11_*`, [notes](../problems/laplacian-radius-bounds.md)), then the queue below.
 
 Extra machine (an 8-core Colab runtime, through `nontheorems/worker.py`):
 - DeLaViña–Waller annealing, one hour each at 23, 27, 33 and 35 vertices ([notes](../problems/delavina-waller-wiener.md)).
 - Total colouring conjecture, 11 vertices with maximum degree at most 8 (`tc11_*`).
 - Erdős–Nešetřil strong edge colouring at maximum degree 4, 14 vertices with 21–28 edges (`sec14_*`).
+- Laplacian spectral radius bounds: all subquartic graphs on 12 vertices (control), and equitable partitions with 3 and 4 classes ([notes](../problems/laplacian-radius-bounds.md)).
 
 ## Queued next
 WSL queue: `~/hunt/out/runq.sh` starts the next line of `jobs.txt` whenever fewer than 8 searches run (started lines go to `jobs.started`; each writes its own `.txt`).
@@ -97,6 +99,7 @@ WSL queue: `~/hunt/out/runq.sh` starts the next line of `jobs.txt` whenever fewe
 - The remaining perfect-basis cases of order 256, and order 562, last.
 
 ## Finished 25 December
+- Laplacian spectral radius Bounds 44 and 46 (Brankov, Hansen, Stevanović 2006; the last two open of 68): hold for all connected graphs to 9 vertices and for every equitable partition with 2 or 3 classes and small entries; the same search rediscovers 30 known refutations.
 - DeLaViña–Waller: all 13-vertex graphs with at most 20 edges, and 30-minute annealing at 13, 15 and 17 vertices: nothing above the cycle, nothing closer than the best tree.
 - DeLaViña–Waller holds for all 1,006,700,565 connected graphs on 11 vertices; C₁₁ is the unique maximiser.
 - Lin–Das–Wu (arXiv 1507.07083, DAM 2016): Theorems 1.1(i), 3.2 and 3.6 hold for all connected graphs to 10 vertices, but the star meets the bound of Theorem 3.2 for every n, against its equality clause (exact proof in the notes).

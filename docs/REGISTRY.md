@@ -4,7 +4,7 @@ Generated from `registry/conjectures.yaml` by `python -m nontheorems tables`. Do
 
 Every entry is unreviewed. "Refuted" means a counterexample passed independent computer checks; "proved" means a proof was written here; neither has been examined by experts.
 
-dropped: 1 · open: 58 · proved: 4 · refuted: 19
+dropped: 1 · open: 59 · proved: 4 · refuted: 19
 
 ## Refuted
 
@@ -95,6 +95,7 @@ dropped: 1 · open: 58 · proved: 4 · refuted: 19
 | [Path maximises the second distance Laplacian eigenvalue (Aouchiche-Hansen Conjecture 5.3)](../problems/aouchiche-hansen-distance-laplacian.md) | [M. Aouchiche and P. Hansen, Linear Algebra Appl. 439 (2013); GERAD G-2011-77, Conjecture 5.3](https://www.gerad.ca/en/papers/G-2011-77.pdf) | all connected graphs to 9 vertices, trees to 20, unicyclic graphs to 14: the inequality holds; equality clause fails at n = 5 (spider S(1,1,2) ties P5 at dL2 = 10, exact) | - |
 | [Pineapple maximises Laplacian energy; eigenvalue-sum bound (claimed proof, Mojallal 2026)](../problems/mojallal-laplacian-energy.md) | [arXiv arXiv 2609.06442, main theorem and the Vinagre-Del-Vecchio-Justo-Trevisan conjecture](https://arxiv.org/abs/2609.06442) | all connected graphs to 9 vertices: no violation, equality only at the pineapple, unique LE maximiser for 5 <= n <= 9 | - |
 | [Spectral radius of D + alpha A against an induced subgraph with pendant edges (claimed proof of Li-Wang-Guo conjectures)](../problems/induced-subgraph-spectral-radius.md) | [arXiv arXiv 2610.29048, Theorems 1.3 and 1.5](https://arxiv.org/abs/2610.29048) | all graphs to 8 vertices, every vertex subset, alpha in {-1,-1/2,0,1/2,1}: no violation, no equality case outside (i) and (ii) | - |
+| [Laplacian spectral radius from local degrees: Bounds 44 and 46 of Brankov, Hansen and Stevanovic](../problems/laplacian-radius-bounds.md) | [V. Brankov, P. Hansen, D. Stevanovic, Linear Algebra Appl. 414 (2006); numbering of arXiv 2403.18429; status from arXiv 2606.14550](https://arxiv.org/abs/2606.14550) | all connected graphs to 9 vertices (all 68 bounds); equitable partitions with 2 classes (entries <= 12) and 3 classes (path <= 8, triangle <= 7): both hold; the same searches rediscover 30 known refutations | - |
 | [DeLaVina-Waller conjecture: W(G) <= W(C_{2d+1}) for diameter d on 2d+1 vertices](../problems/delavina-waller-wiener.md) | [DeLaVina and Waller 2008, Conjecture 7; arXiv 2605.24855, Conjecture 1.1](https://arxiv.org/abs/2605.24855) | all connected graphs on 7, 9 and 11 vertices (1,006,700,565 at 11, C_11 the unique maximiser); 13 with <= 20 edges; annealing at 13, 15, 17; 15 with <= 15; all trees to 21 vertices: no violation (trees tie at 7 and 9) | - |
 | [Remoteness and distance eigenvalues: Theorems 1.1, 3.2, 3.6 of Lin, Das and Wu](../problems/lin-das-wu-remoteness.md) | [H. Lin, K. C. Das, B. Wu, arXiv 1507.07083v1; Discrete Appl. Math. 215 (2016)](https://arxiv.org/abs/1507.07083) | all connected graphs to 10 vertices: all three inequalities hold; the equality clause of Theorem 3.2 fails for the star K_{1,n-1}, for every n >= 3 (exact) | `verify/check_ldw_star.py` |
 | [The 1-2 conjecture](../problems/one-two-conjecture.md) | [J. Przybyło and M. Woźniak, On a 1,2 conjecture, DMTCS 12 (2010)](https://dmtcs.episciences.org/491) | all graphs with at most 11 vertices (1,006,700,565 connected at n = 11) | - |

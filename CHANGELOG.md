@@ -1,6 +1,9 @@
 # Changelog
 
 ## Unreleased
+- Laplacian spectral radius from local degrees: the two still-open bounds of Brankov, Hansen and Stevanović (2006),
+  with an exhaustive checker for all 68 (`src/laplacian/bhs.c`) and an equitable-partition search (`src/laplacian/eqp.c`)
+  that rediscovers 30 known refutations as a control.
 - `nontheorems/worker.py`: a folder-queue worker (standard library only) that runs shell jobs dropped into a shared
   folder, such as a Google Drive folder mounted in Colab, and copies their output back. Extra capacity beside the local
   queue.

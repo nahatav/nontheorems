@@ -1,0 +1,48 @@
+# Upper bounds on the Laplacian spectral radius from local degrees: Bounds 44 and 46
+
+**Source.** V. Brankov, P. Hansen and D. Stevanović, *Automated conjectures on upper bounds for the largest Laplacian
+eigenvalue of graphs*, Linear Algebra Appl. 414 (2006), generated 68 candidate bounds of the form
+μ(G) ≤ max f(d, m) over vertices or over edges, where μ is the largest Laplacian eigenvalue, d a degree and m the
+average degree of the neighbours. Numbering as in [arXiv 2403.18429](https://arxiv.org/abs/2403.18429), Appendix B.
+
+**Status** (web search, 25 December 2026):
+
+| Bounds | Status | By |
+|---|---|---|
+| 30 bounds | refuted | Ghebleh, Al-Yakoob, Kanso and Stevanović, [arXiv 2403.18429](https://arxiv.org/abs/2403.18429) (reinforcement learning, subquartic graphs on 12 vertices) |
+| 45, 48 | refuted | Taieb, Roucairol, Cazenave and Harutyunyan, LION 2025 (Monte Carlo search) |
+| 1, 4–10, 12, 14, 16, 23, 25–27, 33–35, 37–39, 42 | proved | Damnjanović, Ha and Stevanović, [arXiv 2606.14550](https://arxiv.org/abs/2606.14550), Theorem 1.1 |
+| 11, 13, 18–22, 24, 30, 40, 47, 56 | refuted | the same paper (equitable partitions) |
+| **44, 46** | **open** | |
+
+The two open bounds, with d_i, m_i the data at one end of an edge and d_j, m_j at the other:
+
+- Bound 44: μ ≤ max over edges of 2 + √(2((d_i − 1)² + (d_j − 1)² + m_i m_j − d_i d_j)).
+- Bound 46: μ ≤ max over edges of 2 + √(2(d_i² + d_j²) − 16 d_i d_j/(m_i + m_j) + 4).
+
+**Searches.**
+
+1. *Every connected graph* (`src/laplacian/bhs.c`, all 68 bounds, exact eigenvalues; the eigenvalue is skipped when every
+   bound is at least max(d_u + d_v), which is an upper bound for μ). To 9 vertices nothing fails, as in 2006. Running:
+   10 and 11 vertices, and all subquartic graphs on 12 vertices as a control (the 2024 paper's graph SQ* breaks 23
+   bounds there). These runs also test the 22 proofs of 2606.14550, since any failure of a proved bound would mean a
+   wrong proof.
+2. *Equitable partitions* (`src/laplacian/eqp.c`). If each vertex of class i has B[i][j] neighbours in class j, the
+   largest eigenvalue of diag(d) − B is a Laplacian eigenvalue, so it is a lower bound for μ, while every bound depends only
+   on the class data. When the pattern of B is a tree, suitable class sizes always exist, so this searches graphs of any
+   size at once. As a control it rediscovers in seconds counterexamples to 30 of the refuted bounds, including 11, 40 and
+   56 from 2606.14550 and 48 from Taieb et al.
+
+| Partitions | Tried | Bound 44 | Bound 46 |
+|---|---|---|---|
+| 2 classes, entries ≤ 12 | 24,336 | holds | holds |
+| 3 classes in a path, entries ≤ 8 | 2,985,984 | holds | holds |
+| 3 classes in a triangle, entries ≤ 7 | 1,318,400 | holds | holds |
+
+In each case the bounds hold, with equality only for biregular bipartite quotients, where every bound in the list is
+tight by construction. Running on the extra machine: 4 classes (path and star, entries ≤ 8), 3 classes up to 16, 2 classes
+up to 80.
+
+**A note on Bound 48.** As printed in the 2024 appendix, Bound 48 already fails for the path P₃: μ(P₃) = 3, while the
+bound is 10/(2 + √2) ≈ 2.93. So the appendix may differ from the 2006 original there. It is refuted either way.
+Unreviewed.
