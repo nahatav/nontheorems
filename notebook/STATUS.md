@@ -69,6 +69,7 @@
 - Perfect matching scheme, second eigenvalue (2510.17135): proofs claimed in lefttosolve2/open-math-agents and others.
 
 ## Running (25 December 2026)
+- Check at 01:35: `rop` runs at 63 min and `caz11` at 56 min, both still without output. Triage: 2603.26379 dropped (proof announced), 2606.10331 dropped (searched to 10^12), 2603.27242 dropped (refuted in its own paper); next is 2604.00512.
 - Alanazi–Saikia Conj. 7.1 and 7.2 (arXiv 2612.27900): WSL `~/hunt/out/rop71.txt`, `rop72.txt` (one line per check; "done" at the end).
   A failure is a candidate: recompute that coefficient with a second method before believing it.
 - Cazenave survivors N2, N2b, C21s, CH on all connected 11-vertex graphs: WSL `~/hunt/out/caz11_{0..4}.txt` (HIT lines are candidates).
