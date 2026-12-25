@@ -18,4 +18,7 @@ and (7.10), and P_{7,4}(1371) ≡ 196 (mod 343); its first terms agree with a di
 **Running (25 December 2026).** 7.1 to N = 2·10^7 (k = 4: n ≤ 174; k = 5: n ≤ 12; k = 6: n = 0, never checked by the
 authors). 7.2 to N = 2.4·10^7 (k = 5: n ≤ 356; k = 6: n ≤ 50; k = 7: n ≤ 6; k = 8: n = 0, never checked by the authors).
 
+**Result for 7.1 (25 December 2026).** Holds in every case checked: k = 4 for n ≤ 174, k = 5 for n ≤ 12, and k = 6 at
+n = 0 (P_{13,2}(19307235) ≡ 0 mod 13^6). Run time about 90 minutes for the series to 2·10^7 modulo 13^6.
+
 **Prior work.** 25 Dec 2026: GitHub code and issues for the paper number; nothing.

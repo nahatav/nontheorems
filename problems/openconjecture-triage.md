@@ -16,5 +16,8 @@ each statement must be reread in the paper.
 | 2604.00512, Conj. 5.1 | lambda1 + lambda2 maximised by K(n,p,q), with (p,q) by n mod 7 (Aouchiche–Hansen 2010) | dropped: proved for every n >= 5, with uniqueness, by Huang and Wei (arXiv 2607.23081) |
 | 2604.00512, Conj. 5.2 | the path minimises lambda1 + lambda2 among connected graphs, for n large | dropped: stated only for sufficiently large n, so no finite search can refute it |
 
+| 2605.29166 | disc(n) = 2^(1 - 1/ceil(n/2)) for interval splitting | dropped: proved in the paper itself |
+| 2603.29626, Conj. 6.1 | Sullivan: some vertex has |N++(v)| >= |N-(v)| | kept: [notes](sullivan-second-neighbourhood.md) |
+
 Note. PHOEG (arXiv 2603.27242) holds every graph up to order 10 and its authors use it to test conjectures, so a
 conjecture from that group, or one they discuss, has usually been checked through order 10 already.

@@ -462,3 +462,13 @@
   notes: problems/arxiv-2603.27434-median.md
   code: [src/spectral/median_avgdeg.cpp, src/spectral/median_mixtures.py]
   prior_work: {date: 2026-12-25, searched: [arXiv], found: nothing}
+- id: sullivan-2006
+  title: Sullivan's second neighbourhood conjecture
+  source: {kind: arxiv, ref: "Sullivan 2006; arXiv 2603.29626, Conjecture 6.1", url: "https://arxiv.org/abs/2603.29626"}
+  statement: "Every oriented graph has a vertex v with |N++(v)| >= |N-(v)|, N++(v) the vertices at out-distance exactly 2 and N-(v) the in-neighbourhood."
+  objects: digraphs
+  status: open
+  checked: "all oriented graphs to n = 7 (2,142,288 at n = 7); n = 8 running"
+  notes: problems/sullivan-second-neighbourhood.md
+  code: [src/sullivan/sullivan.c, src/sullivan/check_small.py]
+  prior_work: {date: 2026-12-25, searched: [arXiv, web], found: "proofs for special classes only; no small-order computation of this version"}

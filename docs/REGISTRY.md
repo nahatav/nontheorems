@@ -4,7 +4,7 @@ Generated from `registry/conjectures.yaml` by `python -m nontheorems tables`. Do
 
 Every entry is unreviewed. "Refuted" means a counterexample passed independent computer checks; "proved" means a proof was written here; neither has been examined by experts.
 
-dropped: 1 · open: 31 · proved: 4 · refuted: 14
+dropped: 1 · open: 32 · proved: 4 · refuted: 14
 
 ## Refuted
 
@@ -69,6 +69,7 @@ dropped: 1 · open: 31 · proved: 4 · refuted: 14
 | [Restricted overpartitions modulo powers of 13 and 7](../problems/arxiv-2612.27900-overpartitions.md) | [arXiv arXiv 2612.27900, Conjectures 7.1 and 7.2](https://arxiv.org/abs/2612.27900) | running: 13-series to 2e7 terms, 7-series to 2.4e7 terms | - |
 | [Spectral conjectures that resisted an AI campaign (N2, N2b, C21s, CH)](../problems/arxiv-2611.03879-survivors.md) | [arXiv arXiv 2611.03879, Section 10](https://arxiv.org/abs/2611.03879) | all connected graphs to n = 10 (11,716,571 at n = 10); n = 11 running | - |
 | [Median eigenvalues under an average-degree bound](../problems/arxiv-2603.27434-median.md) | [arXiv arXiv 2603.27434, Conjecture 6.4](https://arxiv.org/abs/2603.27434) | all graphs to n = 9; every graph whose components have at most 8 vertices | - |
+| [Sullivan's second neighbourhood conjecture](../problems/sullivan-second-neighbourhood.md) | [arXiv Sullivan 2006; arXiv 2603.29626, Conjecture 6.1](https://arxiv.org/abs/2603.29626) | all oriented graphs to n = 7 (2,142,288 at n = 7); n = 8 running | - |
 
 ## Dropped
 
