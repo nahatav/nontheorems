@@ -44,8 +44,8 @@ for k, reps in enumerate(rows):
             nx.draw_networkx_edges(g, p, ax=ax, edge_color=GREY, width=1.2)
             nx.draw_networkx_nodes(g, p, ax=ax, node_color=BLUE, node_size=40, linewidths=0)
             ax.set_aspect("equal"); ax.margins(0.25)
-    axes[k][0].text(-0.35, 0.5, (f"1 vertex: {len(reps)}" if k == 0 else f"{k + 1} vertices: {len(reps)}"), transform=axes[k][0].transAxes, ha="right", va="center", fontsize=8, color=INK)
-fig.subplots_adjust(left=0.32, right=0.98, top=0.99, bottom=0.01, hspace=0.25)
+    axes[k][0].text(-0.35, 0.5, (f"1 vertex: {len(reps)}" if k == 0 else f"{k + 1} vertices: {len(reps)}"), transform=axes[k][0].transAxes, ha="right", va="center", fontsize=12, color=INK)
+fig.subplots_adjust(left=0.40, right=0.98, top=0.99, bottom=0.01, hspace=0.25)
 fig.savefig(os.path.join(OUT, "smith-poset-subgraphs.png"), facecolor="white"); plt.close(fig)
 
 # Wocjan-Elphick: KCOapYS^Txzr.
