@@ -31,8 +31,8 @@ Nontheorems is an open framework for finding counterexamples to published conjec
 | [**Machine-generated inequalities**](notes/autographforge.md) | [arXiv 2609.03478](https://arxiv.org/abs/2609.03478) | 158 fail, many for the same few reasons. | Certified bounds; two exact solvers |
 <!-- results-table:end -->
 
-Each counterexample is an explicit object that can be rechecked in seconds, and the first two are also proved by the Lean
-kernel ([`lean/`](lean)). We found no earlier source for any of them. Another 22 failures had already been published, and [we credit them](RESULTS.md#also-in-this-repository).
+Each counterexample is an explicit object that can be rechecked in seconds, and two of them (independent domination and
+unimodal intervals) are also proved by the Lean kernel ([`lean/`](lean)). We found no earlier source for any of them. Another 22 failures had already been published, and [we credit them](RESULTS.md#also-in-this-repository).
 Conjectures that survived are kept with the range searched, for example Liu–Sun–Das (arXiv 2612.32121) for every
 connected graph up to 10 vertices; see the [registry](docs/REGISTRY.md).
 

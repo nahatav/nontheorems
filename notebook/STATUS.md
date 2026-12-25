@@ -74,16 +74,19 @@
 - Perfect matching scheme, second eigenvalue (2510.17135): proofs claimed in lefttosolve2/open-math-agents and others.
 
 ## Running now
-- Aouchiche–Hansen distance Laplacian Conjectures 5.1–5.3, all connected graphs with 10 and 11 vertices (`dlc10`, `dlc11_*`, [notes](../problems/aouchiche-hansen-distance-laplacian.md)).
-- Signless Laplacian Brouwer bound with its claimed equality cases (arXiv 2609.31355), all graphs with 10 and 11 vertices (`qb10`, `qb11_*`); λ₂(D) ≤ n/2 − 2 (arXiv 1805.09661, Problem 4), connected graphs with 10 and 11 vertices (`d2b10`, `d2b11_*`), and annealing at 13 to 30 vertices (`d2a_*`). [Notes](../problems/spectral-sum-bounds.md).
-- Erdős Problem 149 at Δ = 4 (strong edge colouring with 20 colours), all graphs with 14 vertices (`sec14_*`, [notes](../problems/erdos-149.md)).
-- Total colouring conjecture, connected graphs with 11 vertices in the open degree range (`tc10_*`, `tc11_*`, [notes](../problems/total-colouring.md)).
-- Overfull conjecture, all connected graphs with 11 vertices (`of11_*.txt`, [notes](../problems/overfull.md)).
-WSL queue: `~/hunt/out/runq.sh` starts the next line of `jobs.txt` whenever fewer than 8 searches run (started lines go to `jobs.started`; each writes its own `.txt` with an `exit` or `done` line).
-- Perfect restricted s-bases ([notes](../problems/arxiv-2211.13675-perfect-bases.md)), `pb_*.txt`, 3 hours each at most: order 176 (s = 3, m = 10, noncyclic groups), 219, 247, 382, 386, 466; then Q10 at s = 4 (the 20 abelian groups of order 256 other than Z2^8 and Z2^6 x Z4), orders 232, 299, 562.
-- Probabilistic metric dimension variance (arXiv 2612.35538, Question 8.6), connected graphs n = 9, 10, `pdimv*.txt`. For n = 4 to 8 the largest standard variance is attained by exactly two graphs, K_n and the star, as the paper suggests.
+- Perfect restricted s-bases ([notes](../problems/arxiv-2211.13675-perfect-bases.md)): eight order-256 and order-299 cases (`pb_*.txt`), 3 hours each at most.
+
+## Queued next
+WSL queue: `~/hunt/out/runq.sh` starts the next line of `jobs.txt` whenever fewer than 8 searches run (started lines go to `jobs.started`; each writes its own `.txt`).
+- Mojallal's eigenvalue-sum bound and the pineapple (arXiv 2609.06442), all connected graphs with 10 and 11 vertices (`lek10`, `lek11_*`, [notes](../problems/mojallal-laplacian-energy.md)).
+- Aouchiche–Hansen distance Laplacian Conjectures 5.1–5.3, 10 and 11 vertices (`dlc10`, `dlc11_*`, [notes](../problems/aouchiche-hansen-distance-laplacian.md)).
+- λ₂(D) ≤ n/2 − 2 (arXiv 1805.09661, Problem 4): annealing at 13 to 30 vertices (`d2a_*`), then all graphs with 10 and 11 vertices (`d2b10`, `d2b11_*`); signless Laplacian Brouwer bound (arXiv 2609.31355), 10 and 11 vertices (`qb10`, `qb11_*`) ([notes](../problems/spectral-sum-bounds.md)).
+- Total colouring (`tc11_*`), overfull (`of11_*`) and Erdős Problem 149 at Δ = 4 (`sec14_*`), 11 to 14 vertices ([total colouring](../problems/total-colouring.md), [overfull](../problems/overfull.md), [Erdős 149](../problems/erdos-149.md)).
+- The remaining perfect-basis cases of order 256, and order 562, last.
 
 ## Finished 25 December
+- Mojallal (arXiv 2609.06442, a claimed proof): the eigenvalue-sum bound and the unique maximality of the pineapple for Laplacian energy hold for all connected graphs to 9 vertices.
+- Geneson Question 8.6 (variance of the probabilistic metric dimension): for 9 and 10 vertices the standard-notion maximisers are exactly K_n and the star, as the paper suggests ([notes](../problems/arxiv-2612.35538-pdim.md)).
 - Aouchiche–Hansen Conjecture 5.3 (path maximises ∂ᴸ₂, n ≠ 7): holds for all graphs to 9 vertices, trees to 20 and unicyclic graphs to 14 (kite parts too), but the equality clause fails at n = 5, where the spider S(1,1,2) ties P5 exactly. A minor slip.
 - Signless Laplacian Brouwer bound (claimed proved in arXiv 2609.31355) and λ₂(D) ≤ n/2 − 2 (arXiv 1805.09661, Problem 4): both hold for all graphs to 9 vertices, with equality exactly where stated.
 - Seymour's second neighbourhood conjecture at 60 vertices (1 hour): one tight vertex at best. Aouchiche–Hansen ecc − ρ holds for sparse graphs with 18 vertices (314,209,951).

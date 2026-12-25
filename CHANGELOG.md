@@ -1,6 +1,19 @@
 # Changelog
 
 ## Unreleased
+- New counterexample candidates (exact checks, unreviewed): Jia and Song's 2018 Conjecture 3.8 (remoteness plus the second
+  distance eigenvalue) fails from 5 vertices and for two infinite families; the Brouwer-type conjecture for the distance
+  signless Laplacian (Alhevaz, Baghipur, Ganie, Pirzada 2021) fails from 6 vertices; Theorem 3.2 of Alali, Rani, Mir and
+  Nisar (AIMS Math. 2026) fails for the 10-vertex comb; the distance Laplacian Brouwer analog fails for P4 as quoted.
+- Equality cases misstated: Aouchiche–Hansen ecc − ρ (path, not cycle, for odd n) and Conjecture 5.3 of their distance
+  Laplacian paper (a spider ties P5).
+- Searches with no counterexample: Brouwer's conjecture (annealing to 40 vertices), Seymour's second neighbourhood
+  conjecture (annealing to 60), the 1-2 conjecture (11 vertices), total colouring and overfull (10), Erdős Problem 149 at
+  Δ = 4 (13), the distance antimagic and square-energy conjectures (11), Erdős 64 and 1082 small cases, Forsgård–Shapiro,
+  A402360 (r ≤ 14), the signless Laplacian Brouwer bound of arXiv 2609.31355 and arXiv 1805.09661 Problem 4 (9 vertices),
+  Mojallal's eigenvalue-sum bound and the pineapple (arXiv 2609.06442, 9 vertices), Geneson Question 8.6 (10 vertices).
+- Perfect restricted s-bases: many more groups settled negatively; several order-256 cases undecided at 3 hours.
+- Reader pages for the new results (`notes/`); the README uses the redrawn framework figure; CI retries the Lean download.
 - Oriented diameter conjecture (arXiv 2612.40225) holds for all graphs with minimum degree at least 3 on 11 vertices.
 - New target: perfect restricted s-bases (arXiv 2211.13675). Questions 6, 7 and 10 settled negatively in their smallest open cases.
 - Survey of the Erdős problems tagged falsifiable (problems/erdos-falsifiable.md).

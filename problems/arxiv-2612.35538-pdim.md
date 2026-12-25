@@ -19,4 +19,11 @@ the vertex sets that miss one of them.
 **n = 10 (25 December 2026).** All 11,716,571 connected graphs on 10 vertices, in six parts: the only graph with
 pdim_m at or below pdim_m(C_10) = 4.4722222 (to within 1e-9) is C_10 itself. The conjecture holds for n ≤ 10.
 
+**Question 8.6 (variance).** The paper asks which graphs minimise and maximise Var(M*), and suggests K_n and K_{1,n-1} are
+the maximisers for the standard notion (both have variance Σ_{i=1}^{n-2} ni/(n-i)²). For all connected graphs with 9 and
+10 vertices (`pdimv9`, `pdimv10_*`): in the standard notion the maximum is that value, attained by exactly two graphs
+(35.6870906 at n = 10), and the minimiser is unique. The edge and mixed notions have other maximisers: for the edge notion at
+n = 10 the maximum is 36.1215042, attained by exactly two graphs, neither of them K_n nor the star, and the mixed maximum
+125.6870906 is shared by many graphs. This supports the suggestion for the standard notion at n ≤ 10.
+
 **Prior work.** 25 Dec 2026: GitHub code and issues for the paper number and the term; nothing beyond a paper-digest listing.
