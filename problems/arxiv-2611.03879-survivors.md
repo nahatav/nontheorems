@@ -26,4 +26,5 @@ the complete binary tree with 255 vertices (R = 116.05, as reported) and also th
 
 **CH on structured families (25 Dec 2026).** The first families sweep (up to 260 vertices) flagged only even paths, where
 R = rad + sqrt(2) - 3/2 holds with equality: R(P_n) = (n-3)/2 + sqrt(2) and rad = n/2. The flags came from floating-point
-rounding; comparisons involving approximate invariants now allow a relative tolerance of 1e-9 (with a test). Rerun pending.
+rounding; comparisons involving approximate invariants now allow a relative tolerance of 1e-9 (with a test). Rerun: none of the
+14,109 family members up to 260 vertices violates CH.

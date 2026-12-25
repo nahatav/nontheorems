@@ -72,9 +72,9 @@
 - Alanazi–Saikia Conj. 7.1 and 7.2 (arXiv 2612.27900): WSL `~/hunt/out/rop71.txt`, `rop72.txt` (one line per check; "done" at the end).
   A failure is a candidate: recompute that coefficient with a second method before believing it.
 - Cazenave survivors N2, N2b, C21s, CH on all connected 11-vertex graphs: WSL `~/hunt/out/caz11_{0..4}.txt` (HIT lines are candidates).
-- Families sweep of the Caporossi–Hansen bound R >= rad + sqrt(2) - 3/2 to 260 vertices: background task in this session.
 
 ## Done 25 December (later)
+- Caporossi–Hansen bound: no violation among 14,109 structured-family graphs up to 260 vertices.
 - Median eigenvalue Conj. 6.4 (arXiv 2603.27434) holds for every graph whose components have at most 8 vertices.
 - Geneson Conj. 8.1 (arXiv 2612.35538) holds for all connected graphs with n <= 10; C_10 is the unique minimiser.
 - Minimality step for arXiv 1709.04009 rechecked with exact nullities: confirmed.
