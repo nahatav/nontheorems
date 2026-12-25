@@ -1,0 +1,35 @@
+# Perfect restricted s-bases in finite abelian groups
+
+**Source.** B. Bajnok, C. Berson and H. A. Just, *On perfect bases in finite abelian groups*, Involve 15 (2022), 525–536, arXiv 2211.13675, Section 4. Found through arXiv 2612.41269 (Chakraborty), which cites its Question 12.
+
+**Definition.** A subset A of a finite abelian group G with |A| = m is a *perfect restricted s-basis* if every element of G is the sum of at most s distinct elements of A in exactly one way (the empty sum is 0). Then |G| = Σ_{h ≤ s} C(m, h), and it is enough to check that these sums are pairwise distinct.
+
+**Known.** m ≤ s: exactly the groups of order 2^m. m = s+1: the cyclic group of order 2^(s+1) − 1 (powers of 2). m = 2s+1: Z2^(2s) and Z2^(2s−2) × Z4. For s = 2 the complete list is Z2, Z4, Z7, Z2², Z2⁴, Z2² × Z4 (their Theorem 3).
+
+**Questions** (verbatim in the paper):
+- Q6. Are there noncyclic groups with a perfect restricted s-basis of size s+1?
+- Q7. Are there groups with one of size m, s+2 ≤ m ≤ 2s?
+- Q10. Are there other groups of order 2^(2s) with one of size 2s+1?
+- Q11. Are there groups with one of size m ≥ 2s+2?
+
+The authors write that they had not found examples; the range of their search is not stated.
+
+## Search
+
+`src/perfectbasis/search.c`: exhaustive backtracking over subsets {a1 < … < am} of Z_n1 × … × Z_nk, keeping the sums of at most s distinct chosen elements and pruning at the first repeat. No symmetry reduction, so every basis is found (counted as ordered sets in the element order). Group orders follow from |G| = Σ_{h ≤ s} C(m, h).
+
+Controls, matching the paper: bases exist in Z4, Z7, Z2² × Z4, Z2⁴ (s = 2) and none in Z11, Z16, Z2 × Z8, Z4² (s = 2); Z15 has {1, 2, 4, 8} (s = 3); Z63 has {1, 2, 4, 8, 16, 32} (s = 5).
+
+| question | s | m | order | groups | bases |
+|---|---|---|---|---|---|
+| Q6 | 5 | 6 | 63 | Z3 × Z21 | none |
+| Q7 | 3 | 5 | 26 | Z26 | none |
+| Q7 | 3 | 6 | 42 | Z42 | none |
+| Q7 | 4 | 6 | 57 | Z57 | none |
+| Q10 | 3 | 7 | 64 | all 11 abelian groups of order 64 | only Z2⁶ and Z2⁴ × Z4 (the known ones) |
+
+Orders 2^(s+1) − 1 for s = 3, 4, 6, 7, 8, 9, 10 are squarefree or prime, so the next noncyclic case of Q6 is s = 11 (order 4095, Z3 × Z1365).
+
+Running (3 hours each at most): Q7 for orders 99 (s = 4, m = 7; Z99, Z3 × Z33), 120 (s = 5, m = 7; three groups) and 163 (s = 4, m = 8); Q11 for orders 93 (s = 3, m = 8), 130 (s = 3, m = 9) and 176 (s = 3, m = 10; five groups).
+
+So far every answer is negative, which agrees with what the authors expected. Unreviewed.

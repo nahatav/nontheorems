@@ -21,13 +21,13 @@ Hamiltonicity test. Control: the SAT check gives od(Petersen) = 6, the known val
 | 4–8 | 2,762 | 1 (a bridge) | holds |
 | 9 | 84,242 | 7 (each has a bridge) | holds |
 | 10 | 5,203,110 | 1: `ICQRD_kQ_`, cubic and Hamiltonian, od = 7 = B (sharp, as the cubic theorem predicts) | holds |
-| 11 | running | | |
+| 11 | 577,076,528 | 1,170, each with a bridge (so not Hamiltonian) | holds |
 
 Regular graphs, which include the paper's tight family:
 
 | graphs | counts | left by the heuristic |
 |---|---|---|
-| 4-regular, n = 12, 13, 14 | 1,544, 10,778, 88,168 | none |
-| 5-regular, n = 10, 12 | 60, 7,848 | none |
+| 4-regular, n = 12, 13, 14, 15 | 1,544, 10,778, 88,168, 805,491 | none |
+| 5-regular, n = 10, 12, 14 | 60, 7,848, 3,459,383 | 1 at n = 14, with a bridge |
 
-So no counterexample with δ ≥ 3 on 10 or fewer vertices; Hamiltonicity was only needed for the graphs left open.
+So no counterexample with δ ≥ 3 on 11 or fewer vertices; Hamiltonicity was only needed for the graphs left open.

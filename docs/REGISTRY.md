@@ -4,7 +4,7 @@ Generated from `registry/conjectures.yaml` by `python -m nontheorems tables`. Do
 
 Every entry is unreviewed. "Refuted" means a counterexample passed independent computer checks; "proved" means a proof was written here; neither has been examined by experts.
 
-dropped: 1 · open: 33 · proved: 4 · refuted: 14
+dropped: 1 · open: 34 · proved: 4 · refuted: 14
 
 ## Refuted
 
@@ -70,7 +70,8 @@ dropped: 1 · open: 33 · proved: 4 · refuted: 14
 | [Spectral conjectures that resisted an AI campaign (N2, N2b, C21s, CH)](../problems/arxiv-2611.03879-survivors.md) | [arXiv arXiv 2611.03879, Section 10](https://arxiv.org/abs/2611.03879) | all connected graphs to n = 11 (1,006,700,565 at n = 11), floating point with tolerance 1e-7 | - |
 | [Median eigenvalues under an average-degree bound](../problems/arxiv-2603.27434-median.md) | [arXiv arXiv 2603.27434, Conjecture 6.4](https://arxiv.org/abs/2603.27434) | all graphs to n = 9; every graph whose components have at most 8 vertices | - |
 | [Sullivan's second neighbourhood conjecture](../problems/sullivan-second-neighbourhood.md) | [arXiv Sullivan 2006; arXiv 2603.29626, Conjecture 6.1](https://arxiv.org/abs/2603.29626) | all oriented graphs to n = 8 (575,016,219 at n = 8) | - |
-| [Oriented diameter of Hamiltonian graphs with given minimum degree](../problems/arxiv-2612.40225-oriented-diameter.md) | [arXiv arXiv 2612.40225, Section 6](https://arxiv.org/abs/2612.40225) | all connected graphs with minimum degree at least 3 to n = 10 (5,203,110 at n = 10) | - |
+| [Oriented diameter of Hamiltonian graphs with given minimum degree](../problems/arxiv-2612.40225-oriented-diameter.md) | [arXiv arXiv 2612.40225, Section 6](https://arxiv.org/abs/2612.40225) | all connected graphs with minimum degree at least 3 to n = 11 (577,076,528 at n = 11); 4-regular to n = 15, 5-regular to n = 14 | - |
+| [Perfect restricted s-bases in finite abelian groups](../problems/arxiv-2211.13675-perfect-bases.md) | [arXiv B. Bajnok, C. Berson, H. A. Just, Involve 15 (2022); arXiv 2211.13675, Questions 6, 7, 10, 11](https://arxiv.org/abs/2211.13675) | exhaustive: Q6 at s = 5 (Z3 x Z21); Q7 for Z26, Z42, Z57; Q10 at s = 3 (all 11 groups of order 64); none found. Larger cases running | - |
 
 ## Dropped
 

@@ -1,6 +1,9 @@
 # Changelog
 
 ## Unreleased
+- Oriented diameter conjecture (arXiv 2612.40225) holds for all graphs with minimum degree at least 3 on 11 vertices.
+- New target: perfect restricted s-bases (arXiv 2211.13675). Questions 6, 7 and 10 settled negatively in their smallest open cases.
+- Survey of the Erdős problems tagged falsifiable (problems/erdos-falsifiable.md).
 - The four Cazenave survivors (arXiv 2611.03879) hold on all 1,006,700,565 connected graphs with 11 vertices.
 - Reader pages rewritten to one template: source, status, counterexample, smallest case, checks, data.
 - New target: oriented diameter of Hamiltonian graphs (arXiv 2612.40225, Section 6). It holds for every graph with

@@ -72,6 +72,7 @@
 - Perfect matching scheme, second eigenvalue (2510.17135): proofs claimed in lefttosolve2/open-math-agents and others.
 
 ## Running (25 December 2026)
+- 03:40: oriented diameter holds for all 577,076,528 graphs with δ ≥ 3 on 11 vertices, 4-regular to 15 and 5-regular to 14. New target: perfect restricted s-bases (Bajnok–Berson–Just, Questions 6, 7, 10, 11); small cases all negative so far, `pbq` (4 workers, WSL, `~/hunt/out/pb_*.txt`, done marker `pbq.done`) running the larger orders. 15-minute timer stopped at the user's request; one timer set for 04:10. C: 18 GB free.
 - Erdős survey: [problems/erdos-falsifiable.md](../problems/erdos-falsifiable.md). The 29 problems tagged falsifiable are already searched far past laptop range; four weak targets listed. OEIS recent-entry harvest (`src/oeis/recent.py`) was refused by OEIS (HTTP 403) even with backoff; paused.
 - 03:00: `caz11` finished, no violation of N2, N2b, C21s or CH on any of the 1,006,700,565 connected graphs with 11 vertices (N2, N2b, C21s tight). Oriented diameter: 4-regular graphs to n = 14 and 5-regular to n = 12 all fine; `od11` (4 workers), `odr4` n = 15 and `odr5` n = 14 running. Reader pages now share one template. C: 24 GB free.
 - 02:46: new target, arXiv 2612.40225 Section 6 (oriented diameter of Hamiltonian graphs, od <= floor(3n/(delta+1))). Holds for all graphs with delta >= 3 to n = 10; `od11` (4 workers) running. `caz11`: shards 0, 2, 4 done with no violation (minimum slack N2 0.198, N2b 0.925, C21s 2.053, CH 0.356); shards 1 and 3 still running. C: 25 GB free.
