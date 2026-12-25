@@ -16,6 +16,9 @@
 - New target: the DeLaViña–Waller conjecture (2008) on Wiener index and diameter; holds on all graphs with 7 and 9
   vertices, sparse graphs to 15 and all trees to 21 (`src/wiener/`).
 - Perfect restricted s-bases: many more groups settled negatively; several order-256 cases undecided at 3 hours.
+- README table and RESULTS.md now include the caterpillar theorem and the distance signless Laplacian conjecture
+  (sections 8 and 9), the misstated equality cases, all 26 results others published first, and a table of named
+  conjectures searched. The Zhou–Wang–Chai entry is kept separate until the original paper is read.
 - Reader pages for the new results (`notes/`); the README uses the redrawn framework figure; CI retries the Lean download.
 - Oriented diameter conjecture (arXiv 2612.40225) holds for all graphs with minimum degree at least 3 on 11 vertices.
 - New target: perfect restricted s-bases (arXiv 2211.13675). Questions 6, 7 and 10 settled negatively in their smallest open cases.

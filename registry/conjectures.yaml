@@ -56,14 +56,37 @@
     found: "Fails from 5 vertices (two triangles sharing a vertex) and for an infinite family; the stated equality case does not fit the bound."
     checked: "Exact arithmetic; exhaustive search to 10 vertices"
 
+- id: alali-caterpillar-theorem
+  title: "A Brouwer-type theorem for uniform caterpillars (Alali, Rani, Mir, Nisar 2026, Theorem 3.2)"
+  source: {kind: paper, ref: "A. S. Alali, K. Rani, S. A. Mir, J. Nisar, AIMS Math. 11(5) (2026) 15199-15214, Theorem 3.2", url: "https://doi.org/10.3934/math.2026625"}
+  statement: "If C(n,k,l) is a uniform caterpillar (each internal spine vertex has exactly l pendant vertices) of order n and diameter at least six, then U_r <= W + C(r+2,3) for every 1 <= r <= n-1, where U_r is the sum of the r largest distance Laplacian eigenvalues and W the Wiener index."
+  objects: trees
+  status: refuted
+  novelty: new
+  result: "False for the 10-vertex comb (diameter 6, W = 125, U_6 > 189.7 > 181). With l = 1 every spine of 5 to 9 vertices fails; no failure with l = 2, 3, 4 or spines of 10 to 15 vertices. With l = 0 allowed, every path on 7 to 17 vertices fails."
+  notes: problems/distance-laplacian-brouwer.md
+  code: [src/remoteness/dlb.c]
+  verify:
+    - run: [verify/check_dl_brouwer.py]
+      expect: "OK: the inequality fails for P4 and for uniform caterpillars of diameter 6 to 10"
+      ci: true
+  prior_work: {date: 2026-12-25, searched: [web, arXiv, Mushtaq-Pirzada-Khan 2026, Huang 2026]}
+  headline:
+    name: A theorem on caterpillar trees
+    anchor: 8-a-brouwer-type-theorem-for-caterpillars
+    page: notes/caterpillar-brouwer.md
+    source: "[Alali, Rani, Mir and Nisar 2026](https://doi.org/10.3934/math.2026625), Thm. 3.2"
+    found: "A published theorem that fails: the 10-vertex comb has diameter 6 and breaks the bound, as do longer combs up to diameter 10."
+    checked: "Exact root intervals; every uniform caterpillar to 15 spine vertices"
+
 - id: distance-laplacian-brouwer
-  title: Distance Laplacian analog of Brouwer's conjecture
-  source: {kind: paper, ref: "Y. Zhou, L. Wang, Y. Chai, Comput. Appl. Math. 44 (2025) 138, as quoted in arXiv 2606.06945 and Rev. Un. Mat. Argentina 69 (2026); Theorem 3.2 of Alali et al., AIMS Math. 11(5) (2026)", url: "https://doi.org/10.1007/s40314-025-03095-0"}
-  statement: "For connected G and 1 <= r <= n-1, the sum of the r largest distance Laplacian eigenvalues is at most W(G) + C(r+2,3); Alali et al. state it as a theorem for uniform caterpillars of diameter >= 6."
+  title: Distance Laplacian analog of Brouwer's conjecture (as quoted)
+  source: {kind: paper, ref: "Y. Zhou, L. Wang, Y. Chai, Comput. Appl. Math. 44 (2025) 138, as quoted in arXiv 2606.06945, Rev. Un. Mat. Argentina 69 (2026) and AIMS Math. 11(5) (2026)", url: "https://doi.org/10.1007/s40314-025-03095-0"}
+  statement: "For connected G and 1 <= r <= n-1, the sum of the r largest distance Laplacian eigenvalues is at most W(G) + C(r+2,3)."
   objects: graphs
   status: refuted
   novelty: new
-  result: "As quoted, false for P4 and for 3,223 connected 10-vertex graphs with Delta <= 8 (all of diameter >= 4); the published caterpillar theorem fails for the 10-vertex comb. Original paper not yet read."
+  result: "As quoted, false for P4 (U_2 = 13 + sqrt 5 > 14) and for 3,223 connected 10-vertex graphs with Delta <= 8. The original paper has not been read, and may state conditions that exclude these graphs."
   notes: problems/distance-laplacian-brouwer.md
   code: [src/remoteness/dlb.c]
   verify:
@@ -87,6 +110,13 @@
       expect: "OK: the distance signless Laplacian version fails for six 6-vertex graphs that are not paths"
       ci: true
   prior_work: {date: 2026-12-25, searched: [web, arXiv, publisher abstract, Mushtaq-Pirzada-Khan 2026]}
+  headline:
+    name: Distance signless Laplacian sums
+    anchor: 9-brouwer-type-bounds-for-distance-laplacians
+    page: notes/distance-brouwer.md
+    source: "[Alhevaz, Baghipur, Ganie and Pirzada 2021](https://doi.org/10.1080/03081087.2019.1679074)"
+    found: "Fails from 6 vertices, for trees too: six graphs at 6 vertices, 231 at 9."
+    checked: "Exact root intervals; exhaustive search to 9 vertices"
 
 - id: arxiv-1806.01821-c5.2
   title: Unimodal intervals in the poset of graphs

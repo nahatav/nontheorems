@@ -1,6 +1,6 @@
 # A Brouwer-type inequality for uniform caterpillars
 
-## Statement
+## Theorem
 
 From A. S. Alali, K. Rani, S. A. Mir and J. Nisar, *On a spectral concentration in Brouwer-type conjecture for a uniform
 caterpillar graphs*, AIMS Mathematics 11(5) (2026) 15199–15214,
@@ -24,8 +24,11 @@ caterpillar with $`\ell = 1`$, and its diameter is 6.
 - $`U_6 > 189.7`$, so the inequality fails by more than 8.7.
 
 **More.** Combs with 6, 7, 8 and 9 spine vertices (diameters 7 to 10) also fail, by more than 10.1, 9.3, 5.4 and 1.8.
-No comb with 10 to 15 spine vertices fails, and neither does any uniform caterpillar with $`\ell = 2, 3, 4`$ and at most
-15 spine vertices. The proof ends with "for sufficiently large n", and the statement may have meant that.
+The ends of the spine may carry any number of leaves under the definition, and with $`\ell = 1`$ every spine of 5 to 9
+vertices gives failures for some numbers of end leaves between 1 and 3. No uniform caterpillar fails with
+$`\ell = 2, 3, 4`$, or with a spine of 10 to 15 vertices (end leaves 1 to 4 checked). The proof ends with "for sufficiently
+large n", and the statement may have meant that. If $`\ell = 0`$ is allowed, the caterpillar is a path, and every path on
+7 to 17 vertices fails.
 
 ## Checks
 

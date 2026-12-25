@@ -24,6 +24,8 @@ Nontheorems is an open framework for finding counterexamples to published conjec
 |:--|:--|:--|:--|
 | [**Independent domination**](notes/wowii-425e.md) | Written on the Wall II, no. 425e | Counterexample with 12 vertices, the smallest possible; the bound can fail by any amount. | Lean kernel; SAT for minimality |
 | [**Remoteness and distance eigenvalues**](notes/jia-song.md) | [Jia and Song 2018](https://doi.org/10.1186/s13660-018-1663-5), Conj. 3.8 | Fails from 5 vertices (two triangles sharing a vertex) and for an infinite family; the stated equality case does not fit the bound. | Exact arithmetic; exhaustive search to 10 vertices |
+| [**A theorem on caterpillar trees**](notes/caterpillar-brouwer.md) | [Alali, Rani, Mir and Nisar 2026](https://doi.org/10.3934/math.2026625), Thm. 3.2 | A published theorem that fails: the 10-vertex comb has diameter 6 and breaks the bound, as do longer combs up to diameter 10. | Exact root intervals; every uniform caterpillar to 15 spine vertices |
+| [**Distance signless Laplacian sums**](notes/distance-brouwer.md) | [Alhevaz, Baghipur, Ganie and Pirzada 2021](https://doi.org/10.1080/03081087.2019.1679074) | Fails from 6 vertices, for trees too: six graphs at 6 vertices, 231 at 9. | Exact root intervals; exhaustive search to 9 vertices |
 | [**Unimodal intervals of graphs**](notes/smith-poset.md) | [arXiv 1806.01821](https://arxiv.org/abs/1806.01821), Conj. 5.2 | Counterexample for connected graphs at 7 vertices; for all graphs, the smallest has 8. | Lean kernel (connected case); nauty and a second program |
 | [**Eigenvalues between −1 and 0**](notes/wocjan-elphick.md) | [arXiv 1709.04009](https://arxiv.org/abs/1709.04009), withdrawn by its authors | Smaller counterexample, with 12 vertices, the smallest possible (the authors' had 31). | Exact rational inertia; factored characteristic polynomial |
 | [**Intersecting partitions**](notes/intersecting-partitions.md) | [arXiv 1304.6563](https://arxiv.org/abs/1304.6563), [refuted by others](https://arxiv.org/abs/2610.01747) | Smallest failure at 57, or at 29 with the number of parts fixed, apart from one known exception. | Two separate exact programs |
@@ -32,9 +34,11 @@ Nontheorems is an open framework for finding counterexamples to published conjec
 <!-- results-table:end -->
 
 Each counterexample is an explicit object that can be rechecked in seconds, and two of them (independent domination and
-unimodal intervals) are also proved by the Lean kernel ([`lean/`](lean)). We found no earlier source for any of them. Another 22 failures had already been published, and [we credit them](RESULTS.md#also-in-this-repository).
-Conjectures that survived are kept with the range searched, for example Liu–Sun–Das (arXiv 2612.32121) for every
-connected graph up to 10 vertices; see the [registry](docs/REGISTRY.md).
+unimodal intervals) are also proved by the Lean kernel ([`lean/`](lean)). We found no earlier source for any finding in the
+table. Another 26 failures had already been published, and [we credit them](RESULTS.md#also-in-this-repository).
+Conjectures that survived are kept with the range searched, among them Brouwer's conjecture, Seymour's second
+neighbourhood conjecture, the 1-2 conjecture and the DeLaViña–Waller conjecture
+([named searches](RESULTS.md#also-in-this-repository); every entry is in the [registry](docs/REGISTRY.md)).
 
 ```bash
 pip install -r requirements.txt && python -m nontheorems verify --ci     # every check, about a minute; see VERIFY.md

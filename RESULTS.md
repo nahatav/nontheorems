@@ -2,7 +2,7 @@
 
 [Back to the front page](README.md)
 
-"New" means that searches of arXiv, Zenodo, GitHub and the web on 24 December 2026 found nothing earlier. They can miss things. "Computer-assisted" means that part of the argument is a computation. **Nothing here has been peer reviewed.** Each counterexample is a computer-checked candidate: two independent programs agree on it, but an expert still needs to confirm that we read the conjecture as its authors meant it.
+"New" means that searches of arXiv, Zenodo, GitHub and the web on 24 or 25 December 2026 (dated in each registry entry) found nothing earlier. They can miss things. "Computer-assisted" means that part of the argument is a computation. **Nothing here has been peer reviewed.** Each counterexample is a computer-checked candidate: two independent programs agree on it, but an expert still needs to confirm that we read the conjecture as its authors meant it.
 
 <p align="center"><img src="figures/wowii-425e.png" width="520" alt="A 12-vertex graph. A smallest independent dominating set of 5 vertices is filled in blue; the single vertex in fewest triangles and the single neighbour dominator are outlined."></p>
 <p align="center"><b>Figure 1.</b> A smallest counterexample to conjecture 425e. It needs five vertices (blue) where the conjecture allows four.</p>
@@ -60,10 +60,45 @@ Details and both checking programs: [problems/graph-poset-unimodal.md](problems/
 
 H. Jia and H. Song (J. Inequal. Appl. 2018, Conjecture 3.8; listed as open in the 2023 survey [arXiv 2310.12777](https://arxiv.org/abs/2310.12777)) conjectured that $\rho + \partial_2 \ge \frac{n}{n-1} + \frac{n-1-\sqrt{(n-1)^2+8}}{2}$ for connected graphs other than $K_n$ and $K_n - e$, where $\rho$ is the remoteness and $\partial_2$ the second largest distance eigenvalue. The bowtie (5 vertices) fails by $\sqrt{41}/2 - 3/4 - \sqrt6 \approx 0.002$, and joining one vertex to two copies of $K_k$ fails for every $k \ge 2$, with the gap tending to $1/6$. The stated equality case does not match the printed bound ($K_n - e$ meets it, $K_n$ minus two disjoint edges is above it), so the authors may have meant a different bound; the counterexamples also break the obvious alternative. Details: [problems/jia-song-remoteness.md](problems/jia-song-remoteness.md).
 
+## 8. A Brouwer-type theorem for caterpillars
+
+A caterpillar is a tree that becomes a path, its spine, when the leaves are removed; it is uniform if every internal spine vertex has exactly $\ell$ leaves. Let $U_r(G)$ be the sum of the $r$ largest eigenvalues of the distance Laplacian $\operatorname{diag}(\mathrm{Tr}) - D$ and $W(G)$ the Wiener index.
+
+> **Theorem 3.2** (A. S. Alali, K. Rani, S. A. Mir and J. Nisar, AIMS Math. 11(5) (2026), [doi:10.3934/math.2026625](https://doi.org/10.3934/math.2026625)). If $G$ is a uniform caterpillar of diameter at least six, then $U_r(G) \le W(G) + \binom{r+2}{3}$ for every $1 \le r \le n-1$.
+
+The comb on 10 vertices (a path on five vertices with one leaf at each) is a uniform caterpillar of diameter 6 with $W = 125$, and $U_6 > 189.7 > 125 + \binom{8}{3} = 181$. With one leaf per spine vertex, every spine of 5 to 9 vertices gives failures, whatever the number of leaves at the two ends; none occurs with 2 to 4 leaves per spine vertex or with spines of 10 to 15 vertices, which fits the "sufficiently large $n$" at the end of the proof. If $\ell = 0$ is allowed, every path on 7 to 17 vertices fails as well. Each failure is certified by rational intervals around the roots of the integer characteristic polynomial. Details: [notes/caterpillar-brouwer.md](notes/caterpillar-brouwer.md).
+
+## 9. Brouwer-type bounds for distance Laplacians
+
+Let $M_k(G)$ be the sum of the $k$ largest eigenvalues of the distance signless Laplacian $\operatorname{diag}(\mathrm{Tr}) + D$.
+
+> **Conjecture** (A. Alhevaz, M. Baghipur, H. A. Ganie and S. Pirzada, Linear Multilinear Algebra 69 (2021), [doi:10.1080/03081087.2019.1679074](https://doi.org/10.1080/03081087.2019.1679074), as stated in Rev. Un. Mat. Argentina 69 (2026)). If $G$ is connected, of order $n$ and not a path, then $M_k(G) \le W(G) + \binom{k+2}{3}$ for $k = 2, \dots, n$.
+
+A path on five vertices with a leaf added at its second-to-last vertex has $W = 32$ and $M_3 > 43.5 > 42$. Among connected graphs that are not paths, none fails on 5 or fewer vertices, 6 fail on 6 vertices (two of them trees), 16 on 7, 61 on 8 and 231 on 9. All have diameter at least 4, and all fail at a middle value of $k$.
+
+The distance Laplacian version, $U_r(G) \le W(G) + \binom{r+2}{3}$, is attributed to Zhou, Wang and Chai (Comput. Appl. Math. 2025) by three later papers. As they state it, the path $P_4$ already fails: its spectrum is $0, 6, 7 \pm \sqrt5$, so $U_2 = 13 + \sqrt5 > 14$. We have not been able to read the 2025 paper, which may exclude such graphs, so that part is not counted as a result. Details: [notes/distance-brouwer.md](notes/distance-brouwer.md).
+
 ## Also in this repository
 
 *Proved here, not reviewed.* WOWII [318, 343](problems/wowii-leftovers.md) and [397c, 412b, 412d, 418b, 436c](problems/wowii-leftovers-2.md) (343 with computer assistance); [OEIS A072041, A394407, A256386](problems/oeis-conjectures.md); and one case of [Alon's semicharacter conjecture](problems/semicharacters.md) (arXiv 1112.6125), that a group's order divides its number of semicharacters, for groups of nilpotency class at most 2.
 
-*Refuted here, but others were first.* WOWII [154](problems/wowii-leftovers.md) and [267, 281, 287, 308, 399b, 401b, 422c, 425d](problems/wowii-rediscovered.md); [Oboudi's two tree orderings](problems/tree-ordering.md) (arXiv 1303.3222); [triangular grid acquisition](problems/triangular-acquisition.md); [Pandey's parity conjecture and descents on skew tableaux](problems/real-roots.md); [eight OEIS automaton formulas](problems/oeis-conjectures.md).
+*Equality cases stated wrongly* (the inequality itself holds in every case checked). Aouchiche and Hansen's bound on average eccentricity minus remoteness: for odd $n$ the unique extremal graph is the path, not the cycle ([notes](problems/agx-ecc-remoteness.md)). Their Conjecture 5.3 on distance Laplacian eigenvalues: at 5 vertices a spider ties the path, which was claimed to be the only maximiser ([notes](problems/aouchiche-hansen-distance-laplacian.md)).
 
-*Searched without success.* The [registry](docs/REGISTRY.md) lists these conjectures and how far each was checked.
+*Refuted here, but others were first.* WOWII [154](problems/wowii-leftovers.md) and [267, 281, 287, 308, 399b, 401b, 422c, 425d](problems/wowii-rediscovered.md); [Oboudi's two tree orderings](problems/tree-ordering.md) (arXiv 1303.3222); [triangular grid acquisition](problems/triangular-acquisition.md); [Pandey's parity conjecture and descents on skew tableaux](problems/real-roots.md); [eight OEIS automaton formulas](problems/oeis-conjectures.md); [OEIS A083020 and A001034](problems/oeis-conjectures.md) (for A001034 we add 148 later failures); [Davila's two zombie-damage conjectures](problems/arxiv-2607.16382-zombie.md) (arXiv 2607.16382, Conjectures 21 and 22; for 22 we add that the smallest counterexamples have 9 vertices).
+
+*Searched without success.* Named conjectures, with how far each was taken here:
+
+| Conjecture | Range searched |
+|:--|:--|
+| [Brouwer's Laplacian conjecture](problems/brouwer.md) | annealing, 2 hours each at 12 to 40 vertices (others: exhaustive to 11) |
+| [Seymour's second neighbourhood conjecture](problems/seymour-snc.md) | annealing, 1 hour each at 15 to 60 vertices |
+| [Sullivan's second neighbourhood conjecture](problems/sullivan-second-neighbourhood.md) | all oriented graphs to 8 vertices |
+| [The 1-2 conjecture](problems/one-two-conjecture.md) | all graphs to 11 vertices |
+| [Total colouring conjecture](problems/total-colouring.md) | all graphs to 10 vertices |
+| [Overfull conjecture](problems/overfull.md) | all connected graphs to 10 vertices |
+| [Erdős Problem 149](problems/erdos-149.md) (strong edge colouring), maximum degree 4 | all connected graphs to 13 vertices |
+| [Erdős Problem 64](problems/erdos-64.md) (Erdős–Gyárfás) | annealing over cubic graphs, 50 to 120 vertices |
+| [Distance antimagic conjecture](problems/aim-problem-lists.md) | all graphs to 11 vertices |
+| [DeLaViña–Waller conjecture](problems/delavina-waller-wiener.md) | all graphs on 7 and 9 vertices, sparse graphs to 15, trees to 21 |
+
+Three recent claimed proofs were also tested on every small graph without finding a problem: arXiv [2609.06442](problems/mojallal-laplacian-energy.md) (to 9 vertices), [2610.29048](problems/induced-subgraph-spectral-radius.md) (to 8) and [2609.31355](problems/spectral-sum-bounds.md) (to 9). The [registry](docs/REGISTRY.md) lists every conjecture searched and how far each was checked.
