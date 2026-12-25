@@ -8,7 +8,7 @@ def results_table(entries):
     for e in entries:
         h = e.get("headline")
         if h:
-            rows.append(f"| [**{h['name']}**](RESULTS.md#{h['anchor']}) | {h['source']} | {h['found']} | {h.get('checked', '')} |")
+            rows.append(f"| [**{h['name']}**]({h.get('page') or 'RESULTS.md#' + h['anchor']}) | {h['source']} | {h['found']} | {h.get('checked', '')} |")
     return "\n".join(rows)
 
 def update_readme(entries, path=ROOT / "README.md"):

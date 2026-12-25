@@ -72,8 +72,10 @@
 - Alanazi–Saikia Conj. 7.1 and 7.2 (arXiv 2612.27900): WSL `~/hunt/out/rop71.txt`, `rop72.txt` (one line per check; "done" at the end).
   A failure is a candidate: recompute that coefficient with a second method before believing it.
 - Cazenave survivors N2, N2b, C21s, CH on all connected 11-vertex graphs: WSL `~/hunt/out/caz11_{0..4}.txt` (HIT lines are candidates).
+- Check at 01:20, 25 December: both `rop` runs still building the series after 50 min (no lines yet); `caz11` workers at 43 min CPU each, no output yet. C: has 25 GB free; this project's WSL files total 177 MB.
 
 ## Done 25 December (later)
+- Reader pages in `notes/`: one short page per emailed result, with a picture, the values and the rerun command.
 - OpenConjecture dataset triaged: [problems/openconjecture-triage.md](../problems/openconjecture-triage.md).
 - Caporossi–Hansen bound: no violation among 14,109 structured-family graphs up to 260 vertices.
 - Median eigenvalue Conj. 6.4 (arXiv 2603.27434) holds for every graph whose components have at most 8 vertices.

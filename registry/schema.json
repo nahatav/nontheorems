@@ -164,6 +164,10 @@
           "anchor": {
             "type": "string"
           },
+          "page": {
+            "type": "string",
+            "description": "Optional reader page linked from the README results table, such as notes/wowii-425e.md"
+          },
           "source": {
             "type": "string"
           },

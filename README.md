@@ -22,12 +22,12 @@ Nontheorems is an open framework for finding counterexamples to published conjec
 <!-- results-table:start -->
 | Conjecture | Source | What we found | Checked by |
 |:--|:--|:--|:--|
-| [**Independent domination**](RESULTS.md#1-independent-domination-wowii-425e) | Written on the Wall II, no. 425e | Counterexample with 12 vertices, the smallest possible; the bound can fail by any amount. | Lean kernel; SAT for minimality |
-| [**Unimodal intervals of graphs**](RESULTS.md#6-unimodal-intervals-in-the-poset-of-graphs) | [arXiv 1806.01821](https://arxiv.org/abs/1806.01821), Conj. 5.2 | Counterexample for connected graphs at 7 vertices; for all graphs, the smallest has 8. | Lean kernel (connected case); nauty and a second program |
-| [**Eigenvalues between −1 and 0**](RESULTS.md#2-eigenvalues-in-the-interval--1-0) | [arXiv 1709.04009](https://arxiv.org/abs/1709.04009), withdrawn by its authors | Smaller counterexample, with 12 vertices, the smallest possible. The authors' had 31. | Exact rational inertia; factored characteristic polynomial |
+| [**Independent domination**](notes/wowii-425e.md) | Written on the Wall II, no. 425e | Counterexample with 12 vertices, the smallest possible; the bound can fail by any amount. | Lean kernel; SAT for minimality |
+| [**Unimodal intervals of graphs**](notes/smith-poset.md) | [arXiv 1806.01821](https://arxiv.org/abs/1806.01821), Conj. 5.2 | Counterexample for connected graphs at 7 vertices; for all graphs, the smallest has 8. | Lean kernel (connected case); nauty and a second program |
+| [**Eigenvalues between −1 and 0**](notes/wocjan-elphick.md) | [arXiv 1709.04009](https://arxiv.org/abs/1709.04009), withdrawn by its authors | Smaller counterexample, with 12 vertices, the smallest possible. The authors' had 31. | Exact rational inertia; factored characteristic polynomial |
 | [**Intersecting partitions**](RESULTS.md#3-intersecting-integer-partitions) | [arXiv 1304.6563](https://arxiv.org/abs/1304.6563), [refuted by others](https://arxiv.org/abs/2610.01747) | Smallest failure at 57, or at 29 with the number of parts fixed, apart from one known exception. | Two separate exact programs |
 | [**A squarefree sequence**](RESULTS.md#4-a-squarefreeness-claim-oeis-a403966) | [OEIS A403966](https://oeis.org/A403966) | 1709² divides term 1589, so the term is not squarefree. | Exact integer arithmetic, two methods |
-| [**Machine-generated inequalities**](RESULTS.md#5-machine-generated-graph-inequalities) | [arXiv 2609.03478](https://arxiv.org/abs/2609.03478) | 158 fail, many for the same few reasons. | Certified bounds; two exact solvers |
+| [**Machine-generated inequalities**](notes/autographforge.md) | [arXiv 2609.03478](https://arxiv.org/abs/2609.03478) | 158 fail, many for the same few reasons. | Certified bounds; two exact solvers |
 <!-- results-table:end -->
 
 Each counterexample is an explicit object that can be rechecked in seconds, and the first two are also proved by the Lean

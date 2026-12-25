@@ -28,6 +28,7 @@
   headline:
     name: Independent domination
     anchor: 1-independent-domination-wowii-425e
+    page: notes/wowii-425e.md
     source: Written on the Wall II, no. 425e
     found: "Counterexample with 12 vertices, the smallest possible; the bound can fail by any amount."
     checked: "Lean kernel; SAT for minimality"
@@ -60,6 +61,7 @@
   headline:
     name: Unimodal intervals of graphs
     anchor: 6-unimodal-intervals-in-the-poset-of-graphs
+    page: notes/smith-poset.md
     source: "[arXiv 1806.01821](https://arxiv.org/abs/1806.01821), Conj. 5.2"
     found: "Counterexample for connected graphs at 7 vertices; for all graphs, the smallest has 8."
     checked: "Lean kernel (connected case); nauty and a second program"
@@ -84,6 +86,7 @@
   headline:
     name: Eigenvalues between −1 and 0
     anchor: 2-eigenvalues-in-the-interval--1-0
+    page: notes/wocjan-elphick.md
     source: "[arXiv 1709.04009](https://arxiv.org/abs/1709.04009), withdrawn by its authors"
     found: "Smaller counterexample, with 12 vertices, the smallest possible. The authors' had 31."
     checked: "Exact rational inertia; factored characteristic polynomial"
@@ -152,6 +155,7 @@
   headline:
     name: Machine-generated inequalities
     anchor: 5-machine-generated-graph-inequalities
+    page: notes/autographforge.md
     source: "[arXiv 2609.03478](https://arxiv.org/abs/2609.03478)"
     found: "158 fail, many for the same few reasons."
     checked: "Certified bounds; two exact solvers"
