@@ -51,4 +51,7 @@ fig.savefig(os.path.join(OUT, "smith-poset-subgraphs.png"), facecolor="white"); 
 # Wocjan-Elphick: KCOapYS^Txzr.
 W = nx.from_graph6_bytes(b"KCOapYS^Txzr")
 draw(W, nx.kamada_kawai_layout(W), "wocjan-elphick.png")
+# AutoGraphForge 94a61388: KJ?GY?B?[?o@, a triangle with a triangle hanging from each corner.
+A = nx.from_graph6_bytes(b"KJ?GY?B?[?o@")
+draw(A, nx.kamada_kawai_layout(A), "autographforge.png")
 print("drawn")

@@ -97,8 +97,9 @@ if __name__ == "__main__":
         if re.match(r"\| `[0-9a-f]{8}` \|", l):
             c = [x.strip() for x in l.strip("|").split("|")]
             rows.append((c[0], sentence(c[1]), c[2], value(c[-1])))
-    head = open("notes/autographforge.md", encoding="utf8").read().split("| ID |")[0]
+    page = open("notes/autographforge.md", encoding="utf8").read()
+    head, tail = page.split("| ID |")[0], "\n</details>\n"
     body = "| ID | Statement | Vertices | Values on the graph found |\n|---|---|---|---|\n"
     body += "\n".join(f"| {a} | {b} | {c} | {d} |" for a, b, c, d in rows) + "\n"
-    open("notes/autographforge.md", "w", encoding="utf8", newline="\n").write(head + body)
+    open("notes/autographforge.md", "w", encoding="utf8", newline="\n").write(head + body + tail)
     print(len(rows), "rows written")

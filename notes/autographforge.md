@@ -1,15 +1,39 @@
 # AutoGraphForge surviving conjectures
 
-These are statements from the list of surviving conjectures published with AutoGraphForge (arXiv 2609.03478), under
-their own statement IDs and with the invariant names used in its code. For each one the search found a graph on which
-it fails; the last column gives the two values on that graph.
+## Conjecture
 
-A single number is an exact value. An interval $`[a, b]`$ is a certified range, used for large graphs: the statement
-fails because one side's range lies entirely beyond the other.
+AutoGraphForge, arXiv 2609.03478. The paper publishes machine-generated statements about graph
+invariants that survived its own tests on 348,207 graphs. Each row below is one of them, under its own statement ID and
+with the invariant names used in its code.
 
-The graphs are in [agf_witnesses.jsonl](../results/agf_witnesses.jsonl) and
-[agf_witnesses2.jsonl](../results/agf_witnesses2.jsonl) (sparse6, one line per ID). To rerun the checks, `python verify/check_agf.py` for the first file and
-`cd verify && python check_agf2.py ../results/agf_witnesses2.jsonl out.jsonl` for the second.
+## Counterexamples
+
+<img src="figures/autographforge.png" width="380" alt="A triangle with a triangle hanging from each corner">
+
+One example, `94a61388`: if $`G`$ is $`K_4`$-free and claw-free, then its connected zero forcing number is at most twice
+its independence number. This 12-vertex graph is $`K_4`$-free and claw-free, with independence number 4 and connected
+zero forcing number 9, more than $`2 \cdot 4 = 8`$.
+
+The table lists all 158 statements that fail, each with the two values on the graph found for it. A single number is an
+exact value. An interval $`[a, b]`$ is a certified range, used for large graphs: the statement fails because one side's
+range lies entirely beyond the other. Many of the statements overlap or fail for the same few reasons.
+
+## Checks
+
+Every value is computed by two separate programs, with exact solvers for the small graphs. To rerun,
+`python verify/check_agf.py` for the first 45 and
+`cd verify && python check_agf2.py ../results/agf_witnesses2.jsonl out.jsonl` for the other 113. The graphs are in
+[agf_witnesses.jsonl](../results/agf_witnesses.jsonl) and [agf_witnesses2.jsonl](../results/agf_witnesses2.jsonl)
+(sparse6, one line per ID).
+
+<details><summary>Edge list and graph6 of the example</summary>
+
+0–10, 0–11, 1–2, 1–3, 1–7, 2–3, 4–5, 4–6, 5–6, 6–8, 7–8, 7–9, 8–9, 9–10, 10–11
+
+graph6 `KJ?GY?B?[?o@`
+</details>
+
+<details open><summary>All 158 statements</summary>
 
 | ID | Statement | Vertices | Values on the graph found |
 |---|---|---|---|
@@ -171,3 +195,5 @@ The graphs are in [agf_witnesses.jsonl](../results/agf_witnesses.jsonl) and
 | `14877931` | If burning < 1/4 · zero adjacency eigenvalues count + 3/2, then G is not cubic. | 360 | burning = [10, 16]; zero adjacency eigenvalues count = 60 |
 | `2c0ed6e6` | If 3 · minimum degree ≤ well splitting, then G is not cubic. | 400 | minimum degree = 3; well splitting = [11, 400] |
 | `18089203` | If radius < 2/3 · average shortest path length, then G is not subcubic. | 511 | average shortest path length = 526336/43435; radius = 8 |
+
+</details>
