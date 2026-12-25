@@ -84,6 +84,7 @@ WSL queue: `~/hunt/out/runq.sh` starts the next line of `jobs.txt` whenever fewe
 - Probabilistic metric dimension variance (arXiv 2612.35538, Question 8.6), connected graphs n = 9, 10, `pdimv*.txt`. For n = 4 to 8 the largest standard variance is attained by exactly two graphs, K_n and the star, as the paper suggests.
 
 ## Finished 25 December
+- **Distance signless Laplacian Brouwer conjecture (Alhevaz, Baghipur, Ganie, Pirzada 2021; candidate, unreviewed):** fails from 6 vertices for graphs that are not paths, including two trees; exact recheck ([notes](../problems/distance-laplacian-brouwer.md)).
 - Brouwer's Laplacian conjecture, 2-hour annealing at 30 and 40 vertices: best slack 0, no violation. Aouchiche–Hansen ecc − ρ holds for all connected graphs with 11 vertices (1,006,700,565) and sparse ones to 17.
 - **Distance Laplacian Brouwer analog (candidate, unreviewed):** as quoted by three 2026 papers it fails for P4 and many trees and graphs of diameter >= 3; Theorem 3.2 of Alali et al. (AIMS Math. 2026) fails for the 10-vertex comb. Original statement (Zhou, Wang, Chai 2025) still to be read; kept off the README until then ([notes](../problems/distance-laplacian-brouwer.md)).
 - Seymour's second neighbourhood conjecture, 1-hour annealing at 15 to 40 vertices: one tight vertex at best, never a counterexample.

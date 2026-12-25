@@ -12,10 +12,11 @@ from math import comb
 x = sp.symbols('x')
 
 
-def certify(G, r):
-    """Exact: lower bound for U_r from rational root intervals, compared with W + C(r+2,3)."""
+def certify(G, r, sign=-1):
+    """Exact: lower bound for U_r from rational root intervals, compared with W + C(r+2,3).
+    sign = -1: distance Laplacian Tr - D; sign = +1: distance signless Laplacian Tr + D."""
     n = G.number_of_nodes(); D = np.array(nx.floyd_warshall_numpy(G)).astype(int)
-    L = sp.Matrix(np.diag(D.sum(1)) - D); W = int(D.sum()) // 2
+    L = sp.Matrix(np.diag(D.sum(1)) + sign * D); W = int(D.sum()) // 2
     P = sp.Poly(L.charpoly(x).as_expr(), x)
     iv = sorted(P.intervals(eps=sp.Rational(1, 10**8)), key=lambda t: t[0][0], reverse=True)
     roots = [lo for (lo, hi), mult in iv for _ in range(mult)]
@@ -48,3 +49,11 @@ for n in range(4, 13):
     ok, ex, _, _ = certify(nx.path_graph(n), n - 2); assert ok
 print("paths P_4 .. P_12 fail at r = n - 2")
 print("OK: the inequality fails for P4 and for uniform caterpillars of diameter 6 to 10")
+
+# 5. Distance signless Laplacian (Alhevaz, Baghipur, Ganie, Pirzada, LAMA 2021), stated for connected graphs that are
+#    not paths, k = 2..n. The six failures on 6 vertices found by src/remoteness/dlb.c -s, each rechecked exactly at k = 3.
+for g6 in ["E?qo", "ECR_", "ECZ_", "ECZO", "ECZG", "EQj_"]:
+    G = nx.from_graph6_bytes(g6.encode()); assert nx.is_connected(G) and not nx.is_isomorphic(G, nx.path_graph(6))
+    ok, ex, W, _ = certify(G, 3, sign=1)
+    print(f"signless, {g6}{' (tree)' if nx.is_tree(G) else ''}: W = {W}, M_3 - W - C(5,3) >= {ex:.4f}: fails {ok}"); assert ok
+print("OK: the distance signless Laplacian version fails for six 6-vertex graphs that are not paths")

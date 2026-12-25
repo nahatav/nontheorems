@@ -2,7 +2,9 @@
    for a connected graph G and 1 <= r <= n - 1, U_r = (sum of the r largest eigenvalues of D^L = Tr - D) <= W(G) + C(r+2,3),
    W the Wiener index. Reads connected graphs (graph6). For each graph: the largest excess max_r (U_r - W - C(r+2,3)).
    Prints VIOL lines (excess > 1e-7) unless -q, and a summary: violating graphs, by diameter and by tree/non-tree.
-   Eigenvalues: Householder + QL as in src/sqenergy/sqen.c.   usage: geng -c n | dlb [-q] */
+   With -s: the distance signless Laplacian Tr + D instead, the Brouwer-type problem of A. Alhevaz, M. Baghipur,
+   H. A. Ganie, S. Pirzada (Linear Multilinear Algebra 69, 2021) for connected graphs other than paths, r = 1..n.
+   Eigenvalues: Householder + QL as in src/sqenergy/sqen.c.   usage: geng -c n | dlb [-q] [-s] */
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -55,7 +57,7 @@ static void eig(double a[MX][MX], int N, double *d){
 }
 
 int main(int argc, char **argv){
-  int quiet = argc > 1 && !strcmp(argv[1], "-q");
+  int quiet = 0, sgn = -1; for (int a = 1; a < argc; a++){ if (!strcmp(argv[a], "-q")) quiet = 1; if (!strcmp(argv[a], "-s")) sgn = 1; }
   char line[512]; long ng = 0, viol = 0, vtree = 0, bydiam[MX] = {0}, alldiam[MX] = {0}; double best = -1e18; char bg[512] = ""; int bestr = 0;
   static double L[MX][MX]; static int A[MX][MX];
   while (fgets(line, sizeof line, stdin)){
@@ -66,11 +68,12 @@ int main(int argc, char **argv){
     int dist[MX][MX], diam = 0; long W2 = 0;
     for (int s = 0; s < n; s++){ for (int i = 0; i < n; i++) dist[s][i] = -1; dist[s][s] = 0; int q[MX], h = 0, t = 0; q[t++] = s;
       while (h < t){ int x = q[h++]; for (int y = 0; y < n; y++) if (A[x][y] && dist[s][y] < 0){ dist[s][y] = dist[s][x] + 1; q[t++] = y; } } }
-    for (int i = 0; i < n; i++){ long tr = 0; for (int j = 0; j < n; j++){ tr += dist[i][j]; if (dist[i][j] > diam) diam = dist[i][j]; L[i][j] = -dist[i][j]; } L[i][i] = tr; W2 += tr; }
+    for (int i = 0; i < n; i++){ long tr = 0; for (int j = 0; j < n; j++){ tr += dist[i][j]; if (dist[i][j] > diam) diam = dist[i][j]; L[i][j] = sgn*dist[i][j]; } L[i][i] = tr; W2 += tr; }
     double W = W2 / 2.0, ev[MX]; eig(L, n, ev);
     for (int i = 1; i < n; i++){ double x = ev[i]; int k = i - 1; while (k >= 0 && ev[k] < x){ ev[k+1] = ev[k]; k--; } ev[k+1] = x; }
     double c = 0, ex = -1e18; int er = 0;
-    for (int r = 1; r <= n - 1; r++){ c += ev[r-1]; double e = c - W - (double)(r+2)*(r+1)*r/6; if (e > ex){ ex = e; er = r; } }
+    int rmax = sgn > 0 ? n : n - 1; if (sgn > 0 && m == n - 1){ int p = 1; for (int i = 0; i < n; i++){ int d = 0; for (int j = 0; j < n; j++) d += A[i][j]; if (d > 2) p = 0; } if (p){ ng--; continue; } }
+    for (int r = 1; r <= rmax; r++){ c += ev[r-1]; double e = c - W - (double)(r+2)*(r+1)*r/6; if (e > ex){ ex = e; er = r; } }
     alldiam[diam]++;
     if (ex > 1e-7){ viol++; bydiam[diam]++; if (m == n - 1) vtree++; if (!quiet){ printf("VIOL %s diam=%d tree=%d excess %.6f at r=%d\n", line, diam, m == n - 1, ex, er); fflush(stdout); } }
     if (ex > best){ best = ex; strcpy(bg, line); bestr = er; }

@@ -72,6 +72,22 @@
       ci: true
   prior_work: {date: 2026-12-25, searched: [web, arXiv, Mushtaq-Pirzada-Khan 2026, Huang 2026, Alali et al. 2026]}
 
+- id: distance-signless-laplacian-brouwer
+  title: Distance signless Laplacian analog of Brouwer's conjecture
+  source: {kind: paper, ref: "A. Alhevaz, M. Baghipur, H. A. Ganie, S. Pirzada, Linear Multilinear Algebra 69 (2021) 2423-2440; statement as quoted in Rev. Un. Mat. Argentina 69 (2026)", url: "https://doi.org/10.1080/03081087.2019.1679074"}
+  statement: "For a connected graph G that is not a path and k = 2..n, the sum of the k largest distance signless Laplacian eigenvalues is at most W(G) + C(k+2,3)."
+  objects: graphs
+  status: refuted
+  novelty: new
+  result: "False from 6 vertices: six 6-vertex graphs fail (two of them trees), and 231 at 9 vertices; all have diameter at least 4."
+  notes: problems/distance-laplacian-brouwer.md
+  code: [src/remoteness/dlb.c]
+  verify:
+    - run: [verify/check_dl_brouwer.py]
+      expect: "OK: the distance signless Laplacian version fails for six 6-vertex graphs that are not paths"
+      ci: true
+  prior_work: {date: 2026-12-25, searched: [web, arXiv, publisher abstract, Mushtaq-Pirzada-Khan 2026]}
+
 - id: arxiv-1806.01821-c5.2
   title: Unimodal intervals in the poset of graphs
   source: {kind: arxiv, ref: "1806.01821", location: "Conjecture 5.2", url: "https://arxiv.org/abs/1806.01821"}

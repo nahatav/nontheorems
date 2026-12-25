@@ -58,4 +58,30 @@ larger diameter failing.
 `verify/check_dl_brouwer.py` (networkx, exact integer characteristic polynomials and rational isolating intervals in
 sympy) proves each failure listed: P₄, the combs with 5 to 9 spine vertices, and P₄ to P₁₂. Unreviewed.
 
+## The distance signless Laplacian version (Alhevaz, Baghipur, Ganie and Pirzada 2021)
+
+**Source.** A. Alhevaz, M. Baghipur, H. A. Ganie and S. Pirzada, *Brouwer type conjecture for the eigenvalues of
+distance signless Laplacian matrix of a graph*, Linear Multilinear Algebra 69 (2021) 2423–2440,
+[doi:10.1080/03081087.2019.1679074](https://doi.org/10.1080/03081087.2019.1679074). The abstract (read on the
+publisher's page) says they "propose a Brouwer-type conjecture for M_k(G)", the sum of the k largest distance
+signless Laplacian eigenvalues, and prove it for diameter 1 and 2 and for k = n − 1, n. The inequality is as quoted by
+Mushtaq, Pirzada and Khan (2026; Pirzada is an author of both papers): "If G is a connected graph of order n that is
+not a path, then U_k(G) ≤ W(G) + C(k + 2, 3) for any k = 2, …, n", with U_k the sum of the k largest eigenvalues of
+diag(Tr) + D.
+
+**Finding.** False from 6 vertices. All connected graphs except paths (`dlb -s`):
+
+| n | graphs (paths excluded) | failing | trees among them |
+|---|---|---|---|
+| 4, 5 | 5, 20 | 0 | 0 |
+| 6 | 111 | 6 | 2 |
+| 7 | 852 | 16 | 6 |
+| 8 | 11,116 | 61 | 11 |
+| 9 | 261,079 | 231 | 21 |
+
+All failures have diameter at least 4 and fail at a middle k, never at k = n − 1 or n, as the paper's theorems
+require. The largest excess at 6 vertices is the tree `E?qo`: a path on 5 vertices with a leaf added at the
+second-to-last vertex, W = 32, and M₃ − W − C(5, 3) > 1.52. The six 6-vertex failures are proved exactly in
+`verify/check_dl_brouwer.py`. Prior work: nothing found (web, 25 December 2026). Unreviewed.
+
 **To do.** Read Zhou, Wang and Chai's exact statement and hypotheses; only then decide how to present part 1.
