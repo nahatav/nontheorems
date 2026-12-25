@@ -35,6 +35,8 @@ their containment relation, and the rank sizes of every interval [H, G] and [H, 
 | 8 | 12,346 | 1,118,169 | 4 | 15 |
 | 9 | 274,668 | 52,648,634 | 0 | 12 |
 
+Lean: `lean/Nontheorems/GraphPoset.lean` checks the connected rank counts of `FEhf?` (1, 1, 1, 3, 2, 3, 1) with the Lean kernel; the all-graphs example needed more memory than was spare.
+
 Independent check: `verify/check_graph_poset.py` recounts the classes with networkx's isomorphism test (no nauty) and gives the same sequences.
 
 ## The same paper's other two conjectures: no counterexample

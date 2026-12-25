@@ -351,7 +351,7 @@
   statement: "For every s >= 1, K1 v (K_s u K_{s+1}) uniquely minimizes lambda2(G) + lambda2(complement G) over connected graphs of order 2s+2 (normalized Laplacian)."
   objects: graphs
   status: open
-  checked: "all connected graphs with n = 4, 6, 8 (unique minimizer confirmed); n = 10 running"
+  checked: "all connected graphs with n = 4, 6, 8, 10: the conjectured graph is the unique minimizer"
   notes: problems/arxiv-2612.32121.md
   code: [src/spectral/ng_sum.py]
   prior_work: {date: 2026-12-25, searched: [arXiv, OEIS, GitHub code, GitHub issues], found: nothing}

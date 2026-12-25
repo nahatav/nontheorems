@@ -17,6 +17,6 @@ notes) cites this paper.
 | 4 | 6 | 0.7712864461 | only the conjectured graph |
 | 6 | 112 | 0.4264852943 | only the conjectured graph |
 | 8 | 11,117 | 0.2959008649 | only the conjectured graph |
-| 10 | 11,716,571 | running | |
+| 10 | 11,716,571 | 0.2271574323 | only the conjectured graph |
 
 These minima equal the even-order minima of max{λ₂(G), λ₂(Ḡ)} found in the FKK search, at the same graphs.

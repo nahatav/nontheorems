@@ -68,6 +68,12 @@
 - Defective colouring of clique blow-ups (2411.06941): refuted in 2504.01548; best constant is exactly 2, claimed in 2609.17557.
 - Perfect matching scheme, second eigenvalue (2510.17135): proofs claimed in lefttosolve2/open-math-agents and others.
 
+## Done 25 December
+- Liu–Sun–Das Conj. 5.1 holds, unique minimizer, for n = 4, 6, 8, 10.
+- Lean certificates (`lean/`) for WOWII 425e and the connected case of 1806.01821 Conj. 5.2.
+- Prior work rechecked for every result (GitHub code and issues, the large refutation repositories). 425e is corroborated: graffiti-lean found nothing up to 11 vertices.
+- Outreach drafts in `drafts/` for the owner to review. Nothing sent.
+
 ## Lesson from 25 December: prior work before compute
 Davila's Conjecture 22 (claw-free zombie damage) took an exact solver and an hour to refute, and had been refuted nine days
 earlier on GitHub (the-omega-institute/trureturing). Run `nontheorems priorwork` including GitHub issues first. See docs/plan.md.
@@ -92,7 +98,7 @@ Search GitHub, Palomar, Zenodo, formal-conjectures and the AI Village log BEFORE
 Nothing has been submitted or published outside this private repository.
 
 ## Running
-- Liu–Sun–Das Conj. 5.1 (2612.32121), n = 10: WSL `~/hunt/out/ngsum10.txt`. Holds and unique for n = 4, 6, 8.
+- r-good primes (2612.35186 Conj. 2.5), primes 61..400, r = 2..5: WSL `~/hunt/out/rgood{2,3,4,5}.txt`. Reproduces the paper's table for m <= 59.
 - Davila Conj. 24, bridgeless cubic n = 16: `~/hunt/out/zd16.txt` (635 graphs so far, all full).
 | Target | State | Notes |
 |---|---|---|

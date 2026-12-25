@@ -36,8 +36,19 @@ finds every case unsatisfiable for n = 6 to 11. For n <= 5, i <= n - (max degree
 connected graphs with 5 to 9 vertices, case by case. Orders 10 and 11 were repeated without symmetry breaking: same answer.
 The unsatisfiable answers rest on CaDiCaL; no proof certificates were checked.
 
+**Lean.** `lean/Nontheorems/Wowii425e.lean` proves, with the Lean 4 kernel (core library only, `decide +kernel`), that
+`K_??ww[XJNNd` is a simple connected graph with |T_min| = 1, no edges in G[D], every independent dominating set of size
+at least 5, and one of size exactly 5. The final theorem `not_425e` states that no independent dominating set meets the
+bound. Axioms: propext, Quot.sound. Changing any claimed value makes the file fail to check.
+
+**Independent corroboration.** The graffiti-lean repository (evanmroche, 8 December 2026) tested 425e under the same set
+reading on all connected graphs with up to 10 vertices and on 11-vertex extensions, and found no counterexample. That
+agrees with our minimum of 12. It refuted the sister conjecture 425d instead.
+
 **Reading.** T_min is read as a set of vertices because the statement writes |T_min(G)|. If it meant the smallest triangle
 count, the bound here is 0 and the statement fails as well.
+
+**Prior work searched again, 25 Dec 2026:** GitHub code and issues, the-omega-institute/trureturing, vjdad4m/maths, sparklesviii23/solved-conjectures, graffiti-lean, AIAYN-creator/graffiti-counterexamples: no refutation of 425e.
 
 **Prior work searched, 24 Dec 2026:** official register (open, no submission), formal-conjectures issues and PRs (PR 9652 skips
 425e as undefined notation), Palomar, Zenodo, GitHub repositories and code search, AI Village log, web search. No refutation found.
