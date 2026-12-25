@@ -1,20 +1,14 @@
-# AutoGraphForge surviving conjectures (arXiv 2609.03478)
+# AutoGraphForge surviving conjectures
 
-The statements below are from the list of surviving conjectures published with AutoGraphForge. For each one, a graph
-was found that does not satisfy it, with the invariants computed as described below. The ID is AutoGraphForge's own
-statement ID.
+Statements from the list of surviving conjectures published with AutoGraphForge (arXiv 2609.03478), by their own
+statement IDs. Each one below fails on the graph found for it.
 
-**Values.** A single number is an exact value. An interval [a, b] means the value is certified to lie between a and b
-(used for large graphs, where only bounds are computed); the statement fails because the certified range of one side
-lies entirely beyond the other side.
+A single number is an exact value. An interval [a, b] is a certified range, used for large graphs, and the statement
+fails because one side's range lies entirely beyond the other.
 
-**Graphs.** Stored in sparse6 format in [results/agf_witnesses.jsonl](../results/agf_witnesses.jsonl) and
-[results/agf_witnesses2.jsonl](../results/agf_witnesses2.jsonl), one line per statement ID.
-
-**To rerun every check:** `python verify/check_agf.py` in this repository (Python 3 with networkx and an integer
-programming solver, see the file's header).
-
-## The 158 statements
+The graphs are in [agf_witnesses.jsonl](../results/agf_witnesses.jsonl) and
+[agf_witnesses2.jsonl](../results/agf_witnesses2.jsonl) (sparse6, one line per ID). To rerun every check,
+`python verify/check_agf.py`.
 
 | ID | Statement | Vertices | Values |
 |---|---|---|---|
