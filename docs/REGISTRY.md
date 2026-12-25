@@ -4,7 +4,7 @@ Generated from `registry/conjectures.yaml` by `python -m nontheorems tables`. Do
 
 Every entry is unreviewed. "Refuted" means a counterexample passed independent computer checks; "proved" means a proof was written here; neither has been examined by experts.
 
-dropped: 1 · open: 23 · proved: 3 · refuted: 12
+dropped: 1 · open: 24 · proved: 3 · refuted: 14
 
 ## Refuted
 
@@ -22,6 +22,8 @@ dropped: 1 · open: 23 · proved: 3 · refuted: 12
 | [Oboudi's orderings of trees](../problems/tree-ordering.md) | [arXiv 1303.3222](https://arxiv.org/abs/1303.3222) | already-known | False at orders 8 and 10; found earlier by Beaton and Cameron (arXiv 2006.05511) and in the-omega-institute/trureturing. | `verify/check_spiders.py` |
 | [Pandey's parity conjecture; descents on skew tableaux](../problems/real-roots.md) | [arXiv 2601.03293](https://arxiv.org/abs/2601.03293) | already-known | Both fail; others published the failures first, some only days earlier. | `verify/check_skew.py` |
 | [Triangular grid acquisition](../problems/triangular-acquisition.md) | [arXiv 2612.32412, Conjecture 5.21](https://arxiv.org/abs/2612.32412) | already-known | Refuted by others on 23 December 2026; found again here at n = 23. | `verify/check_acq.py` |
+| [Claw-free graphs: zdmg <= 4 dmg (Davila)](../problems/arxiv-2607.16382-zombie.md) | [arXiv arXiv 2607.16382, Conjecture 22](https://arxiv.org/abs/2607.16382) | already-known | Refuted first by the-omega-institute/trureturing (16 Dec 2026, 15 vertices). Our addition: the smallest counterexamples have 9 vertices (151 graphs, dmg 2, zdmg 9); none on 8 or fewer. | `verify/check_zombie_damage.py` |
+| [Chordal graphs: dmg = zdmg <= floor(gamma_c/2) (Davila)](../problems/arxiv-2607.16382-zombie.md) | [arXiv arXiv 2607.16382, Conjecture 21](https://arxiv.org/abs/2607.16382) | already-known | Refuted by others (12-vertex chordal graph). Holds for all chordal graphs with n <= 9 in our search. | - |
 
 ## Proved here (unreviewed)
 
@@ -58,6 +60,7 @@ dropped: 1 · open: 23 · proved: 3 · refuted: 12
 | [Nordhaus-Gaddum bound for normalized algebraic connectivity (small n)](../problems/arxiv-2612.39064-fkk.md) | arXiv Faught, Kempton, Knudson, Appl. Math. Comput. 480 (2024), Conjecture 1; open for n < 488 after arXiv 2612.39064 | all graphs with n <= 10 (12,005,168 at n = 10); near-extremal graphs to n = 13 | - |
 | [Wang-Lazebnik-Thomason cycle lengths in Wenger graphs (small fields)](../problems/arxiv-2612.38329-wenger.md) | arXiv Wang, Lazebnik, Thomason; as stated in arXiv 2612.38329, Conjecture 1 | W_2(3), W_1(4), W_1(5) complete; W_2(4) up to half-length 61 (62, 63 running) | - |
 | [Divisor sum c(2^n) mod 4 is periodic (Sarmah-Kalita)](../problems/arxiv-2612.14686-c6.12.md) | arXiv arXiv 2612.14686, Conjecture 6.12 (Sarmah, Kalita) | 2 <= n <= 52 (authors: n <= 30) | - |
+| [Bridgeless cubic graphs have full zombie damage (Davila)](../problems/arxiv-2607.16382-zombie.md) | [arXiv arXiv 2607.16382, Conjecture 24](https://arxiv.org/abs/2607.16382) | all bridgeless cubic graphs with n = 10, 12, 14 (n = 16 running) | - |
 
 ## Dropped
 

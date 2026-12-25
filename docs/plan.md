@@ -1,0 +1,48 @@
+# Where to aim next (25 December 2026)
+
+## What the landscape looks like now
+
+A survey of who else refutes conjectures by computer, and how:
+
+| Group | Method | What it means for us |
+|---|---|---|
+| OpenConjecture (arXiv 2610.40382) | 200 conjectures sampled from recent arXiv preprints, one per paper; models proposed counterexamples for 70 | About a third of fresh arXiv conjectures are false, often through edge cases or gaps in the hypotheses. Cheap first attacks pay. |
+| OpenProblemBench (arXiv 2612.38824) | Single-attempt counterexample construction; the best model refuted 31 of 100 random open conjectures | Same message: breadth beats depth on fresh statements. |
+| broken-conjectures (GitHub) | Two agents: a list hunter (WOWII, TxGraffiti, AutoGraphiX surveys, Cazenave corpus) and an arXiv reader covering every math.CO, math.NT, cs.DM and math.PR paper from 26 Oct to 25 Nov 2026 | That window is taken. Their pipeline is the same as ours, so dedupe against their table. |
+| the-omega-institute/trureturing, Lean4Human | Mass "preregister then refute" issues, refutations proved in Lean, usually within days of a paper | Fresh conjectures from automated-conjecturing papers get picked over within a week. Always check their issues first. |
+| Cazenave-corpus repos (farfuad, gurarmaan123, nulliuslabs, hexagonmath) | Structured families (Turán, cocktail party, rook graphs, cliques with pendants) against 16,630 open machine-generated inequalities | Structured extremal families are the cheapest way past "checked on all graphs up to 11 vertices". |
+| GPT counterexample reports (arXiv 2608.29595, 2611.23244) | Long reasoning on one famous problem, small explicit constructions (the unsplittable-flow conjecture: 7 vertices) | Famous problems can have tiny counterexamples; reasoning about construction beats enumeration there. |
+| PatternBoost, Wagner RL, AMCS (arXiv 2306.07956) | Local search plus learned generators; adaptive Monte Carlo search refutes graph inequalities in minutes | Our `--optimise` is the weakest of these. Seeding from structured families is the fix. |
+
+Where we stand: our refutations so far are real, but the last day showed that the obvious targets, meaning fresh arXiv
+conjectures and machine-generated lists, are contested, sometimes within days. We lose those races when we compute before
+checking prior work.
+
+## What to change
+
+1. **Prior work before compute, always.** Run `priorwork` (now including GitHub issues and the trureturing problem slugs) the
+   moment a target is picked, and again before recording. Add the known competitor repositories as a dedupe list.
+2. **Breadth first.** For every harvested statement, a 15-minute first attack: read the hypotheses for degenerate cases
+   (empty, n = 1, disconnected, equality cases), brute force the smallest sizes, and try the obvious extremal families.
+   Only then decide on deep compute.
+3. **Play where bots are weak.** The LLM-first pipelines win on cheap constructions. We have an edge on
+   - exhaustive searches that need custom exact solvers (the damage-game solver, SAT with position encodings, quadratic sieves);
+   - minimality: "smallest counterexample" with exhaustive certificates, which nobody else reports;
+   - conjectures that need exact computation at scale (q-series to 10⁶ terms, factoring sieves, group enumeration);
+   - older literature (pre-2020 papers whose "verified for n ≤ 10" was never revisited), which the arXiv-window readers skip.
+4. **Structured families as a library.** Add generators for Turán, cocktail party, rook, Kneser, circulant, Paley, generalized
+   Petersen, clique-with-pendants, cycle-with-attachments, and their joins and coronas to `nontheorems.graphs`, so that
+   `graphcheck` tests every family to n ≈ 100 before annealing.
+5. **Better optimisation.** Seed annealing from the family library and from near-extremal small graphs (what found the
+   spectral and damage cases), PatternBoost-style: keep the best 1% and mutate.
+6. **Time windows nobody covers.** Papers from 26 November 2026 onward (after broken-conjectures' window), scanned daily,
+   with prior work checked the same day.
+7. **Certificates.** For minimality claims, save DRAT proofs (SAT) and generation counts (nauty). For each refutation, a Lean
+   statement of the counterexample when the invariants are decidable, as the others do.
+
+## Next targets
+
+- The 26 Nov – 24 Dec 2026 window in math.CO, math.NT, cs.DM, math.PR: about 3,000 papers; scan, then first attacks in score order.
+- Pre-2020 "verified for small n" conjectures: harvest with the `small_evidence` feature over older listings (`--start` paging).
+- Open items in the registry that only need more compute: Davila Conjecture 24 at n = 16, 18; Wenger W₂(4) half-lengths 62, 63
+  (SAT with symmetry breaking).

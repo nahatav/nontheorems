@@ -312,3 +312,36 @@
   notes: problems/arxiv-2612.14686-c6.12.md
   code: [src/partitions/c2n.cpp, src/partitions/c2n_check.py]
   prior_work: {date: 2026-12-25, searched: [source paper, arXiv 2612.30858, arXiv 2612.39719], found: "verified for n <= 30 by the authors"}
+- id: arxiv-2607.16382-c22
+  title: "Claw-free graphs: zdmg <= 4 dmg (Davila)"
+  source: {kind: arxiv, ref: "arXiv 2607.16382, Conjecture 22", url: "https://arxiv.org/abs/2607.16382"}
+  statement: "Every connected claw-free graph G has zdmg(G) <= 4 dmg(G)."
+  objects: graphs
+  status: refuted
+  novelty: already-known
+  result: "Refuted first by the-omega-institute/trureturing (16 Dec 2026, 15 vertices). Our addition: the smallest counterexamples have 9 vertices (151 graphs, dmg 2, zdmg 9); none on 8 or fewer."
+  notes: problems/arxiv-2607.16382-zombie.md
+  code: [src/damage/damage.cpp, src/damage/classes.py, src/damage/families.py]
+  verify:
+    - {run: [verify/check_zombie_damage.py, "H?bB@`S"], expect: "claw_free=True dmg=2 zdmg=9 zdmg>4\\*dmg: True", ci: true, timeout: 600}
+  prior_work: {date: 2026-12-25, searched: [arXiv, GitHub code, GitHub issues, web], found: "the-omega-institute/trureturing DavilaClawFreeRefutation (2026-12-16); Lean4Human"}
+- id: arxiv-2607.16382-c21
+  title: "Chordal graphs: dmg = zdmg <= floor(gamma_c/2) (Davila)"
+  source: {kind: arxiv, ref: "arXiv 2607.16382, Conjecture 21", url: "https://arxiv.org/abs/2607.16382"}
+  statement: "Every chordal graph G has dmg(G) = zdmg(G) <= floor(gamma_c(G)/2)."
+  objects: graphs
+  status: refuted
+  novelty: already-known
+  result: "Refuted by others (12-vertex chordal graph). Holds for all chordal graphs with n <= 9 in our search."
+  notes: problems/arxiv-2607.16382-zombie.md
+  prior_work: {date: 2026-12-25, searched: [GitHub code, GitHub issues, web], found: "pranprann/g12-chordal-counterexample; the-omega-institute/trureturing PR 44891"}
+- id: arxiv-2607.16382-c24
+  title: "Bridgeless cubic graphs have full zombie damage (Davila)"
+  source: {kind: arxiv, ref: "arXiv 2607.16382, Conjecture 24", url: "https://arxiv.org/abs/2607.16382"}
+  statement: "Every bridgeless cubic graph G with n(G) >= 10 has zdmg(G) = n(G)."
+  objects: graphs
+  status: open
+  checked: "all bridgeless cubic graphs with n = 10, 12, 14 (n = 16 running)"
+  notes: problems/arxiv-2607.16382-zombie.md
+  code: [src/damage/damage.cpp]
+  prior_work: {date: 2026-12-25, searched: [GitHub code, GitHub issues, web], found: nothing for this conjecture}
