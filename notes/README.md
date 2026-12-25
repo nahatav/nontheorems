@@ -1,7 +1,7 @@
 # Notes for readers
 
-One self-contained page per result, written for the authors of the original statements: the statement, the example
-with a picture, the values, and how to check them.
+One self-contained page per result, written for the authors of the original statements: what was claimed, what fails,
+and how to check it.
 
 - [Written on the Wall II, conjecture 425e](wowii-425e.md)
 - [Unimodal intervals in the poset of graphs (arXiv 1806.01821, Conjecture 5.2)](smith-poset.md)

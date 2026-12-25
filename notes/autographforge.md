@@ -1,14 +1,12 @@
 # AutoGraphForge conjectures
 
-## Conjecture
+## The statements
 
-From AutoGraphForge, [arXiv 2609.03478](https://arxiv.org/abs/2609.03478). The paper publishes machine-generated
-statements about graph invariants, each of which survived its own tests on 348,207 graphs. They appear below under their
-own statement IDs, with the invariant names used in its code.
+AutoGraphForge ([arXiv 2609.03478](https://arxiv.org/abs/2609.03478)) publishes machine-generated statements about
+graph invariants, each of which survived its own tests on 348,207 graphs. 158 of them fail. They appear below under
+their own statement IDs, with the invariant names used in its code.
 
-**Status.** Published as surviving conjectures.
-
-## Counterexamples
+## An example
 
 <img src="figures/autographforge.png" width="380" alt="A triangle with a triangle hanging from each corner">
 
@@ -19,9 +17,11 @@ $`K_4`$-free and claw-free.
 - Independence number 4.
 - Connected zero forcing number 9, more than $`2 \cdot 4 = 8`$.
 
-**All 158.** The table at the bottom lists every statement that fails, with the two values on the graph found for it. A
-single number is exact. An interval $`[a, b]`$ is a certified range, used for large graphs, and the statement fails
-because one side's range lies entirely beyond the other. Many of the statements overlap or fail for the same few reasons.
+## All 158
+
+The table at the bottom lists every statement that fails, with the two values on the graph found for it. A single
+number is exact. An interval $`[a, b]`$ is a certified range, used for large graphs, and the statement fails because
+one side's range lies entirely beyond the other. Many of the statements overlap or fail for the same few reasons.
 
 ## Checks
 
