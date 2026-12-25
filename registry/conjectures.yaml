@@ -22,7 +22,7 @@
     name: Independent domination
     anchor: 1-independent-domination-wowii-425e
     source: Written on the Wall II, no. 425e
-    found: "**False.** The smallest counterexample has 12 vertices, and the bound can fail by any amount."
+    found: "Counterexample with 12 vertices, the smallest possible; the bound can fail by any amount."
     checked: "Lean kernel; SAT for minimality"
 
 - id: arxiv-1806.01821-c5.2
@@ -47,7 +47,7 @@
     name: Unimodal intervals of graphs
     anchor: 6-unimodal-intervals-in-the-poset-of-graphs
     source: "[arXiv 1806.01821](https://arxiv.org/abs/1806.01821), Conj. 5.2"
-    found: "**False for connected graphs** at 7 vertices; smallest example for all graphs, 8 vertices."
+    found: "Counterexample for connected graphs at 7 vertices; for all graphs, the smallest has 8."
     checked: "Lean kernel (connected case); nauty and a second program"
 
 - id: arxiv-1709.04009
@@ -68,7 +68,7 @@
     name: Eigenvalues between −1 and 0
     anchor: 2-eigenvalues-in-the-interval--1-0
     source: "[arXiv 1709.04009](https://arxiv.org/abs/1709.04009), withdrawn by its authors"
-    found: "**Smallest counterexample,** with 12 vertices. The authors' had 31."
+    found: "Smaller counterexample, with 12 vertices, the smallest possible. The authors' had 31."
     checked: "Exact rational inertia; factored characteristic polynomial"
 
 - id: arxiv-1304.6563
@@ -89,7 +89,7 @@
     name: Intersecting partitions
     anchor: 3-intersecting-integer-partitions
     source: "[arXiv 1304.6563](https://arxiv.org/abs/1304.6563), [refuted by others](https://arxiv.org/abs/2610.01747)"
-    found: "**First failure** at 57, or at 29 with the number of parts fixed, apart from one known exception."
+    found: "Smallest failure at 57, or at 29 with the number of parts fixed, apart from one known exception."
     checked: "Two separate exact programs"
 
 - id: oeis-A403966
@@ -110,7 +110,7 @@
     name: A squarefree sequence
     anchor: 4-a-squarefreeness-claim-oeis-a403966
     source: "[OEIS A403966](https://oeis.org/A403966)"
-    found: "**False.** 1709² divides term 1589."
+    found: "1709² divides term 1589, so the term is not squarefree."
     checked: "Exact integer arithmetic, two methods"
 
 - id: arxiv-2609.03478
@@ -130,7 +130,7 @@
     name: Machine-generated inequalities
     anchor: 5-machine-generated-graph-inequalities
     source: "[arXiv 2609.03478](https://arxiv.org/abs/2609.03478)"
-    found: "**158 refuted,** many for the same few reasons."
+    found: "158 fail, many for the same few reasons."
     checked: "Certified bounds; two exact solvers"
 
 # ---------------------------------------------------------------- refuted, others were first

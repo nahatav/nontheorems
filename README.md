@@ -1,9 +1,9 @@
-<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="figures/header-dark.png"><img src="figures/header-light.png" alt="Nontheorems. Finding counterexamples to published conjectures with AI" width="100%"></picture></p>
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="figures/header-dark.png"><img src="figures/header-light.png" alt="Nontheorems. Searching for counterexamples to published conjectures" width="100%"></picture></p>
 
 <p align="center">
-<a href="#results"><picture><source media="(prefers-color-scheme: dark)" srcset="figures/button-results-dark.png"><img src="figures/button-results-light.png" alt="Results" width="100"></picture></a>&nbsp;
+<a href="#results-so-far"><picture><source media="(prefers-color-scheme: dark)" srcset="figures/button-results-dark.png"><img src="figures/button-results-light.png" alt="Results" width="100"></picture></a>&nbsp;
 <a href="#methods"><picture><source media="(prefers-color-scheme: dark)" srcset="figures/button-methods-dark.png"><img src="figures/button-methods-light.png" alt="Methods" width="106"></picture></a>&nbsp;
-<a href="RESULTS.md"><picture><source media="(prefers-color-scheme: dark)" srcset="figures/button-proofs-dark.png"><img src="figures/button-proofs-light.png" alt="Proofs" width="92"></picture></a>&nbsp;
+<a href="RESULTS.md"><picture><source media="(prefers-color-scheme: dark)" srcset="figures/button-proofs-dark.png"><img src="figures/button-proofs-light.png" alt="Details" width="96"></picture></a>&nbsp;
 <a href="STATUS.md"><picture><source media="(prefers-color-scheme: dark)" srcset="figures/button-log-dark.png"><img src="figures/button-log-light.png" alt="Full log" width="102"></picture></a>
 </p>
 
@@ -17,22 +17,21 @@ Nontheorems is an open framework for finding counterexamples to published conjec
 
 <sub>**The framework.** Each dot is ten abstracts. Proof, estimate and search run together, and each one steers the others. A candidate counts only after separate code confirms it.</sub>
 
-## Results
+## Results so far
 
 <!-- results-table:start -->
 | Conjecture | Source | What we found | Checked by |
 |:--|:--|:--|:--|
-| [**Independent domination**](RESULTS.md#1-independent-domination-wowii-425e) | Written on the Wall II, no. 425e | **False.** The smallest counterexample has 12 vertices, and the bound can fail by any amount. | Lean kernel; SAT for minimality |
-| [**Unimodal intervals of graphs**](RESULTS.md#6-unimodal-intervals-in-the-poset-of-graphs) | [arXiv 1806.01821](https://arxiv.org/abs/1806.01821), Conj. 5.2 | **False for connected graphs** at 7 vertices; smallest example for all graphs, 8 vertices. | Lean kernel (connected case); nauty and a second program |
-| [**Eigenvalues between −1 and 0**](RESULTS.md#2-eigenvalues-in-the-interval--1-0) | [arXiv 1709.04009](https://arxiv.org/abs/1709.04009), withdrawn by its authors | **Smallest counterexample,** with 12 vertices. The authors' had 31. | Exact rational inertia; factored characteristic polynomial |
-| [**Intersecting partitions**](RESULTS.md#3-intersecting-integer-partitions) | [arXiv 1304.6563](https://arxiv.org/abs/1304.6563), [refuted by others](https://arxiv.org/abs/2610.01747) | **First failure** at 57, or at 29 with the number of parts fixed, apart from one known exception. | Two separate exact programs |
-| [**A squarefree sequence**](RESULTS.md#4-a-squarefreeness-claim-oeis-a403966) | [OEIS A403966](https://oeis.org/A403966) | **False.** 1709² divides term 1589. | Exact integer arithmetic, two methods |
-| [**Machine-generated inequalities**](RESULTS.md#5-machine-generated-graph-inequalities) | [arXiv 2609.03478](https://arxiv.org/abs/2609.03478) | **158 refuted,** many for the same few reasons. | Certified bounds; two exact solvers |
+| [**Independent domination**](RESULTS.md#1-independent-domination-wowii-425e) | Written on the Wall II, no. 425e | Counterexample with 12 vertices, the smallest possible; the bound can fail by any amount. | Lean kernel; SAT for minimality |
+| [**Unimodal intervals of graphs**](RESULTS.md#6-unimodal-intervals-in-the-poset-of-graphs) | [arXiv 1806.01821](https://arxiv.org/abs/1806.01821), Conj. 5.2 | Counterexample for connected graphs at 7 vertices; for all graphs, the smallest has 8. | Lean kernel (connected case); nauty and a second program |
+| [**Eigenvalues between −1 and 0**](RESULTS.md#2-eigenvalues-in-the-interval--1-0) | [arXiv 1709.04009](https://arxiv.org/abs/1709.04009), withdrawn by its authors | Smaller counterexample, with 12 vertices, the smallest possible. The authors' had 31. | Exact rational inertia; factored characteristic polynomial |
+| [**Intersecting partitions**](RESULTS.md#3-intersecting-integer-partitions) | [arXiv 1304.6563](https://arxiv.org/abs/1304.6563), [refuted by others](https://arxiv.org/abs/2610.01747) | Smallest failure at 57, or at 29 with the number of parts fixed, apart from one known exception. | Two separate exact programs |
+| [**A squarefree sequence**](RESULTS.md#4-a-squarefreeness-claim-oeis-a403966) | [OEIS A403966](https://oeis.org/A403966) | 1709² divides term 1589, so the term is not squarefree. | Exact integer arithmetic, two methods |
+| [**Machine-generated inequalities**](RESULTS.md#5-machine-generated-graph-inequalities) | [arXiv 2609.03478](https://arxiv.org/abs/2609.03478) | 158 fail, many for the same few reasons. | Certified bounds; two exact solvers |
 <!-- results-table:end -->
 
 Each counterexample is an explicit object that can be rechecked in seconds, and the first two are also proved by the Lean
-kernel ([`lean/`](lean)). We found no earlier source for any of them; the first two are the most significant and the last
-two are minor. Another 22 failures had already been published, and [we credit them](RESULTS.md#also-in-this-repository).
+kernel ([`lean/`](lean)). We found no earlier source for any of them. Another 22 failures had already been published, and [we credit them](RESULTS.md#also-in-this-repository).
 Conjectures that survived are kept with the range searched, for example Liu–Sun–Das (arXiv 2612.32121) for every
 connected graph up to 10 vertices; see the [registry](docs/REGISTRY.md).
 
@@ -49,7 +48,7 @@ pip install -r requirements.txt && python -m nontheorems verify --ci     # every
 | **Prove** | Write out a proof and find the first step that cannot be justified; ask which objects break it | The shape of a counterexample, often a growing family |
 | **Estimate** | Treat each case as a trial with a small chance of failure and add up the chances | How far to search, or a reason to stop and prove instead |
 | **Search** | Exhaustive generation with nauty, SAT, integer programming, exact game and dynamic-programming solvers, algebraic families, annealing | A candidate, or a range with no counterexample |
-| **Verify** | Rebuild the object with separate code in exact arithmetic, reread the original wording, search the literature again; for finite claims, a Lean certificate; for "smallest", a certificate that nothing smaller exists | A confirmed counterexample |
+| **Verify** | Rebuild the object with separate code in exact arithmetic, reread the original wording, search the literature again; for finite claims, a Lean certificate; for "smallest", a certificate that nothing smaller exists | A checked candidate |
 | **Record** | Every target ends as refuted, proved, open with its checked range, or already known | A registry entry |
 
 The stages feed each other. A failed search shows which properties always hold in small cases, and the proof is tried
@@ -57,7 +56,7 @@ again with them. A negative result means only what its tool allows: exhaustive g
 a size, a construction clears only its family, and annealing proves nothing. New search code is first tested on cases with
 known answers. Prior work comes first because several groups now settle fresh conjectures within days of posting.
 
-## Use the framework
+## Using the framework
 
 The method is written as [playbooks](playbooks/README.md) that a person or an AI agent can follow ([agent instructions](AGENTS.md)).
 The Python package handles the bookkeeping and the common searches:
@@ -91,9 +90,9 @@ the [Erdős problems database](https://github.com/teorth/erdosproblems) and [Ope
 If you use the framework or its results, please cite this repository, and cite the original source of each conjecture.
 
 ```bibtex
-@software{nontheorems2026,
-  title  = {Nontheorems: Finding Counterexamples to Published Conjectures},
-  author = {{Nontheorems contributors}},
+@software{nahata2026nontheorems,
+  title  = {Nontheorems: Searching for Counterexamples to Published Conjectures},
+  author = {Nahata, Valmik},
   year   = {2026},
   url    = {https://github.com/nahatav/nontheorems},
   note   = {Version 0.2.0}
@@ -104,6 +103,6 @@ GitHub's "Cite this repository" button reads the same details from [CITATION.cff
 
 ## Scope and license
 
-The framework finds and checks counterexamples; it does not replace expert review, and a misread statement would defeat
+The framework finds and checks candidates; it does not replace expert review, and a misread statement would defeat
 every computer check. "No earlier source" means that our searches, dated in each entry, found none. The framework does not
 depend on a particular AI model. Code is under [Apache-2.0](LICENSE); text, figures and data under [CC BY 4.0](LICENSE-docs).

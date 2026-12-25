@@ -1,13 +1,13 @@
 cff-version: 1.2.0
-message: "If you use this framework or its results, please cite it as below, and cite the original source of each conjecture."
-title: "Nontheorems: Finding Counterexamples to Published Conjectures"
-abstract: "An open framework in which an AI model reads a conjecture, attempts a proof, and turns the step where the proof breaks into an exact computer search, with independent verification and Lean certificates for the counterexamples found."
+message: "If you use this repository, please cite it as below, and cite the original source of each conjecture."
+title: "Nontheorems: Searching for Counterexamples to Published Conjectures"
+abstract: "Code, search records and computer checks for counterexamples to published conjectures. The counterexamples reported have not yet been reviewed by specialists."
 type: software
 authors:
-  - name: "Nontheorems contributors"
+  - family-names: "Nahata"
+    given-names: "Valmik"
 repository-code: "https://github.com/nahatav/nontheorems"
-url: "https://github.com/nahatav/nontheorems"
 version: 0.2.0
 date-released: "2026-12-25"
 license: Apache-2.0
-keywords: [counterexamples, conjectures, combinatorics, graph theory, number theory, AI for mathematics, Lean]
+keywords: [counterexamples, conjectures, combinatorics, graph theory, number theory]
