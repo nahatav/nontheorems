@@ -29,6 +29,7 @@ def main(argv=None):
     n.add_argument("--ref", required=True); n.add_argument("--statement", required=True); n.add_argument("--objects", default="graphs")
     p = sub.add_parser("priorwork"); p.add_argument("query"); p.add_argument("--only", nargs="*", choices=["arxiv", "oeis", "github"])
     sc = sub.add_parser("scan"); sc.add_argument("--category"); sc.add_argument("--max", type=int, default=50); sc.add_argument("--start", type=int, default=0); sc.add_argument("--ids", nargs="*"); sc.add_argument("--out", required=True)
+    ix = sub.add_parser("index"); ix.add_argument("files", nargs="+"); ix.add_argument("--out", default="scans/index.csv")
     rk = sub.add_parser("rank"); rk.add_argument("file"); rk.add_argument("--top", type=int, default=40); rk.add_argument("--min", type=int, default=5)
     gc = sub.add_parser("graphcheck"); gc.add_argument("expr", nargs="?"); gc.add_argument("--orders", default="3-8"); gc.add_argument("--connected", action="store_true")
     gc.add_argument("--geng", default=""); gc.add_argument("--workers", type=int, default=4); gc.add_argument("--list", action="store_true"); gc.add_argument("--show", type=int, default=5)
@@ -46,6 +47,9 @@ def main(argv=None):
             done = {json.loads(l)["arxiv"] for l in open(a.out, encoding="utf8")}
         ids = [i for i in ids if i not in done]
         print(f"{S.scan(ids, a.out)} statements written to {a.out}"); return 0
+    if a.cmd == "index":
+        from .scan import index
+        print(f"{index(a.files, a.out)} statements indexed in {a.out}"); return 0
     if a.cmd == "rank":
         from .scan import rank
         for r in rank(a.file, a.top, a.min):

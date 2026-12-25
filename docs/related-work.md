@@ -29,7 +29,7 @@ Several groups now run the same loop: harvest conjectures, attack them by comput
 repository (AI agents; arXiv papers from 26 Oct to 25 Nov 2026), the Omega Institute's trureturing and Lean4Human
 (refutations proved in Lean), repositories working through the Cazenave spectral corpus, and the OpenConjecture and
 OpenProblemBench benchmarks (arXiv 2610.40382, 2612.38824), which find counterexamples for roughly a third of randomly
-sampled recent conjectures. [plan.md](plan.md) describes how we position against them.
+sampled recent conjectures. [the plan](../notebook/plan.md) describes how we position against them.
 
 ## Where this framework differs
 

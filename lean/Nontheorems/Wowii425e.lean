@@ -72,3 +72,5 @@ theorem not_425e : ¬ (∃ S, S < 2 ^ n ∧ independent S = true ∧ dominating 
   omega
 
 end Wowii425e
+
+#print axioms Wowii425e.not_425e

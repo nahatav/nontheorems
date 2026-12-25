@@ -4,7 +4,7 @@
 <a href="#results-so-far"><picture><source media="(prefers-color-scheme: dark)" srcset="figures/button-results-dark.png"><img src="figures/button-results-light.png" alt="Results" width="100"></picture></a>&nbsp;
 <a href="#methods"><picture><source media="(prefers-color-scheme: dark)" srcset="figures/button-methods-dark.png"><img src="figures/button-methods-light.png" alt="Methods" width="106"></picture></a>&nbsp;
 <a href="RESULTS.md"><picture><source media="(prefers-color-scheme: dark)" srcset="figures/button-proofs-dark.png"><img src="figures/button-proofs-light.png" alt="Details" width="96"></picture></a>&nbsp;
-<a href="STATUS.md"><picture><source media="(prefers-color-scheme: dark)" srcset="figures/button-log-dark.png"><img src="figures/button-log-light.png" alt="Full log" width="102"></picture></a>
+<a href="CHANGELOG.md"><picture><source media="(prefers-color-scheme: dark)" srcset="figures/button-changes-dark.png"><img src="figures/button-changes-light.png" alt="Changelog" width="116"></picture></a>
 </p>
 
 <br>

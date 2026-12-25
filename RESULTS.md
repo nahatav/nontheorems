@@ -62,4 +62,4 @@ Details and both checking programs: [problems/graph-poset-unimodal.md](problems/
 
 *Refuted here, but others were first.* WOWII [154](problems/wowii-leftovers.md) and [267, 281, 287, 308, 399b, 401b, 422c, 425d](problems/wowii-rediscovered.md); [Oboudi's two tree orderings](problems/tree-ordering.md) (arXiv 1303.3222); [triangular grid acquisition](problems/triangular-acquisition.md); [Pandey's parity conjecture and descents on skew tableaux](problems/real-roots.md); [eight OEIS automaton formulas](problems/oeis-conjectures.md).
 
-*Searched without success.* The [status table](STATUS.md) lists these conjectures and how far each was checked.
+*Searched without success.* The [registry](docs/REGISTRY.md) lists these conjectures and how far each was checked.

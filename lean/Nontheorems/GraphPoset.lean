@@ -76,3 +76,6 @@ theorem g7_is_connected : g7.connected (2 ^ 7 - 1) = true := by decide +kernel
 -- nauty search; `decide +kernel` on it needed more memory than the machine had spare.
 
 end GraphPoset
+
+#print axioms GraphPoset.g7_connected_ranks
+#print axioms GraphPoset.g7_is_connected

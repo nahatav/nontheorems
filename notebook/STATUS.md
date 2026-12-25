@@ -85,7 +85,7 @@ Keep personal paths, emails and other people's addresses out of every commit fro
 
 ## Lesson from 25 December: prior work before compute
 Davila's Conjecture 22 (claw-free zombie damage) took an exact solver and an hour to refute, and had been refuted nine days
-earlier on GitHub (the-omega-institute/trureturing). Run `nontheorems priorwork` including GitHub issues first. See docs/plan.md.
+earlier on GitHub (the-omega-institute/trureturing). Run `nontheorems priorwork` including GitHub issues first. See notebook/plan.md.
 
 ## Lesson from 25 December: watch memory, not just disk
 A Python Moebius run with an unbounded cache reached about 6 GB; Windows grew the page file by 5 GB and C: fell to 0.4 GB free. Cap caches, prefer streaming, and check free memory when a run passes a few minutes.

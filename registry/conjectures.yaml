@@ -17,6 +17,10 @@
     - run: [verify/check_425e.py, "K_??ww[XJNNd", "Ko?BBHe]JrNd"]
       expect: "count reading 5>4 True"
       ci: true
+    - run: [verify/check_lean.py, lean/Nontheorems/Wowii425e.lean]
+      expect: "checked by the Lean kernel"
+      ci: true
+      timeout: 1200
   prior_work: {date: 2026-12-24, searched: [WOWII page, arXiv, web, GitHub code, GitHub issues, Zenodo, AI Village log]}
   headline:
     name: Independent domination
@@ -42,6 +46,10 @@
     - run: [verify/check_graph_poset.py, "G?zVf_"]
       expect: "all induced subgraph classes by order: \\[1, 2, 3, 6, 5, 6, 2, 1\\]"
       ci: true
+    - run: [verify/check_lean.py, lean/Nontheorems/GraphPoset.lean]
+      expect: "checked by the Lean kernel"
+      ci: true
+      timeout: 1200
   prior_work: {date: 2026-12-24, searched: [arXiv, web, GitHub code, GitHub issues], found: "Stanton 1987 and arXiv 2602.16355 settle the general case, not the connected case."}
   headline:
     name: Unimodal intervals of graphs
@@ -158,6 +166,10 @@
   result: "31^2 divides it for every n = 18 (mod 60). Refuted earlier in lefttosolve2/open-math-agents and VikramMenon09/oeis-counterexamples."
   notes: problems/oeis-conjectures.md
   code: [src/oeis/a083020.cpp]
+  verify:
+    - run: [verify/check_a083020.py]
+      expect: "n = 18 mod 60"
+      ci: true
   prior_work: {date: 2026-12-24, searched: [web, GitHub code, GitHub issues], found: "lefttosolve2/open-math-agents; VikramMenon09/oeis-counterexamples"}
 
 - id: oeis-cellular-automata
@@ -379,6 +391,7 @@
   objects: integers
   status: open
   checked: "reproduces the authors' table for primes <= 59; no exception for r = 2..5 and primes 61..397 (series to 2e6 terms)"
+  notes: problems/arxiv-2612.35186-rgood.md
   code: [src/colored/rgood.cpp]
   prior_work: {date: 2026-12-25, searched: [arXiv, OEIS, GitHub code, GitHub issues], found: nothing}
 - id: kashima-2conn

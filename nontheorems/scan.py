@@ -114,6 +114,21 @@ def scan(ids, out, log=print):
             log(f"{i}: {len(sts)} statements"); time.sleep(3)
     return n
 
+def index(paths, out):
+    """Write a small public index of scanned statements: arXiv id, label, score, settled flag. No source text,
+    so the full scans (which quote the papers) can stay local."""
+    import csv
+    seen, rows = set(), []
+    for path in paths:
+        for l in open(path, encoding="utf8"):
+            r = json.loads(l); k = (r.get("arxiv"), r.get("label"))
+            if k in seen: continue
+            seen.add(k); rows.append([r.get("arxiv"), r.get("label"), r.get("score"), r.get("settled") or ""])
+    rows.sort(key=lambda r: (str(r[0]), str(r[1])))
+    with open(out, "w", encoding="utf8", newline="") as f:
+        w = csv.writer(f); w.writerow(["arxiv", "label", "score", "settled"]); w.writerows(rows)
+    return len(rows)
+
 def rank(path, top=40, min_score=5):
     rows = [json.loads(l) for l in open(path, encoding="utf8")]
     rows = [r for r in rows if r["score"] >= min_score]

@@ -8,3 +8,7 @@ __pycache__/
 bin/
 verdicts.json
 drafts/
+# full scan output quotes the papers; only the index and README are public
+scans/*
+!scans/README.md
+!scans/index.csv
