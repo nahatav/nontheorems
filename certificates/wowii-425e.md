@@ -19,6 +19,7 @@ Generated from `registry/conjectures.yaml` by `python -m nontheorems tables`. Do
 python -m nontheorems verify wowii-425e      # every step below
 ```
 
+- `python verify/recheck_425e.py` prints a line matching `K_\?\?ww\[XJNNd .* violates: True / True`
 - `python verify/check_425e.py K_??ww[XJNNd Ko?BBHe]JrNd` prints a line matching `count reading 5>4 True`
 - `python verify/check_lean.py lean/Nontheorems/Wowii425e.lean` prints a line matching `checked by the Lean kernel`
 

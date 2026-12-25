@@ -9,12 +9,17 @@ description = "Tools for searching for counterexamples to conjectures with AI: r
 readme = "README.md"
 requires-python = ">=3.9"
 license = {text = "Apache-2.0"}
-authors = [{name = "Nontheorems contributors"}]
+authors = [{name = "Valmik Nahata"}]
+keywords = ["counterexamples", "conjectures", "graph theory", "combinatorics", "number theory", "Lean", "OEIS"]
 dependencies = ["pyyaml>=5", "networkx>=2.6", "sympy>=1.9", "numpy>=1.21"]
 
 [project.optional-dependencies]
 full = ["jsonschema>=3.2", "python-sat>=0.1.8", "scipy>=1.7"]
 test = ["pytest>=7", "jsonschema>=3.2"]
+
+[project.urls]
+Homepage = "https://github.com/nahatav/nontheorems"
+Changelog = "https://github.com/nahatav/nontheorems/blob/main/CHANGELOG.md"
 
 [project.scripts]
 nontheorems = "nontheorems.__main__:main"

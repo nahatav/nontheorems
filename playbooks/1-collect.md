@@ -8,11 +8,19 @@
 - Problem collections: curated lists, conference problem sessions, open-problem gardens, Erdős problems.
 - Sequence databases: entries whose comments or formulas say "conjecture", "empirical", "apparently".
 - Automated conjecture generators: their outputs are numerous and often lightly tested.
+- New sequence entries (the OEIS "new" keyword): conjectures there are days old and checked only as far as the listed terms.
+- Finite claims made in passing: remarks such as "the only exceptions are", "we checked up to", or "it seems that" next to
+  a conjecture. They are often weaker-tested than the conjecture itself and refutable by one computation.
+- Older lists that were checked only on small cases: past the authors' own bound a search is cheap and often untried.
+
+`python -m nontheorems scan` harvests labelled statements from arXiv full texts and `rank` orders them. The full scan output
+quotes the papers, so keep it local; `python -m nontheorems index` writes the short public index (`scans/index.csv`).
 
 **For each statement record** the exact wording (copy it, do not paraphrase yet), where it appears
 (paper, version, theorem or conjecture number), the date, and what the authors say they checked.
 
 **Remove what is already covered**: statements in public trackers marked solved, formalised and resolved,
-or answered in later versions of the same paper.
+or answered in later versions of the same paper. Fresh conjectures are now often settled within days by other projects
+that search systematically, some of them AI-driven; check their repositories before spending compute (see triage).
 
 **Output.** Candidates with sources, ready for triage.

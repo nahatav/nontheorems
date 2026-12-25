@@ -60,3 +60,7 @@ No later proof or refutation found (web search, 24 December 2026).
 - For G^c, a union of cliques is not connected, so that example does not apply. Jacobson, Kezdy and Seif found an 11-vertex rooted tree whose poset of subtrees containing the root is not unimodal,
   but that poset counts vertex subsets, not isomorphism classes, so it is a different object.
 - Web and GitHub (code, issues) searches on 24 December 2026 found no other treatment of Conjecture 5.2. **The connected case appears new.**
+
+**Rechecked 25 December 2026** with new code that uses its own canonical form instead of nauty or networkx isomorphism
+(`verify/recheck_poset_canon.py`): FEhf? and G?zVf_ give the stated rank counts, no connected graph on at most 6 vertices
+and no graph on at most 7 vertices gives a non-unimodal interval (all graphs in the networkx atlas). Fresh GitHub code search: nothing.

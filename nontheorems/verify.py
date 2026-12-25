@@ -2,15 +2,16 @@
 
 A step passes when its script exits with status 0 within the time limit and, if `expect` is given,
 its output matches that regular expression. Verdicts can be written as JSON for CI or for a record."""
-import json, re, subprocess, sys, time
+import json, os, re, subprocess, sys, time
 from .registry import ROOT
 
 def run_step(step, default_timeout=600):
     cmd = [sys.executable] + list(step["run"])
     t0 = time.time()
     try:
+        env = dict(os.environ, PYTHONIOENCODING="utf8", PYTHONUTF8="1")   # scripts print Unicode; Windows consoles default to cp1252
         p = subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True, timeout=step.get("timeout", default_timeout),
-                           encoding="utf8", errors="replace")
+                           encoding="utf8", errors="replace", env=env)
         out = p.stdout + p.stderr
         if p.returncode != 0:
             verdict, reason = "fail", f"exit status {p.returncode}"

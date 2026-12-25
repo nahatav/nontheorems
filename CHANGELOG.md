@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+- Every headline result rechecked on 25 December 2026: all checks rerun from a fresh clone, the original wording reread
+  at the source, a new independent check written for each (`verify/recheck_*.py`, now run in CI), and a new prior-work search.
+  All results stand. The verify runner now forces UTF-8 output, which two checks needed on Windows.
+- Playbooks updated: where to collect (new OEIS entries, finite claims in passing), prior work in code repositories first,
+  Lean and minimality certificates, recheck before outreach.
+
 ## 0.2.0, 25 December 2026
 **Results**
 - Lean proofs, checked by the kernel with the core library only, for the 12-vertex counterexample to WOWII 425e and for the

@@ -48,8 +48,8 @@ pip install -r requirements.txt && python -m nontheorems verify --ci     # every
 | **Prove** | Write out a proof and find the first step that cannot be justified; ask which objects break it | The shape of a counterexample, often a growing family |
 | **Estimate** | Treat each case as a trial with a small chance of failure and add up the chances | How far to search, or a reason to stop and prove instead |
 | **Search** | Exhaustive generation with nauty, SAT, integer programming, exact game and dynamic-programming solvers, algebraic families, annealing | A candidate, or a range with no counterexample |
-| **Verify** | Rebuild the object with separate code in exact arithmetic, reread the original wording, search the literature again; for finite claims, a Lean certificate; for "smallest", a certificate that nothing smaller exists | A checked candidate |
-| **Record** | Every target ends as refuted, proved, open with its checked range, or already known | A registry entry |
+| **Verify** | Rebuild the object with separate code in exact arithmetic, reread the original wording, search the literature again; before outreach, recheck from a fresh clone with new code; for finite claims, a Lean certificate; for "smallest", a certificate that nothing smaller exists | A checked candidate |
+| **Record** | Every target ends as refuted, proved, open with its checked range, or already known; results get a generated certificate page | A registry entry |
 
 The stages feed each other. A failed search shows which properties always hold in small cases, and the proof is tried
 again with them. A negative result means only what its tool allows: exhaustive generation and SAT clear every object up to

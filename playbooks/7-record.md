@@ -15,5 +15,7 @@ Always record `prior_work` with the date and every place searched. Credit earlie
 including when they appeared after you started.
 
 Then run `python -m nontheorems validate`, `python -m nontheorems tables` and `python -m nontheorems verify --ci`.
+`tables` also writes the certificate page for every result with a `headline`, and CI fails if any page is out of date.
+Add a line to `CHANGELOG.md` when a result or a checked range changes.
 
 Before announcing a new counterexample outside the project, consider writing to the authors of the conjecture first.

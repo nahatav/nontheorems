@@ -90,3 +90,7 @@ All uncovered entries kept by the filter have now been read. What is left of the
 - 18,947 entry numbers are already handled by other projects. Filter against those lists first.
 - The 57 formulas that contradict their displayed terms.
 - Dropped, with reasons: squarefree claims A302109, A225239, A096097 (settled in the entries), A127317 (needs a Wieferich prime); A103663 (about 10^-4 expected further bases).
+
+**A403966 rechecked 25 December 2026** with separate code (`verify/recheck_a403966_mod.py`): terms a(0..18) from the
+definition match the OEIS data, and a(n) mod 1709^2 is 0 for n = 1589, 1590 and nonzero for n = 1588, with Bernoulli numbers
+computed modulo 1709^2. The OEIS entry (revision 15) still states the conjecture.

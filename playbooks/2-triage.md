@@ -9,6 +9,8 @@ Keep a conjecture only if all three hold. Write the reason either way; a dropped
 3. **It is still open.** Run the prior-work search before any computation:
    `python -m nontheorems priorwork "<distinctive phrase or formula>"`, then the manual checklist it prints.
    Search again with different wording: names of the objects, the authors, the sequence number, a formula.
+   Search GitHub code and issues, not only papers: several groups publish refutations only in repositories.
+   [Related work](../docs/related-work.md) lists the projects to check. Do this first; it takes minutes and has saved days.
 
 **Read the statement precisely.** Write the quantifiers explicitly. Note every reading the wording allows
 (strict or weak inequality, connected or not, labelled or unlabelled, the range of n). A counterexample to a

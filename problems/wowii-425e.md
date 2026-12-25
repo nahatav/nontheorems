@@ -55,3 +55,9 @@ count, the bound here is 0 and the statement fails as well.
 That is not proof that none exists. Nothing has been submitted anywhere.
 
 **Rechecked 24 December 2026** with GitHub code search (the check that had been missing): no refutation of 425e found.
+
+**Rechecked 25 December 2026.** Statement and definitions reread in the archived WOWII pages (web.archive.org, May 2024;
+the live site was down): 425e is listed as open; T_min is "the set of vertices incident with the fewest triangles" (from 420c);
+"v (neighbor) dominates u if N[u] is contained in N[v]" (definition 120). New bitmask code (`verify/recheck_425e.py`) confirms
+both 12-vertex graphs and the family from m = 5 under either reading of the set of neighbor dominators (the vertices that
+dominate, or the vertices dominated). The minimality search used the first reading. Fresh GitHub code search: nothing.

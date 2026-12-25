@@ -19,6 +19,7 @@ Generated from `registry/conjectures.yaml` by `python -m nontheorems tables`. Do
 python -m nontheorems verify arxiv-1806.01821-c5.2      # every step below
 ```
 
+- `python verify/recheck_poset_canon.py` prints a line matching `FEhf\? connected \[1, 1, 1, 3, 2, 3, 1\] unimodal: False`
 - `python verify/check_graph_poset.py FEhf?` prints a line matching `connected induced subgraph classes by order: \[1, 1, 1, 3, 2, 3, 1\]`
 - `python verify/check_graph_poset.py G?zVf_` prints a line matching `all induced subgraph classes by order: \[1, 2, 3, 6, 5, 6, 2, 1\]`
 - `python verify/check_lean.py lean/Nontheorems/GraphPoset.lean` prints a line matching `checked by the Lean kernel`

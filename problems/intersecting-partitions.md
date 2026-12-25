@@ -44,3 +44,6 @@ so a matching that covers all partitions without a 1 proves that the star is lar
 - `verify/check_partition_minimality.py all 3 57`: rechecks each flow in integers (disjointness, capacities, total).
 - Rows with n >= 30, and the other k at n = 29, come from one program (`src/partitions/smallest.py`, integer program in floating point).
 - A first script counted partitions wrongly (numpy in-place addition on object arrays). It disagreed with plain listing, was never used for a result, and was deleted.
+
+**Rechecked 25 December 2026** with a new partition generator (`verify/recheck_partitions_stars.py`): the stored (29,8)
+family has 439 members, is pairwise intersecting, and beats the star of every part (the largest, part 1, has 436).

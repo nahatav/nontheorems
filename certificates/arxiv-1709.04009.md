@@ -19,6 +19,7 @@ Generated from `registry/conjectures.yaml` by `python -m nontheorems tables`. Do
 python -m nontheorems verify arxiv-1709.04009      # every step below
 ```
 
+- `python verify/recheck_inertia_charpoly.py` prints a line matching `eigenvalues in \(-1,0\): 6 > 5.5: True`
 - `python verify/check_inertia_small.py KCOapYS^Txzr` prints a line matching `violated True`
 
 Proofs and discussion: [RESULTS.md](../RESULTS.md#2-eigenvalues-in-the-interval--1-0); working notes: [problems/inertia-interval.md](../problems/inertia-interval.md).

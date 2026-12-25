@@ -67,3 +67,8 @@ Violations of (3), and so of (2): orders 12, 14, 16, 18, 20, 21, 22, 23, 31 (exa
 negative sum of at least 19; both give n>=0(G) + n>=0(co-G) <= 7, so a product of at most 12, against the enumeration in [inertia-product](inertia-product.md). (By Step 1 the first case implies the second.)
 Order 14: `M~Chx|xlhKbK@uAx?`. Order 16: ``OCQa`ROY@gBSB[`mGZdA[``. Orders 15, 17 and 19 are undecided; a 15-minute search did not find one.
 How fast must n minus the largest count in (-1,0) grow? The product argument in inertia-product.md shows it is at least of order n / log n.
+
+**Rechecked 25 December 2026** by exact root counting on the irreducible factors of the characteristic polynomial, with
+multiplicity (`verify/recheck_inertia_charpoly.py`): 6 eigenvalues in (-1,0); negative counts 9 + 8 = 17. A first version
+of this recheck counted repeated roots once and reported 4; the bug was in the recheck, and the factor-by-factor count agrees
+with the inertia computation and with floating point. Fresh GitHub code search: nothing.
