@@ -13,6 +13,8 @@
   A402360 (r ≤ 14), the signless Laplacian Brouwer bound of arXiv 2609.31355 and arXiv 1805.09661 Problem 4 (9 vertices),
   Mojallal's eigenvalue-sum bound and the pineapple (arXiv 2609.06442, 9 vertices), the induced-subgraph bound of
   arXiv 2610.29048 with its equality cases (8 vertices), Geneson Question 8.6 (10 vertices).
+- New target: the DeLaViña–Waller conjecture (2008) on Wiener index and diameter; holds on all graphs with 7 and 9
+  vertices, sparse graphs to 15 and all trees to 21 (`src/wiener/`).
 - Perfect restricted s-bases: many more groups settled negatively; several order-256 cases undecided at 3 hours.
 - Reader pages for the new results (`notes/`); the README uses the redrawn framework figure; CI retries the Lean download.
 - Oriented diameter conjecture (arXiv 2612.40225) holds for all graphs with minimum degree at least 3 on 11 vertices.

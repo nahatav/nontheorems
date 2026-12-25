@@ -36,9 +36,14 @@ Controls, matching the paper: bases exist in Z4, Z7, Z2² × Z4, Z2⁴ (s = 2) a
 | Q7 | 5 | 8 | 219 | Z219 | undecided (3 h limit) |
 | Q7 | 6 | 8 | 247 | Z247 | undecided (3 h limit) |
 | Q11 | 4 | 10 | 386 | Z386 | undecided (3 h limit) |
+| Q7 | 5 | 9 | 382 | Z382 | undecided (3 h limit) |
+| Q7 | 6 | 9 | 466 | Z466 | undecided (3 h limit) |
+| Q11 | 3 | 11 | 232 | Z232, Z2 × Z116, Z2 × Z2 × Z58 | undecided (3 h limit) |
+| Q11 | 3 | 12 | 299 | Z299 | undecided (3 h limit) |
+| Q10 | 4 | 9 | 256 | Z256, Z2 × Z128 | undecided (3 h limit); 18 other groups queued |
 
 Orders 2^(s+1) − 1 for s = 3, 4, 6, 7, 8, 9, 10 are squarefree or prime, so the next noncyclic case of Q6 is s = 11 (order 4095, Z3 × Z1365).
 
-Running or queued (3 hours each at most): Q7 for orders 382 and 466; Q10 at s = 4 (the 20 abelian groups of order 256 other than Z2⁸ and Z2⁶ × Z4); Q11 for orders 232, 299 and 562. Exhaustive search slows sharply past order 200, so the undecided cases need symmetry reduction or a SAT encoding.
+Queued last (3 hours each at most): the remaining groups of order 256 for Q10, and Q11 at order 562. Exhaustive search slows sharply past order 200, so the undecided cases need symmetry reduction or a SAT encoding.
 
 So far every answer is negative, which agrees with what the authors expected. Unreviewed.

@@ -74,9 +74,10 @@
 - Perfect matching scheme, second eigenvalue (2510.17135): proofs claimed in lefttosolve2/open-math-agents and others.
 
 ## Running now
-- Perfect restricted s-bases ([notes](../problems/arxiv-2211.13675-perfect-bases.md)): eight order-256 and order-299 cases (`pb_*.txt`), 3 hours each at most.
+- DeLaViña–Waller conjecture (Wiener index against diameter), all connected graphs with 11 vertices (`dw11_*`, [notes](../problems/delavina-waller-wiener.md)); two perfect-basis cases of order 256 finishing.
 
 ## Queued next
+- DeLaViña–Waller: 13 vertices with 19–20 edges and 30-minute annealing at 13 to 41 vertices (`dw13_19_20`, `dwa_*`).
 WSL queue: `~/hunt/out/runq.sh` starts the next line of `jobs.txt` whenever fewer than 8 searches run (started lines go to `jobs.started`; each writes its own `.txt`).
 - Spectral radius against an induced subgraph (arXiv 2610.29048, a claimed proof), all graphs with 9 vertices (`indsub9_*`, [notes](../problems/induced-subgraph-spectral-radius.md)).
 - Mojallal's eigenvalue-sum bound and the pineapple (arXiv 2609.06442), all connected graphs with 10 and 11 vertices (`lek10`, `lek11_*`, [notes](../problems/mojallal-laplacian-energy.md)).
@@ -86,6 +87,8 @@ WSL queue: `~/hunt/out/runq.sh` starts the next line of `jobs.txt` whenever fewe
 - The remaining perfect-basis cases of order 256, and order 562, last.
 
 ## Finished 25 December
+- **DeLaViña–Waller conjecture (open since 2008):** holds for all graphs on 7 and 9 vertices (a tree ties the cycle at both), sparse graphs on 11, 13 and 15 vertices, and all trees to 21; the closest miss is a tree at 13 vertices (270 against 273).
+- Perfect bases: orders 232, 256 (Z256, Z2 × Z128), 299, 382, 386 and 466 undecided at the 3-hour limit.
 - arXiv 2610.29048 (claimed proof of Li–Wang–Guo): the bound and its equality characterisation hold for all graphs to 8 vertices and five values of α.
 - Mojallal (arXiv 2609.06442, a claimed proof): the eigenvalue-sum bound and the unique maximality of the pineapple for Laplacian energy hold for all connected graphs to 9 vertices.
 - Geneson Question 8.6 (variance of the probabilistic metric dimension): for 9 and 10 vertices the standard-notion maximisers are exactly K_n and the star, as the paper suggests ([notes](../problems/arxiv-2612.35538-pdim.md)).
