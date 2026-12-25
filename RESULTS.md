@@ -99,6 +99,6 @@ The distance Laplacian version, $U_r(G) \le W(G) + \binom{r+2}{3}$, is attribute
 | [Erdős Problem 149](problems/erdos-149.md) (strong edge colouring), maximum degree 4 | all connected graphs to 13 vertices |
 | [Erdős Problem 64](problems/erdos-64.md) (Erdős–Gyárfás) | annealing over cubic graphs, 50 to 120 vertices |
 | [Distance antimagic conjecture](problems/aim-problem-lists.md) | all graphs to 11 vertices |
-| [DeLaViña–Waller conjecture](problems/delavina-waller-wiener.md) | all graphs on 7, 9 and 11 vertices, sparse graphs to 15, trees to 21 |
+| [DeLaViña–Waller conjecture](problems/delavina-waller-wiener.md) | all graphs on 7, 9 and 11 vertices, 13 vertices with at most 20 edges, trees to 21; annealing at 13 to 17 |
 
 Three recent claimed proofs were also tested on every small graph without finding a problem: arXiv [2609.06442](problems/mojallal-laplacian-energy.md) (to 9 vertices), [2610.29048](problems/induced-subgraph-spectral-radius.md) (to 8) and [2609.31355](problems/spectral-sum-bounds.md) (to 9). The [registry](docs/REGISTRY.md) lists every conjecture searched and how far each was checked.

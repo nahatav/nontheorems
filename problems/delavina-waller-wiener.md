@@ -16,15 +16,15 @@ W(G) ≤ W(C_{2d+1}) = n(n² − 1)/8, where W is the sum of all distances.
 | 7 | all connected | 42, by C₇ and the double star S(2, 3) | 42 |
 | 9 | all connected | 90, by C₉ and one tree (H?AB?qB) | 90 |
 | 11 | all 1,006,700,565 connected | 165, by C₁₁ only | 165 |
-| 13 | connected, at most 18 edges | 273, by C₁₃ only; next 270 (a tree) | 273 |
+| 13 | connected, at most 20 edges | 273, by C₁₃ only; next 270 (a tree) | 273 |
 | 15 | connected, at most 15 edges | 420, by C₁₅ only | 420 |
 
 At n = 7 and 9 a tree ties the cycle, so the bound is sharp there for graphs with cut vertices too. Among trees (all trees,
 `nauty-gentreeg`) the best falls short of the cycle by 0, 0, 5, 3, 14, 14, 33 and 31 for n = 7, 9, …, 21. So trees
 alone cannot give a counterexample in this range, and the gap grows. The closest case is n = 13. For fixed n the largest W
-drops as edges are added (at n = 13: 273 with at most 14 edges, 267 with 15–16, 257 with 17–18).
+drops as edges are added (at n = 13: 273 with at most 14 edges, 267 with 15–16, 257 with 17–18, 253 with 19–20).
 
 **Local search** (`src/wiener/dwanneal.c`): annealing over edge toggles that keep the graph connected with diameter exactly
 d, from random trees of diameter d. In 20-second tests it finds the ties at n = 7 and 9 and nothing above the bound up to
-n = 21. Queued: 13 vertices with 19–20 edges, and 30-minute runs at
-n = 13 to 41 (`dwa_*`). Unreviewed.
+n = 21. 30-minute runs at n = 13, 15 and 17 found nothing better than the best tree (gaps −3, −14, −14). Runs at 19 to 41
+vertices are queued (`dwa_*`). Unreviewed.

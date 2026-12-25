@@ -78,9 +78,10 @@
 - Perfect matching scheme, second eigenvalue (2510.17135): proofs claimed in lefttosolve2/open-math-agents and others.
 
 ## Running now
-- DeLaViña–Waller annealing at 13 to 41 vertices (`dwa_*`) and 13-vertex graphs with 19–20 edges (`dw13_19_20`, [notes](../problems/delavina-waller-wiener.md)).
+- Nothing. WSL restarted on its own at 18:19 on 25 December while C: had 3.6 GB free, which stopped every search; the queue stays off until C: has more than 5 GB free. Interrupted jobs are marked to run again.
 
 ## Queued next
+- DeLaViña–Waller annealing at 19 to 41 vertices (`dwa_*`, rerun after the restart).
 - Lin–Das–Wu theorems, all connected graphs with 11 vertices (`ldw11_*`, [notes](../problems/lin-das-wu-remoteness.md)).
 WSL queue: `~/hunt/out/runq.sh` starts the next line of `jobs.txt` whenever fewer than 8 searches run (started lines go to `jobs.started`; each writes its own `.txt`).
 - Spectral radius against an induced subgraph (arXiv 2610.29048, a claimed proof), all graphs with 9 vertices (`indsub9_*`, [notes](../problems/induced-subgraph-spectral-radius.md)).
@@ -91,6 +92,7 @@ WSL queue: `~/hunt/out/runq.sh` starts the next line of `jobs.txt` whenever fewe
 - The remaining perfect-basis cases of order 256, and order 562, last.
 
 ## Finished 25 December
+- DeLaViña–Waller: all 13-vertex graphs with at most 20 edges, and 30-minute annealing at 13, 15 and 17 vertices: nothing above the cycle, nothing closer than the best tree.
 - DeLaViña–Waller holds for all 1,006,700,565 connected graphs on 11 vertices; C₁₁ is the unique maximiser.
 - Lin–Das–Wu (arXiv 1507.07083, DAM 2016): Theorems 1.1(i), 3.2 and 3.6 hold for all connected graphs to 10 vertices, but the star meets the bound of Theorem 3.2 for every n, against its equality clause (exact proof in the notes).
 - **DeLaViña–Waller conjecture (open since 2008):** holds for all graphs on 7 and 9 vertices (a tree ties the cycle at both), sparse graphs on 11, 13 and 15 vertices, and all trees to 21; the closest miss is a tree at 13 vertices (270 against 273).
