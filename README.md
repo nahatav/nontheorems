@@ -11,7 +11,7 @@
 
 Many published conjectures have only been checked on small cases, and a single counterexample is enough to settle them.
 
-Nontheorems is an open framework for finding them. An AI model reads a conjecture, attempts a proof, and turns the step where the proof breaks into an exact computer search. Each counterexample is confirmed by two independent programs and published with the code to check it, ready for expert review; when none turns up, the range searched is recorded instead.
+Nontheorems is an open framework for finding them. An AI model reads a conjecture, attempts a proof, and turns the step where the proof breaks into an exact computer search. Every result is released with the code that reproduces it, so anyone can check it before it goes to experts for review.
 
 <br>
 
