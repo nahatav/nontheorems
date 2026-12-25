@@ -4,56 +4,209 @@
   "type": "array",
   "items": {
     "type": "object",
-    "required": ["id", "title", "source", "statement", "objects", "status"],
+    "required": [
+      "id",
+      "title",
+      "source",
+      "statement",
+      "objects",
+      "status"
+    ],
     "additionalProperties": false,
     "properties": {
-      "id": {"type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9.\\-]*$", "description": "Unique: <kind>-<reference>[-<label>]"},
-      "title": {"type": "string"},
+      "id": {
+        "type": "string",
+        "pattern": "^[A-Za-z0-9][A-Za-z0-9.\\-]*$",
+        "description": "Unique: <kind>-<reference>[-<label>]"
+      },
+      "title": {
+        "type": "string"
+      },
       "source": {
-        "type": "object", "required": ["kind", "ref"], "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "kind",
+          "ref"
+        ],
+        "additionalProperties": false,
         "properties": {
-          "kind": {"enum": ["arxiv", "oeis", "wowii", "paper", "problem-list", "other"]},
-          "ref": {"type": "string"},
-          "location": {"type": "string", "description": "Where in the source, e.g. 'Conjecture 4.16'"},
-          "url": {"type": "string"}
+          "kind": {
+            "enum": [
+              "arxiv",
+              "oeis",
+              "wowii",
+              "paper",
+              "problem-list",
+              "other"
+            ]
+          },
+          "ref": {
+            "type": "string"
+          },
+          "location": {
+            "type": "string",
+            "description": "Where in the source, e.g. 'Conjecture 4.16'"
+          },
+          "url": {
+            "type": "string"
+          }
         }
       },
-      "statement": {"type": "string", "description": "The conjecture as stated, or a faithful short form"},
-      "objects": {"type": "string", "description": "What a counterexample would be: graphs, integers, partitions, ..."},
-      "status": {"enum": ["refuted", "proved", "open", "dropped"]},
-      "novelty": {"enum": ["new", "smallest-known", "already-known"]},
-      "result": {"type": "string"},
-      "checked": {"type": "string", "description": "For open conjectures: exactly what was searched"},
-      "notes": {"type": "string", "description": "Path to the problem file"},
-      "code": {"type": "array", "items": {"type": "string"}},
+      "statement": {
+        "type": "string",
+        "description": "The conjecture as stated, or a faithful short form"
+      },
+      "objects": {
+        "type": "string",
+        "description": "What a counterexample would be: graphs, integers, partitions, ..."
+      },
+      "status": {
+        "enum": [
+          "refuted",
+          "proved",
+          "open",
+          "dropped"
+        ]
+      },
+      "novelty": {
+        "enum": [
+          "new",
+          "smallest-known",
+          "already-known"
+        ]
+      },
+      "result": {
+        "type": "string"
+      },
+      "checked": {
+        "type": "string",
+        "description": "For open conjectures: exactly what was searched"
+      },
+      "notes": {
+        "type": "string",
+        "description": "Path to the problem file"
+      },
+      "code": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
       "verify": {
         "type": "array",
         "items": {
-          "type": "object", "required": ["run"], "additionalProperties": false,
+          "type": "object",
+          "required": [
+            "run"
+          ],
+          "additionalProperties": false,
           "properties": {
-            "run": {"type": "array", "items": {"type": "string"}, "minItems": 1, "description": "A Python script and its arguments, run with the current interpreter"},
-            "expect": {"type": "string", "description": "Regular expression the output must contain"},
-            "ci": {"type": "boolean", "description": "Fast and dependency-light enough for continuous integration"},
-            "timeout": {"type": "integer"}
+            "run": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "minItems": 1,
+              "description": "A Python script and its arguments, run with the current interpreter"
+            },
+            "expect": {
+              "type": "string",
+              "description": "Regular expression the output must contain"
+            },
+            "ci": {
+              "type": "boolean",
+              "description": "Fast and dependency-light enough for continuous integration"
+            },
+            "timeout": {
+              "type": "integer"
+            }
           }
         }
       },
       "prior_work": {
-        "type": "object", "required": ["date", "searched"], "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "date",
+          "searched"
+        ],
+        "additionalProperties": false,
         "properties": {
-          "date": {"type": ["string"], "format": "date"},
-          "searched": {"type": "array", "items": {"type": "string"}},
-          "found": {"type": "string"}
+          "date": {
+            "type": [
+              "string"
+            ],
+            "format": "date"
+          },
+          "searched": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "found": {
+            "type": "string"
+          }
         }
       },
       "headline": {
-        "type": "object", "required": ["name", "anchor", "source", "found"], "additionalProperties": false,
-        "properties": {"name": {"type": "string"}, "anchor": {"type": "string"}, "source": {"type": "string"}, "found": {"type": "string"}}
+        "type": "object",
+        "required": [
+          "name",
+          "anchor",
+          "source",
+          "found"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "anchor": {
+            "type": "string"
+          },
+          "source": {
+            "type": "string"
+          },
+          "found": {
+            "type": "string"
+          },
+          "checked": {
+            "type": "string",
+            "description": "How the counterexample is certified, for the README table"
+          }
+        }
       }
     },
     "allOf": [
-      {"if": {"properties": {"status": {"const": "refuted"}}}, "then": {"required": ["result", "novelty"]}},
-      {"if": {"properties": {"status": {"const": "open"}}}, "then": {"required": ["checked"]}}
+      {
+        "if": {
+          "properties": {
+            "status": {
+              "const": "refuted"
+            }
+          }
+        },
+        "then": {
+          "required": [
+            "result",
+            "novelty"
+          ]
+        }
+      },
+      {
+        "if": {
+          "properties": {
+            "status": {
+              "const": "open"
+            }
+          }
+        },
+        "then": {
+          "required": [
+            "checked"
+          ]
+        }
+      }
     ]
   }
 }

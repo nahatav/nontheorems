@@ -4,11 +4,11 @@ from .registry import ROOT
 START, END = "<!-- results-table:start -->", "<!-- results-table:end -->"
 
 def results_table(entries):
-    rows = ["| Conjecture | Source | What we found |", "|:--|:--|:--|"]
+    rows = ["| Conjecture | Source | What we found | Checked by |", "|:--|:--|:--|:--|"]
     for e in entries:
         h = e.get("headline")
         if h:
-            rows.append(f"| [**{h['name']}**](RESULTS.md#{h['anchor']}) | {h['source']} | {h['found']} |")
+            rows.append(f"| [**{h['name']}**](RESULTS.md#{h['anchor']}) | {h['source']} | {h['found']} | {h.get('checked', '')} |")
     return "\n".join(rows)
 
 def update_readme(entries, path=ROOT / "README.md"):

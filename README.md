@@ -20,51 +20,58 @@ Nontheorems is an open framework for finding counterexamples to published conjec
 ## Results
 
 <!-- results-table:start -->
-| Conjecture | Source | What we found |
-|:--|:--|:--|
-| [**Independent domination**](RESULTS.md#1-independent-domination-wowii-425e) | Written on the Wall II, no. 425e | **False.** The smallest counterexample has 12 vertices, and the bound can fail by any amount. |
-| [**Unimodal intervals of graphs**](RESULTS.md#6-unimodal-intervals-in-the-poset-of-graphs) | [arXiv 1806.01821](https://arxiv.org/abs/1806.01821), Conj. 5.2 | **False for connected graphs** at 7 vertices; smallest example for all graphs, 8 vertices. |
-| [**Eigenvalues between −1 and 0**](RESULTS.md#2-eigenvalues-in-the-interval--1-0) | [arXiv 1709.04009](https://arxiv.org/abs/1709.04009), withdrawn by its authors | **Smallest counterexample,** with 12 vertices. The authors' had 31. |
-| [**Intersecting partitions**](RESULTS.md#3-intersecting-integer-partitions) | [arXiv 1304.6563](https://arxiv.org/abs/1304.6563), [refuted by others](https://arxiv.org/abs/2610.01747) | **First failure** at 57, or at 29 with the number of parts fixed, apart from one known exception. |
-| [**A squarefree sequence**](RESULTS.md#4-a-squarefreeness-claim-oeis-a403966) | [OEIS A403966](https://oeis.org/A403966) | **False.** 1709² divides term 1589. |
-| [**Machine-generated inequalities**](RESULTS.md#5-machine-generated-graph-inequalities) | [arXiv 2609.03478](https://arxiv.org/abs/2609.03478) | **158 refuted,** many for the same few reasons. |
+| Conjecture | Source | What we found | Checked by |
+|:--|:--|:--|:--|
+| [**Independent domination**](RESULTS.md#1-independent-domination-wowii-425e) | Written on the Wall II, no. 425e | **False.** The smallest counterexample has 12 vertices, and the bound can fail by any amount. | Lean kernel; SAT for minimality |
+| [**Unimodal intervals of graphs**](RESULTS.md#6-unimodal-intervals-in-the-poset-of-graphs) | [arXiv 1806.01821](https://arxiv.org/abs/1806.01821), Conj. 5.2 | **False for connected graphs** at 7 vertices; smallest example for all graphs, 8 vertices. | Lean kernel (connected case); nauty and a second program |
+| [**Eigenvalues between −1 and 0**](RESULTS.md#2-eigenvalues-in-the-interval--1-0) | [arXiv 1709.04009](https://arxiv.org/abs/1709.04009), withdrawn by its authors | **Smallest counterexample,** with 12 vertices. The authors' had 31. | Exact rational inertia; factored characteristic polynomial |
+| [**Intersecting partitions**](RESULTS.md#3-intersecting-integer-partitions) | [arXiv 1304.6563](https://arxiv.org/abs/1304.6563), [refuted by others](https://arxiv.org/abs/2610.01747) | **First failure** at 57, or at 29 with the number of parts fixed, apart from one known exception. | Two separate exact programs |
+| [**A squarefree sequence**](RESULTS.md#4-a-squarefreeness-claim-oeis-a403966) | [OEIS A403966](https://oeis.org/A403966) | **False.** 1709² divides term 1589. | Exact integer arithmetic, two methods |
+| [**Machine-generated inequalities**](RESULTS.md#5-machine-generated-graph-inequalities) | [arXiv 2609.03478](https://arxiv.org/abs/2609.03478) | **158 refuted,** many for the same few reasons. | Certified bounds; two exact solvers |
 <!-- results-table:end -->
 
-Each counterexample passes an independent computer check; none has yet been reviewed by experts, who may read a statement differently. We found no earlier source for these. The first two are the most significant and the last two are minor. Another 22 failures we found had already been published, and [we credit them](RESULTS.md#also-in-this-repository). Conjectures that survived our searches are listed in the [registry](docs/REGISTRY.md) with the range checked.
-
-To rerun every check (about a minute), see [VERIFY.md](VERIFY.md) for what each one proves:
+Each counterexample is an explicit object that can be rechecked in seconds, and the first two are also proved by the Lean
+kernel ([`lean/`](lean)). We found no earlier source for any of them; the first two are the most significant and the last
+two are minor. Another 22 failures had already been published, and [we credit them](RESULTS.md#also-in-this-repository).
+Conjectures that survived are kept with the range searched, for example Liu–Sun–Das (arXiv 2612.32121) for every
+connected graph up to 10 vertices; see the [registry](docs/REGISTRY.md).
 
 ```bash
-pip install -r requirements.txt && python -m nontheorems verify --ci
+pip install -r requirements.txt && python -m nontheorems verify --ci     # every check, about a minute; see VERIFY.md
 ```
 
 ## Methods
 
 | Stage | What happens | Output |
 |:--|:--|:--|
-| **Collect** | Harvest stated conjectures from arXiv full texts, problem lists and the OEIS; drop those that large public projects already cover | A ranked reading list |
-| **Triage** | Keep a conjecture if one finite object could refute it, the published evidence stops at small sizes, and searches of papers and code find it still open | Targets, with a prior-work record |
+| **Collect** | Harvest conjectures from arXiv full texts, new OEIS entries and problem lists, including finite claims stated in passing | A ranked reading list |
+| **Triage** | Search papers, code and other refutation projects before any computing; keep a target if one finite object could refute it and the published checks stop early | Targets, with a dated prior-work record |
 | **Prove** | Write out a proof and find the first step that cannot be justified; ask which objects break it | The shape of a counterexample, often a growing family |
 | **Estimate** | Treat each case as a trial with a small chance of failure and add up the chances | How far to search, or a reason to stop and prove instead |
-| **Search** | Exhaustive generation, SAT, integer programming, algebraic families, annealing | A candidate, or a range with no counterexample |
-| **Verify** | A second program with no shared code rebuilds the object and checks every condition in exact arithmetic; reread the original wording; search the literature again | A confirmed candidate |
+| **Search** | Exhaustive generation with nauty, SAT, integer programming, exact game and dynamic-programming solvers, algebraic families, annealing | A candidate, or a range with no counterexample |
+| **Verify** | Rebuild the object with separate code in exact arithmetic, reread the original wording, search the literature again; for finite claims, a Lean certificate; for "smallest", a certificate that nothing smaller exists | A confirmed counterexample |
 | **Record** | Every target ends as refuted, proved, open with its checked range, or already known | A registry entry |
 
-Proof, estimate and search run together and steer each other: a failed search shows which properties always hold in small cases, and the proof is tried again with them. A negative search result means only what its tool allows: exhaustive generation and SAT clear every object up to a size, a construction clears only its family, and annealing proves nothing. New search code is first tested on cases with known answers or against a slower, simpler program.
+The stages feed each other. A failed search shows which properties always hold in small cases, and the proof is tried
+again with them. A negative result means only what its tool allows: exhaustive generation and SAT clear every object up to
+a size, a construction clears only its family, and annealing proves nothing. New search code is first tested on cases with
+known answers. Prior work comes first because several groups now settle fresh conjectures within days of posting.
 
 ## Use the framework
 
-The method is written as [playbooks](playbooks/README.md) that a person or an AI agent can follow ([agent instructions](AGENTS.md)). The Python package handles the bookkeeping and the common searches:
+The method is written as [playbooks](playbooks/README.md) that a person or an AI agent can follow ([agent instructions](AGENTS.md)).
+The Python package handles the bookkeeping and the common searches:
 
 ```bash
 pip install -e .                                   # or the Docker image / dev container
 python -m nontheorems scan --category math.CO --max 200 --out scans/co.jsonl   # harvest conjectures from full texts
 python -m nontheorems rank scans/co.jsonl           # reading list by triage score
-python -m nontheorems priorwork "<phrase>"          # arXiv, OEIS, GitHub, and a manual checklist
+python -m nontheorems priorwork "<phrase>"          # arXiv, OEIS, GitHub code and issues
 python -m nontheorems graphcheck "gamma <= n/2" --orders 3-10 --connected   # every graph in range
 python -m nontheorems graphcheck "..." --optimise 30 --connected           # optimise the violation beyond that
 python -m nontheorems new <id> --title "..." --ref <source> --statement "..."
 python -m nontheorems validate | verify --ci | tables
+lean lean/Nontheorems/Wowii425e.lean                # a Lean certificate (core library only)
 ```
 
 | Path | Contents |
@@ -72,11 +79,31 @@ python -m nontheorems validate | verify --ci | tables
 | [`registry/`](registry) | One entry per conjecture: statement, source, status, range checked, prior work, verify steps |
 | [`nontheorems/`](nontheorems) | Command line; graph search over nauty, SAT encoding, invariant library, squarefree scans, annealing |
 | [`playbooks/`](playbooks), [`problems/`](problems) | The stages, and notes for each conjecture |
-| [`src/`](src), [`verify/`](verify) | Search programs, and the independent checks |
+| [`src/`](src), [`verify/`](verify), [`lean/`](lean) | Search programs, independent checks, and Lean certificates |
 | [`benchmark/`](benchmark) | Known-false conjectures for measuring a system |
 
-To add a conjecture, a counterexample or a tool, see [CONTRIBUTING.md](CONTRIBUTING.md). [Related work](docs/related-work.md) covers the projects we learned from, among them [Formal Conjectures](https://github.com/google-deepmind/formal-conjectures), the [Erdős problems database](https://github.com/teorth/erdosproblems) and [OpenEvolve](https://github.com/codelion/openevolve).
+To add a conjecture, a counterexample or a tool, see [CONTRIBUTING.md](CONTRIBUTING.md). [Related work](docs/related-work.md)
+covers the projects we learned from and others doing similar work, among them [Formal Conjectures](https://github.com/google-deepmind/formal-conjectures),
+the [Erdős problems database](https://github.com/teorth/erdosproblems) and [OpenEvolve](https://github.com/codelion/openevolve).
 
-## Scope
+## Citation
 
-The framework finds and checks candidates; it does not replace expert review, and a misread statement would defeat every computer check. "No earlier source" means that our searches, dated in each entry, found none. The results above came from runs using Claude, but the framework does not depend on a particular model. Code is under [Apache-2.0](LICENSE); text, figures and data under [CC BY 4.0](LICENSE-docs). Please also cite the original source of each conjecture.
+If you use the framework or its results, please cite this repository, and cite the original source of each conjecture.
+
+```bibtex
+@software{nontheorems2026,
+  title  = {Nontheorems: Finding Counterexamples to Published Conjectures},
+  author = {{Nontheorems contributors}},
+  year   = {2026},
+  url    = {https://github.com/nahatav/nontheorems},
+  note   = {Version 0.2.0}
+}
+```
+
+GitHub's "Cite this repository" button reads the same details from [CITATION.cff](CITATION.cff).
+
+## Scope and license
+
+The framework finds and checks counterexamples; it does not replace expert review, and a misread statement would defeat
+every computer check. "No earlier source" means that our searches, dated in each entry, found none. The framework does not
+depend on a particular AI model. Code is under [Apache-2.0](LICENSE); text, figures and data under [CC BY 4.0](LICENSE-docs).

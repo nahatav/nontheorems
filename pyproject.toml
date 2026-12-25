@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "nontheorems"
-version = "0.1.0"
+version = "0.2.0"
 description = "A framework for finding counterexamples to published conjectures: registry, verification harness and search helpers"
 readme = "README.md"
 requires-python = ">=3.9"

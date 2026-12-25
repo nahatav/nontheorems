@@ -77,7 +77,7 @@ Keep personal paths, emails and other people's addresses out of every commit fro
 - Liu–Sun–Das Conj. 5.1 holds, unique minimizer, for n = 4, 6, 8, 10.
 - Lean certificates (`lean/`) for WOWII 425e and the connected case of 1806.01821 Conj. 5.2.
 - Prior work rechecked for every result (GitHub code and issues, the large refutation repositories). 425e is corroborated: graffiti-lean found nothing up to 11 vertices.
-- Outreach drafts in `drafts/` for the owner to review. Nothing sent.
+- Outreach drafts kept outside the repository (local folder outreach-drafts, next to it) for the owner to review. Nothing sent.
 - OEIS new entries: A403235 holds to 10^7, A402918 to n = 600, A403651 to m = 29 (entry: 23).
 
 ## Lesson from 25 December: prior work before compute
