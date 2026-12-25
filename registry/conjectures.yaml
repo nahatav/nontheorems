@@ -473,3 +473,13 @@
   notes: problems/sullivan-second-neighbourhood.md
   code: [src/sullivan/sullivan.c, src/sullivan/check_small.py]
   prior_work: {date: 2026-12-25, searched: [arXiv, web], found: "proofs for special classes only; no small-order computation of this version"}
+- id: arxiv-2612.40225-od
+  title: Oriented diameter of Hamiltonian graphs with given minimum degree
+  source: {kind: arxiv, ref: "arXiv 2612.40225, Section 6", url: "https://arxiv.org/abs/2612.40225"}
+  statement: "Every simple Hamiltonian graph of order n and minimum degree delta has oriented diameter at most floor(3n/(delta+1))."
+  objects: graphs
+  status: open
+  checked: "all connected graphs with minimum degree at least 3 to n = 10 (5,203,110 at n = 10)"
+  notes: problems/arxiv-2612.40225-oriented-diameter.md
+  code: [src/orientdiam/heur.c, src/orientdiam/exact.py]
+  prior_work: {date: 2026-12-25, searched: [arXiv, web], found: "cubic and subcubic cases proved in the paper; no small-order computation found"}

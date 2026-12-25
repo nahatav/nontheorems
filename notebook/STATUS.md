@@ -27,6 +27,7 @@
 | Number of semicharacters divisible by the group order (arXiv 1112.6125) | about 13,000 random p-groups and 43,000 glued cases; proved here for class at most 2: [notes](problems/semicharacters.md) |
 | Even perfect numbers as sums of three cubes (arXiv 1504.07322) | exponents 3 to 31, complete; half of all exponents proved, already known: [scan notes](problems/arxiv-scan.md) |
 | Moebius values on path and house intervals (arXiv 1806.01821 Conj. 4.16, 4.17) | 4.16 for all n <= 9, 4.17 for n <= 8: [notes](problems/graph-poset-unimodal.md) |
+| Oriented diameter of Hamiltonian graphs, od <= floor(3n/(delta+1)) (arXiv 2612.40225, Section 6) | all graphs with minimum degree >= 3, n <= 10: [notes](problems/arxiv-2612.40225-oriented-diameter.md) |
 | q,t-Catalan flat middle (arXiv 2605.13003 Conj. 5.38; proved since, arXiv 2609.21403) | all n <= 20: [triage](problems/openconjecture-triage.md) |
 | Numerical semigroups, s_m >= c + d - e (arXiv 1002.1744 Conj. 3.5) | all 21.3 million semigroups of genus <= 31: [scan notes](problems/arxiv-scan.md) |
 | Largest permanent of a bipartite tournament, odd n (arXiv 1310.5634 Conj. 11) | annealing meets the conjectured value exactly at n = 9 and 11: [scan notes](problems/arxiv-scan.md) |
@@ -70,6 +71,7 @@
 - Perfect matching scheme, second eigenvalue (2510.17135): proofs claimed in lefttosolve2/open-math-agents and others.
 
 ## Running (25 December 2026)
+- 02:46: new target, arXiv 2612.40225 Section 6 (oriented diameter of Hamiltonian graphs, od <= floor(3n/(delta+1))). Holds for all graphs with delta >= 3 to n = 10; `od11` (4 workers) running. `caz11`: shards 0, 2, 4 done with no violation (minimum slack N2 0.198, N2b 0.925, C21s 2.053, CH 0.356); shards 1 and 3 still running. C: 25 GB free.
 - 02:37: q,t-Catalan Conj. 5.38 (arXiv 2605.13003) holds for n <= 20, but it is proved (arXiv 2609.21403), so dropped. Reader page for intersecting partitions; its two minimality checks rerun and pass. Round-2 AutoGraphForge graphs rechecked from the stored file, 113 of 113. `caz11` still running (about 2 h), no output. C: 16 GB free (the user's own jobs).
 - 02:20: Sullivan holds for all oriented graphs on 8 vertices (575,016,219). `rop72` done, Conj. 7.2 holds (k = 4..8). Still running, `caz11` (5 workers, 101 min). C: down to 18 GB free; the growth is from the user's own training jobs, not this project (WSL image unchanged at 14.5 GB).
 - 02:05: `rop71` finished, Conj. 7.1 holds in every case run (k = 4, n <= 174; k = 5, n <= 12; k = 6, n = 0). `rop72` and `caz11` still running. 2605.29166 dropped (proved in the paper).

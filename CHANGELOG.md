@@ -1,6 +1,8 @@
 # Changelog
 
 ## Unreleased
+- New target: oriented diameter of Hamiltonian graphs (arXiv 2612.40225, Section 6). It holds for every graph with
+  minimum degree at least 3 on at most 10 vertices (`src/orientdiam/`, local search plus an exact SAT check).
 - Reader pages: a new page for intersecting partitions, plain-sentence statements on the AutoGraphForge page, and clearer
   statements on the WOWII and eigenvalue pages. `verify/check_agf2.py` now rechecks the stored round-2 graphs directly
   (113 of 113 confirmed).

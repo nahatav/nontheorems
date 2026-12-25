@@ -19,6 +19,7 @@ each statement must be reread in the paper.
 | 2605.29166 | disc(n) = 2^(1 - 1/ceil(n/2)) for interval splitting | dropped: proved in the paper itself |
 | 2603.29626, Conj. 6.1 | Sullivan: some vertex has |N++(v)| >= |N-(v)| | kept: [notes](sullivan-second-neighbourhood.md) |
 | 2605.13003, Conj. 5.38 | q,t-Catalan: on each antidiagonal of deficit d <= M/3 the middle coefficients are equal | dropped: proved by G. Hawkes, arXiv 2609.21403, Thm 3.12. Our check (`src/qtcatalan/`, C enumerator by area and dinv, Python cross-check by area and bounce for n <= 9) agrees for all n <= 20 |
+| 2612.40225, Section 6 | Hamiltonian G with minimum degree δ has oriented diameter ≤ ⌊3n/(δ+1)⌋ | kept: [notes](arxiv-2612.40225-oriented-diameter.md) |
 
 Note. PHOEG (arXiv 2603.27242) holds every graph up to order 10 and its authors use it to test conjectures, so a
 conjecture from that group, or one they discuss, has usually been checked through order 10 already.
