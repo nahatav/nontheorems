@@ -1,6 +1,11 @@
 # Changelog
 
 ## Unreleased
+- New target: Sullivan's second neighbourhood conjecture. It holds for every oriented graph on at most 7 vertices
+  (`src/sullivan/`, with a brute-force cross-check and a false-variant control); 8 vertices running.
+- Alanazi–Saikia Conjecture 7.1 (arXiv 2612.27900) holds past the authors' range: k = 4 for n <= 174, k = 5 for n <= 12,
+  and k = 6 at n = 0.
+- Reader pages in `notes/`, one per emailed result; the README results table links to them.
 - Every headline result rechecked on 25 December 2026: all checks rerun from a fresh clone, the original wording reread
   at the source, a new independent check written for each (`verify/recheck_*.py`, now run in CI), and a new prior-work search.
   All results stand. The verify runner now forces UTF-8 output, which two checks needed on Windows.
