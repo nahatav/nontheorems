@@ -72,6 +72,7 @@
 - Perfect matching scheme, second eigenvalue (2510.17135): proofs claimed in lefttosolve2/open-math-agents and others.
 
 ## Running (25 December 2026)
+- Erdős survey: [problems/erdos-falsifiable.md](../problems/erdos-falsifiable.md). The 29 problems tagged falsifiable are already searched far past laptop range; four weak targets listed. OEIS recent-entry harvest (`src/oeis/recent.py`) was refused by OEIS (HTTP 403) even with backoff; paused.
 - 03:00: `caz11` finished, no violation of N2, N2b, C21s or CH on any of the 1,006,700,565 connected graphs with 11 vertices (N2, N2b, C21s tight). Oriented diameter: 4-regular graphs to n = 14 and 5-regular to n = 12 all fine; `od11` (4 workers), `odr4` n = 15 and `odr5` n = 14 running. Reader pages now share one template. C: 24 GB free.
 - 02:46: new target, arXiv 2612.40225 Section 6 (oriented diameter of Hamiltonian graphs, od <= floor(3n/(delta+1))). Holds for all graphs with delta >= 3 to n = 10; `od11` (4 workers) running. `caz11`: shards 0, 2, 4 done with no violation (minimum slack N2 0.198, N2b 0.925, C21s 2.053, CH 0.356); shards 1 and 3 still running. C: 25 GB free.
 - 02:37: q,t-Catalan Conj. 5.38 (arXiv 2605.13003) holds for n <= 20, but it is proved (arXiv 2609.21403), so dropped. Reader page for intersecting partitions; its two minimality checks rerun and pass. Round-2 AutoGraphForge graphs rechecked from the stored file, 113 of 113. `caz11` still running (about 2 h), no output. C: 16 GB free (the user's own jobs).
