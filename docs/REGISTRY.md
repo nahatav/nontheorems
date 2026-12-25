@@ -4,7 +4,7 @@ Generated from `registry/conjectures.yaml` by `python -m nontheorems tables`. Do
 
 Every entry is unreviewed. "Refuted" means a counterexample passed independent computer checks; "proved" means a proof was written here; neither has been examined by experts.
 
-dropped: 1 · open: 51 · proved: 4 · refuted: 18
+dropped: 1 · open: 53 · proved: 4 · refuted: 18
 
 ## Refuted
 
@@ -86,9 +86,11 @@ dropped: 1 · open: 51 · proved: 4 · refuted: 18
 | [Fisk's conjecture on Toeplitz minors](../problems/aim-problem-lists.md) | [AIM problem lists hyperbolicpoly 3.2, totalpos 1.6](http://aimpl.org/hyperbolicpoly/3/) | numerical search r = 3, 4, 5, degrees 3 to 20; every floating-point hit was ruled out by exact Sturm counts | - |
 | [Erdős Problem 1082: distinct distances without three collinear points](../problems/erdos-1082.md) | [Erdős Problem 1082 (Szemerédi)](https://www.erdosproblems.com/1082) | any counterexample has at least 16 points and 7 distances (from the classification of planar k-distance sets, k <= 6); two concentric regular m-gons with one forced coincidence, m <= 16: never below the bound | - |
 | [Erdős–Gyárfás conjecture: a cycle of length 2^k](../problems/erdos-64.md) | [Erdős Problem 64 (Erdős and Gyárfás)](https://www.erdosproblems.com/64) | annealing over cubic graphs on 50 to 120 vertices (2 h each): 4- and 8-cycles removed, at least 26 16-cycles always remained | - |
-| [Seymour's second neighbourhood conjecture](../problems/seymour-snc.md) | P. Seymour (1990), as stated in Dean and Latka (1995); see arXiv 2601.21563 | annealing, 1 hour each at 15, 16, 18, 20, 24, 30 and 40 vertices: best is always one tight vertex, never zero; 60 running | - |
+| [Seymour's second neighbourhood conjecture](../problems/seymour-snc.md) | P. Seymour (1990), as stated in Dean and Latka (1995); see arXiv 2601.21563 | annealing, 1 hour each at 15, 16, 18, 20, 24, 30, 40 and 60 vertices: best is always one tight vertex, never zero | - |
 | [Forsgård–Shapiro bounds on real zeros of positive polynomials](../problems/arxiv-1503.05295-polynomials.md) | [arXiv arXiv 1503.05295, Conjectures 8, 9, 10](https://arxiv.org/abs/1503.05295) | hill-climbing search, degrees 3 to 20: equality reached, never exceeded; one floating-point hit ruled out exactly | - |
-| [Average eccentricity minus remoteness (AutoGraphiX)](../problems/agx-ecc-remoteness.md) | [M. Aouchiche and P. Hansen, Networks 58 (2011); Conjecture 2 in arXiv 1204.1184](https://arxiv.org/abs/1204.1184) | all connected graphs to 11 vertices, with at most n + 3 edges to 16 vertices and n + 2 edges to 17; unique extremal graph is the path for odd n, so the stated equality case fails for odd n | - |
+| [Average eccentricity minus remoteness (AutoGraphiX)](../problems/agx-ecc-remoteness.md) | [M. Aouchiche and P. Hansen, Networks 58 (2011); Conjecture 2 in arXiv 1204.1184](https://arxiv.org/abs/1204.1184) | all connected graphs to 11 vertices, with at most n + 3 edges to 16 vertices and n + 2 edges to 18; unique extremal graph is the path for odd n, so the stated equality case fails for odd n | - |
+| [Signless Laplacian Brouwer bound and its claimed equality cases](../problems/spectral-sum-bounds.md) | [Ashraf, Omidi, Tayfeh-Rezaie (2013); proof and equality cases claimed in arXiv 2609.31355](https://arxiv.org/abs/2609.31355) | all graphs to 9 vertices, equality cases included; 10 and 11 queued | - |
+| [Second largest distance eigenvalue at most n/2 - 2](../problems/spectral-sum-bounds.md) | [arXiv arXiv 1805.09661, Problem 4](https://arxiv.org/abs/1805.09661) | all connected graphs to 9 vertices (two programs); 10 and 11 queued | - |
 | [The 1-2 conjecture](../problems/one-two-conjecture.md) | [J. Przybyło and M. Woźniak, On a 1,2 conjecture, DMTCS 12 (2010)](https://dmtcs.episciences.org/491) | all graphs with at most 11 vertices (1,006,700,565 connected at n = 11) | - |
 | [Total colouring conjecture](../problems/total-colouring.md) | [M. Behzad (1965); V. G. Vizing (1964); see the survey arXiv 1812.05833](https://arxiv.org/abs/1812.05833) | all graphs with at most 10 vertices (8,375,875 connected graphs in the open range 6 <= Delta < 3n/4 at n = 10); n = 11 queued | - |
 | [Erdős–Nešetřil strong edge colouring bound at maximum degree 4](../problems/erdos-149.md) | [Erdős Problem 149 (Erdős and Nešetřil)](https://www.erdosproblems.com/149) | all connected graphs with at most 13 vertices (37,111,262 with at least 21 edges at n = 13); 14 queued | - |

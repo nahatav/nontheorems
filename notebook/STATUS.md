@@ -74,16 +74,17 @@
 - Perfect matching scheme, second eigenvalue (2510.17135): proofs claimed in lefttosolve2/open-math-agents and others.
 
 ## Running now
-- Aouchiche–Hansen ecc − ρ conjecture ([notes](../problems/agx-ecc-remoteness.md)): sparse graphs with 18 vertices (`agxs_18`).
+- Signless Laplacian Brouwer bound with its claimed equality cases (arXiv 2609.31355), all graphs with 10 and 11 vertices (`qb10`, `qb11_*`); λ₂(D) ≤ n/2 − 2 (arXiv 1805.09661, Problem 4), connected graphs with 10 and 11 vertices (`d2b10`, `d2b11_*`). [Notes](../problems/spectral-sum-bounds.md).
 - Erdős Problem 149 at Δ = 4 (strong edge colouring with 20 colours), all graphs with 14 vertices (`sec14_*`, [notes](../problems/erdos-149.md)).
 - Total colouring conjecture, connected graphs with 11 vertices in the open degree range (`tc10_*`, `tc11_*`, [notes](../problems/total-colouring.md)).
-- Seymour's second neighbourhood conjecture: annealing at 60 vertices (`snc_60.txt`, [notes](../problems/seymour-snc.md)).
 - Overfull conjecture, all connected graphs with 11 vertices (`of11_*.txt`, [notes](../problems/overfull.md)).
 WSL queue: `~/hunt/out/runq.sh` starts the next line of `jobs.txt` whenever fewer than 8 searches run (started lines go to `jobs.started`; each writes its own `.txt` with an `exit` or `done` line).
 - Perfect restricted s-bases ([notes](../problems/arxiv-2211.13675-perfect-bases.md)), `pb_*.txt`, 3 hours each at most: order 176 (s = 3, m = 10, noncyclic groups), 219, 247, 382, 386, 466; then Q10 at s = 4 (the 20 abelian groups of order 256 other than Z2^8 and Z2^6 x Z4), orders 232, 299, 562.
 - Probabilistic metric dimension variance (arXiv 2612.35538, Question 8.6), connected graphs n = 9, 10, `pdimv*.txt`. For n = 4 to 8 the largest standard variance is attained by exactly two graphs, K_n and the star, as the paper suggests.
 
 ## Finished 25 December
+- Signless Laplacian Brouwer bound (claimed proved in arXiv 2609.31355) and λ₂(D) ≤ n/2 − 2 (arXiv 1805.09661, Problem 4): both hold for all graphs to 9 vertices, with equality exactly where stated.
+- Seymour's second neighbourhood conjecture at 60 vertices (1 hour): one tight vertex at best. Aouchiche–Hansen ecc − ρ holds for sparse graphs with 18 vertices (314,209,951).
 - **Distance signless Laplacian Brouwer conjecture (Alhevaz, Baghipur, Ganie, Pirzada 2021; candidate, unreviewed):** fails from 6 vertices for graphs that are not paths, including two trees; exact recheck ([notes](../problems/distance-laplacian-brouwer.md)).
 - Brouwer's Laplacian conjecture, 2-hour annealing at 30 and 40 vertices: best slack 0, no violation. Aouchiche–Hansen ecc − ρ holds for all connected graphs with 11 vertices (1,006,700,565) and sparse ones to 17.
 - **Distance Laplacian Brouwer analog (candidate, unreviewed):** as quoted by three 2026 papers it fails for P4 and many trees and graphs of diameter >= 3; Theorem 3.2 of Alali et al. (AIMS Math. 2026) fails for the 10-vertex comb. Original statement (Zhou, Wang, Chai 2025) still to be read; kept off the README until then ([notes](../problems/distance-laplacian-brouwer.md)).

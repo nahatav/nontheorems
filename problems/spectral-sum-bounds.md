@@ -1,0 +1,27 @@
+# Two more spectral bounds: the signless Laplacian Brouwer bound and the second distance eigenvalue
+
+Two related bounds on graph eigenvalues, checked exhaustively on small graphs. Both hold so far. The distance
+Laplacian and distance signless Laplacian analogs of Brouwer's conjecture, which fail, are in
+[distance-laplacian-brouwer.md](distance-laplacian-brouwer.md).
+
+## 1. Signless Laplacian Brouwer bound (Ashraf, Omidi and Tayfeh-Rezaie 2013)
+
+**Statement.** For every graph with m edges and 1 ≤ k ≤ n, the sum of the k largest eigenvalues of Q = D + A is at most
+m + C(k + 1, 2). R. Yuan and X.-D. Zhang ([arXiv 2609.31355](https://arxiv.org/abs/2609.31355), September 2026)
+claim a proof. They also claim that equality holds only for k = 1, and only for a star K₁,ₐ or a triangle,
+plus isolated vertices. That proof is recent and unrefereed, so the sharp equality claim is worth testing.
+
+**Checked here** (`src/remoteness/qb.c`, all graphs, connected or not): no violation and no equality outside the
+stated cases for every graph with at most 9 vertices (274,668 at n = 9). As a control, `qb -l` (the Laplacian, which
+is Brouwer's conjecture) finds Brouwer's known equality cases, such as K₆ at k = 5. 10 and 11 vertices are queued
+(`qb10`, `qb11_*`).
+
+## 2. Second largest distance eigenvalue (arXiv 1805.09661, Problem 4)
+
+**Statement.** For every connected graph on n vertices, λ₂(D) ≤ n/2 − 2, with equality iff G ≅ K_{n/2,n/2}. The
+paper proves λ₂(D) ≤ n(d − 1)/2 − d for diameter d, which gives the bound for d = 2. So the open case is diameter ≥ 3.
+Searched 25 December 2026 (web, arXiv): no later proof found.
+
+**Checked here** (`src/remoteness/d2b.c`, and a separate Python/numpy run that agrees): all connected graphs with
+at most 9 vertices. No violation; equality only at K₂,₂, K₃,₃ and K₄,₄. The closest graph at odd n is 0.08 below the
+bound at n = 9. 10 and 11 vertices are queued (`d2b10`, `d2b11_*`).
