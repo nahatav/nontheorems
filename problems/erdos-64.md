@@ -14,7 +14,14 @@ is then searched for C₃₂ (and C₆₄ when n ≥ 64). Controls: cycle counts
 |---|---|
 | 30 (1 min) | best: no C₄, 4 C₈, 36 C₁₆ |
 | 60 (1 min) | best: no C₄ or C₈, 32 C₁₆ |
-| 50, 60, 70, 80, 100, 120 | queued, 2 hours each (`~/hunt/out/eg_*.txt`) |
+| 50 (2 h, 324 restarts) | best: no C₄ or C₈, 63 C₁₆ |
+| 60 (2 h, 235 restarts) | best: no C₄ or C₈, 30 C₁₆ |
+| 70 (2 h, 178 restarts) | best: no C₄ or C₈, 26 C₁₆ |
+| 80 (2 h, 138 restarts) | best: no C₄ or C₈, 44 C₁₆ |
+| 100 (2 h, 94 restarts) | best: no C₄ or C₈, 35 C₁₆ |
+| 120 (2 h, 69 restarts) | best: no C₄ or C₈, 68 C₁₆ |
 
 The search finds graphs whose only power-of-2 cycles are 16-cycles easily (as Markström did at 24 vertices); the
-question is whether the 16-cycles can all be removed at some size. Unreviewed.
+question is whether the 16-cycles can all be removed at some size. They could not here: the fewest left was 26, at 70
+vertices. Edge switches on random cubic graphs seem a poor way to reach that; a structured family (for example graphs
+with girth above 16, which then need to avoid 32-cycles) would be the next idea. Unreviewed.

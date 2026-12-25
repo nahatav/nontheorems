@@ -14,6 +14,6 @@ weightings of components combine.
 | ≤ 8 | 12,113 | all have a weighting; backtracking alone (no random walk) also finds one for every graph |
 | 9 | 261,080 | all have a weighting (backtracking alone also tested) |
 | 10 | 11,716,571 | all have a weighting |
-| 11 | 1,006,700,565 | queued (`~/hunt/out/ot11_*.txt`) |
+| 11 | 1,006,700,565 | all have a weighting (19 needed the backtracking search) |
 
 Consistent with the claimed proof. Unreviewed.
