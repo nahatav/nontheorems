@@ -4,7 +4,7 @@ Generated from `registry/conjectures.yaml` by `python -m nontheorems tables`. Do
 
 Every entry is unreviewed. "Refuted" means a counterexample passed independent computer checks; "proved" means a proof was written here; neither has been examined by experts.
 
-dropped: 1 · open: 38 · proved: 4 · refuted: 15
+dropped: 1 · open: 42 · proved: 4 · refuted: 15
 
 ## Refuted
 
@@ -77,6 +77,10 @@ dropped: 1 · open: 38 · proved: 4 · refuted: 15
 | [Harmonic numbers are Zumkeller](../problems/oeis-conjectures.md) | [OEIS A001599](https://oeis.org/A001599) | all 10,000 b-file terms (to 20 digits): each is practical with even sigma, hence Zumkeller | - |
 | [Brouwer's Laplacian conjecture](../problems/brouwer.md) | A. E. Brouwer, as stated in Brouwer and Haemers, Spectra of Graphs; see arXiv 2609.12673 and 2607.03388 | by others to 11 vertices; here simulated annealing for n = 12 to 30 (running) | - |
 | [A402360 at Bell numbers](../problems/oeis-conjectures.md) | [OEIS A402360](https://oeis.org/A402360) | r <= 14 (all exponent patterns below r#) | - |
+| [Square-energy refinements (s+ >= n and sign rules)](../problems/arxiv-2506.07264-square-energy.md) | [arXiv arXiv 2506.07264, Conjectures 1.2, 9.1, 9.3, 9.4](https://arxiv.org/abs/2506.07264) | all connected graphs n <= 10; unicyclic graphs n <= 16; local search on unicyclic graphs to 60 vertices | - |
+| [Distance antimagic conjecture](../problems/aim-problem-lists.md) | [Kamatchi and Arumugam (2013); AIM problem list graphstructureapp, Conjecture 1.45](http://aimpl.org/graphstructureapp/1/) | all graphs with at most 10 vertices (12,005,168 at n = 10); n = 11 running | - |
+| [Real zeros of partial sums of Jacobi's identity](../problems/aim-problem-lists.md) | [AIM problem list hyperbolicpoly, Conjecture 8.1 (A. Vishnyakova)](http://aimpl.org/hyperbolicpoly/8/) | n <= 30 by a high-precision sign-change scan (screen only) | - |
+| [Fisk's conjecture on Toeplitz minors](../problems/aim-problem-lists.md) | [AIM problem lists hyperbolicpoly 3.2, totalpos 1.6](http://aimpl.org/hyperbolicpoly/3/) | numerical search r = 3, 4, 5, degrees 3 to 20; every floating-point hit was ruled out by exact Sturm counts | - |
 
 ## Dropped
 
