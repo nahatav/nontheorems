@@ -24,7 +24,7 @@ two-phase states, global value iteration, networkx for claw-freeness).
 | 22, families | C_m plus a triangle on one edge plus a path of p vertices at its apex, n ≤ 16 | ratio up to 5 (C6, p = 3, n = 10: dmg 2, zdmg 10) |
 | 21 (chordal) | all connected chordal graphs, n ≤ 9 (13,947) | holds; consistent with the published 12-vertex counterexample |
 | 24 (bridgeless cubic) | all, n = 10, 12, 14 (579 graphs) | holds |
-| 24 | n = 16 | running |
+| 24 | n = 16, all 3,874 bridgeless cubic graphs (count matches nauty + bridge filter) | zdmg = n for every graph |
 
 The smallest 9-vertex example with fewest edges, `H?bB@`S`: a 6-cycle 1-6-2-7-3-8, a triangle 1-8-5 on one of its edges, and the
 path 5-0-4.

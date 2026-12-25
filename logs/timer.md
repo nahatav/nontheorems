@@ -93,3 +93,4 @@ Job 3e740848 fires every 15 minutes while the session is open and idle.
   23:22: slow-coloring 2612.32287 (proved by others, our check agrees); r-good primes to ~200 no exception; OEIS keyword:new sweep (40 entries): A403235 holds to 1e6, A402918 to n=45; plan updated (fresh arXiv saturated; OEIS-new and speculations next).
 - 2026-12-24 23:23 timer: collect r-good, A403235, zd16, scans; next OEIS lead
   23:24: A403235 holds to 1e7; A403651 count formula holds m <= 29 (entry 23), independent check to 16; r-good no exception to p ~ 283 (r=2).
+- 2026-12-24 23:40 timer

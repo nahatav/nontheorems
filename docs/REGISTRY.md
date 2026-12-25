@@ -4,7 +4,7 @@ Generated from `registry/conjectures.yaml` by `python -m nontheorems tables`. Do
 
 Every entry is unreviewed. "Refuted" means a counterexample passed independent computer checks; "proved" means a proof was written here; neither has been examined by experts.
 
-dropped: 1 · open: 26 · proved: 4 · refuted: 14
+dropped: 1 · open: 27 · proved: 4 · refuted: 14
 
 ## Refuted
 
@@ -61,9 +61,10 @@ dropped: 1 · open: 26 · proved: 4 · refuted: 14
 | [Nordhaus-Gaddum bound for normalized algebraic connectivity (small n)](../problems/arxiv-2612.39064-fkk.md) | arXiv Faught, Kempton, Knudson, Appl. Math. Comput. 480 (2024), Conjecture 1; open for n < 488 after arXiv 2612.39064 | all graphs with n <= 10 (12,005,168 at n = 10); near-extremal graphs to n = 13 | - |
 | [Wang-Lazebnik-Thomason cycle lengths in Wenger graphs (small fields)](../problems/arxiv-2612.38329-wenger.md) | arXiv Wang, Lazebnik, Thomason; as stated in arXiv 2612.38329, Conjecture 1 | W_2(3), W_1(4), W_1(5) complete; W_2(4) up to half-length 61 (62, 63 running) | - |
 | [Divisor sum c(2^n) mod 4 is periodic (Sarmah-Kalita)](../problems/arxiv-2612.14686-c6.12.md) | arXiv arXiv 2612.14686, Conjecture 6.12 (Sarmah, Kalita) | 2 <= n <= 52 (authors: n <= 30) | - |
-| [Bridgeless cubic graphs have full zombie damage (Davila)](../problems/arxiv-2607.16382-zombie.md) | [arXiv arXiv 2607.16382, Conjecture 24](https://arxiv.org/abs/2607.16382) | all bridgeless cubic graphs with n = 10, 12, 14 (n = 16 running) | - |
+| [Bridgeless cubic graphs have full zombie damage (Davila)](../problems/arxiv-2607.16382-zombie.md) | [arXiv arXiv 2607.16382, Conjecture 24](https://arxiv.org/abs/2607.16382) | all bridgeless cubic graphs with n = 10, 12, 14, 16 (3,874 graphs at n = 16; exact retrograde solver) | - |
 | [Even-order minimizer of normalized lambda2(G) + lambda2(complement) (Liu-Sun-Das)](../problems/arxiv-2612.32121.md) | [arXiv arXiv 2612.32121, Conjecture 5.1](https://arxiv.org/abs/2612.32121) | all connected graphs with n = 4, 6, 8, 10: the conjectured graph is the unique minimizer | - |
-| Non-r-good primes for r-colored partitions (speculation in Conj. 2.5) | [arXiv arXiv 2612.35186, Conjecture 2.5](https://arxiv.org/abs/2612.35186) | reproduces the authors' table for primes <= 59; primes 61-400 for r = 2..5 running (no exception so far) | - |
+| Non-r-good primes for r-colored partitions (speculation in Conj. 2.5) | [arXiv arXiv 2612.35186, Conjecture 2.5](https://arxiv.org/abs/2612.35186) | reproduces the authors' table for primes <= 59; no exception for r = 2..5 and primes 61..397 (series to 2e6 terms) | - |
+| [Kashima, 2-connected subgraphs of every order](../problems/kashima-2connected.md) | [arXiv arXiv 2612.39670, Conjecture 1.3 (Kashima)](https://arxiv.org/abs/2612.39670) | known theorems cover every n <= 24; ring-of-cliques constructions shown unable to reach the threshold (notes) | - |
 
 ## Dropped
 

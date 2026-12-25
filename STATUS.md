@@ -74,6 +74,9 @@ authors use the GitHub no-reply address; author email addresses were scrubbed fr
 Keep personal paths, emails and other people's addresses out of every commit from now on.
 
 ## Done 25 December
+- r-good primes (2612.35186 Conj. 2.5): no exception for r = 2..5, primes 61..397.
+- Davila Conj. 24 holds at n = 16: all 3,874 bridgeless cubic graphs have zombie damage n.
+- A400093 monotone for n <= 100,000. Kashima (2-connected subgraphs): studied, open; small n covered by known theorems, ring constructions ruled out (problems/kashima-2connected.md).
 - Liu–Sun–Das Conj. 5.1 holds, unique minimizer, for n = 4, 6, 8, 10.
 - Lean certificates (`lean/`) for WOWII 425e and the connected case of 1806.01821 Conj. 5.2.
 - Prior work rechecked for every result (GitHub code and issues, the large refutation repositories). 425e is corroborated: graffiti-lean found nothing up to 11 vertices.
@@ -104,8 +107,6 @@ Search GitHub, Palomar, Zenodo, formal-conjectures and the AI Village log BEFORE
 Nothing has been submitted or published outside this private repository.
 
 ## Running
-- r-good primes (2612.35186 Conj. 2.5), primes 61..400, r = 2..5: WSL `~/hunt/out/rgood{2,3,4,5}.txt`. Reproduces the paper's table for m <= 59.
-- Davila Conj. 24, bridgeless cubic n = 16: `~/hunt/out/zd16.txt` (635 graphs so far, all full).
 | Target | State | Notes |
 |---|---|---|
 | arXiv 2612.40225 (oriented diameter, Hamiltonian graphs, posted 24 Dec 2026) | holds for all n <= 9; n = 10 (delta >= 4) and n = 11 (delta >= 6) running in WSL, ~/hunt/out/odiam10.txt, odiam11.txt | problems/arxiv-2612.40225.md |
