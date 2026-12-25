@@ -1,5 +1,5 @@
 """Independent check (networkx, no nauty) of a non-unimodal interval [K1, G]^c in the poset of connected graphs
-ordered by induced containment (arXiv 1806.01821, Conjecture 5.2). usage: python checks/check_1806_01821.py <graph6>"""
+ordered by induced containment (arXiv 1806.01821, Conjecture 5.2). usage: python verify/check_graph_poset.py <graph6>"""
 import sys,itertools,networkx as nx
 G=nx.from_graph6_bytes(sys.argv[1].encode());n=G.number_of_nodes()
 print('G:',sys.argv[1],'n =',n,'edges:',sorted(G.edges()))

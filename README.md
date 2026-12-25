@@ -11,7 +11,7 @@
 
 Many published conjectures have only been checked on small cases, and one counterexample is enough to settle them. The hard part is knowing where to look.
 
-Nontheorems is a framework in which an AI system, Claude, reads conjectures, tries to prove them, and uses the point where a proof fails to direct an exact computer search. Every counterexample is confirmed by separate code, and every outcome is recorded.
+Nontheorems is an open framework in which an AI model reads conjectures, tries to prove them, and uses the point where a proof fails to direct an exact computer search. Every counterexample is confirmed by separate code, and every outcome is recorded.
 
 <br>
 
@@ -64,7 +64,7 @@ A conjecture is worth attacking if it passes three tests:
 
 ### Prove
 
-Claude writes out a proof and looks for the first step that cannot be justified. That step often rests on a property that not every object has. Asking which objects lack it gives a description of a possible counterexample, often as a whole family with a size that can grow.
+The model writes out a proof and looks for the first step that cannot be justified. That step often rests on a property that not every object has. Asking which objects lack it gives a description of a possible counterexample, often as a whole family with a size that can grow.
 
 If no step fails, the conjecture is proved. If the search finds nothing, its small cases show which properties always hold, and the proof is tried again with those.
 
@@ -105,4 +105,4 @@ Every conjecture ends as refuted, proved, still open or already known. Those sti
 
 ## Limitations
 
-None of this has been peer reviewed. "No earlier source" means that our searches on 24 December 2026 found none, and searches can miss things. The code, proofs and text were produced with Claude.
+None of this has been peer reviewed. "No earlier source" means that our searches on 24 December 2026 found none, and searches can miss things. The results listed here came from runs using Claude; the framework itself does not depend on a particular model.

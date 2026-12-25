@@ -34,7 +34,7 @@ their containment relation, and the rank sizes of every interval [H, G] and [H, 
 | 7 | 1,044 | 47,084 | 0 | 5 |
 | 8 | 12,346 | 1,118,169 | 4 | 15 |
 
-Independent check: `checks/check_1806_01821.py` recounts the classes with networkx's isomorphism test (no nauty) and gives the same sequences.
+Independent check: `verify/check_graph_poset.py` recounts the classes with networkx's isomorphism test (no nauty) and gives the same sequences.
 
 ## Prior work
 
