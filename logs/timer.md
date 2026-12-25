@@ -76,3 +76,6 @@ Job 3e740848 fires every 15 minutes while the session is open and idle.
   Result: README framework and methods now without examples. Perfect numbers as three cubes: holds for p = 31 (8 representations); poor target beyond that, dropped. C: down to 5.7 GB free, page file at 15.9 GB.
 - 2026-12-24 20:01 EST: continued at the user's request. Next batch of fetched, untested conjectures.
   Result (20:40): middle panel of the framework figure realigned. Semigroups (1002.1744) hold to genus 31; permanents (1310.5634) match the conjecture at n = 9, 11; A083020 refuted again (31^2 at n = 18) but others were first; heights (1009.5970) crowded, dropped.
+- 2026-12-24 20:54 EST: timer fired. Recording permanent n = 13 and the A083020 sweep; next batch of uncovered arXiv conjectures.
+- 2026-12-24 21:10 EST: timer fired. Disk check; permanent n = 13 final; next uncovered arXiv batch.
+  Result (21:16): arXiv 1806.01821 Conj. 5.2 FALSE for connected graphs (7 vertices, smallest; appears new); general case fails from 8 vertices but already follows from Stanton 1987. Framework figure: middle panel 'tightened' version chosen by the user. 9-vertex scan running.

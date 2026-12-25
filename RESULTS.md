@@ -45,6 +45,17 @@ The entry, dated 22 December 2026, conjectured that $a(n)$ is squarefree for $n 
 
 AutoGraphForge published statements that had survived its own tests on 348,207 graphs. We refute 158 of them. Several overlap, and many fail for the same few reasons, so they amount to far fewer than 158 separate ideas. Tables, witnesses and caveats: [problems/autographforge.md](problems/autographforge.md).
 
+## 6. Unimodal intervals in the poset of graphs
+
+J. P. Smith ([arXiv 1806.01821](https://arxiv.org/abs/1806.01821), J. Combin. Theory Ser. A 2019) orders unlabelled graphs by induced containment, with connected graphs as a subposet,
+and conjectured that every interval of either poset has a unimodal rank sequence (Conjecture 5.2).
+
+Take a 6-cycle and join one new vertex to every other vertex of it. Counted up to isomorphism, its connected induced subgraphs on 1 to 7 vertices number
+1, 1, 1, 3, **2**, 3, 1, so the interval from the one-vertex graph to it is not unimodal. No graph with 6 or fewer vertices fails, so this is the smallest counterexample.
+For all graphs the smallest failures have 8 vertices (rank sequence 1, 2, 3, 6, **5**, 6, 2, 1). That half of the conjecture was already false by older results on partitions
+(Stanton 1987; a 24-vertex graph is noted in [arXiv 2602.16355](https://arxiv.org/abs/2602.16355)), so the connected case is the new part.
+Details and both checking programs: [problems/graph-poset-unimodal.md](problems/graph-poset-unimodal.md).
+
 ## Also in this repository
 
 *Proved here, not reviewed.* WOWII [318, 343](problems/wowii-leftovers.md) and [397c, 412b, 412d, 418b, 436c](problems/wowii-leftovers-2.md) (343 with computer assistance); [OEIS A072041, A394407, A256386](problems/oeis-conjectures.md); and one case of [Alon's semicharacter conjecture](problems/semicharacters.md) (arXiv 1112.6125), that a group's order divides its number of semicharacters, for groups of nilpotency class at most 2.

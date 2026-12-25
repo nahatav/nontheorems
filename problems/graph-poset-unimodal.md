@@ -1,0 +1,46 @@
+# Unimodal intervals in the poset of graphs (arXiv 1806.01821, Conjecture 5.2)
+
+**Source.** J. P. Smith, *The poset of graphs ordered by induced containment*, arXiv 1806.01821 (J. Combin. Theory Ser. A, 2019).
+Unlabelled graphs are ordered by H <= G when H is an induced subgraph of G; G^c is the subposet of connected graphs.
+Both posets are graded by the number of vertices.
+
+> Conjecture 5.2. All intervals of G and G^c are unimodal.
+
+That is: for H <= G, the number of graphs F (up to isomorphism) with H <= F <= G and k vertices should rise and then fall as k grows.
+
+## Result: false for both posets
+
+**Connected graphs (G^c), smallest counterexample, 7 vertices.** Let G be the 6-cycle a1 b1 a2 b2 a3 b3 with one more vertex c joined to a1, a2, a3
+(equivalently, K4 with the three edges of one triangle subdivided; graph6 `FEhf?`). Its connected induced subgraphs, up to isomorphism, by order:
+
+| vertices | 1 | 2 | 3 | 4 | 5 | 6 | 7 |
+|---|---|---|---|---|---|---|---|
+| classes | 1 | 1 | 1 | 3 | **2** | 3 | 1 |
+
+So [K1, G]^c is not unimodal (3, 2, 3). The 5-vertex classes are the path P5 and the "chair" with degrees 1,2,2,2,3; the 6-vertex ones are C6 (delete c),
+and two graphs with degrees 2,2,2,2,3,3 and 1,1,2,2,3,3. The same G also gives [K2, G]^c with ranks 1, 1, 3, 2, 3, 1 and [P3, G]^c with 1, 3, 2, 3, 1.
+
+**All graphs (G), smallest counterexample, 8 vertices.** For G = `G?zVf_` (vertices 0..3 against 4..7; 0 and 1 joined to all of 4..7, 2 to 4, 6, 7, and 3 to 5, 6, 7),
+the induced subgraphs up to isomorphism number 1, 2, 3, 6, **5**, 6, 2, 1 by order. `GQhVUg` gives the same sequence.
+
+## Search
+
+`src/graphposet/unimodal.cpp` (nauty canonical forms) takes every graph G on n vertices from geng, finds all isomorphism classes of induced subgraphs,
+their containment relation, and the rank sizes of every interval [H, G] and [H, G]^c.
+
+| n | graphs | intervals | non-unimodal in G | non-unimodal in G^c |
+|---|---|---|---|---|
+| <= 6 | 205 | 4,271 | 0 | 0 |
+| 7 | 1,044 | 47,084 | 0 | 5 |
+| 8 | 12,346 | 1,118,169 | 4 | 15 |
+
+Independent check: `checks/check_1806_01821.py` recounts the classes with networkx's isomorphism test (no nauty) and gives the same sequences.
+
+## Prior work
+
+- The question for G was already answered in effect. Pouzet and Rosenberg (1986) asked whether principal downsets of finite relational structures are rank-unimodal;
+  Stanton (1987) found partitions where they are not, and Vatter's survey (arXiv 2602.16355, 2026) notes that the disjoint union K8 + K8 + K4 + K4 (24 vertices) is a graph counterexample.
+  Neither cites Smith's conjecture. Our contribution for G is only the smallest example (8 vertices).
+- For G^c, a union of cliques is not connected, so that example does not apply. Jacobson, Kezdy and Seif found an 11-vertex rooted tree whose poset of subtrees containing the root is not unimodal,
+  but that poset counts vertex subsets, not isomorphism classes, so it is a different object.
+- Web and GitHub (code, issues) searches on 24 December 2026 found no other treatment of Conjecture 5.2. **The connected case appears new.**
