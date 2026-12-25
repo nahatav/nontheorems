@@ -1,4 +1,6 @@
-# Counterexamples to published conjectures
+# Nontheorems
+
+**Counterexamples to published conjectures**
 
 **Abstract.** A conjecture in a paper has often been checked only on small cases, and one counterexample is enough to settle it. We look for such
 counterexamples in combinatorics, graph theory and number theory, by computer search and by hand. This page gives the new results; the conjectures
