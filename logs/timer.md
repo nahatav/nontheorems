@@ -71,3 +71,4 @@ Job 3e740848 fires every 15 minutes while the session is open and idle.
 - 2026-12-24 18:39 EST: timer fired. README rebuilt around the framework; next candidates.
   - Result: framework figure and step table removed at the user's request; README rewritten as a short research note.
 - 2026-12-24 19:41 EST: timer fired. Project page around the framework, then the perfect-number conjecture (arXiv 1504.07322).
+  Result: README rebuilt as a landing page with a data-drawn framework figure (light and dark) and a methods section, at the user's request. The perfect-number test (arXiv 1504.07322) was not started; it is next.
