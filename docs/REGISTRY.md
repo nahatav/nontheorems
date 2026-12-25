@@ -4,7 +4,7 @@ Generated from `registry/conjectures.yaml` by `python -m nontheorems tables`. Do
 
 Every entry is unreviewed. "Refuted" means a counterexample passed independent computer checks; "proved" means a proof was written here; neither has been examined by experts.
 
-dropped: 1 · open: 29 · proved: 4 · refuted: 14
+dropped: 1 · open: 31 · proved: 4 · refuted: 14
 
 ## Refuted
 
@@ -67,6 +67,8 @@ dropped: 1 · open: 29 · proved: 4 · refuted: 14
 | [Kashima, 2-connected subgraphs of every order](../problems/kashima-2connected.md) | [arXiv arXiv 2612.39670, Conjecture 1.3 (Kashima)](https://arxiv.org/abs/2612.39670) | known theorems cover every n <= 24; ring-of-cliques constructions shown unable to reach the threshold (notes) | - |
 | [Cycle minimises the probabilistic mixed metric dimension](../problems/arxiv-2612.35538-pdim.md) | [arXiv arXiv 2612.35538, Conjecture 8.1](https://arxiv.org/abs/2612.35538) | all connected graphs, n = 4 to 10 (11,716,571 graphs at n = 10): the cycle is the unique minimiser | - |
 | [Restricted overpartitions modulo powers of 13 and 7](../problems/arxiv-2612.27900-overpartitions.md) | [arXiv arXiv 2612.27900, Conjectures 7.1 and 7.2](https://arxiv.org/abs/2612.27900) | running: 13-series to 2e7 terms, 7-series to 2.4e7 terms | - |
+| [Spectral conjectures that resisted an AI campaign (N2, N2b, C21s, CH)](../problems/arxiv-2611.03879-survivors.md) | [arXiv arXiv 2611.03879, Section 10](https://arxiv.org/abs/2611.03879) | all connected graphs to n = 10 (11,716,571 at n = 10); n = 11 running | - |
+| [Median eigenvalues under an average-degree bound](../problems/arxiv-2603.27434-median.md) | [arXiv arXiv 2603.27434, Conjecture 6.4](https://arxiv.org/abs/2603.27434) | all graphs to n = 9; two-component unions of connected graphs to 8 vertices running | - |
 
 ## Dropped
 

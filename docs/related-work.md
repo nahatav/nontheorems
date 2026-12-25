@@ -13,6 +13,11 @@ we learned from, what each does well, and what we took. Corrections are welcome.
 | FunSearch and AlphaEvolve (Google DeepMind), OpenEvolve | A language model evolves programs that build objects, scored by an evaluator | The evaluator-first discipline: every search here starts from an exact scoring function |
 | SAT-based mathematics (Heule and others) | Encode a finite question as clauses; publish proof certificates | `nontheorems.sat`, and the rule that minimality claims need DRAT certificates |
 | Graffiti, TxGraffiti, AutoGraphForge | Generate conjectures automatically from data | A target source: generated conjectures are numerous and lightly tested |
+| Monte Carlo search (Roucairol and Cazenave, arXiv 2207.03343, 2409.18626) | Nested Monte Carlo search and NRPA build graphs edge by edge; refute in seconds what reinforcement learning refutes in hours | Planned: a nested Monte Carlo option beside annealing in `graphcheck` |
+| Cazenave, *Lemmas and Conjectures in Spectral Graph Theory* (arXiv 2611.03879) | 305,755 generated conjectures attacked by annealing, an SMT prover and a ladder of language models; "interest" measured by resistance to all three, calibrated by a known-false control statement | `graphcheck --families`: test structured families far beyond exhaustive range, since 2,480 of 16,630 prover survivors failed only on large structured graphs; calibrate every heuristic search on a false control |
+| SAT counterexamples simplified by hand (EFX, arXiv 2604.18216) | Find a counterexample with a solver, then use an SMT solver to extract the pattern behind it and write a short human version | After a hit, look for the family it belongs to and the smallest readable version |
+| *Anatomy of AI-assisted counterexample discovery* (arXiv 2611.23244, on the Dinitz–Garg–Goemans counterexample) | Explain why a found counterexample works and build a family forward from it | Same: a result page should say why the object works, not only that it does |
+| PatternBoost applied to trees (Ramos and Sun, arXiv 2510.18826) | Tens of thousands of non-log-concave trees on 27 to 101 vertices, far beyond exhaustive reach | Evidence that learned local search reaches sizes where counting fails; candidate for our large-order searches |
 
 ## Tracking open problems and results
 
@@ -22,6 +27,9 @@ we learned from, what each does well, and what we took. Corrections are welcome.
 | Formal Conjectures (google-deepmind/formal-conjectures) | Precise statements in Lean, with agent instructions and a dev container | `AGENTS.md`, the dev container; planned: Lean statements for our refutations |
 | Left to Solve / Open Math Agents | Public registry with a "verify it yourself" guide and machine-readable verdicts | `VERIFY.md`, JSON verdicts from `nontheorems verify --json` |
 | OEIS counterexample collections | Each disproof shipped with a checking program and, often, a Lean proof | Independent `verify/` programs for every refutation |
+| OEIS Open (Epoch AI, arXiv 2608.11941; Tsoukalas et al.) | 492 OEIS conjectures in Lean, 147 settled by language models at $50 each; corpus of 2,649 OEIS conjectures | A prior-work source to check before claiming an OEIS result (our A403966 and A083020 are not in it), and a target list |
+| count-ex-machina (arXiv 2608.29595) | An open archive of AI-found counterexamples with strict admission rules: the item must be a statement, not a request, and must come with a checkable certificate | The statement-versus-request test in triage; a possible place to deposit our results once reviewed |
+| OpenConjecture (arXiv 2610.40382) | Models propose resolutions for about 60% of randomly sampled recent conjectures, some outside the authors' intent (the trivial group as a counterexample) | A fidelity check before outreach: does the object respect what the authors meant, not only what they wrote |
 
 ## Others doing the same thing
 
@@ -29,7 +37,8 @@ Several groups now run the same loop: harvest conjectures, attack them by comput
 repository (AI agents; arXiv papers from 26 Oct to 25 Nov 2026), the Omega Institute's trureturing and Lean4Human
 (refutations proved in Lean), repositories working through the Cazenave spectral corpus, and the OpenConjecture and
 OpenProblemBench benchmarks (arXiv 2610.40382, 2612.38824), which find counterexamples for roughly a third of randomly
-sampled recent conjectures. [the plan](../notebook/plan.md) describes how we position against them.
+sampled recent conjectures. Public lists of AI-assisted results (the AIMath list cited in arXiv 2608.29595 counted 506 by
+August 2026) and catalogues such as mathconjectures.com are now part of every prior-work search. [the plan](../notebook/plan.md) describes how we position against them.
 
 ## Where this framework differs
 

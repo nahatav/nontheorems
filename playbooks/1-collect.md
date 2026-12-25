@@ -12,6 +12,10 @@
 - Finite claims made in passing: remarks such as "the only exceptions are", "we checked up to", or "it seems that" next to
   a conjecture. They are often weaker-tested than the conjecture itself and refutable by one computation.
 - Older lists that were checked only on small cases: past the authors' own bound a search is cheap and often untried.
+- Conjecture datasets built by others: OpenConjecture (thousands of statements extracted from arXiv since February 2026),
+  OpenFrontiers, the OEIS conjectures formalised for OEIS Open, and survivor lists from large campaigns (for example the
+  statements in arXiv 2611.03879 that resisted annealing, a prover and language models). Filter for statements we have
+  not scanned and whose evidence stops at small sizes.
 
 `python -m nontheorems scan` harvests labelled statements from arXiv full texts and `rank` orders them. The full scan output
 quotes the papers, so keep it local; `python -m nontheorems index` writes the short public index (`scans/index.csv`).

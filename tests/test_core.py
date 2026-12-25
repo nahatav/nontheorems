@@ -113,3 +113,14 @@ if __name__ == "__main__":
     for k, f in list(globals().items()):
         if k.startswith("test_"):
             f(); print("ok", k)
+
+
+def test_families_find_the_binary_tree_counterexample():
+    # Cazenave (arXiv 2611.03879): R <= diam * mu1 fails on the complete binary tree with 255 vertices.
+    from nontheorems.families import kary_tree, families
+    from nontheorems import invariants as I
+    adj = kary_tree(2, 7)
+    assert len(adj) == 255 and I.violates("R <= diam*mu1", 255, adj)
+    assert not I.violates("R <= diam*mu1", 15, kary_tree(2, 3))
+    names = {name for name, n, _ in families(40)}
+    assert {"P40", "T2^4", "Q5", "spider3x13", "dumbbell5+30"} <= names

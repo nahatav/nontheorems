@@ -20,7 +20,7 @@ def framework(c):
     for i in range(n):k=P[i];D(3+5.05*(i%40),50+5.05*(i//40),1.75 if k>=a else 2.1,'mute' if k>=a else 'blue' if k<b else 'pale')
     for k,(f,m,s) in enumerate((('mute','25,875','arXiv abstracts'),('pale','2,861','state a conjecture'),('blue','1,884','not on public lists'))):
         D(5,407+26*k,5,f);T(18,412+26*k,m,15,'ink',500);T(71,412+26*k,s)
-    T(0,502,'Kept if a finite example could');T(0,522,'refute it and it is still open')
+    T(0,494,'Prior work searched first;');T(0,512,'kept if a finite example could');T(0,530,'refute it and it is still open')
     arrow('M212 212 H252')
     o.append(f'<rect x="266" y="0" width="482" height="540" rx="20" fill="{c["zone"]}"/>')
     def chain(x0,y,dx,labs,lab_dy=27,vertical=False):
@@ -69,7 +69,7 @@ def framework(c):
     H(532,330,'Search');tri(562,382);graphs(628,382);descent(668,382)
     for cx,lab in ((562,('every','small case')),(628,('growing','families')),(695,('guided','descent'))):
         for k,l in enumerate(lab):T(cx,436+16*k,l,13,'ink',400,'middle')
-    T(532,497,'SAT, integer programming,',13);T(532,514,'matching, annealing',13)
+    T(532,497,'SAT, integer programming,',13);T(532,514,'exact solvers, annealing',13)
     arrow('M754 212 H792')
     # verify: two separate programs, then the literature
     H(806,22,'Verify');C=905
@@ -78,16 +78,17 @@ def framework(c):
         L(f'M{C+(x-C)*.25:.1f} 68 L{x} 96','grey',1.5);L(f'M{x} 146 L{C+(x-C)*.3:.1f} 174','grey',1.5)
         for k,l in enumerate(lab):T(x,116+18*k,l,14.5,'ink',400,'middle')
     D(C,188,13,'bg','grey',1.5);L(f'M{C-6} 185 H{C+6} M{C-6} 191 H{C+6}','grey',1.7)
-    T(C,224,'must agree exactly',14.5,'grey',400,'middle');arrow(f'M{C} 234 V258')
-    T(C,280,'literature searched again',14.5,'ink',400,'middle');arrow(f'M{C} 292 V316')
-    H(806,338,'Record')
-    for k,(f,s,t) in enumerate((('red','Refuted','example stored'),('blue','Proved','proof written'),('grey','Still open','range stated'),('edge','Already known','source credited'))):
-        D(812,365+44*k,5,f);T(826,370+44*k,s,15,'ink',500);T(826,388+44*k,t,14)
+    T(C,222,'must agree exactly',14.5,'grey',400,'middle');arrow(f'M{C} 230 V246')
+    T(C,264,'Lean, minimality proofs',14.5,'ink',400,'middle');arrow(f'M{C} 274 V290')
+    T(C,308,'literature searched again',14.5,'ink',400,'middle');arrow(f'M{C} 318 V336')
+    H(806,360,'Record')
+    for k,(f,s,t) in enumerate((('red','Refuted','certificate page'),('blue','Proved','proof written'),('grey','Still open','range stated'),('edge','Already known','source credited'))):
+        D(812,384+40*k,5,f);T(826,389+40*k,s,15,'ink',500);T(826,407+40*k,t,14)
     mk=''.join(f'<marker id="{f}" viewBox="0 0 8 8" refX="6.5" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M1.5 1 L6.5 4 L1.5 7" fill="none" stroke="{c[f]}" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></marker>' for f in('grey','blue'))
     return 1004,542,f'<defs>{mk}</defs>'+''.join(o)
 def header(c):return 1004,150,f'<text x="502" y="76" font-size="68" letter-spacing="-1.6" fill="{c["ink"]}" text-anchor="middle" {FONT}>Nontheorems</text><text x="502" y="128" font-size="23" fill="{c["grey"]}" text-anchor="middle" {FONT}>Searching for counterexamples to conjectures with AI</text>'
 def button(s,w):return lambda c:(w,40,f'<rect x="1" y="1" width="{w-2}" height="38" rx="19" fill="none" stroke="{c["border"]}" stroke-width="1.2"/><text x="{w/2}" y="25.4" font-size="15" font-weight="500" fill="{c["blue"]}" text-anchor="middle" {FONT}>{s}</text>')
-ITEMS=[('title',header),('framework',framework),('button-results',button('Results',100)),('button-methods',button('Methods',106)),('button-proofs',button('Details',96)),('button-changes',button('Changelog',116))]
+ITEMS=[('title',header),('framework-v2',framework),('button-results',button('Results',100)),('button-methods',button('Methods',106)),('button-proofs',button('Details',96)),('button-changes',button('Changelog',116))]
 def render(t):                        # all graphics of one theme on one page, one screenshot, then cut apart
     from PIL import Image
     y=0;b='';cut=[]

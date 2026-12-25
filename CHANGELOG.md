@@ -6,6 +6,13 @@
   All results stand. The verify runner now forces UTF-8 output, which two checks needed on Windows.
 - Geneson's conjecture on the probabilistic mixed metric dimension (arXiv 2612.35538) holds for all connected graphs on
   10 vertices (paper: up to 9). The minimality proof for arXiv 1709.04009 no longer relies on a floating-point threshold.
+- `graphcheck --families N`: tests a relation on structured families (trees, spiders, brooms, lollipops, dumbbells, grids,
+  hypercubes, split graphs) up to N vertices; new invariants R (Randic), E (energy), LE (Laplacian energy), mu1.
+- Related work: survey of working systems (Monte Carlo search, the Cazenave campaign, OEIS Open, count-ex-machina,
+  OpenConjecture, SAT-then-simplify) and what we borrow from each; playbooks gained a statement-versus-request test, a
+  fidelity check, conjecture datasets as a source, false-control calibration and the families sweep.
+- New targets: the four survivors of the Cazenave campaign (none fail on connected graphs with 10 vertices) and Conjecture 6.4
+  of arXiv 2603.27434 (median eigenvalues; none fail on graphs with up to 9 vertices).
 - Playbooks updated: where to collect (new OEIS entries, finite claims in passing), prior work in code repositories first,
   Lean and minimality certificates, recheck before outreach.
 

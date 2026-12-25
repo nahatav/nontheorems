@@ -33,7 +33,7 @@ def main(argv=None):
     rk = sub.add_parser("rank"); rk.add_argument("file"); rk.add_argument("--top", type=int, default=40); rk.add_argument("--min", type=int, default=5)
     gc = sub.add_parser("graphcheck"); gc.add_argument("expr", nargs="?"); gc.add_argument("--orders", default="3-8"); gc.add_argument("--connected", action="store_true")
     gc.add_argument("--geng", default=""); gc.add_argument("--workers", type=int, default=4); gc.add_argument("--list", action="store_true"); gc.add_argument("--show", type=int, default=5)
-    gc.add_argument("--optimise", type=int, metavar="N", help="instead of enumerating, anneal over graphs on N vertices"); gc.add_argument("--steps", type=int, default=20000); gc.add_argument("--seeds", type=int, default=4)
+    gc.add_argument("--optimise", type=int, metavar="N", help="instead of enumerating, anneal over graphs on N vertices"); gc.add_argument("--families", type=int, metavar="N", help="instead of enumerating, test structured families (trees, spiders, brooms, dumbbells, grids, hypercubes...) up to N vertices"); gc.add_argument("--steps", type=int, default=20000); gc.add_argument("--seeds", type=int, default=4)
     sub.add_parser("stats")
     a = ap.parse_args(argv)
     if a.cmd == "priorwork":
@@ -62,6 +62,16 @@ def main(argv=None):
         from . import invariants as I
         if a.list or not a.expr:
             for k, (f, exact, d) in I.INVARIANTS.items(): print(f"  {k:8} {d}{'' if exact else '  [approximate]'}")
+            return 0
+        if a.families:
+            from .families import families
+            approx = any(not I.INVARIANTS[k][1] for k in I.names_in(a.expr) if k in I.INVARIANTS); hits = 0; tested = 0
+            for name, n, adj in families(a.families):
+                tested += 1
+                if I.violates(a.expr, n, adj):
+                    hits += 1
+                    if hits <= 20: print(f"  counterexample {name} (n={n})  " + "  ".join(f"{k}={float(v):.6g}" for k, v in I.values(a.expr, n, adj).items()))
+            print(f"{hits} of {tested} family members violate {a.expr} (n <= {a.families})" + (" (approximate invariants: confirm exactly)" if approx and hits else ""))
             return 0
         if a.optimise:
             best = max(I.optimise(a.expr, a.optimise, a.steps, seed, a.connected) for seed in range(a.seeds))

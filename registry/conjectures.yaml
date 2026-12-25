@@ -438,3 +438,23 @@
   notes: problems/arxiv-2612.27900-overpartitions.md
   code: [src/overpart/rop.cpp]
   prior_work: {date: 2026-12-25, searched: [arXiv, GitHub code, GitHub issues], found: nothing}
+- id: arxiv-2611.03879-survivors
+  title: Spectral conjectures that resisted an AI campaign (N2, N2b, C21s, CH)
+  source: {kind: arxiv, ref: "arXiv 2611.03879, Section 10", url: "https://arxiv.org/abs/2611.03879"}
+  statement: "E >= 2(n - alpha); LE >= 2(n - alpha); E >= n - 1 + delta for non-singular A; R >= rad + sqrt(2) - 3/2."
+  objects: graphs
+  status: open
+  checked: "all connected graphs to n = 10 (11,716,571 at n = 10); n = 11 running"
+  notes: problems/arxiv-2611.03879-survivors.md
+  code: [src/spectral/caz_survivors.cpp]
+  prior_work: {date: 2026-12-25, searched: [arXiv, GitHub code], found: "report itself checks n <= 9 (C21s n <= 11)"}
+- id: arxiv-2603.27434-c6.4
+  title: Median eigenvalues under an average-degree bound
+  source: {kind: arxiv, ref: "arXiv 2603.27434, Conjecture 6.4", url: "https://arxiv.org/abs/2603.27434"}
+  statement: "For every real d >= 2, the median eigenvalues of any graph of average degree at most d are at most sqrt(d-1) in absolute value."
+  objects: graphs
+  status: open
+  checked: "all graphs to n = 9; two-component unions of connected graphs to 8 vertices running"
+  notes: problems/arxiv-2603.27434-median.md
+  code: [src/spectral/median_avgdeg.cpp, src/spectral/median_mixtures.py]
+  prior_work: {date: 2026-12-25, searched: [arXiv], found: nothing}

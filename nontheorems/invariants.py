@@ -118,6 +118,12 @@ def laplacian_eigs(n, adj, normalized=False):
     inv = np.where(d > 0, 1 / np.sqrt(np.where(d > 0, d, 1)), 0.0)
     return sorted(np.linalg.eigvalsh(np.diag((d > 0).astype(float)) - inv[:, None] * A * inv[None, :]))
 
+def randic(n, adj):
+    d = degrees(n, adj); return sum(1 / math.sqrt(d[u] * d[v]) for u in range(n) for v in _bits(adj[u]) if v > u)
+
+def laplacian_energy(n, adj):
+    m2 = sum(degrees(n, adj)) / n; return sum(abs(x - m2) for x in laplacian_eigs(n, adj))
+
 # name: (function of (n, adj), exact?, description)
 INVARIANTS = {
     "n": (lambda n, a: n, True, "order"),
@@ -145,6 +151,10 @@ INVARIANTS = {
     "mu2c": (lambda n, a: laplacian_eigs(n, complement(n, a))[1], False, "algebraic connectivity of the complement (approximate)"),
     "nl2": (lambda n, a: laplacian_eigs(n, a, True)[1], False, "second smallest normalized Laplacian eigenvalue (approximate)"),
     "nl2c": (lambda n, a: laplacian_eigs(n, complement(n, a), True)[1], False, "nl2 of the complement (approximate)"),
+    "mu1": (lambda n, a: laplacian_eigs(n, a)[-1], False, "largest Laplacian eigenvalue (approximate)"),
+    "R": (lambda n, a: randic(n, a), False, "Randic index, sum over edges of 1/sqrt(d(u)d(v)) (approximate)"),
+    "E": (lambda n, a: sum(abs(x) for x in eigen(n, a)), False, "energy, sum of |adjacency eigenvalues| (approximate)"),
+    "LE": (lambda n, a: laplacian_energy(n, a), False, "Laplacian energy, sum of |mu_i - 2m/n| (approximate)"),
 }
 FUNCS = {"min": min, "max": max, "floor": math.floor, "ceil": math.ceil, "sqrt": math.sqrt, "log": math.log, "abs": abs}
 _OPS = {ast.Add: operator.add, ast.Sub: operator.sub, ast.Mult: operator.mul, ast.Div: operator.truediv, ast.Pow: operator.pow,
