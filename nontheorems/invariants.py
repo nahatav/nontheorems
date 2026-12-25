@@ -110,6 +110,14 @@ def eigen(n, adj):
     A = np.array([[adj[i] >> j & 1 for j in range(n)] for i in range(n)], dtype=float)
     return sorted(np.linalg.eigvalsh(A))
 
+def laplacian_eigs(n, adj, normalized=False):
+    import numpy as np
+    A = np.array([[adj[i] >> j & 1 for j in range(n)] for i in range(n)], dtype=float); d = A.sum(1)
+    if not normalized:
+        return sorted(np.linalg.eigvalsh(np.diag(d) - A))
+    inv = np.where(d > 0, 1 / np.sqrt(np.where(d > 0, d, 1)), 0.0)
+    return sorted(np.linalg.eigvalsh(np.diag((d > 0).astype(float)) - inv[:, None] * A * inv[None, :]))
+
 # name: (function of (n, adj), exact?, description)
 INVARIANTS = {
     "n": (lambda n, a: n, True, "order"),
@@ -133,6 +141,10 @@ INVARIANTS = {
     "W": (lambda n, a: sum(sum(bfs(n, a, v)) for v in range(n)) // 2, True, "Wiener index (connected graphs)"),
     "lambda1": (lambda n, a: eigen(n, a)[-1], False, "largest adjacency eigenvalue (approximate)"),
     "lambdan": (lambda n, a: eigen(n, a)[0], False, "smallest adjacency eigenvalue (approximate)"),
+    "mu2": (lambda n, a: laplacian_eigs(n, a)[1], False, "algebraic connectivity (approximate)"),
+    "mu2c": (lambda n, a: laplacian_eigs(n, complement(n, a))[1], False, "algebraic connectivity of the complement (approximate)"),
+    "nl2": (lambda n, a: laplacian_eigs(n, a, True)[1], False, "second smallest normalized Laplacian eigenvalue (approximate)"),
+    "nl2c": (lambda n, a: laplacian_eigs(n, complement(n, a), True)[1], False, "nl2 of the complement (approximate)"),
 }
 FUNCS = {"min": min, "max": max, "floor": math.floor, "ceil": math.ceil, "sqrt": math.sqrt, "log": math.log, "abs": abs}
 _OPS = {ast.Add: operator.add, ast.Sub: operator.sub, ast.Mult: operator.mul, ast.Div: operator.truediv, ast.Pow: operator.pow,

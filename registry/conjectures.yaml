@@ -279,3 +279,25 @@
   notes: problems/arxiv-2612.40225.md
   code: [src/orient/odiam.py]
   prior_work: {date: 2026-12-25, searched: [arXiv, OEIS, GitHub code, GitHub issues], found: nothing}
+
+- id: arxiv-2612.39064-fkk
+  title: "Nordhaus-Gaddum bound for normalized algebraic connectivity (small n)"
+  source: {kind: arxiv, ref: "Faught, Kempton, Knudson, Appl. Math. Comput. 480 (2024), Conjecture 1; open for n < 488 after arXiv 2612.39064"}
+  statement: "Every graph G of order n >= 5 has max{lambda2(G), lambda2(complement of G)} >= 2/(n-1), where lambda2 is the second smallest normalized Laplacian eigenvalue."
+  objects: graphs
+  status: open
+  checked: "all graphs with n <= 9; near-extremal graphs to n = 13 (n = 10 running)"
+  notes: problems/arxiv-2612.39064-fkk.md
+  code: [src/spectral/ng_normlap.py, src/spectral/ng_local.py]
+  prior_work: {date: 2026-12-25, searched: [source paper], found: "proved for n >= 488 in arXiv 2612.39064"}
+
+- id: arxiv-2612.38329-wenger
+  title: "Wang-Lazebnik-Thomason cycle lengths in Wenger graphs (small fields)"
+  source: {kind: arxiv, ref: "Wang, Lazebnik, Thomason; as stated in arXiv 2612.38329, Conjecture 1"}
+  statement: "For a prime power q >= 3 and 1 <= n <= q-1, the Wenger graph W_n(q) has a cycle of length 2k for every 4 <= k <= q^(n+1) with k != 5."
+  objects: graphs
+  status: open
+  checked: "W_2(3), W_1(4), W_1(5) complete; W_2(4) up to half-length 61 (62, 63 running)"
+  notes: problems/arxiv-2612.38329-wenger.md
+  code: [src/wenger/cycles.py, src/wenger/satcycle.py]
+  prior_work: {date: 2026-12-25, searched: [source paper], found: "proved for k <= (2q+1)q^(n-1) and for large q"}
