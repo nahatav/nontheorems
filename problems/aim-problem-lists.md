@@ -6,9 +6,9 @@ The American Institute of Mathematics keeps problem lists from its workshops: 16
 ## Distance antimagic conjecture (Kamatchi, Arumugam 2013; list "Graph theory: structural properties, labelings", 1.45)
 G has a bijection f: V → {1, …, n} with all open-neighbourhood sums distinct iff no two vertices have the same open
 neighbourhood. Reported checked for all graphs with at most 8 vertices ("Another antimagic conjecture", Symmetry 2021).
-**Checked here for all graphs with 9 and 10 vertices** (274,668 and 12,005,168 graphs; 205,914 and 10,014,882 with distinct
-neighbourhoods); every one has a labeling. `src/antimagic/dam.c`: random labelings, then a complete backtracking search
-(tested on its own for n ≤ 8). 11 vertices running.
+**Checked here for all graphs with 9, 10 and 11 vertices** (274,668, 12,005,168 and 1,018,997,864 graphs, the known totals;
+205,914, 10,014,882 and 912,908,876 with distinct neighbourhoods); every one has a labeling. `src/antimagic/dam.c`: random labelings, then a complete backtracking search
+(tested on its own for n ≤ 8).
 
 ## Vishnyakova (list "Stability and hyperbolicity", 8.1)
 p_n(z) = Σ_{k ≤ n} (−1)^k (2k+1) z^{k(k+1)} has no real zeros for even n and exactly two for odd n. With x = z² these are
