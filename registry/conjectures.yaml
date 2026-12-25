@@ -424,7 +424,17 @@
   statement: "For every connected graph G of order n >= 4, pdim_m(G) >= pdim_m(C_n), with equality only for the cycle."
   objects: graphs
   status: open
-  checked: "all connected graphs, n = 4 to 9 (reproduces the paper); n = 10 running"
+  checked: "all connected graphs, n = 4 to 10 (11,716,571 graphs at n = 10): the cycle is the unique minimiser"
   notes: problems/arxiv-2612.35538-pdim.md
   code: [src/pdim/pdim.cpp]
+  prior_work: {date: 2026-12-25, searched: [arXiv, GitHub code, GitHub issues], found: nothing}
+- id: arxiv-2612.27900-c7.1
+  title: Restricted overpartitions modulo powers of 13 and 7
+  source: {kind: arxiv, ref: "arXiv 2612.27900, Conjectures 7.1 and 7.2", url: "https://arxiv.org/abs/2612.27900"}
+  statement: "P_{13,2}(4*13^k(n+1)-1) = 0 mod 13^k, and P_{7,4}(4*7^k(n+1)-1) = 0 mod 7^(1+floor(k/2)), for all k >= 1, n >= 0."
+  objects: integers
+  status: open
+  checked: "running: 13-series to 2e7 terms, 7-series to 2.4e7 terms"
+  notes: problems/arxiv-2612.27900-overpartitions.md
+  code: [src/overpart/rop.cpp]
   prior_work: {date: 2026-12-25, searched: [arXiv, GitHub code, GitHub issues], found: nothing}

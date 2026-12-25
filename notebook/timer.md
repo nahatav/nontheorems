@@ -94,3 +94,4 @@ Job 3e740848 fires every 15 minutes while the session is open and idle.
 - 2026-12-24 23:23 timer: collect r-good, A403235, zd16, scans; next OEIS lead
   23:24: A403235 holds to 1e7; A403651 count formula holds m <= 29 (entry 23), independent check to 16; r-good no exception to p ~ 283 (r=2).
 - 2026-12-24 23:40 timer
+- 2026-12-25 00:22 timer

@@ -4,6 +4,8 @@
 - Every headline result rechecked on 25 December 2026: all checks rerun from a fresh clone, the original wording reread
   at the source, a new independent check written for each (`verify/recheck_*.py`, now run in CI), and a new prior-work search.
   All results stand. The verify runner now forces UTF-8 output, which two checks needed on Windows.
+- Geneson's conjecture on the probabilistic mixed metric dimension (arXiv 2612.35538) holds for all connected graphs on
+  10 vertices (paper: up to 9). The minimality proof for arXiv 1709.04009 no longer relies on a floating-point threshold.
 - Playbooks updated: where to collect (new OEIS entries, finite claims in passing), prior work in code repositories first,
   Lean and minimality certificates, recheck before outreach.
 

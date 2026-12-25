@@ -4,7 +4,7 @@ Generated from `registry/conjectures.yaml` by `python -m nontheorems tables`. Do
 
 Every entry is unreviewed. "Refuted" means a counterexample passed independent computer checks; "proved" means a proof was written here; neither has been examined by experts.
 
-dropped: 1 · open: 28 · proved: 4 · refuted: 14
+dropped: 1 · open: 29 · proved: 4 · refuted: 14
 
 ## Refuted
 
@@ -65,7 +65,8 @@ dropped: 1 · open: 28 · proved: 4 · refuted: 14
 | [Even-order minimizer of normalized lambda2(G) + lambda2(complement) (Liu-Sun-Das)](../problems/arxiv-2612.32121.md) | [arXiv arXiv 2612.32121, Conjecture 5.1](https://arxiv.org/abs/2612.32121) | all connected graphs with n = 4, 6, 8, 10: the conjectured graph is the unique minimizer | - |
 | [Non-r-good primes for r-colored partitions (speculation in Conj. 2.5)](../problems/arxiv-2612.35186-rgood.md) | [arXiv arXiv 2612.35186, Conjecture 2.5](https://arxiv.org/abs/2612.35186) | reproduces the authors' table for primes <= 59; no exception for r = 2..5 and primes 61..397 (series to 2e6 terms) | - |
 | [Kashima, 2-connected subgraphs of every order](../problems/kashima-2connected.md) | [arXiv arXiv 2612.39670, Conjecture 1.3 (Kashima)](https://arxiv.org/abs/2612.39670) | known theorems cover every n <= 24; ring-of-cliques constructions shown unable to reach the threshold (notes) | - |
-| [Cycle minimises the probabilistic mixed metric dimension](../problems/arxiv-2612.35538-pdim.md) | [arXiv arXiv 2612.35538, Conjecture 8.1](https://arxiv.org/abs/2612.35538) | all connected graphs, n = 4 to 9 (reproduces the paper); n = 10 running | - |
+| [Cycle minimises the probabilistic mixed metric dimension](../problems/arxiv-2612.35538-pdim.md) | [arXiv arXiv 2612.35538, Conjecture 8.1](https://arxiv.org/abs/2612.35538) | all connected graphs, n = 4 to 10 (11,716,571 graphs at n = 10): the cycle is the unique minimiser | - |
+| [Restricted overpartitions modulo powers of 13 and 7](../problems/arxiv-2612.27900-overpartitions.md) | [arXiv arXiv 2612.27900, Conjectures 7.1 and 7.2](https://arxiv.org/abs/2612.27900) | running: 13-series to 2e7 terms, 7-series to 2.4e7 terms | - |
 
 ## Dropped
 

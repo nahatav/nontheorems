@@ -72,3 +72,8 @@ How fast must n minus the largest count in (-1,0) grow? The product argument in 
 multiplicity (`verify/recheck_inertia_charpoly.py`): 6 eigenvalues in (-1,0); negative counts 9 + 8 = 17. A first version
 of this recheck counted repeated roots once and reported 4; the bug was in the recheck, and the factor-by-factor count agrees
 with the inertia computation and with floating point. Fresh GitHub code search: nothing.
+
+**Minimality step rechecked with exact nullities, 25 December 2026.** For all 274,668 graphs of order 9 the nullities of
+A and A+I were computed exactly and every other eigenvalue was confirmed to lie at least 1e-6 from 0 and -1. Result as
+before: 6 graphs reach 4 eigenvalues in (-1,0) and 7 reach a negative sum of 12; their 512 one-vertex extensions each reach
+at most 4 and 13 (5 and 14 needed). So 12 is the smallest order, without relying on a floating-point threshold.

@@ -16,6 +16,7 @@ the vertex sets that miss one of them.
 **Checks.** For n = 4 to 9 the cycle is the unique minimiser over all connected graphs, as the paper reports
 (n = 9: 261,080 graphs, only C_9 reaches 5.05).
 
-**Running (25 December 2026).** All 11,716,571 connected graphs on 10 vertices; any graph at or below pdim_m(C_10) is kept.
+**n = 10 (25 December 2026).** All 11,716,571 connected graphs on 10 vertices, in six parts: the only graph with
+pdim_m at or below pdim_m(C_10) = 4.4722222 (to within 1e-9) is C_10 itself. The conjecture holds for n ≤ 10.
 
 **Prior work.** 25 Dec 2026: GitHub code and issues for the paper number and the term; nothing beyond a paper-digest listing.

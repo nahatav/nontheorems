@@ -69,8 +69,12 @@
 - Perfect matching scheme, second eigenvalue (2510.17135): proofs claimed in lefttosolve2/open-math-agents and others.
 
 ## Running (25 December 2026)
-- Geneson Conj. 8.1 (arXiv 2612.35538), n = 10: WSL `~/hunt/out/pdim10_{0..5}.txt` (lines other than the cycle are candidates; "done" at the end).
-- Minimality recheck for arXiv 1709.04009 with exact nullities, orders 9 and 10: background task in this session (scratch script min9.py).
+- Alanazi–Saikia Conj. 7.1 and 7.2 (arXiv 2612.27900): WSL `~/hunt/out/rop71.txt`, `rop72.txt` (one line per check: values checked, failures,
+  first failing n; "done" at the end). A failure is a candidate: recompute that coefficient with a second method before believing it.
+
+## Done 25 December (later)
+- Geneson Conj. 8.1 (arXiv 2612.35538) holds for all connected graphs with n <= 10; C_10 is the unique minimiser.
+- Minimality step for arXiv 1709.04009 rechecked with exact nullities: confirmed.
 
 ## Repository made public, 25 December
 The owner made the repository public so that commit dates record when each result was found. Before that: commit
