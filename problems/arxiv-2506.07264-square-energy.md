@@ -10,6 +10,7 @@ and its equality cases (Conjecture 9.2 below) are settled in arXiv 2608.17329. *
 | 9.1 | unicyclic, odd cycle length k: k ≡ 3 (mod 4) ⇒ s⁺ > n > s⁻; k ≡ 1 ⇒ s⁺ < n < s⁻ | open | all unicyclic graphs n ≤ 16 (311,465 at n = 16); local search to 60 vertices for k = 3, 5, 7, 9, 11, 13 |
 | 9.3 | s⁺ = n ⇒ bipartite unicyclic | open | all connected graphs n ≤ 10 |
 | 9.4 | clique number ≥ 3 ⇒ s⁺ ≥ n | open | all connected graphs n ≤ 10; smallest margin 0.438 |
+| 9.5 | maximal planar, n ≥ 10 ⇒ s⁺ ≥ 3n; maximal outerplanar, n ≥ 8 ⇒ s⁺ ≥ 2n | open | flip annealing over triangulations (`src/sqenergy/triang_search.py`, 1 min per size): smallest s⁺ − 3n is 0.246 (n = 10), 2.0 (14), 4.17 (20); smallest s⁺ − 2n is 0.225 (n = 8), 1.54 (12), 3.61 (20). Tightest at the threshold and growing with n |
 
 For unicyclic graphs s⁺ + s⁻ = 2m = 2n, so both halves of 9.1 are the sign of s⁺ − n. The smallest margin shrinks steadily
 (0.031 at n = 9, 0.0010 at n = 16; local search reached 1.9 × 10⁻⁶ at k = 13, n = 58) but never changes sign. The extremal
