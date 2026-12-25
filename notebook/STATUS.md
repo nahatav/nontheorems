@@ -72,6 +72,10 @@
 - Perfect matching scheme, second eigenvalue (2510.17135): proofs claimed in lefttosolve2/open-math-agents and others.
 
 ## Running (25 December 2026)
+- 05:30 (WSL `~/hunt/out/runq.sh`, jobs in `jobs.txt`, started ones in `jobs.started`; a job starts when fewer than 8 run):
+  - pdim variance (arXiv 2612.35538, Question 8.6) on all connected graphs n = 9, 10 (`pdimv*.txt`, `src/pdim/pdim.c`); n = 4–8: the standard-variance maximum is attained by exactly two graphs (K_n and the star), as the paper suggests.
+  - perfect bases (`pb_*.txt`): Q10 at s = 4 (the 20 abelian groups of order 256 other than Z2^8 and Z2^6 x Z4, m = 9), Q11 orders 232 (three groups), 299, Q7/Q11 order 562.
+  - A402360 (`src/oeis/a402360.py`, Windows, `scans/a402360.txt`): a(Bell(r)) = r# holds for r <= 12; running to r = 14.
 - 03:50 queue (WSL, `~/hunt/out`): `pbq` (Z163 s=4 m=8; order 176 s=3 m=10, five groups) and `q515` (Z219 s=5 m=8, Z247 s=6 m=8, Z382 s=5 m=9, Z386 s=4 m=10, Z466 s=6 m=9; oriented diameter on all graphs with δ ≥ 4 on 12 vertices, `od12d4_*.txt`). Done markers `pbq.done`, `q515.done`. Finished so far: no perfect basis in Z93, Z130, Z99, Z3×Z33, Z120, Z2×Z60, Z2×Z2×Z30. A403966 edit submitted to OEIS by the user. Timers removed at the user's request.
 - 04:00: Goswami–Jha–Kim–Osburn Conjecture 4.1 (2), (3): all 140 series positive to n = 40 ([notes](../problems/arxiv-2204.02628-habiro-positivity.md)); the paper's Table 7 is inconsistent with its Table 8. A403966 recheck passed again; the user is submitting the OEIS edit.
 - 03:40: oriented diameter holds for all 577,076,528 graphs with δ ≥ 3 on 11 vertices, 4-regular to 15 and 5-regular to 14. New target: perfect restricted s-bases (Bajnok–Berson–Just, Questions 6, 7, 10, 11); small cases all negative so far, `pbq` (4 workers, WSL, `~/hunt/out/pb_*.txt`, done marker `pbq.done`) running the larger orders. 15-minute timer stopped at the user's request; one timer set for 04:10. C: 18 GB free.
