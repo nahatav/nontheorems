@@ -14,7 +14,8 @@ The same paper (Simanjuntak and coauthors) states the general D-antimagic form: 
 D-antimagic iff no two vertices have the same D-neighbourhood {u : d(u, v) ∈ D}, checked there to order 8. `dam D` handles
 this case. All connected graphs with at most 9 vertices satisfy it for D = {0,1}, {1,2}, {2}, {0,2}, {1,3}, {3}, {2,3},
 {0,1,2}. It also holds for all connected graphs with 10 vertices for thirteen distance sets: {0,1}, {2}, {1,2}, {0,2}, {1,3},
-{2,3}, {0,1,2}, {1,2,3}, {0,1,2,3}, {3}, {0,3}, {0,1,3}, {0,2,3}. n = 11 for {0,1} and {1,2} running.
+{2,3}, {0,1,2}, {1,2,3}, {0,1,2,3}, {3}, {0,3}, {0,1,3}, {0,2,3}. At 11 vertices it holds for {0,1} and {1,2} (all
+1,006,700,565 connected graphs each).
 
 ## Vishnyakova (list "Stability and hyperbolicity", 8.1)
 p_n(z) = Σ_{k ≤ n} (−1)^k (2k+1) z^{k(k+1)} has no real zeros for even n and exactly two for odd n. With x = z² these are

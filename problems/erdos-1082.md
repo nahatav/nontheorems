@@ -13,8 +13,11 @@ Harborth, and a 42-point one posted on the forum. **Those refutations are not ou
   that makes one distance coincide with another (`src/erdos1082/concentric.py`), m = 3 to 16: only m = 3 and 4 reach the
   bound with equality; from m = 5 on every such set is above it. One coincidence is far too few.
 
-**Small cases.** A counterexample with k distances needs more than 2k + 1 points. The largest planar k-distance sets
-have 5, 7, 9, 12, 13 points for k = 2, …, 6, so the only small sizes left are 12-point 5-distance sets. These are
-classified in the literature, and none is in general position as far as we know (not yet checked).
+**Small cases (from published classifications, not new).** With k distances a counterexample needs n ≥ 2k + 2 points.
+The largest planar k-distance sets have 5, 7, 9, 12 and 13 points for k = 2, …, 6 (Erdős and Fishburn; Shinohara; Wei,
+[EJC 2012](https://www.combinatorics.org/ojs/index.php/eljc/article/view/2917)). So k ≤ 6 leaves only the 12-point
+5-distance set, which is unique up to similarity and lies in the triangular lattice. Its largest distance is 3, so it
+meets at most 4 parallel lattice lines and one of them holds 3 of its 12 points: it is not in general position. Hence a
+counterexample needs at least 7 distances and at least 16 points. The size of the largest 7-distance set is not known.
 
 Status: open, no counterexample found. Unreviewed.

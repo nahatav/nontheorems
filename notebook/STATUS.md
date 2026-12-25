@@ -73,14 +73,14 @@
 - Perfect matching scheme, second eigenvalue (2510.17135): proofs claimed in lefttosolve2/open-math-agents and others.
 
 ## Running now
-- D-antimagic conjecture (distance sets other than {1}), connected graphs with 10 and 11 vertices (`damD*.txt`).
+- Brouwer annealing at 13, 14, 16, 18, 20, 24, 30 vertices (2 hours each).
 - **Brouwer's Laplacian conjecture** ([notes](../problems/brouwer.md)): simulated annealing for n = 12 to 30, 2 hours each, `brouwer_*.txt` (first in the queue). Verified by others to 11 vertices; open.
 WSL queue: `~/hunt/out/runq.sh` starts the next line of `jobs.txt` whenever fewer than 8 searches run (started lines go to `jobs.started`; each writes its own `.txt` with an `exit` or `done` line).
 - Perfect restricted s-bases ([notes](../problems/arxiv-2211.13675-perfect-bases.md)), `pb_*.txt`, 3 hours each at most: order 176 (s = 3, m = 10, noncyclic groups), 219, 247, 382, 386, 466; then Q10 at s = 4 (the 20 abelian groups of order 256 other than Z2^8 and Z2^6 x Z4), orders 232, 299, 562.
 - Probabilistic metric dimension variance (arXiv 2612.35538, Question 8.6), connected graphs n = 9, 10, `pdimv*.txt`. For n = 4 to 8 the largest standard variance is attained by exactly two graphs, K_n and the star, as the paper suggests.
 
 ## Finished 25 December
-- Brouwer's conjecture: 2 hours of annealing at 12 vertices, about 8.6 × 10^8 graphs evaluated, best slack exactly 0 (equality, as for threshold graphs); no violation. D-antimagic conjecture holds for all connected graphs on 10 vertices for thirteen distance sets. Erdős Problem 1082 ([notes](../problems/erdos-1082.md)): concentric-polygon search, nothing below the bound.
+- Brouwer's conjecture: 2 hours of annealing at 12 vertices, about 8.6 × 10^8 graphs evaluated, best slack exactly 0 (equality, as for threshold graphs); no violation. D-antimagic conjecture holds for all connected graphs on 10 vertices for thirteen distance sets, and on 11 vertices for {0,1} and {1,2}. Erdős Problem 1082 ([notes](../problems/erdos-1082.md)): concentric-polygon search, nothing below the bound; the published classification of planar k-distance sets shows any counterexample has at least 16 points.
 - New sources: AIM problem lists ([notes](../problems/aim-problem-lists.md)): distance antimagic conjecture holds for all graphs to 11 vertices, 1,018,997,864 at n = 11 (published: 8); Vishnyakova's partial sums screened to n = 30; Fisk's conjecture searched numerically for r = 3, 4, 5 (floating-point hits all false, exact check). Square-energy refinements of arXiv 2506.07264 hold for all connected graphs to 11 vertices (1,006,700,565) and unicyclic graphs to 16 ([notes](../problems/arxiv-2506.07264-square-energy.md)).
 - OEIS: A402360, a(Bell(r)) = r#, holds for r <= 14 (`src/oeis/a402360.py`); A001034 extended (above); A001599 holds for all 10,000 b-file terms; A346607 holds to 2*10^8; A403235 to 10^7, A402918 to n = 600, A403651 to m = 29, A400093 monotone to 10^5. A403966 edit submitted to OEIS by the owner.
 - Oriented diameter (arXiv 2612.40225): holds for all 577,076,528 graphs with minimum degree 3 on 11 vertices, 4-regular to 15, 5-regular to 14.
