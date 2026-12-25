@@ -494,3 +494,14 @@
   notes: problems/arxiv-2211.13675-perfect-bases.md
   code: [src/perfectbasis/search.c]
   prior_work: {date: 2026-12-25, searched: [arXiv, OEIS, GitHub, the citing paper arXiv 2612.41269], found: "the authors searched small cases by computer without stating the range; 2612.41269 treats exact middle sums for large n only"}
+
+- id: arxiv-2204.02628-c4.1
+  title: Positive coefficients in expansions of Habiro elements
+  source: {kind: arxiv, ref: "Goswami, Jha, Kim, Osburn, Math. Z. 304 (2023); arXiv 2204.02628, Conjecture 4.1 (2), (3)", url: "https://arxiv.org/abs/2204.02628"}
+  statement: "The coefficients of X_m^(l)(1/(1+q)), X_m^(l)((1-q)/(1+q)) (all m >= 1, 0 <= l <= m-1) and of G_k(1/(1+q)), G_k((1-q)/(1+q)) (all k >= 1) are positive."
+  objects: power series
+  status: open
+  checked: "exact coefficients n <= 40 for m <= 10 (all l) and k <= 15: all positive"
+  notes: problems/arxiv-2204.02628-habiro-positivity.md
+  code: [src/habiro/coeffs.py, src/habiro/scan.py]
+  prior_work: {date: 2026-12-25, searched: [arXiv, OEIS, GitHub], found: "part (1) and the l = 0 knot case proved in arXiv 2612.41011; no search of parts (2) with l >= 1 or (3) found"}
