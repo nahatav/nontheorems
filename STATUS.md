@@ -9,6 +9,7 @@
 | WOWII 154, 267, 281, 287, 308, 399b, 401b, 422c, 425d | FALSE, found again here by hand | already published by others | [table](problems/wowii-rediscovered.md), `verify/wow2_independent.py` (all but 154 and 401b), [154](problems/wowii-leftovers.md) with `verify/check_154.py` |
 | AutoGraphForge (arXiv 2609.03478), 158 machine-made statements | FALSE, each with a stored graph | no earlier refutation found, with the caveats listed in the notes; low significance | [notes and tables](problems/autographforge.md), `verify/check_agf.py`, `verify/check_agf2.py` |
 | OEIS A403966, "a(n) is squarefree for n >= 7" | FALSE: 1709^2 divides a(1589) | no earlier refutation found; conjecture two days old, low significance | [notes](problems/oeis-conjectures.md), `verify/check_a403966.py` |
+| OEIS A083020, 3^(3^n) + 2 squarefree | FALSE: 31^2 divides it for n = 18 (mod 60) | already published by others | [notes](problems/oeis-conjectures.md), `src/oeis/a083020.cpp` |
 | Eight OEIS cellular automaton formulas (A267514, A28174x, A28594x and others) | FALSE, found again here | already published by others | [notes](problems/oeis-conjectures.md), `verify/check_oeis_ca.py` |
 | Oboudi's two tree ordering conjectures (arXiv 1303.3222) | FALSE (orders 8 and 10), found again here | already published by others | [notes](problems/tree-ordering.md), `verify/check_spiders.py` |
 | Pandey's parity conjecture (arXiv 2601.03293); real-rooted ordinary descents on skew tableaux | FALSE, found here by independent reasoning | already published by others, some only days earlier | [notes](problems/real-roots.md), `verify/check_skew.py` |
@@ -24,6 +25,8 @@
 | Small counterexample to Zaker's greedy colouring conjecture (refuted by others for large degree) | 154 million clique blow-ups, plane graphs, cages: [notes](problems/grundy-c4-free.md) |
 | Number of semicharacters divisible by the group order (arXiv 1112.6125) | about 13,000 random p-groups and 43,000 glued cases; proved here for class at most 2: [notes](problems/semicharacters.md) |
 | Even perfect numbers as sums of three cubes (arXiv 1504.07322) | exponents 3 to 31, complete; half of all exponents proved, already known: [scan notes](problems/arxiv-scan.md) |
+| Numerical semigroups, s_m >= c + d - e (arXiv 1002.1744 Conj. 3.5) | all 21.3 million semigroups of genus <= 31: [scan notes](problems/arxiv-scan.md) |
+| Largest permanent of a bipartite tournament, odd n (arXiv 1310.5634 Conj. 11) | annealing meets the conjectured value exactly at n = 9 and 11: [scan notes](problems/arxiv-scan.md) |
 | Least sum-Balaban index; unimodal overpartition binomials; Wiener index minus eccentricity | ranges in the [scan notes](problems/arxiv-scan.md) |
 | WOWII 133 | all connected C4-free graphs, 4 to 15 vertices |
 | Integral Cayley graphs, minimal forts n/3, primes ax+by, Laplacian energy N2b | see [recent papers](problems/recent-papers.md) |

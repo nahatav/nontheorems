@@ -15,6 +15,10 @@ Check: `verify/check_a403966.py` (integers and fractions only). It reproduces th
 - Sister sequence **A403965** (Bernoulli(k, 0), "squarefree for n >= 1"): no counterexample in the same range. It should fail as well, but the expected number of hits grows only like log log p.
 - Novelty: no earlier refutation found (GitHub code search, web search, 24 December). Low significance: a two-day-old remark in an entry, and a failure that heuristics predict. Not reported to OEIS.
 
+## Found again here, others were first
+- **A083020**, "3^(3^n) + 2 is squarefree for every n" (2003). False: 31^2 divides it for every n == 18 (mod 60), 29^2 for every n == 73 (mod 84). Found by walking v -> v^3 mod q^2 over primes q (`src/oeis/a083020.cpp`) and rechecked with the exact exponent 3^18 in Python. Already refuted in lefttosolve2/open-math-agents (28 November 2026, n = 73) and listed in VikramMenon09/oeis-counterexamples (n = 18). n = 0..3 are squarefree.
+- **A096098**, conjecture (1) "every concatenation is squarefree": false on the entry's own data. a(12) = 49 divides the concatenation of a(1..11), and a(14) = 9 that of a(1..13). Trivial, and the entry already notes that 49 and 9 are terms.
+
 ## Settled as true here (short proofs, nobody else has reviewed them)
 
 ### A072041: every "-1, no such number" value is correct

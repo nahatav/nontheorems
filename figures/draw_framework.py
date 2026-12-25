@@ -23,39 +23,41 @@ def framework(c):
     T(0,502,'Kept if a finite example could');T(0,522,'refute it and it is still open')
     arrow('M212 212 H252')
     o.append(f'<rect x="266" y="0" width="482" height="540" rx="20" fill="{c["zone"]}"/>')
+    # middle panel grid: left edge 290, right edge 724; lower row: Estimate 290-478, Search 532-724
+    LE=290
     # prove: a chain of steps, one of which fails
-    H(290,36,'Prove');X=[312+78*i for i in range(6)];y=92
+    H(LE,36,'Prove');X=[298+80*i for i in range(6)];y=86
     for i in range(5):
-        if i==3:L(f'M{X[3]+12} {y} H{X[3]+30} M{X[4]-30} {y} H{X[4]-12}','red',1.8)
-        else:L(f'M{X[i]+10} {y} H{X[i+1]-10}','grey' if i<3 else 'edge',1.6,'' if i<3 else 'stroke-dasharray="2 5"')
-    m=(X[3]+X[4])/2;L(f'M{m-6} {y-6} L{m+6} {y+6} M{m+6} {y-6} L{m-6} {y+6}','red',2.2)
-    for i,s in enumerate(('claim','step','step','step','','proved')):D(X[i],y,7,'grey' if i<4 else 'zone','grey' if i<4 else 'edge',1.6);T(X[i],y+29,s,14.5,'grey',400,'middle')
-    T(m,y-20,'fails here',14.5,'red',500,'middle')
-    T(312,160,'What kind of object makes this step fail?',15.5,'ink',500);T(312,182,'Its properties describe a possible counterexample.')
-    arrow('M588 212 V290','blue');arrow('M640 290 V212','blue')
-    for k,s in enumerate(('shape of a','counterexample')):T(576,246+18*k,s,14.5,'blue',500,'end')
-    for k,s in enumerate(('patterns in','small cases')):T(652,246+18*k,s,14.5,'blue',500)
-    # estimate: a schematic curve of expected failures against size, and where it passes one
-    H(290,330,'Estimate');gx=lambda u:300+158*u;gy=lambda v:488-v*74;fn=lambda u:1.62*u**1.25;t=(1/1.62)**.8
-    L('M300 356 V488 H458','edge');L(f'M300 {gy(1)} H458','edge',1.2,'stroke-dasharray="3 4"')
-    L('M'+' L'.join(f'{gx(u):.1f} {gy(fn(u)):.1f}' for u in np.linspace(0,1,60)),'ink',2);L(f'M{gx(t):.1f} 488 V{gy(1):.1f}','blue',1.2,'stroke-dasharray="3 4"');D(gx(t),gy(1),5.5,'blue')
-    T(308,366,'expected failures',13.5);T(464,492,'size',13.5);T(308,gy(1)-6,'one',13.5);T(gx(t),509,'search to here',14,'blue',500,'middle')
-    arrow('M474 422 H518','blue');T(494,410,'how far',14.5,'blue',500,'middle')
-    # search: every small case, families, guided search
-    H(536,330,'Search');h=False
+        if i==3:L(f'M{X[3]+11} {y} H{X[3]+28} M{X[4]-28} {y} H{X[4]-11}','red',1.8)
+        else:L(f'M{X[i]+9} {y} H{X[i+1]-9}','grey' if i<3 else 'edge',1.6,'' if i<3 else 'stroke-dasharray="2 5"')
+    m=(X[3]+X[4])/2;L(f'M{m-6} {y-6} L{m+6} {y+6} M{m+6} {y-6} L{m-6} {y+6}','red',2.2);T(m,y-18,'fails here',13.5,'red',500,'middle')
+    for i,t in enumerate(('claim','step','step','step','','proved')):D(X[i],y,7,'grey' if i<4 else 'zone','grey' if i<4 else 'edge',1.6);T(X[i],y+27,t,13.5,'grey',400,'middle')
+    T(LE,156,'What kind of object makes this step fail?',15.5,'ink',500);T(LE,178,'Its properties describe a possible counterexample.',14)
+    # prove <-> search, over the centre of the Search column
+    arrow('M610 206 V292','blue');arrow('M646 292 V206','blue')
+    for k,t in enumerate(('shape of a','counterexample')):T(598,244+17*k,t,13.5,'blue',500,'end')
+    for k,t in enumerate(('patterns in','small cases')):T(658,244+17*k,t,13.5,'blue',500)
+    # estimate: expected failures against size, and the size where they pass one
+    H(LE,326,'Estimate');x0,x1,y0,y1=LE,470,350,478;gx=lambda u:x0+(x1-x0)*u;gy=lambda v:y1-v*(y1-y0)*.56;fn=lambda u:1.62*u**1.25;t=(1/1.62)**.8
+    L(f'M{x0} {y0} V{y1} H{x1}','edge');L(f'M{x0} {gy(1):.1f} H{x1}','edge',1.2,'stroke-dasharray="3 4"')
+    L('M'+' L'.join(f'{gx(u):.1f} {gy(fn(u)):.1f}' for u in np.linspace(0,1,60)),'ink',2);L(f'M{gx(t):.1f} {y1} V{gy(1):.1f}','blue',1.2,'stroke-dasharray="3 4"');D(gx(t),gy(1),5.5,'blue')
+    T(x0+8,y0+12,'expected failures',13);T(x0+8,gy(1)-7,'one',13);T(x0,y1+19,'size',13);T(gx(t),y1+19,'search to here',13.5,'blue',500,'middle')
+    arrow('M484 414 H522','blue');T(503,402,'how far',13.5,'blue',500,'middle')
+    # search: every small case, growing families, guided descent; icons centred on 564, 628, 692
+    H(532,326,'Search')
     for r in range(6):
-        for k in range(r+1):hit=(r,k)==(5,3);D(566+(k-r/2)*10,366+10.5*r,4 if hit else 2.9,'blue' if hit else 'edge')
-    for m,x0,yy,r in ((3,623,384,8),(4,638,404,10.5),(6,658,376,14.5)):
-        pt=[(x0-9+r*math.sin(2*math.pi*v/m),yy-r*math.cos(2*math.pi*v/m)) for v in range(m)];f='blue' if m==6 else 'edge'
-        for i in range(m):
+        for k in range(r+1):hit=(r,k)==(5,3);D(564+(k-r/2)*10,356+10.5*r,4 if hit else 2.9,'blue' if hit else 'edge')
+    for mm,cx,cy,r in ((3,608,392,8),(4,623,410,10),(6,644,377,14)):
+        pt=[(cx+r*math.sin(2*math.pi*v/mm),cy-r*math.cos(2*math.pi*v/mm)) for v in range(mm)];f='blue' if mm==6 else 'edge'
+        for i in range(mm):
             for j in range(i):L(f'M{pt[i][0]:.1f} {pt[i][1]:.1f} L{pt[j][0]:.1f} {pt[j][1]:.1f}',f,.9)
         for v in pt:D(*v,2,f)
-    q=lambda u:(682+54*u,392-13*math.cos(2*math.pi*(1.9*u+.02))-24*(1-u)+16*u);L('M'+' L'.join('%.1f %.1f'%q(u) for u in np.linspace(0,1,60)),'edge',1.8)
+    q=lambda u:(665+54*u,392-13*math.cos(2*math.pi*(1.9*u+.02))-24*(1-u)+16*u);L('M'+' L'.join('%.1f %.1f'%q(u) for u in np.linspace(0,1,60)),'edge',1.8)
     low=max(np.linspace(0,1,400),key=lambda u:q(u)[1]);D(*q(low),5,'blue')
     for u in (.02,.13,.27):D(*q(u),2.7,'grey')
-    for x0,s in ((566,('every','small case')),(638,('growing','families')),(709,('guided','descent'))):
-        for k,l in enumerate(s):T(x0,440+16*k,l,13.5,'ink',400,'middle')
-    T(536,489,'SAT, integer programming,',13.5);T(536,508,'matching, annealing',13.5)
+    for cx,lab in ((564,('every','small case')),(628,('growing','families')),(692,('guided','descent'))):
+        for k,l in enumerate(lab):T(cx,442+16*k,l,13,'ink',400,'middle')
+    T(532,494,'SAT, integer programming,',13);T(532,511,'matching, annealing',13)
     arrow('M754 212 H792')
     # verify: two separate programs, then the literature
     H(806,22,'Verify');C=905
