@@ -15,7 +15,9 @@ C21s: connected graphs with n ≤ 11. CH: n ≤ 9 in this report (earlier litera
 **Our checks.** `src/spectral/caz_survivors.cpp` (Jacobi eigenvalues, exact independence number and radius) reproduces
 the tight cases for n ≤ 9.
 - n = 10 (25 Dec 2026): all 11,716,571 connected graphs, no violation of any of the four. N2 and N2b are tight (slack 0).
-- n = 11: running (1,006,700,565 connected graphs, five workers).
+- n = 11 (25 Dec 2026): all 1,006,700,565 connected graphs, no violation of any of the four (no slack below -1e-7).
+  Minimum slack over the five shards: N2 0, N2b 0, C21s 0, CH 0.356. So N2, N2b and C21s are tight at n = 11 (equality to
+  float precision), as N2 and N2b were at n = 10. The equality graphs were not stored, so their exact values are not rechecked here.
 
 **Prior work.** For CH, see the literature on the Caporossi–Hansen conjecture before claiming anything. N2b at n ≥ 10
 appears not to have been checked before.

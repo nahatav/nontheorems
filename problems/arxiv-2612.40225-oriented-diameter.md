@@ -23,4 +23,11 @@ Hamiltonicity test. Control: the SAT check gives od(Petersen) = 6, the known val
 | 10 | 5,203,110 | 1: `ICQRD_kQ_`, cubic and Hamiltonian, od = 7 = B (sharp, as the cubic theorem predicts) | holds |
 | 11 | running | | |
 
+Regular graphs, which include the paper's tight family:
+
+| graphs | counts | left by the heuristic |
+|---|---|---|
+| 4-regular, n = 12, 13, 14 | 1,544, 10,778, 88,168 | none |
+| 5-regular, n = 10, 12 | 60, 7,848 | none |
+
 So no counterexample with δ ≥ 3 on 10 or fewer vertices; Hamiltonicity was only needed for the graphs left open.

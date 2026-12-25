@@ -449,7 +449,7 @@
   statement: "E >= 2(n - alpha); LE >= 2(n - alpha); E >= n - 1 + delta for non-singular A; R >= rad + sqrt(2) - 3/2."
   objects: graphs
   status: open
-  checked: "all connected graphs to n = 10 (11,716,571 at n = 10); n = 11 running"
+  checked: "all connected graphs to n = 11 (1,006,700,565 at n = 11), floating point with tolerance 1e-7"
   notes: problems/arxiv-2611.03879-survivors.md
   code: [src/spectral/caz_survivors.cpp]
   prior_work: {date: 2026-12-25, searched: [arXiv, GitHub code], found: "report itself checks n <= 9 (C21s n <= 11)"}

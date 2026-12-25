@@ -1,6 +1,8 @@
 # Changelog
 
 ## Unreleased
+- The four Cazenave survivors (arXiv 2611.03879) hold on all 1,006,700,565 connected graphs with 11 vertices.
+- Reader pages rewritten to one template: source, status, counterexample, smallest case, checks, data.
 - New target: oriented diameter of Hamiltonian graphs (arXiv 2612.40225, Section 6). It holds for every graph with
   minimum degree at least 3 on at most 10 vertices (`src/orientdiam/`, local search plus an exact SAT check).
 - Reader pages: a new page for intersecting partitions, plain-sentence statements on the AutoGraphForge page, and clearer
