@@ -83,6 +83,7 @@ refutes it: a(175) = 138297600 = |PSp(4,7)| is a square, so sigma is odd, and it
 | A100113 | a prime p is preceded by 2p and followed by 3p, except p = 2, 5, 13, 31 | first 2*10^7 terms, 1,090,523 primes. p = 3 is one more exception (6, 3, 15), missing from the entry's list because 9 is not squarefree: a slip, not counted as a counterexample |
 | A352187 | primes are the last numbers to appear (2); a new prime shows up as 2p, p, 3p (3) | first 300,000 terms (entry: 10,000 for claim 3), 13,761 primes |
 | A332665 | largest number that is not two squares + a 5th power + an n-th power, listed for n = 3..28 | all 26 listed values reproduced, none beaten up to 1.8*10^10 (entry: 4*10^9). Largest found for the next n: 1333539823 (29), 1902976671 (30), 2126879999 (31), 4243552248 (32); from n = 33 on the values keep growing with the range, so they are not settled |
+| A402360 | a(Bell(r)) = r# for r >= 2 | r <= 14: no exponent pattern below r# has exactly Bell(r) squarefree factorizations (`src/oeis/a402360.py`; reproduces the listed terms below 300,000) |
 | A001599 | every harmonic (Ore) number > 1 is Zumkeller (entry: checked for n <= 50) | all 10,000 b-file terms (to 20 digits): each is practical with even sigma, hence Zumkeller |
 | A402420 | 483 is the largest w with no solution of x^2 + y^3 + z^4 = w^5 | listed terms reproduced; the entry already covers w <= 10^4 and the cost grows like w^2.5, so not extended |
 

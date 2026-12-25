@@ -78,10 +78,9 @@ WSL queue: `~/hunt/out/runq.sh` starts the next line of `jobs.txt` whenever fewe
 - Perfect restricted s-bases ([notes](../problems/arxiv-2211.13675-perfect-bases.md)), `pb_*.txt`, 3 hours each at most: order 176 (s = 3, m = 10, noncyclic groups), 219, 247, 382, 386, 466; then Q10 at s = 4 (the 20 abelian groups of order 256 other than Z2^8 and Z2^6 x Z4), orders 232, 299, 562.
 - Oriented diameter, all graphs with minimum degree 4 on 12 vertices, `od12d4_*.txt`.
 - Probabilistic metric dimension variance (arXiv 2612.35538, Question 8.6), connected graphs n = 9, 10, `pdimv*.txt`. For n = 4 to 8 the largest standard variance is attained by exactly two graphs, K_n and the star, as the paper suggests.
-- A402360, a(Bell(r)) = r# (`src/oeis/a402360.py`, `scans/a402360.txt`): holds for r <= 13; r = 14 running.
 
 ## Finished 25 December
-- OEIS: A001034 extended (above); A001599 holds for all 10,000 b-file terms; A346607 holds to 2*10^8; A403235 to 10^7, A402918 to n = 600, A403651 to m = 29, A400093 monotone to 10^5. A403966 edit submitted to OEIS by the owner.
+- OEIS: A402360, a(Bell(r)) = r#, holds for r <= 14 (`src/oeis/a402360.py`); A001034 extended (above); A001599 holds for all 10,000 b-file terms; A346607 holds to 2*10^8; A403235 to 10^7, A402918 to n = 600, A403651 to m = 29, A400093 monotone to 10^5. A403966 edit submitted to OEIS by the owner.
 - Oriented diameter (arXiv 2612.40225): holds for all 577,076,528 graphs with minimum degree 3 on 11 vertices, 4-regular to 15, 5-regular to 14.
 - Cazenave survivors N2, N2b, C21s, CH (arXiv 2611.03879): no violation on all 1,006,700,565 connected graphs with 11 vertices.
 - Goswami-Jha-Kim-Osburn Conj. 4.1 (2), (3): all 140 series positive to n = 40 ([notes](../problems/arxiv-2204.02628-habiro-positivity.md)).

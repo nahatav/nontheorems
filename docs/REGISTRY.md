@@ -4,7 +4,7 @@ Generated from `registry/conjectures.yaml` by `python -m nontheorems tables`. Do
 
 Every entry is unreviewed. "Refuted" means a counterexample passed independent computer checks; "proved" means a proof was written here; neither has been examined by experts.
 
-dropped: 1 · open: 37 · proved: 4 · refuted: 15
+dropped: 1 · open: 38 · proved: 4 · refuted: 15
 
 ## Refuted
 
@@ -76,6 +76,7 @@ dropped: 1 · open: 37 · proved: 4 · refuted: 15
 | [Positive coefficients in expansions of Habiro elements](../problems/arxiv-2204.02628-habiro-positivity.md) | [arXiv Goswami, Jha, Kim, Osburn, Math. Z. 304 (2023); arXiv 2204.02628, Conjecture 4.1 (2), (3)](https://arxiv.org/abs/2204.02628) | exact coefficients n <= 40 for m <= 10 (all l) and k <= 15: all positive | - |
 | [Harmonic numbers are Zumkeller](../problems/oeis-conjectures.md) | [OEIS A001599](https://oeis.org/A001599) | all 10,000 b-file terms (to 20 digits): each is practical with even sigma, hence Zumkeller | - |
 | [Brouwer's Laplacian conjecture](../problems/brouwer.md) | A. E. Brouwer, as stated in Brouwer and Haemers, Spectra of Graphs; see arXiv 2609.12673 and 2607.03388 | by others to 11 vertices; here simulated annealing for n = 12 to 30 (running) | - |
+| [A402360 at Bell numbers](../problems/oeis-conjectures.md) | [OEIS A402360](https://oeis.org/A402360) | r <= 14 (all exponent patterns below r#) | - |
 
 ## Dropped
 
