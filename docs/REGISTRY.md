@@ -4,7 +4,7 @@ Generated from `registry/conjectures.yaml` by `python -m nontheorems tables`. Do
 
 Every entry is unreviewed. "Refuted" means a counterexample passed independent computer checks; "proved" means a proof was written here; neither has been examined by experts.
 
-dropped: 1 · open: 25 · proved: 3 · refuted: 14
+dropped: 1 · open: 26 · proved: 4 · refuted: 14
 
 ## Refuted
 
@@ -32,6 +32,7 @@ dropped: 1 · open: 25 · proved: 3 · refuted: 14
 | [OEIS A072041, A394407, A256386](../problems/oeis-conjectures.md) | OEIS A072041, A394407, A256386 | Short proofs written; not reviewed. | `verify/check_oeis_proved.py` |
 | [Signature against cycles mod 4 (Ma, Yang, Li 2013)](../problems/signature-cycles.md) | Ma, Yang, Li (2013) | Full proof written, unreviewed; another person claimed a proof first. | - |
 | [WOWII 318, 343, 397c, 412b, 412d, 418b, 436c](../problems/wowii-leftovers-2.md) | WOWII 318, 343, 397c, 412b, 412d, 418b, 436c | Hand proofs (343 computer-assisted on trees); unreviewed. | - |
+| [Slow coloring of Ferrers rook graphs (Mahoney-Rose IV, Conj. 3.10-3.12)](../problems/arxiv-2612.32287-slowcolor.md) | [arXiv arXiv 2612.32287, Conjectures 3.10-3.12](https://arxiv.org/abs/2612.32287) | Proved by others (alvinhhh/solved-conjectures, 24 Dec 2026, Lean). Our exact solver agrees on all H with <= 4 vertices and all Ferrers boards with <= 16 cells. | - |
 
 ## Open, with the range checked
 
@@ -62,6 +63,7 @@ dropped: 1 · open: 25 · proved: 3 · refuted: 14
 | [Divisor sum c(2^n) mod 4 is periodic (Sarmah-Kalita)](../problems/arxiv-2612.14686-c6.12.md) | arXiv arXiv 2612.14686, Conjecture 6.12 (Sarmah, Kalita) | 2 <= n <= 52 (authors: n <= 30) | - |
 | [Bridgeless cubic graphs have full zombie damage (Davila)](../problems/arxiv-2607.16382-zombie.md) | [arXiv arXiv 2607.16382, Conjecture 24](https://arxiv.org/abs/2607.16382) | all bridgeless cubic graphs with n = 10, 12, 14 (n = 16 running) | - |
 | [Even-order minimizer of normalized lambda2(G) + lambda2(complement) (Liu-Sun-Das)](../problems/arxiv-2612.32121.md) | [arXiv arXiv 2612.32121, Conjecture 5.1](https://arxiv.org/abs/2612.32121) | all connected graphs with n = 4, 6, 8, 10: the conjectured graph is the unique minimizer | - |
+| Non-r-good primes for r-colored partitions (speculation in Conj. 2.5) | [arXiv arXiv 2612.35186, Conjecture 2.5](https://arxiv.org/abs/2612.35186) | reproduces the authors' table for primes <= 59; primes 61-400 for r = 2..5 running (no exception so far) | - |
 
 ## Dropped
 

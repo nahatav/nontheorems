@@ -40,6 +40,23 @@ checking prior work.
 7. **Certificates.** For minimality claims, save DRAT proofs (SAT) and generation counts (nauty). For each refutation, a Lean
    statement of the counterexample when the invariants are decidable, as the others do.
 
+## Update, 25 December (evening)
+
+Fresh arXiv conjectures are now attacked within one or two days by several groups. Three more examples this evening:
+Mahoney–Rose IV (2612.32287, proved in Lean by alvinhhh/solved-conjectures the day after posting), Davila 22 (refuted
+nine days before us), and the Liu–Sun–Das and Mubayi–Verstraëte statements (proved, or holding, in the papers themselves).
+What still pays:
+
+- **New OEIS entries.** Our only new refutation of the week (A403966) came from a two-day-old entry, and the large OEIS
+  efforts work through older conjectures. Sweep `keyword:new` daily.
+- **Speculations beside conjectures.** "We speculate that 5 is the only non-2-good prime" (2612.35186) is a finite claim
+  checked to 59, sitting next to a non-finite conjecture that readers skip.
+- **Exact searches past the authors' bound, where the bound comes from Mathematica or Sage scripts.** The authors' own
+  ranges are usually short.
+- **Older conjecture lists with weak checking** (WOWII-style), deduplicated against graffiti-lean and vjdad4m/maths.
+- **Prior-work check in the first minute**, now including alvinhhh/solved-conjectures, sparklesviii23/solved-conjectures,
+  the-omega-institute/trureturing, Lean4Human and graffiti-lean.
+
 ## Next targets
 
 - The 26 Nov – 24 Dec 2026 window in math.CO, math.NT, cs.DM, math.PR: about 3,000 papers; scan, then first attacks in score order.

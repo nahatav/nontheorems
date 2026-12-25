@@ -355,3 +355,23 @@
   notes: problems/arxiv-2612.32121.md
   code: [src/spectral/ng_sum.py]
   prior_work: {date: 2026-12-25, searched: [arXiv, OEIS, GitHub code, GitHub issues], found: nothing}
+- id: arxiv-2612.32287
+  title: "Slow coloring of Ferrers rook graphs (Mahoney-Rose IV, Conj. 3.10-3.12)"
+  source: {kind: arxiv, ref: "arXiv 2612.32287, Conjectures 3.10-3.12", url: "https://arxiv.org/abs/2612.32287"}
+  statement: "Sum-color cost equals chromatic sum for rook graphs, H box K_n (n >= |H|), and Ferrers rook graphs."
+  objects: graphs
+  status: proved
+  novelty: already-known
+  result: "Proved by others (alvinhhh/solved-conjectures, 24 Dec 2026, Lean). Our exact solver agrees on all H with <= 4 vertices and all Ferrers boards with <= 16 cells."
+  notes: problems/arxiv-2612.32287-slowcolor.md
+  code: [src/slowcolor/sc.cpp]
+  prior_work: {date: 2026-12-25, searched: [arXiv, GitHub code], found: "alvinhhh/solved-conjectures results/slow-coloring"}
+- id: arxiv-2612.35186
+  title: "Non-r-good primes for r-colored partitions (speculation in Conj. 2.5)"
+  source: {kind: arxiv, ref: "arXiv 2612.35186, Conjecture 2.5", url: "https://arxiv.org/abs/2612.35186"}
+  statement: "5 is the only prime that is not 2-good; 11 and 17 are the only primes that are not 3-good (r-good: p_r(N) mod m over N with 24N = r mod m hits every residue)."
+  objects: integers
+  status: open
+  checked: "reproduces the authors' table for primes <= 59; primes 61-400 for r = 2..5 running (no exception so far)"
+  code: [src/colored/rgood.cpp]
+  prior_work: {date: 2026-12-25, searched: [arXiv, OEIS, GitHub code, GitHub issues], found: nothing}
