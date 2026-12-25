@@ -23,6 +23,7 @@
 | Some missing edge raises the mean subtree order (arXiv 1911.05794) | all connected graphs, 4 to 9 vertices: [scan notes](problems/arxiv-scan.md) |
 | Small counterexample to Zaker's greedy colouring conjecture (refuted by others for large degree) | 154 million clique blow-ups, plane graphs, cages: [notes](problems/grundy-c4-free.md) |
 | Number of semicharacters divisible by the group order (arXiv 1112.6125) | about 13,000 random p-groups and 43,000 glued cases; proved here for class at most 2: [notes](problems/semicharacters.md) |
+| Even perfect numbers as sums of three cubes (arXiv 1504.07322) | exponents 3 to 31, complete; half of all exponents proved, already known: [scan notes](problems/arxiv-scan.md) |
 | Least sum-Balaban index; unimodal overpartition binomials; Wiener index minus eccentricity | ranges in the [scan notes](problems/arxiv-scan.md) |
 | WOWII 133 | all connected C4-free graphs, 4 to 15 vertices |
 | Integral Cayley graphs, minimal forts n/3, primes ax+by, Laplacian energy N2b | see [recent papers](problems/recent-papers.md) |

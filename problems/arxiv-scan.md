@@ -21,6 +21,7 @@ Two public projects (lefttosolve2/open-math-agents, oneski/left-to-solve-dossier
 | 1401.6667, Conj. 17 | rank of the second p-adic digit of a matrix product | formula confirmed in 17 cases, p <= 13; a Zenodo record (23621444) states a correction for irregular primes and a proof of the bound |
 | 2103.02307, Conj. 4.1 | contracting an edge does not raise Wiener index minus total eccentricity | true, already proved in arXiv 2104.02930; checked to 9 vertices |
 | 2103.02307, Conj. 4.3 | paths maximise that difference when the radius is at least 4 | no counterexample: all connected graphs to 10 vertices, all trees with 12, 14, 16 or 18 vertices (`src/wiener-ecc/scan.cpp`) |
+| 1504.07322, Conj. 2 | every even perfect number except 6 is a sum of three cubes of natural numbers | no counterexample. Holds for exponents p = 3, 5, 7, 13, 17, 19, 31 (28 = 27 + 1 + 0 needs a zero). Every p = 6k+1 works by an identity, below; p = 6k+5 stays open, next case p = 89, far beyond a complete search. Dropped |
 
 **Proof for 2108.02729.** Let g(n) = 2^(n/2+1) - 1 for even n and 3*2^((n-1)/2) - 1 for odd n: the claimed maximum plus one for the empty word. Set g to 0 below 0; it is increasing and convex.
 A palindrome of length at least 2 is c x c, with x inside the part of the word strictly between the first and last c. If s letters occur at least twice and q letters occur in all, the count is at most
@@ -30,3 +31,7 @@ Equality forces q = (n+1)/2 for odd n, and q = n/2 or n/2 + 1 for even n. Exhaus
 
 Untested, uncovered and finite: 2202.05897 (Rudin-Shapiro autocorrelations), 1012.2928 (uncoverings by spanning trees),
 2612.18870 (bonsai trees), 1609.09684 (planar triangulations), 1602.00935 (tournaments), 1308.6139 (self-complementary graphs), 1712.08666 (Euler numbers mod q).
+
+**Note on 1504.07322.** With x = 2^k, the perfect number for p = 6k+1 is x^6 (2x^6 - 1), and 2x^6 - 1 = (x^2+x-1)^3 + (x^2-x-1)^3 + 1. Multiplying the three terms by x^2 gives three positive cubes.
+arXiv 1705.01074 already reports the case p = 1 mod 6, so this is not new. Complete search (`src/perfect/cubes.cpp`): p = 31 has exactly 8 representations, against 3 for p = 19 and 1 each for p = 5, 7, 13, 17.
+A solution for N/8 also gives one for N, and N contains the factor 2^(p-1), so larger exponents have more chances, not fewer. The remaining cases are therefore poor targets.
