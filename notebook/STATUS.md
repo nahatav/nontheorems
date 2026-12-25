@@ -73,6 +73,7 @@
 - Perfect matching scheme, second eigenvalue (2510.17135): proofs claimed in lefttosolve2/open-math-agents and others.
 
 ## Running now
+- Erdős Problem 149 at Δ = 4 (strong edge colouring with 20 colours), all graphs with 13 and 14 vertices (`sec13`, `sec14_*`, [notes](../problems/erdos-149.md)).
 - Total colouring conjecture, connected graphs with 11 vertices in the open degree range (`tc10_*`, `tc11_*`, [notes](../problems/total-colouring.md)).
 - 1-2 conjecture, all connected graphs with 11 vertices (`ot11_*.txt`, [notes](../problems/one-two-conjecture.md)).
 - Seymour's second neighbourhood conjecture: annealing over oriented graphs on 15 to 60 vertices (`snc_*.txt`, [notes](../problems/seymour-snc.md)).

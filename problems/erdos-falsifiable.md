@@ -11,7 +11,7 @@ Survey of 25 December 2026. Source list: the community database (github.com/teor
 | 107 | Happy ending, f(n) = 2^(n−2)+1 | f(6) = 17 by SAT; next case far out of reach | skip |
 | 114 | Lemniscate length maximised by z^n − 1 | n = 2 proved; Tao 2025 asymptotics | numerical search possible, low odds |
 | 128 | Sparse halves force a triangle (1/50) | many partial results (Razborov 27/1024) | skip |
-| 149 | Strong chromatic index ≤ 5Δ²/4 | Δ = 3 settled; Δ = 4 open (bound 21 vs 20) | Δ = 4 small graphs: possible target |
+| 149 | Strong chromatic index ≤ 5Δ²/4 | Δ = 3 settled; Δ = 4 open (bound 21 vs 20) | searched ([notes](erdos-149.md)) |
 | 151 | τ(G) ≤ n − H(n) | SAT check n ≤ 22, then a proof for n ≤ 39 (forum, Sep 2026) | skip |
 | 167 | Tuza's conjecture | heavily studied | skip |
 | 242 | Erdős–Straus | verified n ≤ 10^18 | skip |
