@@ -1,6 +1,9 @@
 # Changelog
 
 ## Unreleased
+- `nontheorems/worker.py`: a folder-queue worker (standard library only) that runs shell jobs dropped into a shared
+  folder, such as a Google Drive folder mounted in Colab, and copies their output back. Extra capacity beside the local
+  queue.
 - New counterexample candidates (exact checks, unreviewed): Jia and Song's 2018 Conjecture 3.8 (remoteness plus the second
   distance eigenvalue) fails from 5 vertices and for two infinite families; the Brouwer-type conjecture for the distance
   signless Laplacian (Alhevaz, Baghipur, Ganie, Pirzada 2021) fails from 6 vertices; Theorem 3.2 of Alali, Rani, Mir and
