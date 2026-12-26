@@ -51,6 +51,11 @@ In each case the bounds hold, with equality only for biregular bipartite quotien
 tight by construction. Running on the extra machine: 4 classes (path and star, entries ≤ 8), 3 classes up to 16, 2 classes
 up to 80.
 
+3. *Annealing beyond the exhaustive range* (`src/laplacian/lanneal.c`): edge toggles on connected graphs, maximising
+   (μ − bound)/μ. As a control it finds counterexamples to Bounds 36 and 54 at 12 vertices within 15 seconds. For Bounds
+   44 and 46 at 16 vertices it reaches equality (biregular bipartite graphs) but never exceeds it. Longer runs at 16 to 30
+   vertices are queued.
+
 **A note on Bound 48.** As printed in the 2024 appendix, Bound 48 already fails for the path P₃: μ(P₃) = 3, while the
 bound is 10/(2 + √2) ≈ 2.93. So the appendix may differ from the 2006 original there. It is refuted either way.
 Unreviewed.
