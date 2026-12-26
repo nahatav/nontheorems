@@ -23,10 +23,18 @@ The two open bounds, with d_i, m_i the data at one end of an edge and d_j, m_j a
 **Searches.**
 
 1. *Every connected graph* (`src/laplacian/bhs.c`, all 68 bounds, exact eigenvalues; the eigenvalue is skipped when every
-   bound is at least max(d_u + d_v), which is an upper bound for μ). To 9 vertices nothing fails, as in 2006. Running:
-   10 and 11 vertices, and all subquartic graphs on 12 vertices as a control (the 2024 paper's graph SQ* breaks 23
-   bounds there). These runs also test the 22 proofs of 2606.14550, since any failure of a proved bound would mean a
-   wrong proof.
+   bound is at least max(d_u + d_v), which is an upper bound for μ). These runs also test the 22 proofs of 2606.14550,
+   since any failure of a proved bound would mean a wrong proof.
+
+   | Graphs | Bounds 44 and 46 | The 22 proved bounds | Refuted bounds |
+   |---|---|---|---|
+   | all connected, to 9 vertices | hold | hold | hold (as in 2006) |
+   | all 11,716,571 connected on 10 vertices | hold; smallest slack 0.0226 (44) and 0.0971 (46) | hold | 21 of them already fail |
+
+   At 10 vertices, bounds 29, 36, 41, 43, 49, 50, 52–55 and 57–67 fail, with margins from 0.0022 to over 0.2 (48
+   graphs, rechecked with numpy). Since nothing fails at 9, these are the smallest counterexamples to those 21 bounds;
+   the published ones have 12 or more vertices. Running: 11 vertices, and all subquartic graphs on 12 vertices (the
+   2024 paper's graph SQ* breaks 23 bounds there).
 2. *Equitable partitions* (`src/laplacian/eqp.c`). If each vertex of class i has B[i][j] neighbours in class j, the
    largest eigenvalue of diag(d) − B is a Laplacian eigenvalue, so it is a lower bound for μ, while every bound depends only
    on the class data. When the pattern of B is a tree, suitable class sizes always exist, so this searches graphs of any

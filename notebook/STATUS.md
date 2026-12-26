@@ -80,7 +80,7 @@
 ## Running now
 Local queue (8 threads):
 - Lin–Das–Wu theorems, all connected graphs with 11 vertices (`ldw11_*`, [notes](../problems/lin-das-wu-remoteness.md)).
-- Laplacian spectral radius Bounds 44 and 46 (the last two open of 68), all connected graphs with 10 and 11 vertices (`bhs10`, `bhs11_*`, [notes](../problems/laplacian-radius-bounds.md)), then the queue below.
+- Laplacian spectral radius Bounds 44 and 46 (the last two open of 68), all connected graphs with 11 vertices (`bhs11_*`, [notes](../problems/laplacian-radius-bounds.md)), then the queue below.
 
 Extra machine (an 8-core Colab runtime, through `nontheorems/worker.py`):
 - DeLaViña–Waller annealing, one hour each at 23, 27, 33 and 35 vertices ([notes](../problems/delavina-waller-wiener.md)).
@@ -99,6 +99,7 @@ WSL queue: `~/hunt/out/runq.sh` starts the next line of `jobs.txt` whenever fewe
 - The remaining perfect-basis cases of order 256, and order 562, last.
 
 ## Finished 25 December
+- Laplacian spectral radius bounds, all 11,716,571 connected graphs on 10 vertices: Bounds 44 and 46 and the 22 bounds proved in arXiv 2606.14550 hold; 21 already-refuted bounds fail, giving their smallest counterexamples (10 vertices).
 - Laplacian spectral radius Bounds 44 and 46 (Brankov, Hansen, Stevanović 2006; the last two open of 68): hold for all connected graphs to 9 vertices and for every equitable partition with 2 or 3 classes and small entries; the same search rediscovers 30 known refutations.
 - DeLaViña–Waller: all 13-vertex graphs with at most 20 edges, and 30-minute annealing at 13, 15 and 17 vertices: nothing above the cycle, nothing closer than the best tree.
 - DeLaViña–Waller holds for all 1,006,700,565 connected graphs on 11 vertices; C₁₁ is the unique maximiser.
