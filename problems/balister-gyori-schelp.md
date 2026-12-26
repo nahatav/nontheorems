@@ -1,0 +1,24 @@
+# Balister–Győri–Schelp conjecture: perfect matchings with prescribed differences
+
+**Statement.** Let N = 2^(s−1) and let v₁, …, v_N be nonzero vectors of 𝔽₂^s, not necessarily distinct, with
+v₁ + ⋯ + v_N = 0. Then 𝔽₂^s splits into N pairs {xᵢ, yᵢ} with xᵢ + yᵢ = vᵢ (P. N. Balister, E. Győri and R. H. Schelp,
+Eur. J. Combin. 32 (2011); open in google-deepmind/formal-conjectures). It would settle the functional batch code
+conjecture FB(s, 2^(s−1)) = 2^s − 1.
+
+**Known** (as summarised in [arXiv 2607.08630](https://arxiv.org/abs/2607.08630), Theorem 2.4): s ≤ 5; all requests
+equal; all requests outside one hyperplane; the majority family; and, by Kovács, at most s − 2 log₂ s − 1 distinct
+requests. The last bound is below 1 for s = 6 and 7, so it says nothing there.
+
+**Check here.** `src/bgs/bgs.c` tries every request multiset with exactly t distinct values. A t-set of vectors spans
+at most t dimensions, so up to GL(s, 2) it lies in 𝔽₂^t: the program takes every t-subset of 𝔽₂^t ∖ {0}, skips the
+proved hyperplane case, and tries every multiplicity vector with the right sum and zero total. Each instance is
+solved by backtracking (most constrained element first). Every matching found is re-verified against the request
+multiset. Controls: every case with s ≤ 5 and t ≤ 5 (2,529,135 instances at s = 5, t = 5) is solved.
+
+| s | t (distinct requests) | instances (outside the hyperplane case) | without a matching |
+|---|---|---|---|
+| 6 | 3 | 735 | none |
+| 6 | 4 | 191,100 | none |
+| 7 | 3 | 3,255 | none |
+
+s = 6 with t = 5, s = 7 with t = 4 and 5, and s = 8 with t ≤ 4 are queued. Unreviewed.

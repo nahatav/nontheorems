@@ -75,8 +75,7 @@
 5. Digraph Reed conjecture (Kawarabayashi and Picasarri-Arrieta, arXiv 2407.05827). A minimal counterexample is
    k-dicritical, so k − 1 ≤ Δ̃ ≤ 2k − 3 − ω; the digraph Brooks theorem rules out k = 3 and k = 4 with digons. The first
    open case is an oriented 4-dichromatic graph with d⁺d⁻ ≤ 16 at every vertex. It needs a dedicated generator.
-6. Balister–Győri–Schelp conjecture (arXiv 2607.08630; proved for s ≤ 5): at s = 6, check every request list with at
-   most 3 or 4 distinct vectors, up to GL(6, 2).
+6. Balister–Győri–Schelp at s = 6 with 6 or more distinct requests: needs a GL(6, 2) canonical form for the request set.
 
 ## Already settled by others, dropped 24 December
 - Defective colouring of clique blow-ups (2411.06941): refuted in 2504.01548; best constant is exactly 2, claimed in 2609.17557.
@@ -93,6 +92,7 @@ Extra machine (an 8-core Colab runtime, through `nontheorems/worker.py`):
 - Dahlberg–She–van Willigenburg conjecture, every tree of maximum degree 4 with 23 and 24 vertices ([notes](../problems/dsw-trees-e-positivity.md)).
 - Local irregularity conjectures: total version at 10 vertices, doubled version at 11 ([notes](../problems/local-irregularity.md)).
 - Lužar–Soták problems on 2-homogeneous colourings, connected cubic graphs on 22 vertices ([notes](../problems/homogeneous-colouring-cubic.md)).
+- Balister–Győri–Schelp conjecture, request lists with few distinct values at s = 6, 7, 8 ([notes](../problems/balister-gyori-schelp.md)).
 - D-colouring conjecture (arXiv 2606.06831), connected graphs on 10 and 11 vertices ([notes](../problems/d-colouring-diamonds.md)).
 - Grünbaum's conjecture for k = 2: Γ(12; 2) (about 5 × 10¹⁰ graphs, 16 parts) ([notes](../problems/grunbaum-longest-cycles.md)).
 - Foley–Hoàng–Merkel conjecture, every connected (claw, net)-free graph with 13 vertices ([notes](../problems/foley-hoang-merkel.md)).

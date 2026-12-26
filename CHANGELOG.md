@@ -1,6 +1,8 @@
 # Changelog
 
 ## Unreleased
+- Balister–Győri–Schelp conjecture (`src/bgs/bgs.c`): every request list with at most 4 distinct values at s = 6 and
+  at most 3 at s = 7 has a matching; this is a range where the known bound on distinct requests says nothing.
 - No counterexamples in new runs: DSvW trees to 22 vertices; forest cuts at 12 vertices (minimum degree ≥ 4, at most
   29 edges, 315,712,480 graphs); domination game 1/2-conjectures on every graph to 11 vertices (one order past the source).
 - D-colouring conjecture (arXiv 2606.06831, rainbow diamonds, `src/colouring/dcol.c`): holds for every connected
