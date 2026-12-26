@@ -5,7 +5,7 @@
   than the paper's example; no graph on 11 or fewer vertices has cc ≥ 4, so cc = 4 first occurs at 12 vertices. Exact
   solvers in src/cops/, each value confirmed by an independent second solver.
 - New targets in December arXiv papers: the Dupuis–Wagon conjecture on Hamilton paths in vertex-transitive graphs
-  (problems/dupuis-wagon.md, 1,356 graphs to 240 vertices, a SAT second proof for every failure) and locally irregular
+  (problems/dupuis-wagon.md, 1,361 graphs to 240 vertices, a SAT second proof for every failure) and locally irregular
   colourings of snarks (all snarks of girth ≥ 4 to 22 vertices). DSvW trees to 23 vertices.
 - Issue forms for suggesting a conjecture and for checking or disputing a result, a "Check a result" section at the
   top of CONTRIBUTING.md, and four more repository topics.

@@ -38,7 +38,7 @@ and (7.10), and P_{7,4}(1371) ≡ 196 (mod 343); its first terms agree with a di
 ### Ranges (25 December 2026)
 
 7.1 to N = 2·10^7 (k = 4: n ≤ 174; k = 5: n ≤ 12; k = 6: n = 0, never checked by the
-authors). 7.2 to N = 2.4·10^7 (k = 5: n ≤ 356; k = 6: n ≤ 50; k = 7: n ≤ 6; k = 8: n = 0, never checked by the authors).
+authors). 7.2 to N = 2.4·10^7 (k = 5: n ≤ 355; k = 6: n ≤ 49; k = 7: n ≤ 6; k = 8: n = 0, never checked by the authors).
 
 ### Result for 7.1 (25 December 2026)
 

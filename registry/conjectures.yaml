@@ -531,7 +531,7 @@
   statement: "P_{13,2}(4*13^k(n+1)-1) = 0 mod 13^k, and P_{7,4}(4*7^k(n+1)-1) = 0 mod 7^(1+floor(k/2)), for all k >= 1, n >= 0."
   objects: integers
   status: open
-  checked: "running: 13-series to 2e7 terms, 7-series to 2.4e7 terms"
+  checked: "13-series to 2e7 terms and 7-series to 2.4e7 terms: 7.1 holds for k = 4 (n <= 174), k = 5 (n <= 12), k = 6 (n = 0); 7.2 for k = 4 (n <= 2497), k = 5 (n <= 355), k = 6 (n <= 49), k = 7 (n <= 6), k = 8 (n = 0)"
   notes: problems/arxiv-2612.27900-overpartitions.md
   code: [src/overpart/rop.cpp]
   prior_work: {date: 2026-12-25, searched: [arXiv, GitHub code, GitHub issues], found: nothing}
@@ -571,7 +571,7 @@
   statement: "Every Hamiltonian vertex-transitive graph is Hamilton-laceable if bipartite and Hamilton-connected otherwise, except the cycles C_n (n >= 5) and the dodecahedral graph."
   objects: graphs
   status: open
-  checked: "1,356 vertex-transitive graphs to 240 vertices, 1,328 above the published bound of 31 (Archimedean solids, symmetric cubic graphs and their triangle replacements, vertex-transitive generalized Petersen graphs, coset graphs of PSL(2,q), PGL(2,q), A5, S5, A6, S6, cubic Cayley graphs of non-abelian groups); failures only at the known exceptions; covers running"
+  checked: "1,361 vertex-transitive graphs to 240 vertices, 1,333 above the published bound of 31 (Archimedean solids, symmetric cubic graphs and their triangle replacements, vertex-transitive generalized Petersen graphs, coset graphs of PSL(2,q), PGL(2,q), A5, S5, A6, S6, cubic Cayley graphs of non-abelian groups); failures only at the known exceptions; covers running"
   notes: problems/dupuis-wagon.md
   code: [src/vertextransitive/hstar.c, src/vertextransitive/hamdp.c, src/vertextransitive/named_graphs.py, src/vertextransitive/coset_graphs.py, src/vertextransitive/cayley_graphs.py, src/vertextransitive/truncations.py, src/vertextransitive/vtcheck.sh, src/vertextransitive/hpsat_lib.py, src/vertextransitive/drive.py, src/vertextransitive/cayley_graphs_more.py, src/vertextransitive/covers.py]
   prior_work: {date: 2026-12-26, searched: [OEIS, GitHub code, GitHub issues, web], found: "verified to 31 vertices (MathWorld); asymptotic version proved in arXiv 2612.40234"}
