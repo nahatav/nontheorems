@@ -1,0 +1,30 @@
+# Trees with a vertex of degree 4 are not e-positive (Dahlberg, She and van Willigenburg, 2020)
+
+**Statement.** Conjecture of S. Dahlberg, A. She and S. van Willigenburg, *Schur and e-positivity of trees and cut
+vertices*, Electron. J. Combin. 27 (2020) P1.2 ([arXiv 1901.02468](https://arxiv.org/abs/1901.02468)): the chromatic
+symmetric function of a tree with maximum degree at least 4 is not e-positive. They checked every tree with at most 12
+vertices.
+
+**Known cases.** Not e-positive if the tree has a vertex of degree at least 5 (Zheng for degree at least 6; Tom,
+[arXiv 2409.12934](https://arxiv.org/abs/2409.12934)), if it is a spider of maximum degree 4, or if some vertex of degree
+4 has no leaf neighbour (Tom). Further classes: Li and coauthors,
+[arXiv 2503.09484](https://arxiv.org/abs/2503.09484). The open class: maximum degree 4, every degree-4 vertex adjacent
+to a leaf, not a spider.
+
+**Check here.** `src/chromsym/treepos.c`. X_T = Σ_S (−1)^|S| p_type(S) over edge subsets (Stanley). For a tree the sign
+depends only on the type, so a_λ is ± the number of ways to cut T into components of sizes λ, which a dynamic program over
+the rooted tree counts. Each p_λ is expanded in the e-basis through Newton's identity, in exact integers. Trees come from
+nauty's `gentreeg -D4` (maximum degree at most 4).
+- Controls: the claw gives e(2,2) = −2. On every tree with at most 12 vertices the expansions equal those of
+  `epos.c` (stable set partitions, an independent method); on every tree with at most 14 vertices the dynamic program
+  equals the sum over all edge subsets. The proved classes (degree-4 vertex with no leaf neighbour, spiders) all come out
+  not e-positive.
+
+| n | trees with maximum degree 4 | open class | e-positive |
+|---|---|---|---|
+| ≤ 12 | (all trees; as in 2020) | | none with maximum degree ≥ 4 |
+| 14 | 1,306 | 1,129 | none |
+| 16 | 7,949 | 6,653 | none |
+| 17 | 19,796 | 16,246 | none |
+
+18 to 24 vertices are queued. Unreviewed.
