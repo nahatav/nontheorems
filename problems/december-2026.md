@@ -151,6 +151,9 @@ connected cubic graphs give 1,388 snarks, 1,295 with a 2-colouring and 93 withou
 
 So Conjecture 2 holds for every snark of girth at least 4 with at most 24 vertices.
 
+The 22-vertex count was redone a second way, with nauty's own filters (`geng -t | pickg -NN4 | pickg -GG2:`, chromatic
+index 4 then bridgeless): 3,835 triangle-free cubic graphs of class 2, of which 1,448 are bridgeless, the same 1,448 snarks.
+
 ## Cops and attacking robbers: a 13-vertex graph with cc − c = 2, and cc = 4 first at 12 vertices (arXiv 2612.35905, Question 7.2)
 
 In Cops and Attacking Robbers the robber may move onto an adjacent cop and remove it. The least number of cops that always
