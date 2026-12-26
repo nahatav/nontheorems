@@ -107,8 +107,6 @@ Local (at most 8 threads):
   ([notes](../../problems/december-2026.md)).
 - Dahlberg–She–van Willigenburg conjecture, trees of maximum degree 4 with 24 vertices, parts 2, 3, 6, 7 of 8
   ([notes](../../problems/dsw-trees-e-positivity.md)).
-- Song et al. conjecture on r-dynamic colourings: every connected planar graph on 11 vertices
-  ([notes](../../problems/december-2026.md)).
 - Wenger graph W₂(4): SAT search for cycles of 124 and 126 vertices ([notes](../../problems/arxiv-2612.38329-wenger.md)).
 
 Extra machine (an 8-core Colab runtime, through `nontheorems/worker.py`): back on 26 December after a stop at 15:30 UTC.
@@ -125,6 +123,7 @@ WSL queue: `~/hunt/out/runq.sh` starts the next line of `jobs.txt` whenever fewe
   finished order-256 cases hit the 3-hour limit undecided, so these need a faster method, not more time.
 
 ## Finished 26 December
+- Song et al. conjecture on r-dynamic colourings of planar graphs: every connected planar graph to 11 vertices is within the bound for every r ([notes](../../problems/december-2026.md)).
 - Dupuis–Wagon conjecture (arXiv 2612.40234): 1,409 vertex-transitive graphs to 306 vertices, 1,360 above the published check of 31; the only failures are the known exceptions, each confirmed by SAT ([notes](../../problems/dupuis-wagon.md)).
 - Cops and attacking robbers (arXiv 2612.35905, Question 7.2): a C₄-free graph on 13 vertices with c = 2 and cc = 4, one vertex fewer than the paper's example; and no graph on 11 or fewer vertices has cc ≥ 4, so the least order of a graph with cc = 4 is 12 (a cubic graph of girth 5); both checked by two independent solvers ([notes](../../problems/december-2026.md)).
 - Snarks (arXiv 2612.37965, Conjecture 2): every snark of girth at least 4 on 22 and 24 vertices (1,448 and 14,059) has a locally irregular 2-colouring ([notes](../../problems/december-2026.md)).

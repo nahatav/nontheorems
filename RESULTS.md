@@ -114,7 +114,7 @@ overlap or fail for the same few reasons, so they amount to far fewer than 158 s
 | [Dahlberg–She–van Willigenburg conjecture](problems/dsw-trees-e-positivity.md) (trees of maximum degree ≥ 4 are not e-positive) | all trees to 23 vertices |
 | [Dupuis–Wagon conjecture](problems/dupuis-wagon.md) (Hamilton paths in vertex-transitive graphs) | 1,409 vertex-transitive graphs to 306 vertices, past the published 31 |
 | [Botler–Lomenha conjecture](problems/december-2026.md) (locally irregular 2-colourings of snarks of girth ≥ 4) | all snarks to 24 vertices |
-| [Song et al. conjecture](problems/december-2026.md) (r-dynamic colourings of planar graphs) | all planar graphs to 10 vertices |
+| [Song et al. conjecture](problems/december-2026.md) (r-dynamic colourings of planar graphs) | all planar graphs to 11 vertices |
 
 *Open questions answered or improved.* Cops and attacking robbers ([arXiv 2612.35905](problems/december-2026.md), Question 7.2): a 13-vertex graph with c = 2 and cc = 4, one vertex fewer than the published example, and the least order of a graph with attacking cop number 4 is 12.
 

@@ -208,9 +208,10 @@ for the fan on 7 vertices, and with every bound lowered it reports those graphs 
 |---|---|---|
 | all 71,885 connected planar graphs on 9 vertices | 71,883 | all |
 | all 1,052,805 connected planar graphs on 10 vertices | 2,103,958 | all |
-| all connected planar graphs on 11 vertices | running | |
+| all 17,449,299 connected planar graphs on 11 vertices | 51,915,555 | all |
 
-No counterexample to 10 vertices.
+No counterexample to 11 vertices. Graphs with 12 vertices need a planar-graph generator (plantri), since filtering all
+12-vertex graphs for planarity is out of reach.
 
 ## Skipped
 
