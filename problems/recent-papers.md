@@ -22,3 +22,6 @@ Notes
 Claim: among connected graphs with n vertices and c cut vertices, only the chains Ch(a,c,b) attain the minimum. The authors checked n <= 12 and proved c <= 4 and c >= n-4.
 Result: `src/cutvertex/cacti.cpp` computes the exact minimum over all cactus graphs. It equals the chain value for every c up to n = 34. No counterexample.
 Not covered: graphs with a block that is not an edge or a cycle, and whether the minimiser is unique.
+
+Code: `src/forts/forts.cpp` (minimal forts), `src/primes/axby.cpp` (arXiv 2506.03620), `src/cayley/` (integral
+Laplacian spectra and the action on ordered pairs).

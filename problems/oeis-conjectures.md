@@ -122,3 +122,6 @@ All uncovered entries kept by the filter have now been read. What is left of the
 With separate code (`verify/recheck_a403966_mod.py`): terms a(0..18) from the
 definition match the OEIS data, and a(n) mod 1709^2 is 0 for n = 1589, 1590 and nonzero for n = 1588, with Bernoulli numbers
 computed modulo 1709^2. The OEIS entry (revision 15) still states the conjecture.
+
+Code for A100113 and A352187: `src/oeis/greedy.cpp`, checked by `verify/check_greedy.py` (a direct simulation
+that shares no code with it).

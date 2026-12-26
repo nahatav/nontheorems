@@ -14,3 +14,6 @@ Built by hand here, confirmed by exact integer programming and again by `verify/
 | 401b | 25 | MarkClaf/wowii-results; evanmroche/graffiti-lean |
 
 Statements that fail on tiny graphs as posted (probable transcription errors, not counted): 399a, 415a-c, 413a, 398, 435, 382b.
+
+Code: `src/wow2/` (the statements as posted, their invariants, and the smallest failures on connected graphs with
+at most 7 vertices).

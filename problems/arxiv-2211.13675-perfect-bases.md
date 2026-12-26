@@ -25,7 +25,8 @@ The authors write that they had not found examples; the range of their search is
 
 ## What we checked
 
-`src/perfectbasis/search.c`: exhaustive backtracking over subsets {a1 < … < am} of Z_n1 × … × Z_nk, keeping the sums of at most s distinct chosen elements and pruning at the first repeat. No symmetry reduction, so every basis is found (counted as ordered sets in the element order). Group orders follow from |G| = Σ_{h ≤ s} C(m, h).
+`src/perfectbasis/search.c`: exhaustive backtracking over subsets {a1 < … < am} of Z_n1 × … × Z_nk, keeping the sums of at most s distinct chosen elements and pruning at the first repeat. No symmetry reduction, so every basis is found (counted as ordered sets in the element order). Group orders follow from |G| = Σ_{h ≤ s} C(m, h). `verify/check_perfect_bases.py` repeats the small cases by trying every
+subset, with no shared code.
 
 Controls, matching the paper: bases exist in Z4, Z7, Z2² × Z4, Z2⁴ (s = 2) and none in Z11, Z16, Z2 × Z8, Z4² (s = 2); Z15 has {1, 2, 4, 8} (s = 3); Z63 has {1, 2, 4, 8, 16, 32} (s = 5).
 

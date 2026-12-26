@@ -22,6 +22,8 @@ So "the conjectures are false" is NOT our result. We found the failure by our ow
 - `verify/check_partition_minimality.py 2 28`: separate generator, networkx matching, exact maximum clique for the rest. It covers n <= 28.
 - `verify/check_partition_minimality.py all 3 57`: rechecks each flow in integers (disjointness, capacities, total).
 - Rows with n >= 30, and the other k at n = 29, come from one program (`src/partitions/smallest.py`, integer program in floating point).
+- `verify/check_intersecting_partitions.py`: the rival family for Conjecture 1.2 (partitions containing at least two of
+  1, 2, 3), counted by plain listing and by a recurrence. `results/partitions_8_3.json` stores the exception at (8, 3).
 - A first script counted partitions wrongly (numpy in-place addition on object arrays). It disagreed with plain listing, was never used for a result, and was deleted.
 
 ### Rechecked 25 December 2026

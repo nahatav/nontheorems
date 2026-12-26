@@ -63,7 +63,7 @@
   objects: trees
   status: refuted
   novelty: new
-  result: "False for the 10-vertex comb (diameter 6, W = 125, U_6 > 189.7 > 181). With l = 1 every spine of 5 to 9 vertices fails; no failure with l = 2, 3, 4 or spines of 10 to 15 vertices. With l = 0 allowed, every path on 7 to 17 vertices fails."
+  result: "False for the 10-vertex comb (diameter 6, W = 125, U_6 > 189.7 > 181). With l = 1 every spine of 5 to 9 vertices fails; no failure with l = 2, 3, 4 or spines of 10 to 15 vertices. With l = 0 allowed, every path on 7 to 25 vertices fails."
   notes: problems/distance-laplacian-brouwer.md
   code: [src/remoteness/dlb.c]
   verify:

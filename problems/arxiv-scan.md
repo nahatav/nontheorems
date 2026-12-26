@@ -38,3 +38,5 @@ Untested, uncovered and finite: 2202.05897 (Rudin-Shapiro autocorrelations), 101
 With x = 2^k, the perfect number for p = 6k+1 is x^6 (2x^6 - 1), and 2x^6 - 1 = (x^2+x-1)^3 + (x^2-x-1)^3 + 1. Multiplying the three terms by x^2 gives three positive cubes.
 arXiv 1705.01074 already reports the case p = 1 mod 6, so this is not new. Complete search (`src/perfect/cubes.cpp`): p = 31 has exactly 8 representations, against 3 for p = 19 and 1 each for p = 5, 7, 13, 17.
 A solution for N/8 also gives one for N, and N contains the factor 2^(p-1), so larger exponents have more chances, not fewer. The remaining cases are therefore poor targets.
+
+Code: `src/padic/rank.py` (arXiv 1401.6667, Conjecture 17).

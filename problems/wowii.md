@@ -29,3 +29,6 @@ Prior search found: exhaustive to 9 vertices (leepokai/conjecture-hunt; 133 not 
 - At n = 10: 182 graphs meet 84 with equality; 177 miss 199's hypothesis by one and 31 miss 189's by one. 40 is never within one.
 
 Validation: `verify/check_invariants.py` recomputed every invariant from definitions, with 0 mismatches on 283 graphs (40/84/189/199) and 1,013 graphs (133).
+
+Code: `src/wowii/wowii.cpp` (40, 84, 189, 199) and `src/wowii/w133.cpp` (133); `src/tools/setup_and_test.sh` builds
+them and runs the cross-check against `verify/check_invariants.py`.

@@ -1,6 +1,6 @@
 # Build into ~/hunt/bin and cross-check every invariant against brute force (parts run in parallel).
-cd "$(dirname "$0")/.."; B=~/hunt/bin; T=~/hunt/test; mkdir -p $B $T; rm -f $T/*
-g++ -O3 -march=native -o $B/wowii src/wowii.cpp & g++ -O3 -march=native -o $B/w133 src/w133.cpp & g++ -O3 -march=native -fopenmp -o $B/e699 src/e699.cpp & wait
+cd "$(dirname "$0")/../.."; B=~/hunt/bin; T=~/hunt/test; mkdir -p $B $T; rm -f $T/*
+g++ -O3 -march=native -o $B/wowii src/wowii/wowii.cpp & g++ -O3 -march=native -o $B/w133 src/wowii/w133.cpp & g++ -O3 -march=native -fopenmp -o $B/e699 src/erdos699/e699.cpp & wait
 (for n in 3 4 5 6; do nauty-geng -cq $n; done; nauty-geng -cq 7 | awk 'NR%6==0') > $T/g1
 for k in 0 1 2 3; do (awk "NR%4==$k" $T/g1 | $B/wowii dump | timeout 80 python3 verify/check_invariants.py wowii > $T/wowii$k 2>&1 || echo "FAILED/TIMEOUT part $k" >> $T/wowii$k) & done
 ((for n in 4 5 6 7 8 9; do nauty-geng -cfq $n; done) | $B/w133 dump | timeout 80 python3 verify/check_invariants.py w133 > $T/w133 2>&1 || echo FAILED >> $T/w133) &
