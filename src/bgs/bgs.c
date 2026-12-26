@@ -11,6 +11,8 @@
  * HARD if the node limit is hit.
  *
  * Usage: bgs s t [part parts]
+ *        bgs s t -       read request sets (t integers per line) from stdin, e.g. GL(s,2)-orbit representatives
+ *                        from src/bgs/orbits.py, instead of enumerating every t-subset
  */
 #include <stdio.h>
 #include <stdlib.h>
@@ -88,8 +90,26 @@ static void comp(int i, int left, int parity) {
 int main(int argc, char **argv) {
     if (argc < 3) { fprintf(stderr, "usage: bgs s t [part parts]\n"); return 1; }
     s = atoi(argv[1]); t = atoi(argv[2]);
-    if (argc > 4) { part = atoi(argv[3]); parts = atoi(argv[4]); }
     N = 1 << (s - 1); V = 1 << s;
+    if (argc > 3 && strcmp(argv[3], "-") == 0) {
+        while (1) {
+            int ok = 1;
+            for (int i = 0; i < t; i++) if (scanf("%d", &u[i]) != 1) { ok = 0; break; }
+            if (!ok) break;
+            int hyper = 0;
+            for (int l = 1; l < V && !hyper; l++) {
+                int all = 1;
+                for (int i = 0; i < t; i++) if (!(__builtin_popcount(l & u[i]) & 1)) { all = 0; break; }
+                if (all) hyper = 1;
+            }
+            if (hyper) skipped_sets++;
+            else { sets++; comp(0, N, 0); }
+        }
+        printf("s=%d t=%d orbit representatives: request sets tested=%lld (skipped, outside a hyperplane: %lld) instances=%lld counterexamples=%lld hard=%lld\n",
+               s, t, sets, skipped_sets, inst, bad, hard);
+        return 0;
+    }
+    if (argc > 4) { part = atoi(argv[3]); parts = atoi(argv[4]); }
     int top = (1 << (t < s ? t : s)) - 1;   /* nonzero vectors of F_2^min(t,s) */
     int c[8];
     for (int i = 0; i < t; i++) c[i] = i + 1;

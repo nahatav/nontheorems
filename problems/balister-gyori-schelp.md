@@ -21,4 +21,18 @@ multiset. Controls: every case with s ≤ 5 and t ≤ 5 (2,529,135 instances at 
 | 6 | 4 | 191,100 | none |
 | 7 | 3 | 3,255 | none |
 
-s = 6 with t = 5, s = 7 with t = 4 and 5, and s = 8 with t ≤ 4 are queued. Unreviewed.
+**Up to symmetry.** Two request sets in the same GL(s, 2)-orbit give equivalent instances (with the multiplicities
+carried along), so it is enough to try one representative per orbit. `src/bgs/orbits.py` lists them: a set of rank r
+is written in every ordered basis drawn from it, and the least sorted coordinate tuple is its canonical form; orbits of
+t-sets are grown from orbits of (t − 1)-sets. Its counts are right where they are easy to check by hand (3 orbits of
+4-sets in 𝔽₂⁴: independent, a Fano line plus a point, a line complement), and on t = 4, 5 the orbit run agrees with the
+full enumeration above.
+
+| s | t | orbits (outside the hyperplane case) | instances | without a matching |
+|---|---|---|---|---|
+| 6 | 5 | 3 | 6,475 | none |
+| 6 | 6 | 6 | 57,526 | none |
+| 6 | 7 | 14 | 398,034 | none |
+
+So at s = 6 every request list with at most 7 distinct values has a matching. s = 6 with t = 8 and s = 7 with
+t = 4 to 7 are queued. Unreviewed.
