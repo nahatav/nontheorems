@@ -10,7 +10,7 @@
   objects: graphs
   status: refuted
   novelty: new
-  result: "False. The smallest counterexamples have 12 vertices (computer-assisted), and the gap can be made arbitrarily large."
+  result: "False. The smallest counterexamples have 12 vertices (computer-assisted), and the excess can be made arbitrarily large."
   notes: problems/wowii-425e.md
   code: [src/wowii425e]
   verify:
@@ -40,7 +40,7 @@
   objects: graphs
   status: refuted
   novelty: new
-  result: "False from 5 vertices (the bowtie); K_1 joined to two copies of K_k fails for all k >= 2, by a gap tending to 1/6. The stated equality case does not fit the printed bound."
+  result: "False from 5 vertices (the bowtie); K_1 joined to two copies of K_k fails for all k >= 2, by an amount tending to 1/6. The stated equality case does not fit the printed bound."
   notes: problems/jia-song-remoteness.md
   code: [src/remoteness/js.c]
   verify:
@@ -516,7 +516,7 @@
   status: open
   checked: "reproduces the authors' table for primes <= 59; no exception for r = 2..5 and primes 61..397 (series to 2e6 terms)"
   notes: problems/arxiv-2612.35186-rgood.md
-  code: [src/colored/rgood.cpp]
+  code: [src/colouring/rgood.cpp]
   prior_work: {date: 2026-12-25, searched: [arXiv, OEIS, GitHub code, GitHub issues], found: nothing}
 - id: kashima-2conn
   title: Kashima, 2-connected subgraphs of every order

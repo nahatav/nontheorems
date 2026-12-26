@@ -77,7 +77,7 @@ A counterexample close to an equality graph would be a small irregular perturbat
 that lowers LE faster than 2(n − α). `src/spectral/n2b_perturb.py` tried every one- and two-edge edit of K_{a,…,a}
 (2 ≤ p ≤ 8 parts, up to 40 vertices; two-edge edits sampled when there are more than 120 single edits). Every edit
 raises the slack to between 1.2 and 3.4. The one exception is deleting a perfect matching from K₄, which gives
-C₄ = K₂,₂, itself an equality graph. So the equality graphs are isolated: there is a gap of about 2 around them.
+C₄ = K₂,₂, itself an equality graph. So the equality graphs are isolated: no other graph comes within about 2 of them.
 
 ## Result
 

@@ -29,13 +29,13 @@ Open for 18 years. Proved for 2-connected graphs (Hua 2018) and for graphs with 
 
 At n = 7 and 9 a tree ties the cycle, so the bound is sharp there for graphs with cut vertices too. Among trees (all trees,
 `nauty-gentreeg`) the best falls short of the cycle by 0, 0, 5, 3, 14, 14, 33 and 31 for n = 7, 9, …, 21. So trees
-alone cannot give a counterexample in this range, and the gap grows. The closest case is n = 13. For fixed n the largest W
+alone cannot give a counterexample in this range, and the shortfall grows. The closest case is n = 13. For fixed n the largest W
 drops as edges are added (at n = 13: 273 with at most 14 edges, 267 with 15–16, 257 with 17–18, 253 with 19–20).
 
 ### Local search
 
 `src/wiener/dwanneal.c`: annealing over edge toggles that keep the graph connected with diameter exactly
 d, from random trees of diameter d. In 20-second tests it finds the ties at n = 7 and 9 and nothing above the bound up to
-n = 21. 30-minute runs at n = 13, 15 and 17 found nothing better than the best tree (gaps −3, −14, −14). Longer runs at 19 to 41
-vertices also stay below the bound, by more as n grows: gaps −33 (n = 19), −47 (21), −72 (23), −144 (25), −187 (27),
+n = 21. 30-minute runs at n = 13, 15 and 17 found nothing better than the best tree (differences −3, −14, −14). Longer runs at 19 to 41
+vertices also stay below the bound, by more as n grows: differences −33 (n = 19), −47 (21), −72 (23), −144 (25), −187 (27),
 −324 (31), −462 (33), −579 (35) and −1060 (41). Unreviewed.

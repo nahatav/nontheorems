@@ -54,7 +54,7 @@ dominate, or the vertices dominated). The minimality search used the first readi
 
 ## Result
 
-### It is false, and the gap is unbounded
+### It is false, and the excess is unbounded
 
 Take the complete tripartite graph K_{m,m,m} with parts X, Y, Z (m >= 2)
 and attach one pendant vertex w to a vertex x of X.

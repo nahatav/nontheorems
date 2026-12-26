@@ -10,7 +10,7 @@ is not 2-good, and 11 and 17 are the only primes that are not 3-good; they list 
 
 ### Our check
 
-`src/colored/rgood.cpp` computes p_r(N) modulo batches of primes by dividing r times by the pentagonal-number
+`src/colouring/rgood.cpp` computes p_r(N) modulo batches of primes by dividing r times by the pentagonal-number
 series, up to 2·10^6 terms. It reproduces the authors' non-good pairs for m ≤ 59 exactly: (2,5), (3,11), (3,17), (4,7),
 (5,11), (5,23); p_2 and p_3 agree with the OEIS.
 

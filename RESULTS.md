@@ -2,85 +2,92 @@
 
 [Back to the front page](README.md)
 
-"New" means that searches of arXiv, Zenodo, GitHub and the web on 24 or 25 December 2026 (dated in each registry entry) found nothing earlier. They can miss things. "Computer-assisted" means that part of the argument is a computation. Nothing here has been peer reviewed. Each counterexample is a computer-checked candidate: two independent programs agree on it, but an expert still needs to confirm that we read the conjecture as its authors meant it.
+Each result below has a note written as a short paper, with the statement, the counterexample, a proof and a script
+that checks it, and a problem page with the full record of what was searched. "New" means that searches of arXiv,
+Zenodo, GitHub and the web on 24 or 25 December 2026, dated in each registry entry, found nothing earlier; they can
+miss things. Nothing here has been peer reviewed. Each counterexample has been confirmed by two independent programs,
+but an expert still needs to confirm that we read each conjecture as its authors meant it.
 
 <p align="center"><img src="figures/wowii-425e.png" width="520" alt="A 12-vertex graph. A smallest independent dominating set of 5 vertices is filled in blue; the single vertex in fewest triangles and the single neighbour dominator are outlined."></p>
-<p align="center"><b>Figure 1.</b> A smallest counterexample to conjecture 425e. It needs five vertices (blue) where the conjecture allows four.</p>
+<p align="center"><sub>Figure 1. A smallest counterexample to conjecture 425e. It needs five vertices (blue) where the conjecture allows four.</sub></p>
 
-## 1. Independent domination (WOWII 425e)
+## 1. Independent domination (Written on the Wall II, 425e)
 
-For a connected graph $G$ let $i(G)$ be the independent domination number, $T_{\min}$ the set of vertices lying in the fewest triangles, and $D$ the set of vertices $v$ with $N[u] \subseteq N[v]$ for some $u \ne v$.
+The Graffiti.pc conjecture 425e states that a connected graph on $`n > 3`$ vertices has
+$`i(G) \le 4\,\lvert T_{\min}\rvert + \lvert E(G[D])\rvert`$, where $`i`$ is the independent domination number,
+$`T_{\min}`$ the set of vertices in the fewest triangles and $`D`$ the set of vertices whose closed neighbourhood
+contains another's. The smallest counterexamples have 12 vertices; two of them are `K_??ww[XJNNd` and
+`Ko?BBHe]JrNd`, both with $`i(G) = 5`$ against a bound of 4. The complete tripartite graph $`K_{m,m,m}`$ with a pendant
+vertex has $`i = m`$ and bound 4, so the excess is unbounded. If $`T_{\min}`$ meant the smallest triangle count rather
+than the set, both examples would still be counterexamples. The values are also proved in Lean 4.
+[Note](notes/wowii-425e.md) · [search record](problems/wowii-425e.md)
 
-> Conjecture (Graffiti.pc, *Written on the Wall II*, no. 425e, 8 December 2010). If $G$ is connected with $n > 3$ vertices, then $i(G) \le 4\,|T_{\min}| + |E(G[D])|$.
+## 2. Remoteness and the second distance eigenvalue
 
-### Theorem 1
+Jia and Song (J. Inequal. Appl. 2018, Conjecture 3.8) conjectured a lower bound for $`\rho + \partial_2`$, the
+remoteness plus the second largest distance eigenvalue. The bowtie on 5 vertices violates it by
+$`\sqrt{41}/2 - 3/4 - \sqrt6 \approx 0.0021`$, and joining one vertex to two copies of $`K_k`$ violates it for every
+$`k \ge 2`$, by an amount tending to $`1/6`$. The stated equality case does not match the printed bound.
+[Note](notes/jia-song.md) · [search record](problems/jia-song-remoteness.md)
 
-*The conjecture is false, and the gap is unbounded.* Take the complete tripartite graph $K_{m,m,m}$ and attach one pendant vertex. Then $i(G) = m$, while $|T_{\min}| = 1$ and $G[D]$ has no edges, so the bound is $4$. It fails for every $m \ge 5$.
+## 3. A Brouwer-type theorem for uniform caterpillars
 
-### Theorem 2
+Theorem 3.2 of Alali, Rani, Mir and Nisar (AIMS Math. 2026) bounds $`U_r(G)`$, the sum of the $`r`$ largest distance
+Laplacian eigenvalues of a uniform caterpillar of diameter at least six, by $`W(G) + \binom{r+2}{3}`$. The comb on 10
+vertices has $`U_6 > 187 > 181`$, with an exact proof from its characteristic polynomial. Of 489 uniform caterpillars
+checked, 16 fail, all with one leaf per spine vertex and a spine of 5 to 9 vertices, which fits the "sufficiently
+large $`n`$" at the end of the published proof. If $`\ell = 0`$ is allowed, every path on 7 to 25 vertices fails too.
+[Note](notes/caterpillar-brouwer.md) · [search record](problems/distance-laplacian-brouwer.md)
 
-(computer-assisted). *The smallest counterexamples have 12 vertices.* Two of them, in graph6 form, are `K_??ww[XJNNd` (27 edges) and `Ko?BBHe]JrNd` (29 edges). Both have $i(G) = 5 > 4$. Figure 1 shows the first.
+## 4. Brouwer-type bounds for the distance signless Laplacian
 
-$T_{\min}$ is read as a set because the statement writes $|T_{\min}(G)|$. If it meant the smallest triangle count instead, both examples would still be counterexamples. Proof, method and checks: [problems/wowii-425e.md](problems/wowii-425e.md).
+Alhevaz, Baghipur, Ganie and Pirzada (Linear Multilinear Algebra 2021) conjectured that $`M_k(G) \le W(G) + \binom{k+2}{3}`$
+for connected graphs other than paths, where $`M_k`$ sums the $`k`$ largest distance signless Laplacian eigenvalues.
+A tree on 6 vertices has $`M_3 > 42.5 > 42`$. Among connected graphs that are not paths, none fails on 5 or fewer
+vertices, and 6, 16, 61 and 231 fail on 6, 7, 8 and 9 vertices, all at a middle value of $`k`$. The distance Laplacian
+version attributed to Zhou, Wang and Chai (2025) fails for $`P_4`$ as later papers quote it; we have not read the
+original, so that part is not counted.
+[Note](notes/distance-brouwer.md) · [search record](problems/distance-laplacian-brouwer.md)
 
-## 2. Eigenvalues in the interval (-1, 0)
+## 5. Unimodal intervals in the poset of graphs
 
-Wocjan and Elphick conjectured that at most $(n-1)/2$ adjacency eigenvalues lie strictly between $-1$ and $0$, and that $n^-(G) + n^-(\overline{G}) \le \tfrac{3}{2}(n-1)$. They withdrew both after finding a counterexample on 31 vertices. We add:
+Smith (J. Combin. Theory Ser. A 2019, Conjecture 5.2) conjectured that every interval in the poset of graphs ordered
+by induced containment, and in its subposet of connected graphs, has a unimodal rank sequence. Below $`K_4`$ with one
+triangle's edges subdivided, the connected interval has rank sequence 1, 1, 1, 3, 2, 3, 1, and no smaller connected
+graph fails. For all graphs the smallest failures have 8 vertices, with rank sequence 1, 2, 3, 6, 5, 6, 2, 1; that
+half was already false by older results, so the connected case is the new part. The counts are also proved in Lean 4.
+[Note](notes/smith-poset.md) · [search record](problems/graph-poset-unimodal.md)
 
-- The smallest counterexample has 12 vertices (computer-assisted): `KCOapYS^Txzr` has 6 such eigenvalues against a bound of 5.5, and negative counts summing to 17 against 16.5.
-- The trivial bounds are asymptotically best possible. For every $\varepsilon > 0$ some graph has at least $(1-\varepsilon)n$ eigenvalues in $(-1,0)$, so no constant below 1 can replace $\tfrac12$. The same construction rules out any constant below 2 in the second bound.
+## 6. Eigenvalues in the interval (−1, 0)
 
-Proof: [problems/inertia-interval.md](problems/inertia-interval.md).
+Wocjan and Elphick conjectured that at most $`(n-1)/2`$ adjacency eigenvalues lie in $`(-1, 0)`$, and that
+$`n^-(G) + n^-(\overline{G}) \le \tfrac32(n-1)`$, and withdrew both after finding a counterexample on 31 vertices. The
+smallest counterexample has 12 vertices: `KCOapYS^Txzr` has 6 such eigenvalues against 5.5, and negative counts summing
+to 17 against 16.5. The trivial bounds are also asymptotically best possible: for every $`\varepsilon > 0`$ some graph
+has at least $`(1-\varepsilon)n`$ eigenvalues in $`(-1, 0)`$, and the same construction rules out any constant below 2
+in the second bound.
+[Note](notes/wocjan-elphick.md) · [search record](problems/inertia-interval.md)
 
-## 3. Intersecting integer partitions
+## 7. Intersecting integer partitions
 
-Two partitions of $n$ intersect if they share a part. Borg conjectured that the partitions containing a 1 form a largest intersecting family, both among all partitions of $n$ and among those with exactly $k$ parts. [arXiv 2610.01747](https://arxiv.org/abs/2610.01747) refuted both, with examples at $n = 57$ and at $(n,k) = (31,8)$. We add (computer-assisted):
+Borg conjectured that the partitions containing a 1 form a largest intersecting family, among all partitions of $`n`$
+and among those with exactly $`k`$ parts; Person and Schweser refuted both. The first failures are at
+$`(n, k) = (29, 8)`$, apart from the known exception $`(8, 3)`$, where the largest family has 439 members against 436,
+and at $`n = 57`$ with any number of parts, where the maximum is exactly 527,254 against 526,823.
+[Note](notes/intersecting-partitions.md) · [search record](problems/intersecting-partitions.md)
 
-- Exactly $k$ parts. Apart from the known exception $(8,3)$, the first failure is $(n,k) = (29,8)$: the largest intersecting family has 439 members, against 436.
-- Any number of parts. The conjecture holds for every $n \le 56$. At $n = 57$ the maximum is exactly 527,254, against 526,823, so the published family is a largest one.
+## 8. A squarefree sequence (OEIS A403966)
 
-Proof and tables: [problems/intersecting-partitions.md](problems/intersecting-partitions.md).
+The entry conjectured that $`a(n)`$ is squarefree for $`n \ge 7`$. It is not: $`1709^2`$ divides $`a(1589)`$, a number
+with 4,469 digits. We do not claim that 1589 is the smallest such $`n`$; squares of primes up to 65,500 were ruled out
+below it.
+[Note](notes/oeis-a403966.md) · [search record](problems/oeis-conjectures.md)
 
-## 4. A squarefreeness claim (OEIS A403966)
+## 9. Machine-generated graph inequalities
 
-The entry, dated 22 December 2026, conjectured that $a(n)$ is squarefree for $n \ge 7$. It is not: $1709^2$ divides $a(1589)$, a number with 4,469 digits. We do not claim that 1589 is the smallest such $n$. Details: [problems/oeis-conjectures.md](problems/oeis-conjectures.md).
-
-## 5. Machine-generated graph inequalities
-
-AutoGraphForge published statements that had survived its own tests on 348,207 graphs. We refute 158 of them. Several overlap, and many fail for the same few reasons, so they amount to far fewer than 158 separate ideas. Tables, witnesses and caveats: [problems/autographforge.md](problems/autographforge.md).
-
-## 6. Unimodal intervals in the poset of graphs
-
-J. P. Smith ([arXiv 1806.01821](https://arxiv.org/abs/1806.01821), J. Combin. Theory Ser. A 2019) orders unlabelled graphs by induced containment, with connected graphs as a subposet,
-and conjectured that every interval of either poset has a unimodal rank sequence (Conjecture 5.2).
-
-Take a 6-cycle and join one new vertex to every other vertex of it. Counted up to isomorphism, its connected induced subgraphs on 1 to 7 vertices number
-1, 1, 1, 3, **2**, 3, 1, so the interval from the one-vertex graph to it is not unimodal. No graph with 6 or fewer vertices fails, so this is the smallest counterexample.
-For all graphs the smallest failures have 8 vertices (rank sequence 1, 2, 3, 6, **5**, 6, 2, 1). That half of the conjecture was already false by older results on partitions
-(Stanton 1987; a 24-vertex graph is noted in [arXiv 2602.16355](https://arxiv.org/abs/2602.16355)), so the connected case is the new part.
-Details and both checking programs: [problems/graph-poset-unimodal.md](problems/graph-poset-unimodal.md).
-
-## 7. Remoteness and the second distance eigenvalue
-
-H. Jia and H. Song (J. Inequal. Appl. 2018, Conjecture 3.8; listed as open in the 2023 survey [arXiv 2310.12777](https://arxiv.org/abs/2310.12777)) conjectured that $\rho + \partial_2 \ge \frac{n}{n-1} + \frac{n-1-\sqrt{(n-1)^2+8}}{2}$ for connected graphs other than $K_n$ and $K_n - e$, where $\rho$ is the remoteness and $\partial_2$ the second largest distance eigenvalue. The bowtie (5 vertices) fails by $\sqrt{41}/2 - 3/4 - \sqrt6 \approx 0.002$, and joining one vertex to two copies of $K_k$ fails for every $k \ge 2$, with the gap tending to $1/6$. The stated equality case does not match the printed bound ($K_n - e$ meets it, $K_n$ minus two disjoint edges is above it), so the authors may have meant a different bound; the counterexamples also break the obvious alternative. Details: [problems/jia-song-remoteness.md](problems/jia-song-remoteness.md).
-
-## 8. A Brouwer-type theorem for caterpillars
-
-A caterpillar is a tree that becomes a path, its spine, when the leaves are removed; it is uniform if every internal spine vertex has exactly $\ell$ leaves. Let $U_r(G)$ be the sum of the $r$ largest eigenvalues of the distance Laplacian $\mathrm{diag}(\mathrm{Tr}) - D$ and $W(G)$ the Wiener index.
-
-> Theorem 3.2 (A. S. Alali, K. Rani, S. A. Mir and J. Nisar, AIMS Math. 11(5) (2026), [doi:10.3934/math.2026625](https://doi.org/10.3934/math.2026625)). If $G$ is a uniform caterpillar of diameter at least six, then $U_r(G) \le W(G) + \binom{r+2}{3}$ for every $1 \le r \le n-1$.
-
-The comb on 10 vertices (a path on five vertices with one leaf at each) is a uniform caterpillar of diameter 6 with $W = 125$, and $U_6 > 189.7 > 125 + \binom{8}{3} = 181$. Of 489 uniform caterpillars of diameter at least six (1 to 4 leaves per spine vertex, spines of up to 15 vertices, up to 4 leaves at each end), 16 fail, all with one leaf per spine vertex and a spine of 5 to 9 vertices. None fails with more leaves or a longer spine, which fits the "sufficiently large $n$" at the end of the proof. If $\ell = 0$ is allowed, every path on 7 to 25 vertices fails as well. Each failure is certified by rational intervals around the roots of the integer characteristic polynomial. Details: [notes/caterpillar-brouwer.md](notes/caterpillar-brouwer.md).
-
-## 9. Brouwer-type bounds for distance Laplacians
-
-Let $M_k(G)$ be the sum of the $k$ largest eigenvalues of the distance signless Laplacian $\mathrm{diag}(\mathrm{Tr}) + D$.
-
-> Conjecture (A. Alhevaz, M. Baghipur, H. A. Ganie and S. Pirzada, Linear Multilinear Algebra 69 (2021), [doi:10.1080/03081087.2019.1679074](https://doi.org/10.1080/03081087.2019.1679074), as stated in Rev. Un. Mat. Argentina 69 (2026)). If $G$ is connected, of order $n$ and not a path, then $M_k(G) \le W(G) + \binom{k+2}{3}$ for $k = 2, \dots, n$.
-
-A path on five vertices with a leaf added at its second-to-last vertex has $W = 32$ and $M_3 > 43.5 > 42$. Among connected graphs that are not paths, none fails on 5 or fewer vertices, 6 fail on 6 vertices (two of them trees), 16 on 7, 61 on 8 and 231 on 9. All have diameter at least 4, and all fail at a middle value of $k$.
-
-The distance Laplacian version, $U_r(G) \le W(G) + \binom{r+2}{3}$, is attributed to Zhou, Wang and Chai (Comput. Appl. Math. 2025) by three later papers. As they state it, the path $P_4$ already fails: its spectrum is $0, 6, 7 \pm \sqrt5$, so $U_2 = 13 + \sqrt5 > 14$. We have not been able to read the 2025 paper, which may exclude such graphs, so that part is not counted as a result. Details: [notes/distance-brouwer.md](notes/distance-brouwer.md).
+AutoGraphForge published statements that had survived its own tests on 348,207 graphs. We refute 158 of them. Many
+overlap or fail for the same few reasons, so they amount to far fewer than 158 separate ideas.
+[Note](notes/autographforge.md) · [search record](problems/autographforge.md)
 
 ## Also in this repository
 

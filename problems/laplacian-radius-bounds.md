@@ -52,7 +52,7 @@ The two open bounds, with d_i, m_i the data at one end of an edge and d_j, m_j a
 |---|---|---|---|
 | 2 classes, entries ≤ 80 | 41,990,400 | holds | holds |
 | 3 classes in a path, entries ≤ 16 | 321,978,368 | holds | holds |
-| 3 classes in a triangle, entries ≤ 12 | 56,471,688 | holds (smallest gap 0.7%) | holds (3.4%) |
+| 3 classes in a triangle, entries ≤ 12 | 56,471,688 | holds (smallest margin 0.7%) | holds (3.4%) |
 | 4 classes in a path, entries ≤ 8 | 1,719,926,784 | holds | holds |
 | 4 classes in a star, entries ≤ 8 | 1,719,926,784 | holds | holds |
 | 3 to 5 classes, entries up to 200, local search | | reaches equality only | reaches equality only |

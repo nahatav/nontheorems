@@ -14,7 +14,7 @@ A candidate counts only after all four checks.
   `decide +kernel`, using the core library only, and end it with `#print axioms`. `verify/check_lean.py` checks it.
 - *Minimality.* For "smallest counterexample", record how smaller sizes were excluded (exhaustive generation, SAT, a
   structural argument) and recheck the exclusion step exactly. Floating point may find candidates, never exclude them,
-  unless exact nullities or certified gaps back it.
+  unless exact nullities or certified separations back it.
 - *Recheck before outreach.* Before anything is sent, rerun every check from a fresh clone and write one more check
   from scratch. Such a recheck on 25 December 2026 caught a bug in the new check itself, not in the result: an exact
   root counter that ignored multiplicities.
