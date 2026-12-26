@@ -48,6 +48,19 @@ pip install -r requirements.txt && python -m nontheorems verify --ci     # every
 
 What each check does, and what it does not cover, is in [docs/verify.md](docs/verify.md).
 
+## Other findings
+
+Not every search ends in a counterexample. These results are new as far as we know; like the rest, they are
+computer-checked and not yet reviewed.
+
+| Kind | Finding |
+|:--|:--|
+| Smaller example | [Cops and attacking robbers](problems/december-2026.md) (arXiv 2612.35905, Question 7.2): a graph on 13 vertices whose attacking cop number exceeds its cop number by 2, one vertex fewer than the published example. The least order of a graph that needs 4 attacking cops is exactly 12. |
+| Smallest counterexamples | [Laplacian spectral radius bounds](problems/laplacian-radius-bounds.md) already refuted on 12 or more vertices: 21 of them first fail at 10 vertices. |
+| Wrong equality case | [Aouchiche and Hansen](problems/agx-ecc-remoteness.md), eccentricity minus remoteness: for odd n the extremal graph is the path, not the cycle. Their [Conjecture 5.3](problems/aouchiche-hansen-distance-laplacian.md): a spider ties the path at 5 vertices. [Lin, Das and Wu](problems/lin-das-wu-remoteness.md) (2016, Theorem 3.2): the star also meets the bound. |
+| Proof | Written on the Wall II [318, 343](problems/wowii-leftovers.md) and [397c, 412b, 412d, 418b, 436c](problems/wowii-leftovers-2.md); [OEIS A072041, A394407, A256386](problems/oeis-conjectures.md); [Alon's semicharacter conjecture](problems/semicharacters.md) for groups of nilpotency class at most 2. |
+| Range checked | [Dupuis–Wagon](problems/dupuis-wagon.md): 1,409 vertex-transitive graphs to 306 vertices (published check: 31). [Dahlberg–She–van Willigenburg](problems/dsw-trees-e-positivity.md): every tree to 23 vertices (published: 12). [Snarks of girth at least 4](problems/december-2026.md) (arXiv 2612.37965): to 24 vertices (published: 20). |
+
 ## Methods
 
 | Stage | What happens | Output |
