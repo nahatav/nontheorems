@@ -27,37 +27,34 @@ sum of all distances.
 </p>
 
 Claim 1. The comb on 10 vertices, a path on five vertices with one leaf at each, is a uniform caterpillar with
-$`\ell = 1`$, order 10 and diameter 6. Its Wiener index is 125, and $`U_r > W + \binom{r+2}{3}`$ for $`r = 5, 6, 7`$,
-as Table 1 shows. So it breaks Theorem 3.2.
+$`\ell = 1`$, order 10, diameter 6 and Wiener index 125, and to two decimals
 
-<sub>Table 1. The comb against the bound of Theorem 3.2.</sub>
+```math
+U_5 \approx 162.57 > 160, \qquad U_6 \approx 189.74 > 181, \qquad U_7 \approx 211.57 > 209,
+```
 
-| $`r`$ | $`U_r`$ | $`W + \binom{r+2}{3}`$ | gap |
-|---:|---:|---:|---:|
-| 5 | 162.57 | 160 | 2.57 |
-| 6 | 189.74 | 181 | 8.74 |
-| 7 | 211.57 | 209 | 2.57 |
-
-The six largest eigenvalues are 41.50, 34.36, 31.04, 28.48, 27.20 and 27.16.
+where each right-hand side is $`W + \binom{r+2}{3}`$. So it breaks Theorem 3.2. Its six largest distance Laplacian
+eigenvalues are 41.50, 34.36, 31.04, 28.48, 27.20 and 27.16.
 
 ## Further examples
 
 With one leaf per spine vertex, the theorem fails for spines of 5 to 9 vertices and holds from 10 on.
 
-<sub>Table 2. Uniform caterpillars with one leaf per spine vertex that break Theorem 3.2.</sub>
-
-| spine vertices | order $`n`$ | diameter | worst $`r`$ | gap |
-|---:|---:|---:|---:|---:|
-| 5 | 10 | 6 | 6 | 8.74 |
-| 6 | 12 | 7 | 7 | 10.11 |
-| 7 | 14 | 8 | 8 | 9.32 |
-| 8 | 16 | 9 | 9 | 5.45 |
-| 9 | 18 | 10 | 11 | 1.89 |
+<table align="center">
+  <caption><sub>Table 1. Uniform caterpillars with one leaf per spine vertex that break Theorem 3.2, at the r where the
+  excess is largest.</sub></caption>
+  <tr><th>spine vertices</th><th>n</th><th>diameter</th><th>r</th><th>U<sub>r</sub> − W − C(r+2, 3)</th></tr>
+  <tr><td align="right">5</td><td align="right">10</td><td align="right">6</td><td align="right">6</td><td align="right">8.74</td></tr>
+  <tr><td align="right">6</td><td align="right">12</td><td align="right">7</td><td align="right">7</td><td align="right">10.11</td></tr>
+  <tr><td align="right">7</td><td align="right">14</td><td align="right">8</td><td align="right">8</td><td align="right">9.32</td></tr>
+  <tr><td align="right">8</td><td align="right">16</td><td align="right">9</td><td align="right">9</td><td align="right">5.45</td></tr>
+  <tr><td align="right">9</td><td align="right">18</td><td align="right">10</td><td align="right">11</td><td align="right">1.89</td></tr>
+</table>
 
 The definition leaves the two end vertices of the spine free. We tried every uniform caterpillar of diameter at least
 six with $`\ell = 1`$ to 4, a spine of up to 15 vertices and up to 4 leaves at each end: 489 different trees. Of these,
 16 fail, all with $`\ell = 1`$ and a spine of 5 to 9 vertices. If $`\ell = 0`$ is allowed, the caterpillar is a path,
-and every path on 7 to 25 vertices fails, by a gap that grows with $`n`$. The full search record is on the
+and every path on 7 to 25 vertices fails, by an amount that grows with $`n`$. The full search record is on the
 [problem page](../problems/distance-laplacian-brouwer.md).
 
 ## Remarks
@@ -70,7 +67,7 @@ $`\ell \ge 2`$, may well be true: we found no failure there.
 ## How to check
 
 The short script below needs only Python and numpy. It builds the comb, computes all distances, and prints
-$`U_r`$, the bound and the gap for $`r = 5, 6, 7`$.
+$`U_r`$, the bound $`W + \binom{r+2}{3}`$ and their difference for $`r = 5, 6, 7`$.
 
 ```python
 import numpy as np
