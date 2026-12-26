@@ -2,7 +2,7 @@
 
 [Back to the front page](README.md)
 
-Each result below has a note written as a short paper, with the statement, the counterexample, a proof and a script
+Each counterexample below has a note written as a short paper, with the statement, the counterexample, a proof and a script
 that checks it, and a problem page with the full record of what was searched. "New" means that searches of arXiv,
 Zenodo, GitHub and the web on 24 or 25 December 2026, dated in each registry entry, found nothing earlier; they can
 miss things. Nothing here has been peer reviewed. Each counterexample has been confirmed by two independent programs,
@@ -11,7 +11,9 @@ but an expert still needs to confirm that we read each conjecture as its authors
 <p align="center"><img src="docs/figures/wowii-425e.png" width="520" alt="A 12-vertex graph. A smallest independent dominating set of 5 vertices is filled in blue; the single vertex in fewest triangles and the single neighbour dominator are outlined."></p>
 <p align="center"><sub>Figure 1. A smallest counterexample to conjecture 425e. It needs five vertices (blue) where the conjecture allows four.</sub></p>
 
-## 1. Independent domination (Written on the Wall II, 425e)
+## Counterexamples
+
+### 1. Independent domination (Written on the Wall II, 425e)
 
 The Graffiti.pc conjecture 425e states that a connected graph on $`n > 3`$ vertices has
 $`i(G) \le 4\,\lvert T_{\min}\rvert + \lvert E(G[D])\rvert`$, where $`i`$ is the independent domination number,
@@ -22,7 +24,7 @@ vertex has $`i = m`$ and bound 4, so the excess is unbounded. If $`T_{\min}`$ me
 than the set, both examples would still be counterexamples. The values are also proved in Lean 4.
 [Note](notes/wowii-425e.md) · [search record](problems/wowii-425e.md)
 
-## 2. Remoteness and the second distance eigenvalue
+### 2. Remoteness and the second distance eigenvalue
 
 Jia and Song (J. Inequal. Appl. 2018, Conjecture 3.8) conjectured a lower bound for $`\rho + \partial_2`$, the
 remoteness plus the second largest distance eigenvalue. The bowtie on 5 vertices violates it by
@@ -30,7 +32,7 @@ $`\sqrt{41}/2 - 3/4 - \sqrt6 \approx 0.0021`$, and joining one vertex to two cop
 $`k \ge 2`$, by an amount tending to $`1/6`$. The stated equality case does not match the printed bound.
 [Note](notes/jia-song.md) · [search record](problems/jia-song-remoteness.md)
 
-## 3. A Brouwer-type theorem for uniform caterpillars
+### 3. A Brouwer-type theorem for uniform caterpillars
 
 Theorem 3.2 of Alali, Rani, Mir and Nisar (AIMS Math. 2026) bounds $`U_r(G)`$, the sum of the $`r`$ largest distance
 Laplacian eigenvalues of a uniform caterpillar of diameter at least six, by $`W(G) + \binom{r+2}{3}`$. The comb on 10
@@ -39,7 +41,7 @@ checked, 16 fail, all with one leaf per spine vertex and a spine of 5 to 9 verti
 large $`n`$" at the end of the published proof. If $`\ell = 0`$ is allowed, every path on 7 to 25 vertices fails too.
 [Note](notes/caterpillar-brouwer.md) · [search record](problems/distance-laplacian-brouwer.md)
 
-## 4. Brouwer-type bounds for the distance signless Laplacian
+### 4. Brouwer-type bounds for the distance signless Laplacian
 
 Alhevaz, Baghipur, Ganie and Pirzada (Linear Multilinear Algebra 2021) conjectured that $`M_k(G) \le W(G) + \binom{k+2}{3}`$
 for connected graphs other than paths, where $`M_k`$ sums the $`k`$ largest distance signless Laplacian eigenvalues.
@@ -49,7 +51,7 @@ version attributed to Zhou, Wang and Chai (2025) fails for $`P_4`$ as later pape
 original, so that part is not counted.
 [Note](notes/distance-brouwer.md) · [search record](problems/distance-laplacian-brouwer.md)
 
-## 5. Unimodal intervals in the poset of graphs
+### 5. Unimodal intervals in the poset of graphs
 
 Smith (J. Combin. Theory Ser. A 2019, Conjecture 5.2) conjectured that every interval in the poset of graphs ordered
 by induced containment, and in its subposet of connected graphs, has a unimodal rank sequence. Below $`K_4`$ with one
@@ -58,7 +60,7 @@ graph fails. For all graphs the smallest failures have 8 vertices, with rank seq
 half was already false by older results, so the connected case is the new part. The counts are also proved in Lean 4.
 [Note](notes/smith-poset.md) · [search record](problems/graph-poset-unimodal.md)
 
-## 6. Eigenvalues in the interval (−1, 0)
+### 6. Eigenvalues in the interval (−1, 0)
 
 Wocjan and Elphick conjectured that at most $`(n-1)/2`$ adjacency eigenvalues lie in $`(-1, 0)`$, and that
 $`n^-(G) + n^-(\overline{G}) \le \tfrac32(n-1)`$, and withdrew both after finding a counterexample on 31 vertices. The
@@ -68,7 +70,7 @@ has at least $`(1-\varepsilon)n`$ eigenvalues in $`(-1, 0)`$, and the same const
 in the second bound.
 [Note](notes/wocjan-elphick.md) · [search record](problems/inertia-interval.md)
 
-## 7. Intersecting integer partitions
+### 7. Intersecting integer partitions
 
 Borg conjectured that the partitions containing a 1 form a largest intersecting family, among all partitions of $`n`$
 and among those with exactly $`k`$ parts; Person and Schweser refuted both. The first failures are at
@@ -76,30 +78,70 @@ $`(n, k) = (29, 8)`$, apart from the known exception $`(8, 3)`$, where the large
 and at $`n = 57`$ with any number of parts, where the maximum is exactly 527,254 against 526,823.
 [Note](notes/intersecting-partitions.md) · [search record](problems/intersecting-partitions.md)
 
-## 8. A squarefree sequence (OEIS A403966)
+### 8. A squarefree sequence (OEIS A403966)
 
 The entry conjectured that $`a(n)`$ is squarefree for $`n \ge 7`$. It is not: $`1709^2`$ divides $`a(1589)`$, a number
 with 4,469 digits. We do not claim that 1589 is the smallest such $`n`$; squares of primes up to 65,500 were ruled out
 below it.
 [Note](notes/oeis-a403966.md) · [search record](problems/oeis-conjectures.md)
 
-## 9. Machine-generated graph inequalities
+### 9. Machine-generated graph inequalities
 
 AutoGraphForge published statements that had survived its own tests on 348,207 graphs. We refute 158 of them. Many
 overlap or fail for the same few reasons, so they amount to far fewer than 158 separate ideas.
 [Note](notes/autographforge.md) · [search record](problems/autographforge.md)
 
-## Also in this repository
+## Other findings
 
-*Proved here, not reviewed.* WOWII [318, 343](problems/wowii-leftovers.md) and [397c, 412b, 412d, 418b, 436c](problems/wowii-leftovers-2.md) (343 with computer assistance); [OEIS A072041, A394407, A256386](problems/oeis-conjectures.md); and one case of [Alon's semicharacter conjecture](problems/semicharacters.md) (arXiv 1112.6125), that a group's order divides its number of semicharacters, for groups of nilpotency class at most 2.
+Results that are not counterexamples: smaller and further counterexamples to statements others had already refuted,
+corrected equality cases, proofs, and checks taken well past the published range. As far as we know each is new; none
+has been reviewed. The table is generated from `registry/findings.yaml`.
 
-*Equality cases stated wrongly* (the inequality itself holds in every case checked). Aouchiche and Hansen's bound on average eccentricity minus remoteness: for odd $n$ the unique extremal graph is the path, not the cycle ([notes](problems/agx-ecc-remoteness.md)). Their Conjecture 5.3 on distance Laplacian eigenvalues: at 5 vertices a spider ties the path, which was claimed to be the only maximiser ([notes](problems/aouchiche-hansen-distance-laplacian.md)). A theorem of Lin, Das and Wu (Discrete Appl. Math. 2016, Theorem 3.2) on remoteness plus the least distance eigenvalue: the star $K_{1,n-1}$ meets the bound for every $n \ge 3$, although $K_n$ is claimed to be the only extremal graph ([notes](problems/lin-das-wu-remoteness.md)).
+<!-- findings-table:start -->
+| Statement | Source | What we found | Kind |
+|:--|:--|:--|:--|
+| [**Cops and attacking robbers**](problems/december-2026.md) | Brendle, Lacaze-Masmonteil and Ueckerdt, 2026 | A 13-vertex graph whose attacking cop number exceeds its cop number by 2, one vertex fewer than the published example. A graph needing 4 attacking cops first appears at 12 vertices. | Smaller example |
+| [**Laplacian spectral radius bounds**](problems/laplacian-radius-bounds.md) | Brankov, Hansen and Stevanović, 2006 | 21 bounds already refuted with 12 or more vertices first fail at 10, the smallest possible. | Smallest counterexamples |
+| [**Zombie damage, Conjecture 22**](problems/arxiv-2607.16382-zombie.md) | Davila, 2026 | Refuted by others first. The smallest counterexamples have 9 vertices; there are 151 of them. | Smallest counterexamples |
+| [**Orders of simple groups are Zumkeller**](problems/oeis-conjectures.md) | OEIS A001034 | Refuted by others at a(175). Among the first 10,000 terms, 148 more fail. | More counterexamples |
+| [**Eccentricity minus remoteness**](problems/agx-ecc-remoteness.md) | Aouchiche and Hansen, 2011 | The bound holds, but for odd n the extremal graph is the path, not the cycle. | Wrong equality case |
+| [**Distance Laplacian eigenvalues, Conjecture 5.3**](problems/aouchiche-hansen-distance-laplacian.md) | Aouchiche and Hansen, 2013 | At 5 vertices a spider ties the path, which was claimed to be the only maximiser. | Wrong equality case |
+| [**Remoteness and the least distance eigenvalue**](problems/lin-das-wu-remoteness.md) | Lin, Das and Wu, 2016 | The bound holds, but the star also attains it; the complete graph was said to be the only case. | Wrong equality case |
+| [**Graffiti.pc conjectures**](problems/wowii-leftovers-2.md) | Written on the Wall II | Proofs of 318, 343, 397c, 412b, 412d, 418b and 436c; 343 with computer help. | Proof |
+| [**Three OEIS conjectures**](problems/oeis-conjectures.md) | OEIS A072041, A394407, A256386 | A proof of each. | Proof |
+| [**Semicharacters of finite groups**](problems/semicharacters.md) | Alon, 2011 | The order of the group divides the number of semicharacters for every group of nilpotency class at most 2. | Proof |
+| [**r-good primes for coloured partitions**](problems/arxiv-2612.35186-rgood.md) | arXiv 2612.35186, 2026 | Every prime from 61 to 397 is r-good for r = 2 to 5, each with a certificate. The authors' list stops at 59. | Proof |
+| [**Hamilton paths in vertex-transitive graphs**](problems/dupuis-wagon.md) | Dupuis and Wagon, 2015 | No counterexample among 1,409 graphs up to 306 vertices. The published check stopped at 31. | Range checked |
+| [**Trees with a vertex of degree 4 are not e-positive**](problems/dsw-trees-e-positivity.md) | Dahlberg, She and van Willigenburg, 2020 | Every tree to 23 vertices. The published check stopped at 12. | Range checked |
+| [**Locally irregular colourings of snarks**](problems/december-2026.md) | Botler and Lomenha, 2026 | Every snark of girth at least 4 to 24 vertices. The published check stopped at 20. | Range checked |
+| [**Divisor sums c(2^n) mod 4**](problems/arxiv-2612.14686-c6.12.md) | Sarmah and Kalita, 2026 | Holds for every n from 2 to 52. The published check stopped at 30. | Range checked |
+| [**Restricted overpartition congruences**](problems/arxiv-2612.27900-overpartitions.md) | Alanazi and Saikia, 2026 | Holds in every case checked, including k = 6 of Conjecture 7.1 and k = 8 of 7.2, which the authors did not check. | Range checked |
+| [**r-dynamic colourings of planar graphs**](problems/december-2026.md) | Song, Fan, Chen, Sun and Lai, 2014 | Every connected planar graph to 11 vertices, at every r. | Range checked |
+<!-- findings-table:end -->
 
-*Refuted here, but others were first.* WOWII [154](problems/wowii-leftovers.md) and [267, 281, 287, 308, 399b, 401b, 422c, 425d](problems/wowii-rediscovered.md); [Oboudi's two tree orderings](problems/tree-ordering.md) (arXiv 1303.3222); [triangular grid acquisition](problems/triangular-acquisition.md); [Pandey's parity conjecture and descents on skew tableaux](problems/real-roots.md); [eight OEIS automaton formulas](problems/oeis-conjectures.md); [OEIS A083020 and A001034](problems/oeis-conjectures.md) (for A001034 we add 148 later failures); [Davila's two zombie-damage conjectures](problems/arxiv-2607.16382-zombie.md) (arXiv 2607.16382, Conjectures 21 and 22; for 22 we add that the smallest counterexamples have 9 vertices).
+## Refuted first by others
 
-*Searched without success.* Named conjectures, with how far each was taken here:
+These failures had already been published when we found them, and the credit is theirs. Two rows add something new,
+and those also appear under Other findings.
 
-| Conjecture | Range searched |
+| Statement | Source | What we add |
+|:--|:--|:--|
+| [WOWII 154](problems/wowii-leftovers.md) | Written on the Wall II | Found again by hand with 24 vertices; others had one with 15 |
+| [WOWII 267, 281, 287, 308, 399b, 401b, 422c and 425d](problems/wowii-rediscovered.md) | Written on the Wall II | Found again |
+| [Oboudi's two tree orderings](problems/tree-ordering.md) | arXiv 1303.3222 | Found again |
+| [Total acquisition on the triangular grid](problems/triangular-acquisition.md) | arXiv 2612.32412, Conjecture 5.21 | Found again |
+| [Pandey's parity conjecture](problems/real-roots.md) | arXiv 2601.03293, Conjecture 4.1 | Found again |
+| [Descents on skew tableaux](problems/real-roots.md) | listed as open | Found again; smallest failure found has 17 cells |
+| [Eight OEIS cellular automaton formulas](problems/oeis-conjectures.md) | OEIS | Found again |
+| [OEIS A083020](problems/oeis-conjectures.md) | OEIS | Found again |
+| [OEIS A001034](problems/oeis-conjectures.md) | OEIS | 148 later failures among the first 10,000 terms |
+| [Zombie damage, Conjectures 21 and 22](problems/arxiv-2607.16382-zombie.md) | Davila, arXiv 2607.16382 | For 22, the smallest counterexamples have 9 vertices |
+
+## Searched without success
+
+Named conjectures, with how far each was taken here.
+
+| Statement | Range searched |
 |:--|:--|
 | [Brouwer's Laplacian conjecture](problems/brouwer.md) | annealing, 2 hours each at 12 to 40 vertices (others: exhaustive to 11) |
 | [Seymour's second neighbourhood conjecture](problems/seymour-snc.md) | annealing, 1 hour each at 15 to 60 vertices |
@@ -118,6 +160,14 @@ overlap or fail for the same few reasons, so they amount to far fewer than 158 s
 | [Sarmah–Kalita Conjecture 6.12](problems/arxiv-2612.14686-c6.12.md) (divisor sums c(2^n) mod 4) | every n from 2 to 52 (authors: 30) |
 | [Alanazi–Saikia Conjectures 7.1 and 7.2](problems/arxiv-2612.27900-overpartitions.md) (restricted overpartitions) | series to 2·10^7 terms, including cases the authors did not check |
 
-*Open questions answered or improved.* Cops and attacking robbers ([arXiv 2612.35905](problems/december-2026.md), Question 7.2): a 13-vertex graph with c = 2 and cc = 4, one vertex fewer than the published example, and the least order of a graph with attacking cop number 4 is 12. The r-good primes of [arXiv 2612.35186](problems/arxiv-2612.35186-rgood.md): every prime from 61 to 397 is r-good for r = 2 to 5, each proved by a certificate (the authors list primes to 59).
+## Claimed proofs tested
 
-Three recent claimed proofs were also tested on every small graph without finding a problem: arXiv [2609.06442](problems/mojallal-laplacian-energy.md) (to 9 vertices), [2610.29048](problems/induced-subgraph-spectral-radius.md) (to 9) and [2609.31355](problems/spectral-sum-bounds.md) (to 9). The [registry](docs/REGISTRY.md) lists every conjecture searched and how far each was checked.
+Recent papers whose proofs we tested on every small graph, without finding a problem.
+
+| Paper | Range tested |
+|:--|:--|
+| [arXiv 2609.06442](problems/mojallal-laplacian-energy.md) (the pineapple and Laplacian energy) | every graph to 9 vertices |
+| [arXiv 2610.29048](problems/induced-subgraph-spectral-radius.md) (spectral radius and induced subgraphs) | every graph to 9 vertices |
+| [arXiv 2609.31355](problems/spectral-sum-bounds.md) (spectral sum bounds) | every graph to 9 vertices |
+
+The [registry](docs/REGISTRY.md) lists every conjecture searched and how far each was checked.

@@ -2,7 +2,7 @@
 
   validate                 check registry/conjectures.yaml against the schema and that every file it names exists
   verify [ID ...]          run the verify steps (all, or of the given entries); --ci runs only the fast ones; --json FILE saves verdicts
-  tables [--check]         rebuild the README results table and docs/REGISTRY.md; --check fails if they are out of date
+  tables [--check]         rebuild the results tables (README, RESULTS, site) and docs/REGISTRY.md; --check fails if they are out of date
   new ID --title ... --kind arxiv --ref 1806.01821 --statement ... --objects graphs
                            start a problem file and a registry entry
   priorwork "QUERY"        search arXiv, OEIS and GitHub for earlier work, and print the manual checklist
@@ -104,16 +104,14 @@ def main(argv=None):
         return 1 if V.verify(entries, set(a.ids) or None, a.ci, a.json) else 0
     if a.cmd == "tables":
         if a.check:
-            import tempfile, shutil
-            readme = registry.ROOT / "README.md"; before = readme.read_text(encoding="utf8")
             page = T.registry_page(entries); cur = (registry.ROOT / "docs" / "REGISTRY.md")
-            changed = T.update_readme(entries); readme.write_text(before, encoding="utf8", newline="\n")
-            stale = changed or not cur.exists() or cur.read_text(encoding="utf8") != page
+            stale = any(f.read_text(encoding="utf8") != text for f, text in T.views(entries).items())
+            stale = stale or not cur.exists() or cur.read_text(encoding="utf8") != page
             for name, text in T.certificate_pages(entries).items():
                 f = registry.ROOT / "verify" / "certificates" / name
                 stale = stale or not f.exists() or f.read_text(encoding="utf8") != text
             print("tables out of date: run python -m nontheorems tables" if stale else "tables up to date"); return 1 if stale else 0
-        T.write_all(entries); print("wrote README results table and docs/REGISTRY.md"); return 0
+        T.write_all(entries); print("wrote the results tables and docs/REGISTRY.md"); return 0
     if a.cmd == "stats":
         from collections import Counter
         print(Counter(e["status"] for e in entries)); print(Counter(e.get("novelty", "-") for e in entries if e["status"] == "refuted")); return 0

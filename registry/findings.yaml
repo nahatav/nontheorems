@@ -1,0 +1,87 @@
+# Results that are not counterexamples, shown in README.md, RESULTS.md and site/index.html.
+# Edit here, then run python -m nontheorems tables. Keep rows grouped by kind.
+- kind: Smaller example
+  name: Cops and attacking robbers
+  page: problems/december-2026.md
+  source: Brendle, Lacaze-Masmonteil and Ueckerdt, 2026
+  found: A 13-vertex graph whose attacking cop number exceeds its cop number by 2, one vertex fewer than the published example. A graph needing 4 attacking cops first appears at 12 vertices.
+- kind: Smallest counterexamples
+  name: Laplacian spectral radius bounds
+  page: problems/laplacian-radius-bounds.md
+  source: Brankov, Hansen and Stevanović, 2006
+  found: 21 bounds already refuted with 12 or more vertices first fail at 10, the smallest possible.
+- kind: Smallest counterexamples
+  name: Zombie damage, Conjecture 22
+  page: problems/arxiv-2607.16382-zombie.md
+  source: Davila, 2026
+  found: Refuted by others first. The smallest counterexamples have 9 vertices; there are 151 of them.
+- kind: More counterexamples
+  name: Orders of simple groups are Zumkeller
+  page: problems/oeis-conjectures.md
+  source: OEIS A001034
+  found: Refuted by others at a(175). Among the first 10,000 terms, 148 more fail.
+- kind: Wrong equality case
+  name: Eccentricity minus remoteness
+  page: problems/agx-ecc-remoteness.md
+  source: Aouchiche and Hansen, 2011
+  found: The bound holds, but for odd n the extremal graph is the path, not the cycle.
+- kind: Wrong equality case
+  name: Distance Laplacian eigenvalues, Conjecture 5.3
+  page: problems/aouchiche-hansen-distance-laplacian.md
+  source: Aouchiche and Hansen, 2013
+  found: At 5 vertices a spider ties the path, which was claimed to be the only maximiser.
+- kind: Wrong equality case
+  name: Remoteness and the least distance eigenvalue
+  page: problems/lin-das-wu-remoteness.md
+  source: Lin, Das and Wu, 2016
+  found: The bound holds, but the star also attains it; the complete graph was said to be the only case.
+- kind: Proof
+  name: Graffiti.pc conjectures
+  page: problems/wowii-leftovers-2.md
+  source: Written on the Wall II
+  found: Proofs of 318, 343, 397c, 412b, 412d, 418b and 436c; 343 with computer help.
+- kind: Proof
+  name: Three OEIS conjectures
+  page: problems/oeis-conjectures.md
+  source: OEIS A072041, A394407, A256386
+  found: A proof of each.
+- kind: Proof
+  name: Semicharacters of finite groups
+  page: problems/semicharacters.md
+  source: Alon, 2011
+  found: The order of the group divides the number of semicharacters for every group of nilpotency class at most 2.
+- kind: Proof
+  name: r-good primes for coloured partitions
+  page: problems/arxiv-2612.35186-rgood.md
+  source: arXiv 2612.35186, 2026
+  found: Every prime from 61 to 397 is r-good for r = 2 to 5, each with a certificate. The authors' list stops at 59.
+- kind: Range checked
+  name: Hamilton paths in vertex-transitive graphs
+  page: problems/dupuis-wagon.md
+  source: Dupuis and Wagon, 2015
+  found: No counterexample among 1,409 graphs up to 306 vertices. The published check stopped at 31.
+- kind: Range checked
+  name: Trees with a vertex of degree 4 are not e-positive
+  page: problems/dsw-trees-e-positivity.md
+  source: Dahlberg, She and van Willigenburg, 2020
+  found: Every tree to 23 vertices. The published check stopped at 12.
+- kind: Range checked
+  name: Locally irregular colourings of snarks
+  page: problems/december-2026.md
+  source: Botler and Lomenha, 2026
+  found: Every snark of girth at least 4 to 24 vertices. The published check stopped at 20.
+- kind: Range checked
+  name: Divisor sums c(2^n) mod 4
+  page: problems/arxiv-2612.14686-c6.12.md
+  source: Sarmah and Kalita, 2026
+  found: Holds for every n from 2 to 52. The published check stopped at 30.
+- kind: Range checked
+  name: Restricted overpartition congruences
+  page: problems/arxiv-2612.27900-overpartitions.md
+  source: Alanazi and Saikia, 2026
+  found: Holds in every case checked, including k = 6 of Conjecture 7.1 and k = 8 of 7.2, which the authors did not check.
+- kind: Range checked
+  name: r-dynamic colourings of planar graphs
+  page: problems/december-2026.md
+  source: Song, Fan, Chen, Sun and Lai, 2014
+  found: Every connected planar graph to 11 vertices, at every r.

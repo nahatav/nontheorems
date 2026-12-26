@@ -1,24 +1,69 @@
-"""Build human-readable views from the registry: the README results table (between markers) and docs/REGISTRY.md."""
+"""Build human-readable views from the registry: the results tables in README.md, RESULTS.md and site/index.html
+(each between markers), docs/REGISTRY.md and the certificate pages."""
+import html
+import yaml
 from .registry import ROOT
 
 START, END = "<!-- results-table:start -->", "<!-- results-table:end -->"
+FSTART, FEND = "<!-- findings-table:start -->", "<!-- findings-table:end -->"
+FINDINGS = ROOT / "registry" / "findings.yaml"
+SITE_BASE = "https://github.com/nahatav/nontheorems/blob/main/"
+
+def findings(path=FINDINGS):
+    with open(path, encoding="utf8") as f:
+        rows = yaml.safe_load(f) or []
+    for r in rows:
+        missing = {"kind", "name", "page", "source", "found"} - set(r)
+        if missing:
+            raise SystemExit(f"{path.name}: row {r.get('name', '?')} lacks {', '.join(sorted(missing))}")
+        if not (ROOT / r["page"]).exists():
+            raise SystemExit(f"{path.name}: {r['page']} does not exist")
+    return rows
+
+def findings_table(rows):
+    """Same columns as the counterexample table: statement, source, finding, then the kind of result."""
+    out = ["| Statement | Source | What we found | Kind |", "|:--|:--|:--|:--|"]
+    out += [f"| [**{r['name']}**]({r['page']}) | {r['source']} | {r['found']} | {r['kind']} |" for r in rows]
+    return "\n".join(out)
+
+def findings_html(rows):
+    e = html.escape
+    return "\n".join(f'        <tr><td class="name"><a href="{SITE_BASE}{r["page"]}">{e(r["name"])}</a></td>'
+                     f'<td class="src">{e(r["source"])}</td><td>{e(r["found"])}</td><td class="src">{e(r["kind"])}</td></tr>'
+                     for r in rows)
+
+def _replace(text, start, end, body, name):
+    if start not in text or end not in text:
+        raise SystemExit(f"{name}: markers {start} ... {end} not found")
+    a, b = text.index(start) + len(start), text.index(end)
+    return text[:a] + "\n" + body + "\n" + text[b:]
+
+def views(entries):
+    """The new text of every file that holds a generated table, keyed by path."""
+    rows, out = findings(), {}
+    readme = ROOT / "README.md"
+    t = _replace(readme.read_text(encoding="utf8"), START, END, results_table(entries), readme.name)
+    out[readme] = _replace(t, FSTART, FEND, findings_table(rows), readme.name)
+    res = ROOT / "RESULTS.md"
+    out[res] = _replace(res.read_text(encoding="utf8"), FSTART, FEND, findings_table(rows), res.name)
+    site = ROOT / "site" / "index.html"
+    out[site] = _replace(site.read_text(encoding="utf8"), FSTART, FEND, findings_html(rows) + "\n       ", site.name)
+    return out
 
 def results_table(entries):
-    rows = ["| Conjecture | Source | What we found | Checked by |", "|:--|:--|:--|:--|"]
+    rows = ["| Statement | Source | What we found | Checked by |", "|:--|:--|:--|:--|"]
     for e in entries:
         h = e.get("headline")
         if h:
             rows.append(f"| [**{h['name']}**]({h.get('page') or 'RESULTS.md#' + h['anchor']}) | {h['source']} | {h['found']} | {h.get('checked', '')} |")
     return "\n".join(rows)
 
-def update_readme(entries, path=ROOT / "README.md"):
-    text = path.read_text(encoding="utf8")
-    if START not in text or END not in text:
-        raise SystemExit(f"{path.name}: markers {START} ... {END} not found")
-    a, b = text.index(START) + len(START), text.index(END)
-    new = text[:a] + "\n" + results_table(entries) + "\n" + text[b:]
-    changed = new != text
-    path.write_text(new, encoding="utf8", newline="\n")
+def update_readme(entries):
+    """Write every generated table; return True if any file changed."""
+    changed = False
+    for path, text in views(entries).items():
+        if path.read_text(encoding="utf8") != text:
+            path.write_text(text, encoding="utf8", newline="\n"); changed = True
     return changed
 
 def _link(e):

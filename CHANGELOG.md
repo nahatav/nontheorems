@@ -1,6 +1,10 @@
 # Changelog
 
 ## Unreleased
+- Results standardized. The non-counterexample findings live in `registry/findings.yaml`, and `python -m nontheorems
+  tables` writes them into README.md, RESULTS.md and the project page, so the three cannot drift apart. RESULTS.md has
+  one structure: Counterexamples, Other findings, Refuted first by others, Searched without success, Claimed proofs
+  tested, each a table where the content is a list.
 - Snarks of girth ≥ 4 to 24 vertices; new target, the Song et al. conjecture on r-dynamic colourings of planar graphs
   (all planar graphs to 11 vertices). RESULTS.md lists the new named searches and the cops result; the project page's
   counts updated (109 conjectures tracked, 76 open beyond those listed).

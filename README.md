@@ -21,7 +21,7 @@ Nontheorems is an open framework for finding counterexamples to published conjec
 ## Results so far
 
 <!-- results-table:start -->
-| Conjecture | Source | What we found | Checked by |
+| Statement | Source | What we found | Checked by |
 |:--|:--|:--|:--|
 | [**Independent domination**](notes/wowii-425e.md) | Written on the Wall II, no. 425e | Counterexample with 12 vertices, the smallest possible; the bound can fail by any amount. | Lean kernel; SAT for minimality |
 | [**Remoteness and distance eigenvalues**](notes/jia-song.md) | [Jia and Song 2018](https://doi.org/10.1186/s13660-018-1663-5), Conj. 3.8 | Fails from 5 vertices (two triangles sharing a vertex) and for an infinite family; the stated equality case does not fit the bound. | Exact arithmetic; exhaustive search to 10 vertices |
@@ -37,10 +37,10 @@ Nontheorems is an open framework for finding counterexamples to published conjec
 Each result has a [note](notes/README.md) written as a short paper: the statement as published, the counterexample, a
 proof that can be checked by hand wherever the result allows one, and a script that rechecks it in seconds. Two of them
 (independent domination and unimodal intervals) are also proved by the Lean kernel ([`verify/lean/`](verify/lean)). We found no earlier source for any finding in the
-table. Another 26 failures had already been published, and [we credit them](RESULTS.md#also-in-this-repository).
+table. Another 26 failures had already been published, and [we credit them](RESULTS.md#refuted-first-by-others).
 Conjectures that survived are kept with the range searched, among them Brouwer's conjecture, Seymour's second
 neighbourhood conjecture, the 1-2 conjecture and the DeLaViña–Waller conjecture
-([named searches](RESULTS.md#also-in-this-repository); every entry is in the [registry](docs/REGISTRY.md)).
+([named searches](RESULTS.md#searched-without-success); every entry is in the [registry](docs/REGISTRY.md)).
 
 ```bash
 pip install -r requirements.txt && python -m nontheorems verify --ci     # every fast check, about a minute
@@ -50,28 +50,30 @@ What each check does, and what it does not cover, is in [docs/verify.md](docs/ve
 
 ## Other findings
 
-Not every search ends in a counterexample. These results are new as far as we know; like the rest, they are
-computer-checked and not yet reviewed.
+Results that are not counterexamples, in the same form as the table above. As far as we know each is new; like the
+rest, they are computer-checked and not yet reviewed. More detail is in [RESULTS.md](RESULTS.md#other-findings).
 
-| Kind | Statement | What we found |
-|:--|:--|:--|
-| Smaller example | [Cops and attacking robbers](problems/december-2026.md) (Brendle, Lacaze-Masmonteil and Ueckerdt, 2026) | A 13-vertex graph whose attacking cop number exceeds its cop number by 2, one vertex fewer than the published example. A graph needing 4 attacking cops first appears at 12 vertices. |
-| Smallest counterexamples | [Laplacian spectral radius bounds](problems/laplacian-radius-bounds.md) (Brankov, Hansen and Stevanović, 2006) | 21 bounds already refuted with 12 or more vertices first fail at 10, the smallest possible. |
-| Smallest counterexamples | [Zombie damage, Conjecture 22](problems/arxiv-2607.16382-zombie.md) (Davila, 2026) | Refuted by others first. The smallest counterexamples have 9 vertices; there are 151 of them. |
-| More counterexamples | [Orders of simple groups are Zumkeller](problems/oeis-conjectures.md) (OEIS A001034) | Refuted by others at a(175). Among the first 10,000 terms, 148 more fail. |
-| Wrong equality case | [Eccentricity minus remoteness](problems/agx-ecc-remoteness.md) (Aouchiche and Hansen, 2011) | The bound holds, but for odd n the extremal graph is the path, not the cycle. |
-| Wrong equality case | [Distance Laplacian eigenvalues, Conjecture 5.3](problems/aouchiche-hansen-distance-laplacian.md) (Aouchiche and Hansen, 2013) | At 5 vertices a spider ties the path, which was claimed to be the only maximiser. |
-| Wrong equality case | [Remoteness and the least distance eigenvalue](problems/lin-das-wu-remoteness.md) (Lin, Das and Wu, 2016) | The bound holds, but the star also attains it; the complete graph was said to be the only case. |
-| Proof | [Graffiti.pc conjectures](problems/wowii-leftovers-2.md) (Written on the Wall II) | Proofs of 318, 343, 397c, 412b, 412d, 418b and 436c; 343 with computer help. |
-| Proof | [Three OEIS conjectures](problems/oeis-conjectures.md) (OEIS A072041, A394407, A256386) | A proof of each. |
-| Proof | [Semicharacters of finite groups](problems/semicharacters.md) (Alon, 2011) | The order of the group divides the number of semicharacters for every group of nilpotency class at most 2. |
-| Proof | [r-good primes for coloured partitions](problems/arxiv-2612.35186-rgood.md) (arXiv 2612.35186, 2026) | Every prime from 61 to 397 is r-good for r = 2 to 5, each with a certificate. The authors' list stops at 59. |
-| Range checked | [Hamilton paths in vertex-transitive graphs](problems/dupuis-wagon.md) (Dupuis and Wagon, 2015) | No counterexample among 1,409 graphs up to 306 vertices. The published check stopped at 31. |
-| Range checked | [Trees with a vertex of degree 4 are not e-positive](problems/dsw-trees-e-positivity.md) (Dahlberg, She and van Willigenburg, 2020) | Every tree to 23 vertices. The published check stopped at 12. |
-| Range checked | [Locally irregular colourings of snarks](problems/december-2026.md) (Botler and Lomenha, 2026) | Every snark of girth at least 4 to 24 vertices. The published check stopped at 20. |
-| Range checked | [Divisor sums c(2^n) mod 4](problems/arxiv-2612.14686-c6.12.md) (Sarmah and Kalita, 2026) | Holds for every n from 2 to 52. The published check stopped at 30. |
-| Range checked | [Restricted overpartition congruences](problems/arxiv-2612.27900-overpartitions.md) (Alanazi and Saikia, 2026) | Holds in every case checked, including k = 6 of Conjecture 7.1 and k = 8 of 7.2, which the authors did not check. |
-| Range checked | [r-dynamic colourings of planar graphs](problems/december-2026.md) (Song, Fan, Chen, Sun and Lai, 2014) | Every connected planar graph to 11 vertices, at every r. |
+<!-- findings-table:start -->
+| Statement | Source | What we found | Kind |
+|:--|:--|:--|:--|
+| [**Cops and attacking robbers**](problems/december-2026.md) | Brendle, Lacaze-Masmonteil and Ueckerdt, 2026 | A 13-vertex graph whose attacking cop number exceeds its cop number by 2, one vertex fewer than the published example. A graph needing 4 attacking cops first appears at 12 vertices. | Smaller example |
+| [**Laplacian spectral radius bounds**](problems/laplacian-radius-bounds.md) | Brankov, Hansen and Stevanović, 2006 | 21 bounds already refuted with 12 or more vertices first fail at 10, the smallest possible. | Smallest counterexamples |
+| [**Zombie damage, Conjecture 22**](problems/arxiv-2607.16382-zombie.md) | Davila, 2026 | Refuted by others first. The smallest counterexamples have 9 vertices; there are 151 of them. | Smallest counterexamples |
+| [**Orders of simple groups are Zumkeller**](problems/oeis-conjectures.md) | OEIS A001034 | Refuted by others at a(175). Among the first 10,000 terms, 148 more fail. | More counterexamples |
+| [**Eccentricity minus remoteness**](problems/agx-ecc-remoteness.md) | Aouchiche and Hansen, 2011 | The bound holds, but for odd n the extremal graph is the path, not the cycle. | Wrong equality case |
+| [**Distance Laplacian eigenvalues, Conjecture 5.3**](problems/aouchiche-hansen-distance-laplacian.md) | Aouchiche and Hansen, 2013 | At 5 vertices a spider ties the path, which was claimed to be the only maximiser. | Wrong equality case |
+| [**Remoteness and the least distance eigenvalue**](problems/lin-das-wu-remoteness.md) | Lin, Das and Wu, 2016 | The bound holds, but the star also attains it; the complete graph was said to be the only case. | Wrong equality case |
+| [**Graffiti.pc conjectures**](problems/wowii-leftovers-2.md) | Written on the Wall II | Proofs of 318, 343, 397c, 412b, 412d, 418b and 436c; 343 with computer help. | Proof |
+| [**Three OEIS conjectures**](problems/oeis-conjectures.md) | OEIS A072041, A394407, A256386 | A proof of each. | Proof |
+| [**Semicharacters of finite groups**](problems/semicharacters.md) | Alon, 2011 | The order of the group divides the number of semicharacters for every group of nilpotency class at most 2. | Proof |
+| [**r-good primes for coloured partitions**](problems/arxiv-2612.35186-rgood.md) | arXiv 2612.35186, 2026 | Every prime from 61 to 397 is r-good for r = 2 to 5, each with a certificate. The authors' list stops at 59. | Proof |
+| [**Hamilton paths in vertex-transitive graphs**](problems/dupuis-wagon.md) | Dupuis and Wagon, 2015 | No counterexample among 1,409 graphs up to 306 vertices. The published check stopped at 31. | Range checked |
+| [**Trees with a vertex of degree 4 are not e-positive**](problems/dsw-trees-e-positivity.md) | Dahlberg, She and van Willigenburg, 2020 | Every tree to 23 vertices. The published check stopped at 12. | Range checked |
+| [**Locally irregular colourings of snarks**](problems/december-2026.md) | Botler and Lomenha, 2026 | Every snark of girth at least 4 to 24 vertices. The published check stopped at 20. | Range checked |
+| [**Divisor sums c(2^n) mod 4**](problems/arxiv-2612.14686-c6.12.md) | Sarmah and Kalita, 2026 | Holds for every n from 2 to 52. The published check stopped at 30. | Range checked |
+| [**Restricted overpartition congruences**](problems/arxiv-2612.27900-overpartitions.md) | Alanazi and Saikia, 2026 | Holds in every case checked, including k = 6 of Conjecture 7.1 and k = 8 of 7.2, which the authors did not check. | Range checked |
+| [**r-dynamic colourings of planar graphs**](problems/december-2026.md) | Song, Fan, Chen, Sun and Lai, 2014 | Every connected planar graph to 11 vertices, at every r. | Range checked |
+<!-- findings-table:end -->
 
 ## Methods
 
