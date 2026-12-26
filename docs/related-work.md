@@ -38,7 +38,16 @@ repository (AI agents; arXiv papers from 26 Oct to 25 Nov 2026), the Omega Insti
 (refutations proved in Lean), repositories working through the Cazenave spectral corpus, and the OpenConjecture and
 OpenProblemBench benchmarks (arXiv 2610.40382, 2612.38824), which find counterexamples for roughly a third of randomly
 sampled recent conjectures. Public lists of AI-assisted results (the AIMath list cited in arXiv 2608.29595 counted 506 by
-August 2026) and catalogues such as mathconjectures.com are now part of every prior-work search. [the plan](../research/notebook/plan.md) describes how we position against them.
+August 2026) and catalogues such as mathconjectures.com are now part of every prior-work search.
+
+A GitHub search on 26 December found 497 repositories created since September 2026 that describe counterexamples,
+disproofs or refutations, 368 of them in December alone; about 150 mention Lean. Most hold a single result for a single
+recent paper. A few run continuously over shared target lists: lefttosolve2/open-math-agents (agent-written proofs and
+disproofs, reviewed through pull requests), shaivsaga/formal-math-shelf and yinxu25/lts-watch both work through the
+open statements of google-deepmind/formal-conjectures, and the Omega Institute's trureturing proves its refutations in
+Lean. Because several groups mine the same formal-conjectures entries, an OEIS or Wikipedia statement from that list is
+often settled elsewhere within days, so the prior-work search there includes these repositories and their pull
+requests. [the plan](../research/notebook/plan.md) describes how we position against them.
 
 ## Where this framework differs
 

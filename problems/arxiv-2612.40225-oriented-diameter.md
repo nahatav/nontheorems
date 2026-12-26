@@ -34,3 +34,8 @@ Regular graphs, which include the paper's tight family:
 | 5-regular, n = 10, 12, 14 | 60, 7,848, 3,459,383 | 1 at n = 14, with a bridge |
 
 So no counterexample with δ ≥ 3 on 11 or fewer vertices; Hamiltonicity was only needed for the graphs left open.
+
+An earlier, independent program, `src/orient/odiam.py`, tests only Hamiltonian graphs and settles each with an exact SAT
+check (an orientation with every directed distance at most B), optionally after a local-search prefilter. It covers every
+connected graph with δ ≥ 3 to 9 vertices (84,242 at n = 9) and the 1,249,972 with δ ≥ 4 at 10 vertices, with and without
+the prefilter, and agrees. Its own controls: od(K₄) = 3, od(K₅) = 2, od(C₆) = 5, od(Petersen) = 6, od(K₃,₃) = 3.

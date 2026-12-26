@@ -34,7 +34,7 @@
 | Number of semicharacters divisible by the group order (arXiv 1112.6125) | about 13,000 random p-groups and 43,000 glued cases; proved here for class at most 2: [notes](../../problems/semicharacters.md) |
 | Even perfect numbers as sums of three cubes (arXiv 1504.07322) | exponents 3 to 31, complete; half of all exponents proved, already known: [scan notes](../../problems/arxiv-scan.md) |
 | Moebius values on path and house intervals (arXiv 1806.01821 Conj. 4.16, 4.17) | 4.16 for all n <= 9, 4.17 for n <= 8: [notes](../../problems/graph-poset-unimodal.md) |
-| Oriented diameter of Hamiltonian graphs, od <= floor(3n/(delta+1)) (arXiv 2612.40225, Section 6) | all graphs with minimum degree >= 3, n <= 10: [notes](../../problems/arxiv-2612.40225-oriented-diameter.md) |
+| Oriented diameter of Hamiltonian graphs, od <= floor(3n/(delta+1)) (arXiv 2612.40225, Section 6) | all graphs with minimum degree >= 3, n <= 11: [notes](../../problems/arxiv-2612.40225-oriented-diameter.md) |
 | q,t-Catalan flat middle (arXiv 2605.13003 Conj. 5.38; proved since, arXiv 2609.21403) | all n <= 20: [triage](../../problems/openconjecture-triage.md) |
 | Numerical semigroups, s_m >= c + d - e (arXiv 1002.1744 Conj. 3.5) | all 21.3 million semigroups of genus <= 31: [scan notes](../../problems/arxiv-scan.md) |
 | Largest permanent of a bipartite tournament, odd n (arXiv 1310.5634 Conj. 11) | annealing meets the conjectured value exactly at n = 9 and 11: [scan notes](../../problems/arxiv-scan.md) |
@@ -108,14 +108,9 @@ Local queue (8 threads):
   cographs to 16 vertices found no counterexample ([notes](../../problems/lew-brouwer-complexes.md)).
 
 Extra machine (an 8-core Colab runtime, through `nontheorems/worker.py`):
-- D-colouring conjecture (arXiv 2606.06831), connected graphs on 11 vertices, all 8 parts rerun with the fixed program ([notes](../../problems/d-colouring-diamonds.md)).
-- Total colouring conjecture, 11 vertices with maximum degree at most 8 (`tc11_*`; 4 of 8 parts done, no counterexample).
-- Erdős–Nešetřil strong edge colouring at maximum degree 4, 14 vertices with 21–28 edges (`sec14_*`).
-- Laplacian spectral radius bounds: all subquartic graphs on 12 vertices (control), equitable partitions with 4 classes ([notes](../../problems/laplacian-radius-bounds.md)).
 - Dahlberg–She–van Willigenburg conjecture, every tree of maximum degree 4 with 23 and 24 vertices ([notes](../../problems/dsw-trees-e-positivity.md)).
-- Local irregularity conjectures: total version at 10 vertices, doubled version at 11 ([notes](../../problems/local-irregularity.md)).
-- Grünbaum's conjecture for k = 2: Γ(12; 2) (about 5 × 10¹⁰ graphs, 16 parts) ([notes](../../problems/grunbaum-longest-cycles.md)).
-- Foley–Hoàng–Merkel conjecture, connected (claw, net)-free graphs with 13 vertices, 1 of 4 parts done, the rest queued ([notes](../../problems/foley-hoang-merkel.md)).
+- Universal decomposability of near-regular tournaments, order 12, every length multiset, parts 0–95 of 128 (parts 96–127 run locally) ([notes](../../problems/december-2026.md)).
+- Queued there: Erdős–Nešetřil strong edge colouring at maximum degree 4, 14 vertices with 21–28 edges (`sec14_*`), and the Brankov–Hansen–Stevanović bounds on all connected subquartic graphs with 12 vertices ([notes](../../problems/laplacian-radius-bounds.md)).
 
 ## Queued next
 WSL queue: `~/hunt/out/runq.sh` starts the next line of `jobs.txt` whenever fewer than 8 searches run (started lines go to `jobs.started`; each writes its own `.txt`).
@@ -123,6 +118,7 @@ WSL queue: `~/hunt/out/runq.sh` starts the next line of `jobs.txt` whenever fewe
   finished order-256 cases hit the 3-hour limit undecided, so these need a faster method, not more time.
 
 ## Finished 26 December
+- Total colouring conjecture on every graph with at most 11 vertices (869,368,023 connected graphs in the open range at n = 11): no counterexample ([notes](../../problems/total-colouring.md)).
 - Lew's Conjecture 7.1 and its signless version on every graph with 11 vertices (1,018,997,864): no counterexample; the smallest positive slack fell from 0.0039 at 10 vertices to 0.0027 ([notes](../../problems/lew-brouwer-complexes.md)).
 - Wang–Wu Question 4.2 (spanning trees with prescribed odd vertices under Ore's condition) on every graph to 11 vertices (40,466,032 open pairs at n = 11): no counterexample ([notes](../../problems/december-2026.md)).
 - Foley–Hoàng–Merkel conjecture, every connected (claw, net)-free graph on 13 vertices (22,882,200): all e-positive ([notes](../../problems/foley-hoang-merkel.md)).

@@ -98,3 +98,15 @@ What still pays:
   coded statements in their repository (RoucairolMilo/refutationGBR) are not all faithful (their 262 can never fail and
   their 698 uses negative Laplacian eigenvalues). Take each statement from *Written on the Wall* itself and check its
   status first.
+
+## Landscape and lessons, 26 December
+- Hundreds of repositories now publish one-off refutations of recent arXiv conjectures, and the shared target lists
+  (formal-conjectures, OEIS conjectures) are mined by several groups at once. Two picks from formal-conjectures turned
+  out to be settled or nearly settled elsewhere the same week (A391791, the 2501.03234 reduction).
+- What others rarely do is exhaustive enumeration at the edge of feasibility: all graphs on 11 vertices (about 10⁹),
+  structured classes at 12 and 13 vertices, all near-regular tournaments of order 12. These runs give statements that stay
+  useful whatever the outcome, and they are where the local machine and the cloud bridge add the most.
+- Fresh papers from the last week (math.CO, math.NT) still give the best chance of a counterexample, especially open
+  questions stated at the end of AI-assisted papers, where the authors' own checks are often small.
+- Watch shrinking margins. Lew's Conjecture 7.1 had its smallest slack fall from 0.0039 at 10 vertices to 0.0027 at 11;
+  following the extremal family showed a positive slack of order n⁻³, so that lead is closed.

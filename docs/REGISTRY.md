@@ -4,7 +4,7 @@ Generated from `registry/conjectures.yaml` by `python -m nontheorems tables`. Do
 
 Every entry is unreviewed. "Refuted" means a counterexample passed independent computer checks; "proved" means a proof was written here; neither has been examined by experts.
 
-dropped: 2 · open: 80 · proved: 4 · refuted: 20
+dropped: 2 · open: 79 · proved: 4 · refuted: 20
 
 ## Refuted
 
@@ -63,7 +63,6 @@ dropped: 2 · open: 80 · proved: 4 · refuted: 20
 | [Strong Target Conjecture (graph pebbling)](../problems/pebbling-target.md) | arXiv 2112.09753 | all connected graphs to 8 vertices with 2 pebbles wanted, 7 with 3 or 4 | - |
 | [Expected chromatic number of random subgraphs](../problems/random-subgraph-chromatic.md) | arXiv 1811.02018, Conjecture 2 | edge-critical graphs, k = 4 to 11 vertices, k = 5 to 10, k = 6 to 9 | - |
 | [Edge-magic maximal outerplanar graphs](../problems/edge-magic-outerplanar.md) | arXiv 1207.2977 | all graphs of order 11 and 13, 40 of order 17 | - |
-| [Oriented diameter of Hamiltonian graphs with minimum degree delta](../problems/arxiv-2612.40225.md) | arXiv arXiv 2612.40225, final Conjecture (Chang, Dankelmann, Mafunda, Zhang, 24 Dec 2026) | all Hamiltonian graphs with n <= 9; n = 10 with delta >= 4 (n = 11 with delta >= 6 running) | - |
 | [Nordhaus-Gaddum bound for normalized algebraic connectivity (small n)](../problems/arxiv-2612.39064-fkk.md) | arXiv Faught, Kempton, Knudson, Appl. Math. Comput. 480 (2024), Conjecture 1; open for n < 488 after arXiv 2612.39064 | all graphs with n <= 10 (12,005,168 at n = 10); near-extremal graphs to n = 13 | - |
 | [Wang-Lazebnik-Thomason cycle lengths in Wenger graphs (small fields)](../problems/arxiv-2612.38329-wenger.md) | arXiv Wang, Lazebnik, Thomason; as stated in arXiv 2612.38329, Conjecture 1 | W_2(3), W_1(4), W_1(5) complete; W_2(4) up to half-length 61 (62, 63 running) | - |
 | [Divisor sum c(2^n) mod 4 is periodic (Sarmah-Kalita)](../problems/arxiv-2612.14686-c6.12.md) | arXiv arXiv 2612.14686, Conjecture 6.12 (Sarmah, Kalita) | 2 <= n <= 52 (authors: n <= 30) | - |
@@ -113,7 +112,7 @@ dropped: 2 · open: 80 · proved: 4 · refuted: 20
 | [Balister-Gyori-Schelp conjecture: zero-sum nonzero requests in F_2^s are the differences of a pairing](../problems/balister-gyori-schelp.md) | [P. N. Balister, E. Gyori, R. H. Schelp, Eur. J. Combin. 32 (2011) 533-537; known cases in arXiv 2607.08630; open in google-deepmind/formal-conjectures](https://arxiv.org/abs/2607.08630) | every request multiset with at most 8 distinct values at s = 6 (one request set per GL(6,2)-orbit; 2,052,245 instances at t = 8) and at most 7 at s = 7, and at most 4 at s = 8 (16,678,620 instances, every request set), outside the proved hyperplane case | - |
 | [Lew's extensions of Brouwer's conjecture (simplicial complexes, Conjecture 1.5; graphs, Conjecture 7.1)](../problems/lew-brouwer-complexes.md) | [arXiv 2508.04209](https://arxiv.org/abs/2508.04209) | Conjecture 1.5 for every set of triangles (r = 2) and of tetrahedra (r = 3) on 5 and 6 vertices, and a first-order perturbation test at all equality joins of split graphs; Conjecture 7.1 and the signless version for every graph to 11 vertices (1,018,997,864 at n = 11); Conjecture 7.1 for every threshold graph to 18 vertices and every cograph to 16 vertices (both exact, integer spectra) | - |
 | [The 1-2 conjecture](../problems/one-two-conjecture.md) | [J. Przybyło and M. Woźniak, On a 1,2 conjecture, DMTCS 12 (2010)](https://dmtcs.episciences.org/491) | all graphs with at most 11 vertices (1,006,700,565 connected at n = 11) | - |
-| [Total colouring conjecture](../problems/total-colouring.md) | [M. Behzad (1965); V. G. Vizing (1964); see the survey arXiv 1812.05833](https://arxiv.org/abs/1812.05833) | all graphs with at most 10 vertices (8,375,875 connected graphs in the open range 6 <= Delta < 3n/4 at n = 10); n = 11 queued | - |
+| [Total colouring conjecture](../problems/total-colouring.md) | [M. Behzad (1965); V. G. Vizing (1964); see the survey arXiv 1812.05833](https://arxiv.org/abs/1812.05833) | all graphs with at most 11 vertices (869,368,023 connected graphs in the open range 6 <= Delta < 3n/4 at n = 11) | - |
 | [Erdős–Nešetřil strong edge colouring bound at maximum degree 4](../problems/erdos-149.md) | [Erdős Problem 149 (Erdős and Nešetřil)](https://www.erdosproblems.com/149) | all connected graphs with at most 13 vertices (37,111,262 with at least 21 edges at n = 13); 14 queued | - |
 | [Overfull conjecture](../problems/overfull.md) | [A. G. Chetwynd and A. J. W. Hilton (1986); see arXiv 2308.16808](https://arxiv.org/abs/2308.16808) | all connected graphs with at most 11 vertices (1,006,695,041 with Delta > n/3 at n = 11; 274,124 have an overfull subgraph, the rest are Delta-colourable) | - |
 | [The octal game .404 has no P-position after 286](../problems/formal-conjectures-picks.md) | [OEIS A394752](https://oeis.org/A394752) | heap sizes <= 10^6 (Irvine: 250,000); Grundy values at most 256, no provable period p <= N/3 | - |

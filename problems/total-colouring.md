@@ -17,6 +17,9 @@ every colouring it finds. Controls (`tc all`): K₄, C₄ and C₅ need Δ + 2, 
 | 8 | all 4,731 connected graphs with Δ ≥ 6 have a (Δ + 2)-total colouring |
 | 9 | all 185,380 connected graphs with Δ ≥ 6 have one (the open range here is Δ = 6) |
 | 10 | all 8,375,875 connected graphs with Δ = 6 or 7 (the open range) have one |
-| 11 | Δ = 6, 7, 8: queued (`~/hunt/out/tc11_*.txt`) |
+| 11 | all 869,368,023 connected graphs with Δ = 6, 7 or 8 (the open range) have one |
 
-Unreviewed.
+Together with the theorems above, this covers every graph with at most 11 vertices: components with fewer
+vertices are covered by the smaller rows, Δ ≤ 5 is Kostochka's theorem and Δ ≥ 9 > 3n/4 is Hilton and Hind's. The
+11-vertex run went through the 890,871,363 connected graphs with Δ ≤ 8 in 8 parts on the cloud machine, about 7 hours
+in total. Unreviewed.
