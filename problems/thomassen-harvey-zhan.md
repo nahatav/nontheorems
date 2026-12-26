@@ -20,5 +20,6 @@ outside both conjectures); the Petersen graph has circumference 9 with chords.
 |---|---|---|---|---|
 | ≤ 8 | 7,657 | 2,544 | 2,752 | all three hold |
 | 9 | 194,066 | 80,890 | 84,151 | all three hold; Zhan's bound is attained (slack 0) |
+| 10 | 9,743,542 | 5,114,079 | 5,201,856 | all three hold (159 graphs have a chordless longest cycle, all outside both conjectures) |
 
-10 vertices are queued. Unreviewed.
+The 2-connected count at 10 matches OEIS A002218. Unreviewed.
