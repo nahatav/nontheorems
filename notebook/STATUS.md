@@ -79,7 +79,7 @@
 
 ## Running now
 Local queue (8 threads):
-- DeLaViña–Waller annealing reruns at 19 to 41 vertices (`dwa_*`) and the induced-subgraph spectral radius check at 9 vertices (`indsub9_*`), then the queue below.
+- Mojallal Laplacian energy claims at 11 vertices (`lek11_*`) and the last induced-subgraph part at 9 vertices, then the queue below.
 
 Extra machine (an 8-core Colab runtime, through `nontheorems/worker.py`):
 - Total colouring conjecture, 11 vertices with maximum degree at most 8 (`tc11_*`; 4 of 8 parts done, no counterexample).
@@ -101,6 +101,8 @@ WSL queue: `~/hunt/out/runq.sh` starts the next line of `jobs.txt` whenever fewe
 - The remaining perfect-basis cases of order 256, and order 562, last.
 
 ## Finished 25 December
+- Mojallal Laplacian energy claims, all connected graphs on 10 vertices: hold; the pineapple is the unique maximiser ([notes](../problems/mojallal-laplacian-energy.md)).
+- DeLaViña–Waller annealing at 19 to 41 vertices: nothing above the bound ([notes](../problems/delavina-waller-wiener.md)).
 - Forest cut conjecture (arXiv 2409.17724), every connected graph to 10 vertices with fewer than 3n − 6 edges: all have a forest cut ([notes](../problems/forest-cuts.md)).
 - Laplacian spectral radius bounds, all 1,006,700,565 connected graphs on 11 vertices: Bounds 44 and 46 and the 22 proved bounds hold; bounds 15, 31 and 68 fail first here.
 - Thomassen, Harvey and Zhan conjectures on longest cycles and paths, every 2-connected graph to 9 vertices: all hold ([notes](../problems/thomassen-harvey-zhan.md)).

@@ -18,7 +18,8 @@ pineapple in claim 2.
 **Checked** (`src/remoteness/lek.c`: Laplacian spectrum, every k in range, tolerance 1e-9, and every equality case):
 all connected graphs with 4 to 9 vertices. There are no violations of claim 1, and every equality is the pineapple. For claim 2,
 the pineapple is the unique maximiser for n = 5 to 9, and at n = 4 it ties with two other graphs, as the n > 4 condition
-allows. 10 and 11 vertices are queued (`lek10`, `lek11_*`).
+allows. At 10 vertices (all 11,716,571 connected graphs) claim 1 holds, its only equality cases are the pineapple, and
+the pineapple PA₁₀,₇ is the unique maximiser of Laplacian energy (32.4). 11 vertices are running (`lek11_*`).
 
 **Prior work.** 25 Dec 2026: the paper is the only source found for the bound; the VDJT conjecture had been checked by its
 authors on small graphs.
