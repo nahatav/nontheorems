@@ -18,7 +18,7 @@ skipped. A disconnected graph colours component by component, so connected graph
 
 Controls: `dcol exact` gives χ'_D(K_{Δ+1}) = 6, 10, 15, 21, 28 for Δ = 3, …, 7, and C₅ needs 3 = C(3, 2) colours.
 `verify/check_d_colouring.py` (diamonds listed explicitly as subgraphs, then plain backtracking) recomputes χ'_D
-and agrees on all 995 connected graphs to 7 vertices.
+and agrees on all 995 connected graphs to 7 vertices and all 11,117 on 8 vertices.
 
 | n | connected graphs | with m > C(Δ+1, 2), Δ ≥ 6 | needing more than C(Δ+1, 2) |
 |---|---|---|---|
@@ -26,4 +26,4 @@ and agrees on all 995 connected graphs to 7 vertices.
 | 9 | 261,080 | 8,784 | none |
 | 10 | 11,716,571 | 1,801,243 | none |
 
-11 vertices are queued. Apart from K_{Δ+1} and odd cycles, no graph needed exactly C(Δ + 1, 2) colours. Unreviewed.
+11 vertices are running. Apart from K_{Δ+1} and odd cycles, no graph needed exactly C(Δ + 1, 2) colours. Unreviewed.

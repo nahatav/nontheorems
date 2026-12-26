@@ -1,5 +1,5 @@
 """Draws the graph pictures used in notes/. usage: python notes/figures/draw.py"""
-import math, os, networkx as nx, matplotlib
+import itertools, math, os, networkx as nx, matplotlib
 matplotlib.use("Agg"); import matplotlib.pyplot as plt
 OUT = os.path.dirname(os.path.abspath(__file__))
 BLUE, GREY, RED, INK = "#1a73e8", "#9aa0a6", "#d93025", "#202124"
@@ -9,15 +9,37 @@ def draw(G, pos, name, colors=None, labels=True, size=(4.2, 4.2), node=340):
     nx.draw_networkx_edges(G, pos, ax=ax, edge_color=GREY, width=1.3)
     nx.draw_networkx_nodes(G, pos, ax=ax, node_color=[(colors or {}).get(v, BLUE) for v in G], node_size=node, linewidths=0)
     if labels: nx.draw_networkx_labels(G, pos, ax=ax, font_color="white", font_size=8, font_family="DejaVu Sans")
-    ax.set_axis_off(); ax.set_aspect("equal"); fig.tight_layout(pad=0.2)
-    fig.savefig(os.path.join(OUT, name), transparent=False, facecolor="white"); plt.close(fig)
+    # pad the data range so no node is cut off: a node of area `node` points^2 has radius sqrt(node/pi) points
+    xs = [p[0] for p in pos.values()]; ys = [p[1] for p in pos.values()]
+    w = max(max(xs) - min(xs), 1e-9); h = max(max(ys) - min(ys), 1e-9); span = max(w, h)
+    pad = 0.12 * span + 0.05
+    ax.set_xlim(min(xs) - pad, max(xs) + pad); ax.set_ylim(min(ys) - pad, max(ys) + pad)
+    ax.set_axis_off(); ax.set_aspect("equal", adjustable="box")
+    fig.savefig(os.path.join(OUT, name), transparent=False, facecolor="white", bbox_inches="tight", pad_inches=0.08); plt.close(fig)
+
+def clear_layout(G, tries=300):
+    """The layout, among Kamada-Kawai and seeded spring layouts, whose closest node-node or node-edge distance (relative
+    to the drawing's size) is largest, so no two nodes crowd and no edge runs through a node."""
+    import numpy as np
+    def score(pos):
+        P = {v: np.array(p, float) for v, p in pos.items()}; span = np.ptp(np.array(list(P.values())), axis=0).max()
+        best = min(np.linalg.norm(P[a] - P[b]) for a, b in itertools.combinations(G, 2))
+        for u, w in G.edges():
+            d = P[w] - P[u]; L = d @ d
+            for v in G:
+                if v in (u, w): continue
+                t = min(1, max(0, (P[v] - P[u]) @ d / L)); best = min(best, np.linalg.norm(P[v] - P[u] - t * d))
+        return best / span
+    cands = [nx.kamada_kawai_layout(G)] + [nx.spring_layout(G, seed=s, iterations=200) for s in range(tries)]
+    cands += [nx.kamada_kawai_layout(G, pos=c) for c in cands[1:40]]
+    return max(cands, key=score)
 
 def circle(vs, r=1.0, start=90):
     return {v: (r * math.cos(math.radians(start - 360 * k / len(vs))), r * math.sin(math.radians(start - 360 * k / len(vs)))) for k, v in enumerate(vs)}
 
 # WOWII 425e: K_??ww[XJNNd. Pendant vertex 0 (in no triangle) hangs from vertex 1.
 G = nx.from_graph6_bytes(b"K_??ww[XJNNd")
-pos = nx.kamada_kawai_layout(G)
+pos = clear_layout(G)
 draw(G, pos, "wowii-425e.png", colors={0: RED, 1: INK})
 
 # Smith: 6-cycle 0-3-1-5-2-4 with vertex 6 joined to 0, 1, 2.
@@ -34,23 +56,45 @@ for k in range(1, 8):
         g = H.subgraph(S)
         if nx.is_connected(g) and not any(nx.is_isomorphic(g, r) for r in reps): reps.append(nx.convert_node_labels_to_integers(nx.Graph(g)))
     rows.append(reps)
-fig, axes = plt.subplots(7, 3, figsize=(4.6, 9.4), dpi=200)
+def unit(g):
+    """A layout of g without crossings where possible, scaled into the unit square and centred."""
+    import numpy as np
+    if len(g) == 1: return {v: (0.5, 0.5) for v in g}
+    if len(g) == 2: v, w = list(g); return {v: (0.15, 0.5), w: (0.85, 0.5)}
+    if nx.is_tree(g) and max(d for _, d in g.degree()) <= 2:          # paths: a straight line
+        ends = [v for v in g if g.degree(v) == 1]; order = nx.shortest_path(g, ends[0], ends[1])
+        return {v: (0.08 + 0.84 * i / (len(g) - 1), 0.5) for i, v in enumerate(order)}
+    pos = nx.planar_layout(g) if nx.check_planarity(g)[0] else nx.kamada_kawai_layout(g)
+    pos = nx.kamada_kawai_layout(g, pos=pos)
+    if nx.check_planarity(g)[0]:                                        # keep the crossing-free embedding if KK breaks it
+        def crosses(P):
+            E = list(g.edges())
+            def ccw(A, B, C): return (C[1]-A[1])*(B[0]-A[0]) > (B[1]-A[1])*(C[0]-A[0])
+            return any(len({a, b, c, d}) == 4 and ccw(P[a], P[c], P[d]) != ccw(P[b], P[c], P[d]) and ccw(P[a], P[b], P[c]) != ccw(P[a], P[b], P[d])
+                       for (a, b), (c, d) in itertools.combinations(E, 2))
+        if crosses(pos): pos = nx.planar_layout(g)
+    P = np.array(list(pos.values())); lo = P.min(0); span = (P.max(0) - lo).max()
+    off = (1 - (P.max(0) - lo) / span) / 2
+    return {v: tuple(0.08 + 0.84 * (off + (np.array(pos[v]) - lo) / span)) for v in g}
+
+fig, ax = plt.subplots(figsize=(4.8, 7.2), dpi=200)
+CELL, GAP = 1.0, 0.45
 for k, reps in enumerate(rows):
-    for j in range(3):
-        ax = axes[k][j]; ax.set_axis_off()
-        if j < len(reps):
-            g = reps[j]; p = nx.kamada_kawai_layout(g) if len(g) > 2 else {v: (v, 0) for v in g}
-            if len(g) == 1: p = {0: (0, 0)}
-            nx.draw_networkx_edges(g, p, ax=ax, edge_color=GREY, width=1.2)
-            nx.draw_networkx_nodes(g, p, ax=ax, node_color=BLUE, node_size=40, linewidths=0)
-            ax.set_aspect("equal"); ax.margins(0.25)
-    axes[k][0].text(-0.35, 0.5, (f"1 vertex: {len(reps)}" if k == 0 else f"{k + 1} vertices: {len(reps)}"), transform=axes[k][0].transAxes, ha="right", va="center", fontsize=12, color=INK)
-fig.subplots_adjust(left=0.40, right=0.98, top=0.99, bottom=0.01, hspace=0.25)
-fig.savefig(os.path.join(OUT, "smith-poset-subgraphs.png"), facecolor="white"); plt.close(fig)
+    y0 = -(k * (CELL + GAP))
+    dip = k == 4                                                        # 5 vertices: 2, between 3 and 3
+    ax.text(-0.25, y0 + 0.5, (f"1 vertex: {len(reps)}" if k == 0 else f"{k + 1} vertices: {len(reps)}"), ha="right",
+            va="center", fontsize=9, color=RED if dip else INK, fontweight="bold" if dip else "normal")
+    for j, g in enumerate(reps):
+        p = {v: (x + j * (CELL + GAP), y + y0) for v, (x, y) in unit(g).items()}
+        nx.draw_networkx_edges(g, p, ax=ax, edge_color=GREY, width=1.1)
+        nx.draw_networkx_nodes(g, p, ax=ax, node_color=RED if dip else BLUE, node_size=26, linewidths=0)
+ax.set_xlim(-2.0, 3 * CELL + 2 * GAP + 0.1); ax.set_ylim(-(6 * (CELL + GAP)) - 0.1, CELL + 0.1)
+ax.set_aspect("equal", adjustable="box"); ax.set_axis_off()
+fig.savefig(os.path.join(OUT, "smith-poset-subgraphs.png"), facecolor="white", bbox_inches="tight", pad_inches=0.08); plt.close(fig)
 
 # Wocjan-Elphick: KCOapYS^Txzr.
 W = nx.from_graph6_bytes(b"KCOapYS^Txzr")
-draw(W, nx.kamada_kawai_layout(W), "wocjan-elphick.png")
+draw(W, clear_layout(W), "wocjan-elphick.png")
 # AutoGraphForge 94a61388: KJ?GY?B?[?o@, a triangle with a triangle hanging from each corner.
 A = nx.from_graph6_bytes(b"KJ?GY?B?[?o@")
 draw(A, nx.kamada_kawai_layout(A), "autographforge.png")

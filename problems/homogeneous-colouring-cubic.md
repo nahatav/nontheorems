@@ -31,9 +31,9 @@ K₃,₃ needs exactly 4 colours.
 | 16 | 4,060 | 3,169 | 871 | 0 | 20 (1) |
 | 18 | 41,301 | 36,626 | 4,561 | 0 | 114 (0) |
 | 20 | 510,489 | 475,463 | 34,187 | 0 | 839 (0) |
-| 22 | 7,319,447 | running | | | at least 1 (at least 1) |
+| 22 | 7,319,447 | 6,935,025 | 376,808 | 0 | 7,614 (1) |
 
-No cubic graph to 20 vertices needs 5 colours, so Problem 5.1 holds that far.
+No cubic graph to 22 vertices needs 5 colours, so Problem 5.1 holds that far.
 
 ### Bridgeless exceptions (Problem 5.2)
 
@@ -51,7 +51,7 @@ with brute force over all 4-colourings up to 10 vertices):
 | `O??CAA_EDCKOPOCWB_?W_` | 16 | 3 | 3 | 2 |
 | `U??????_A?C?cCe?AaACOQ_?BG?Y?@H??_c??X??` | 22 | 3 | 3 | 2 |
 
-None at 18 or 20 vertices, then at least one at 22. The rest of 22 is running.
+None at 18 or 20 vertices, then exactly one at 22 (all 7,319,447 connected cubic graphs on 22 vertices checked).
 
 ### Where the 2-edge-cut exceptions come from
 

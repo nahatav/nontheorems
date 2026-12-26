@@ -1,6 +1,14 @@
 # Changelog
 
 ## Unreleased
+- Lužar–Soták 2-homogeneous colourings: all 7,319,447 connected cubic graphs on 22 vertices; none needs 5 colours,
+  and exactly one bridgeless graph has no such colouring (the K₄ construction).
+- Balister–Győri–Schelp: s = 6 with 8 distinct values and s = 7 with 4 to 7, no request list without a matching.
+- Foley–Hoàng–Merkel: a quarter of the connected (claw, net)-free graphs on 13 vertices, all e-positive.
+- D-colouring: the Python recheck agrees on all 11,117 connected graphs on 8 vertices; `dcol` now reports a graph
+  whose search passes the node limit as UNDECIDED instead of stopping the run.
+- Overfull conjecture: holds for every connected graph on 11 vertices (1,006,695,041 with Δ > n/3; each one either
+  has an overfull subgraph or is Δ-edge-colourable).
 - Laplacian radius bounds 44 and 46 hold on all 4-class path and star equitable partitions with entries ≤ 8 (1.7 × 10⁹
   each); no proved bound is violated. D-colouring holds to 10 vertices; the total local irregularity conjecture to 10.
 - N2b (LE ≥ 2(n − α), arXiv 2611.03879) studied in depth: clique chains are safe by Ky Fan's inequality, all threshold

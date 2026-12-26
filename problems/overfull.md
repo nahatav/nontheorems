@@ -20,6 +20,6 @@ edges at one maximum-degree vertex pre-coloured), each colouring verified. Contr
 | ≤ 8 | 12,103 | 105 | 11,998 | 0 |
 | 9 | 260,549 | 899 | 259,650 | 0 |
 | 10 | 11,714,838 | 3,947 | 11,710,891 | 0 |
-| 11, parts 0, 1, 3, 4 of 8 | 483,065,854 | 124,567 | 482,941,287 | 0 |
+| 11 | 1,006,695,041 | 274,124 | 1,006,420,917 | 0 |
 
-The other 4 parts at 11 vertices are running. Unreviewed.
+At 11 vertices this covers all 1,006,700,565 connected graphs, in 8 parts. Unreviewed.

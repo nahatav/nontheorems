@@ -9,11 +9,14 @@
  *
  * Usage: dcol [maxdeg-filter]   (0 or absent: all degrees)
  *        dcol exact            print each graph with its exact D-chromatic index (control mode)
+ * A search that passes NODE_LIMIT nodes prints UNDECIDED with the graph and the run goes on (an undecided k - 1 test
+ * only affects the TIGHT count; an undecided k test must be settled separately).
  * Controls: K_{D+1} needs exactly C(D+1,2) colours (every two edges conflict).
  */
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <setjmp.h>
 #define MAXN 32
 #define MAXM 256
 typedef unsigned long long u64;
@@ -23,6 +26,8 @@ static u64 adj[MAXN];
 static u64 conf[MAXM][MAXM / 64];
 static int col[MAXM], K;
 static long long nodes;
+static jmp_buf giveup;               /* taken when one colouring search exceeds NODE_LIMIT */
+#define NODE_LIMIT 200000000LL
 
 static int decode(const char *s) {
     n = s[0] - 63;
@@ -49,7 +54,7 @@ static int conflict(int e, int f) {
 /* DSatur backtracking: can the conflict graph be coloured with K colours? */
 static int colour_rec(int done) {
     if (done == m) return 1;
-    if (++nodes > 200000000LL) { fprintf(stderr, "node limit\n"); exit(2); }
+    if (++nodes > NODE_LIMIT) longjmp(giveup, 1);
     /* pick uncoloured edge with most distinct neighbouring colours, ties by degree */
     int best = -1, bs = -1, bd = -1;
     u64 bused = 0;
@@ -73,8 +78,8 @@ static int colour_rec(int done) {
     return 0;
 }
 
-static int colourable(int k) {
-    K = k;
+static int colourable(int k) {   /* 1 yes, 0 no; longjmps to giveup if undecided */
+    K = k; nodes = 0;
     for (int e = 0; e < m; e++) col[e] = -1;
     return colour_rec(0);
 }
@@ -83,7 +88,7 @@ int main(int argc, char **argv) {
     int exact = argc > 1 && strcmp(argv[1], "exact") == 0;
     int filt = argc > 1 && !exact ? atoi(argv[1]) : 0;
     static char line[4096];
-    long long tot[MAXN] = {0}, tested[MAXN] = {0}, tight[MAXN] = {0}, viol[MAXN] = {0};
+    long long tot[MAXN] = {0}, tested[MAXN] = {0}, tight[MAXN] = {0}, viol[MAXN] = {0}, undec[MAXN] = {0};
     while (fgets(line, sizeof line, stdin)) {
         line[strcspn(line, "\r\n")] = 0;
         if (!decode(line)) continue;
@@ -113,12 +118,13 @@ int main(int argc, char **argv) {
             for (int f = 0; f < m; f++)
                 if (e != f && conflict(e, f)) conf[e][f >> 6] |= 1ULL << (f & 63);
         tested[D]++;
+        if (setjmp(giveup)) { undec[D]++; printf("UNDECIDED D=%d k=%d: %s\n", D, K, line); fflush(stdout); continue; }
         if (!colourable(k)) { viol[D]++; printf("VIOL D=%d needs more than %d colours: %s\n", D, k, line); fflush(stdout); }
         else if (!colourable(k - 1)) { tight[D]++; if (tight[D] <= 5) printf("TIGHT D=%d needs exactly %d: %s\n", D, k, line); }
     }
     for (int D = 1; D < MAXN; D++)
         if (tot[D])
-            printf("maxdeg %d: graphs=%lld with m > C(D+1,2)=%lld | needing exactly C(D+1,2): %lld | violations: %lld\n",
-                   D, tot[D], tested[D], tight[D], viol[D]);
+            printf("maxdeg %d: graphs=%lld with m > C(D+1,2)=%lld | needing exactly C(D+1,2): %lld | violations: %lld | undecided: %lld\n",
+                   D, tot[D], tested[D], tight[D], viol[D], undec[D]);
     return 0;
 }

@@ -41,6 +41,11 @@ full enumeration above.
 | 6 | 5 | 3 | 6,475 | none |
 | 6 | 6 | 6 | 57,526 | none |
 | 6 | 7 | 14 | 398,034 | none |
+| 6 | 8 | 27 | 2,052,245 | none |
+| 7 | 4 | 1 | 4,495 | none |
+| 7 | 5 | 3 | 135,315 | none |
+| 7 | 6 | 6 | 2,484,402 | none |
+| 7 | 7 | 14 | 38,709,142 | none |
 
-So at s = 6 every request list with at most 7 distinct values has a matching. s = 6 with t = 8 and s = 7 with
-t = 4 to 7 are queued. Unreviewed.
+So at s = 6 every request list with at most 8 distinct values has a matching, and at s = 7 every list with at most 7.
+Unreviewed.
