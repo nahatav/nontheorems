@@ -89,7 +89,7 @@ Extra machine (an 8-core Colab runtime, through `nontheorems/worker.py`):
 - The 1/2-conjectures on the domination game (Rall; Bujtás, Iršič, Klavžar), 10 and 11 vertices ([notes](../problems/domination-game-half.md)).
 - Local irregularity conjectures: total version at 10 vertices, doubled version at 11 ([notes](../problems/local-irregularity.md)).
 - Lužar–Soták problems on 2-homogeneous colourings, connected cubic graphs on 18 to 22 vertices ([notes](../problems/homogeneous-colouring-cubic.md)).
-- Grünbaum's conjecture for k = 2: Π(11; 2) ([notes](../problems/grunbaum-longest-cycles.md)).
+- Grünbaum's conjecture for k = 2: Π(11; 2), then Γ(12; 2) (about 5 × 10¹⁰ graphs, 16 parts) ([notes](../problems/grunbaum-longest-cycles.md)).
 - Minimally tough chordal graphs, every connected chordal graph on 12 vertices ([notes](../problems/minimally-tough-chordal.md)).
 - Forest cut conjecture, a partial check at 12 vertices ([notes](../problems/forest-cuts.md)).
 - Foley–Hoàng–Merkel conjecture, every connected (claw, net)-free graph with 13 vertices ([notes](../problems/foley-hoang-merkel.md)).
