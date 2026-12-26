@@ -205,3 +205,5 @@ graph6 `KJ?GY?B?[?o@`
 | `18089203` | If radius < 2/3 · average shortest path length, then G is not subcubic. | 511 | average shortest path length = 526336/43435; radius = 8 |
 
 </details>
+
+Not yet reviewed.

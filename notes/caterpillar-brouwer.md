@@ -32,7 +32,8 @@ leaf, so it is a uniform caterpillar with $`\ell = 1`$, and the longest path (le
 | $`U_6`$ | 189.735… |
 | bound $`W + \binom{8}{3}`$ | 181 |
 
-So $`U_6`$ exceeds the bound by 8.73, and the theorem fails for the very first graph it covers.
+So $`U_6`$ exceeds the bound by 8.74. The bound also fails at $`r = 5`$ (by 2.57) and $`r = 7`$ (by 2.57), and the
+theorem fails for the very first graph it covers.
 
 ## Further examples
 

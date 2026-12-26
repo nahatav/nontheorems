@@ -23,8 +23,12 @@ A graph with 12 vertices and 27 edges.
 - $`i(G) = 5`$, for example with $`\{0, 2, 3, 4, 5\}`$.
 - $`T_{\min}(G) = \{0\}`$ and $`D = \{1\}`$, so the right-hand side is $`4 \cdot 1 + 0 = 4`$.
 
-It is the smallest: no graph on 11 or fewer vertices is a counterexample. The gap can also be made as large as you like:
-adding a pendant vertex to $`K_{m,m,m}`$ gives $`i(G) = m`$, while the right-hand side stays 4.
+It is the smallest: no graph on 11 or fewer vertices is a counterexample.
+
+## Further examples
+
+The gap can be made as large as you like: adding a pendant vertex to $`K_{m,m,m}`$ gives $`i(G) = m`$, while the
+right-hand side stays 4.
 
 ## How to check
 
@@ -41,3 +45,5 @@ python verify/recheck_425e.py
 
 graph6 `K_??ww[XJNNd`
 </details>
+
+Not yet reviewed.
