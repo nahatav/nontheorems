@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- Grünbaum's conjecture on longest cycles and paths (`src/longpath/grunbaum.c`): Π(10; 2), the first open order of the path version for k = 2, is empty; the k = 1 control finds the Petersen graph.
 - Minimally tough chordal graphs (`src/tough/`): a chordal graph generator, checked against OEIS A058862, and exact toughness; no counterexample to Conjecture 1.2 of arXiv 2210.00383 to 11 vertices.
 - Barrett–Evans–Hall–Kempton conjectures on algebraic connectivity (`src/laplacian/bekh.c`): both hold for every connected graph to 10 vertices.
 - Forest cut conjecture of arXiv 2409.17724 (`src/forestcut/fcut.c`): every connected graph to 10 vertices with fewer than 3n − 6 edges has a forest cut.
