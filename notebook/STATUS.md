@@ -96,13 +96,14 @@ Extra machine (an 8-core Colab runtime, through `nontheorems/worker.py`):
 
 ## Queued next
 WSL queue: `~/hunt/out/runq.sh` starts the next line of `jobs.txt` whenever fewer than 8 searches run (started lines go to `jobs.started`; each writes its own `.txt`).
-- Signless Laplacian Brouwer bound (arXiv 2609.31355), 10 and 11 vertices (`qb10`, `qb11_*`) ([notes](../problems/spectral-sum-bounds.md)).
+- Signless Laplacian Brouwer bound (arXiv 2609.31355), 11 vertices (`qb11_*`) ([notes](../problems/spectral-sum-bounds.md)).
 - Overfull conjecture, all graphs with 11 vertices (`of11_*`, [notes](../problems/overfull.md)).
 - The remaining perfect-basis cases of order 256, and order 562, last.
 
 ## Finished 25 December
+- Signless Laplacian Brouwer bound (arXiv 2609.31355), all 12,005,168 graphs on 10 vertices: holds ([notes](../problems/spectral-sum-bounds.md)).
 - Local irregularity conjectures (total version to 9 vertices, doubled version to 10): every connected graph is colourable ([notes](../problems/local-irregularity.md)).
-- λ₂(D) ≤ n/2 − 2 (arXiv 1805.09661, Problem 4): all connected graphs on 10 vertices, and annealing at 13 to 25 vertices: no violation, equality only at K_{n/2,n/2} ([notes](../problems/spectral-sum-bounds.md)).
+- λ₂(D) ≤ n/2 − 2 (arXiv 1805.09661, Problem 4): all connected graphs on 10 vertices, and annealing at 13 to 30 vertices: no violation, equality only at K_{n/2,n/2} ([notes](../problems/spectral-sum-bounds.md)).
 - Lužar–Soták problems on 2-homogeneous colourings, every connected cubic graph to 16 vertices: none needs 5 colours ([notes](../problems/homogeneous-colouring-cubic.md)).
 - Grünbaum's conjecture (1974), path version for k = 2 at its first open order: Π(10; 2) is empty ([notes](../problems/grunbaum-longest-cycles.md)).
 - Minimally tough chordal graphs (Dallard et al., Conjecture 1.2), every connected chordal graph to 11 vertices: none is minimally t-tough with t > 1/2 ([notes](../problems/minimally-tough-chordal.md)).
