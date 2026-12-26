@@ -69,7 +69,7 @@ Let G be the 6-cycle a1 b1 a2 b2 a3 b3 with one more vertex c joined to a1, a2, 
 |---|---|---|---|---|---|---|---|
 | classes | 1 | 1 | 1 | 3 | **2** | 3 | 1 |
 
-So [K1, G]^c is not unimodal (3, 2, 3). The 5-vertex classes are the path P5 and the "chair" with degrees 1,2,2,2,3; the 6-vertex ones are C6 (delete c),
+So [K1, G]^c is not unimodal (3, 2, 3). The 5-vertex classes are the path P5 and the banner (a 4-cycle with a pendant vertex), with degrees 1,2,2,2,3; the 6-vertex ones are C6 (delete c),
 and two graphs with degrees 2,2,2,2,3,3 and 1,1,2,2,3,3. The same G also gives [K2, G]^c with ranks 1, 1, 3, 2, 3, 1 and [P3, G]^c with 1, 3, 2, 3, 1.
 
 ### All graphs (G), smallest counterexample, 8 vertices
