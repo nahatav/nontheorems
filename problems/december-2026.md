@@ -122,9 +122,9 @@ At order 12 there are 19,434,757 near-regular tournaments (`gentourng -d5 -D6`) 
 | Run | Tournaments | Length multisets | Checks | Result |
 |---|---|---|---|---|
 | order 12, five shortest lengths summing to at most 25, and the nearly equal ones | all 19,434,757 | 1,183 | 22,991,317,531 | all decomposable |
-| order 12, every multiset | 165,205 so far (1 of 128 parts) | 19,858 | 3,280,640,890 | all decomposable; running |
+| order 12, every multiset | 653,666 so far (4 of 128 parts) | 19,858 | 12,980,499,428 | all decomposable; running |
 | order 14, random walks from a circulant (`src/dec2026/tourn_sample.c`) | 900,000 samples | 493 | | all decomposable |
-| order 14, samples with a near-Hall obstruction built in (`src/dec2026/tourn_constrained.c`) | 2,235,000 samples | 1,336 | | all decomposable |
+| order 14, samples with a near-Hall obstruction built in (`src/dec2026/tourn_constrained.c`) | 8,685,000 samples (1,737 batches of 5,000; stopped) | 1,336 | | all decomposable |
 
 The constrained samples at order 14 fix a set A of 4 or 5 vertices of V⁺ whose arcs into V⁻ all go to 3 or 4 vertices,
 the closest the counting argument allows to the paper's obstruction, and then randomize every other arc. The same sampler
@@ -146,9 +146,37 @@ connected cubic graphs give 1,388 snarks, 1,295 with a 2-colouring and 93 withou
 | Order | Graphs generated | Snarks of girth ≥ 4 | With a locally irregular 2-colouring |
 |---|---|---|---|
 | 10 to 20 (all girths) | 556,463 cubic | 199 (167 at order 20) | all |
-| 22 (girth ≥ 4, part 1 of 5) | 289,767 triangle-free cubic | 338 | all |
+| 22 (girth ≥ 4) | 1,435,720 triangle-free cubic (the known count) | 1,448 | all |
 
-Orders 22 (remaining parts) and 24 (girth at least 4) are running.
+Order 24 (girth at least 4) is running.
+
+## Cops and attacking robbers: the smallest graph with attacking cop number 4 (arXiv 2612.35905, Section 7)
+
+In Cops and Attacking Robbers the robber may move onto an adjacent cop and remove it. The least number of cops that always
+win is cc(G), and c(G) ≤ cc(G) ≤ min(γ(G), 2c(G)), where γ is the domination number. The paper (Brendle, Lacaze-Masmonteil
+and Ueckerdt) gives a 14-vertex graph with c = 2 and cc = 4. Question 7.2 asks for the least order of a connected graph with
+cc − c ≥ 2, and the text after it asks for the least order of a connected graph with cc = 4. No computation of either
+found (the paper, arXiv 2408.02225, and Brendle's 2025 thesis).
+
+`src/cops/cops.c` solves both games exactly by retrograde analysis over all cop positions (cops may pass; cops place first,
+then the robber, who may not attack on placement). `src/cops/cops_check.py` is a separate implementation by an attractor
+computation on an explicit game graph. Both give c(C₇) = 2, cc(C₇) = 3, c = 1 and cc = 2 for the path P₄, and c = 3 for
+the Petersen graph. Since cc ≤ γ, only graphs with γ ≥ 4 can have cc ≥ 4. On n vertices these have maximum degree at most
+n − 4.
+
+| Graphs | γ ≥ 4 | cc = 4 |
+|---|---|---|
+| all connected graphs with at most 10 vertices | 9,862 | none (c = 2, cc = 3 for 148 graphs on 10 vertices; the rest cc ≤ 2) |
+| connected graphs on 11 vertices, maximum degree ≤ 7 | running | |
+| connected circulants on 11 to 16 vertices | 29 | none |
+| cubic graphs on 12, 14, 16 vertices | 45, 509, 4,060 | 1, 9, 49, all with c = 3 |
+| graphs on 12 vertices with degrees 3 and 4; quartic graphs on 12 and 13 vertices | 6,123; 6; 185 | 1 (the cubic one below) |
+
+The cubic graph on 12 vertices with edges 0–5, 0–7, 0–8, 1–6, 1–7, 1–11, 2–6, 2–8, 2–10, 3–7, 3–9, 3–10, 4–8, 4–9, 4–11,
+5–10, 5–11, 6–9 (graph6 `` K?ABEagE`gH_ ``) has girth 5, 16 automorphisms, γ = 4, c = 3 and cc = 4: both programs find that
+three attacking cops lose and that three ordinary cops win, and γ = 4 gives cc ≤ 4. So the least order of a connected
+graph with cc = 4 is 11 or 12, and the order-11 run decides it. No graph found here has cc − c ≥ 2 on fewer than 14
+vertices.
 
 ## Skipped
 
