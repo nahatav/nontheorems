@@ -6,7 +6,7 @@
   solvers in src/cops/, each value confirmed by an independent second solver.
 - New targets in December arXiv papers: the Dupuis–Wagon conjecture on Hamilton paths in vertex-transitive graphs
   (problems/dupuis-wagon.md, 1,409 graphs to 306 vertices, a SAT second proof for every failure) and locally irregular
-  colourings of snarks (all snarks of girth ≥ 4 to 22 vertices). DSvW trees to 23 vertices.
+  colourings of snarks (all snarks of girth ≥ 4 to 24 vertices). DSvW trees to 23 vertices.
 - Issue forms for suggesting a conjecture and for checking or disputing a result, a "Check a result" section at the
   top of CONTRIBUTING.md, and four more repository topics.
 - Grünbaum Γ(12; 2) empty; local irregularity (doubled) and the D-colouring conjecture hold on every connected graph

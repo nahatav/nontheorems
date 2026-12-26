@@ -105,8 +105,6 @@ claims checked only to small bounds. Pushing famous conjectures one vertex furth
 Local (at most 8 threads):
 - Universal decomposability of near-regular tournaments, order 12 with every length multiset (26 of 128 parts done)
   ([notes](../../problems/december-2026.md)).
-- Locally irregular 2-colourings of snarks (arXiv 2612.37965, Conjecture 2): order 22 done (1,448 snarks of girth at
-  least 4, all 2-colourable); order 24 running ([notes](../../problems/december-2026.md)).
 
 Extra machine (an 8-core Colab runtime, through `nontheorems/worker.py`): silent since 15:30 UTC on 26 December. Its
 finished parts are recorded (DSvW at 24 vertices, parts 0, 1, 4, 5 of 8; tournaments, 15 of parts 0–95), and the
@@ -126,7 +124,7 @@ WSL queue: `~/hunt/out/runq.sh` starts the next line of `jobs.txt` whenever fewe
 ## Finished 26 December
 - Dupuis–Wagon conjecture (arXiv 2612.40234): 1,409 vertex-transitive graphs to 306 vertices, 1,360 above the published check of 31; the only failures are the known exceptions, each confirmed by SAT ([notes](../../problems/dupuis-wagon.md)).
 - Cops and attacking robbers (arXiv 2612.35905, Question 7.2): a C₄-free graph on 13 vertices with c = 2 and cc = 4, one vertex fewer than the paper's example; and no graph on 11 or fewer vertices has cc ≥ 4, so the least order of a graph with cc = 4 is 12 (a cubic graph of girth 5); both checked by two independent solvers ([notes](../../problems/december-2026.md)).
-- Snarks (arXiv 2612.37965, Conjecture 2): every snark of girth at least 4 on 22 vertices has a locally irregular 2-colouring ([notes](../../problems/december-2026.md)).
+- Snarks (arXiv 2612.37965, Conjecture 2): every snark of girth at least 4 on 22 and 24 vertices (1,448 and 14,059) has a locally irregular 2-colouring ([notes](../../problems/december-2026.md)).
 - Universal decomposability of near-regular tournaments (arXiv 2612.36766, Problem 5.1): all 19,434,757 of order 12 against the 1,183 length multisets nearest the known obstruction, and 9.6 million samples of order 14: no counterexample ([notes](../../problems/december-2026.md)).
 - OEIS A399658 (a(n) ≥ n² − 5n) to n = 2¹⁹: holds ([notes](../../problems/formal-conjectures-picks.md)).
 - Total colouring conjecture on every graph with at most 11 vertices (869,368,023 connected graphs in the open range at n = 11): no counterexample ([notes](../../problems/total-colouring.md)).

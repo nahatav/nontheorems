@@ -147,8 +147,9 @@ connected cubic graphs give 1,388 snarks, 1,295 with a 2-colouring and 93 withou
 |---|---|---|---|
 | 10 to 20 (all girths) | 556,463 cubic | 199 (167 at order 20) | all |
 | 22 (girth ≥ 4) | 1,435,720 triangle-free cubic (the known count) | 1,448 | all |
+| 24 (girth ≥ 4) | 23,780,814 triangle-free cubic (the known count) | 14,059 (1,109 of girth 5) | all |
 
-Order 24 (girth at least 4) is running.
+So Conjecture 2 holds for every snark of girth at least 4 with at most 24 vertices.
 
 ## Cops and attacking robbers: a 13-vertex graph with cc − c = 2, and cc = 4 first at 12 vertices (arXiv 2612.35905, Question 7.2)
 
