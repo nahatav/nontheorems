@@ -1,6 +1,8 @@
 # Changelog
 
 ## Unreleased
+- D-colouring conjecture (arXiv 2606.06831, rainbow diamonds, `src/colouring/dcol.c`): holds for every connected
+  graph to 9 vertices; exact index cross-checked by a second program; 10 and 11 queued.
 - Homogeneous colourings of cubic graphs (Lužar–Soták 5.1, 5.2): to 20 vertices none needs 5 colours. A new bridgeless
   exception was found on 22 vertices and confirmed by a second program. The 10-, 16- and 22-vertex exceptions with a
   2-edge cut are explained: they are K₄ with 1–3 triangle edges replaced by a prism gadget that forces its ends apart.
