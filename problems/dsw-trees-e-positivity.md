@@ -39,5 +39,7 @@ nauty's `gentreeg -D4` (maximum degree at most 4).
 | 20 | 314,086 | 242,510 | none |
 | 21 | 795,930 | 601,561 | none |
 | 22 | 2,024,287 | 1,497,453 | none |
+| 23 | 5,165,846 | 3,738,806 | none |
 
-23 and 24 vertices are running. Unreviewed.
+The 23-vertex run read all 5,731,580 trees with maximum degree at most 4 (the known count of such trees). 24 vertices are
+running. Unreviewed.

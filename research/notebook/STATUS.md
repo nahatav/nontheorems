@@ -114,7 +114,7 @@ Local (at most 8 threads):
   a 12-vertex graph with c = 2 and cc = 4.
 
 Extra machine (an 8-core Colab runtime, through `nontheorems/worker.py`):
-- Dahlberg–She–van Willigenburg conjecture, every tree of maximum degree 4 with 23 and 24 vertices ([notes](../../problems/dsw-trees-e-positivity.md)).
+- Dahlberg–She–van Willigenburg conjecture, every tree of maximum degree 4 with 24 vertices ([notes](../../problems/dsw-trees-e-positivity.md)).
 - Universal decomposability of near-regular tournaments, order 12, every length multiset, parts 0–95 of 128 (parts 96–127 run locally) ([notes](../../problems/december-2026.md)).
 - Queued there: Erdős–Nešetřil strong edge colouring at maximum degree 4, 14 vertices with 21–28 edges (`sec14_*`), and the Brankov–Hansen–Stevanović bounds on all connected subquartic graphs with 12 vertices ([notes](../../problems/laplacian-radius-bounds.md)).
 
@@ -159,7 +159,7 @@ WSL queue: `~/hunt/out/runq.sh` starts the next line of `jobs.txt` whenever fewe
 - Laplacian spectral radius bounds, all 1,006,700,565 connected graphs on 11 vertices: Bounds 44 and 46 and the 22 proved bounds hold; bounds 15, 31 and 68 fail first here.
 - Thomassen, Harvey and Zhan conjectures on longest cycles and paths, every 2-connected graph to 10 vertices: all hold ([notes](../../problems/thomassen-harvey-zhan.md)).
 - TxGraffiti conjectures of arXiv 2507.17780: Conjecture 4 fails first at 9 vertices (the friendship graph F₄), as found earlier by others; the other three are settled too ([notes](../../problems/txgraffiti-2507.17780.md)).
-- Dahlberg–She–van Willigenburg conjecture on trees, every tree to 22 vertices: no tree of maximum degree 4 or more is e-positive ([notes](../../problems/dsw-trees-e-positivity.md)).
+- Dahlberg–She–van Willigenburg conjecture on trees, every tree to 23 vertices: no tree of maximum degree 4 or more is e-positive ([notes](../../problems/dsw-trees-e-positivity.md)).
 - Foley–Hoàng–Merkel conjecture, every connected (claw, net)-free graph to 12 vertices (1,570,272 at 12): all e-positive ([notes](../../problems/foley-hoang-merkel.md)).
 - Lin–Das–Wu theorems, all 1,006,700,565 connected graphs on 11 vertices: all hold; the star stays the only exception to the equality clause of Theorem 3.2.
 - Laplacian spectral radius bounds, all 11,716,571 connected graphs on 10 vertices: Bounds 44 and 46 and the 22 bounds proved in arXiv 2606.14550 hold; 21 already-refuted bounds fail, giving their smallest counterexamples (10 vertices).
