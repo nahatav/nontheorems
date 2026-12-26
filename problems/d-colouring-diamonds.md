@@ -25,5 +25,6 @@ and agrees on all 995 connected graphs to 7 vertices and all 11,117 on 8 vertice
 | ≤ 8 | 12,112 | 19 | none |
 | 9 | 261,080 | 8,784 | none |
 | 10 | 11,716,571 | 1,801,243 | none |
+| 11 | 1,006,700,565 | 243,888,862 | none |
 
-11 vertices are running. Apart from K_{Δ+1} and odd cycles, no graph needed exactly C(Δ + 1, 2) colours. Unreviewed.
+The 11-vertex run was split into 8 parts. Apart from K_{Δ+1} and odd cycles, no graph needed exactly C(Δ + 1, 2) colours. Unreviewed.

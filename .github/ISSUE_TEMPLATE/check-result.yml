@@ -1,0 +1,36 @@
+name: Check or dispute a result
+description: Report an error, an earlier source, or an independent confirmation of a result in this repository.
+title: "Result check: "
+labels: ["result-check"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Every result here was found and checked by computer and has not been reviewed by specialists. Independent checks, corrections and earlier sources are the most useful contributions to this project.
+  - type: input
+    id: entry
+    attributes:
+      label: Registry entry or page
+      description: The id in registry/conjectures.yaml, or the path of the note or problem page.
+      placeholder: "notes/smith-poset.md"
+    validations:
+      required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Kind of report
+      options:
+        - The counterexample is wrong
+        - The statement was misread or misquoted
+        - An earlier source already has this
+        - I checked it independently and it holds
+        - Something else
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Details
+      description: What you found and how, for example your own program, a reference, or a hand calculation.
+    validations:
+      required: true

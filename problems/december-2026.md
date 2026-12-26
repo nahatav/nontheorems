@@ -41,6 +41,36 @@ The sunflower won every time. The closest rivals are sunflowers with one symbol 
 This is a heuristic search, not a proof for any pair. Check: `verify/check_sunflower.py`, direct count of independent sets, agrees to 13 digits on all 117 connected profiles.
 A first run printed false "hits": sunflowers written with a symbol "shared" by one set. They are now excluded.
 
+## Congruences for t̄(n) (Maity, Saikia, Talukdar, arXiv 2612.30124, Conj. 8.1-8.11): no counterexample
+
+The function t̄(n) is defined by Σ t̄(n) qⁿ = f₃ / (f₁ f₂), with f_k = Π (1 − q^{km}). The paper states eleven families of
+congruences, found with AI-assisted exploration, modulo powers of 2 and 3 and products such as 147, 245, 294, 1365, 2373 and 2877.
+`src/dec2026/tbar.c` computes t̄(n) modulo M = 2²⁶·3²⁰·25 by integer additions only (1/f₂ by the pentagonal recurrence, then the
+sparse f₃, then division by f₁); its first 21 terms agree with a separate Python series expansion.
+`src/dec2026/tbar_check.py` tests every instance of every family with argument at most N.
+
+| N | instances | failures |
+|---|---|---|
+| 3·10⁶ | about 655,000 | none |
+| 2·10⁷ | 3,682,508 (8.1: 416,648; 8.4: 2,500,003; 8.11: 1,162; ...) | none |
+
+No earlier check was found (GitHub code and issue search, 26 December). Unreviewed.
+
+## Graded dimensions of cyclotomic KLR algebras (arXiv 2612.40405, Conj. 1 and 2): no counterexample
+
+The graded dimension of R_e(d) is Σ_λ D_λ(q)², over partitions λ of d, where D_λ(q) is the graded count of standard tableaux
+(Brundan-Kleshchev-Wang degree: addable minus removable nodes of the same residue below the removed node). Conjecture 1: these
+are unimodal (log-concave for e = 2, with the paper's parity convention). Conjecture 2: for e = 2 every D_λ is log-concave, and
+for e ≥ 3 so are hooks and two-row partitions (m, n) with m − n ≡ −1 (mod e). `src/dec2026/klr_grdim.py` reproduces the
+paper's d = 5 value q⁻⁴ + 11q⁻² + 33 + 42q² + 25q⁴ + 7q⁶ + q⁸.
+
+| e | d | failures |
+|---|---|---|
+| 2, 3, 6 | ≤ 40 | none |
+| 4, 5 | ≤ 35 | none |
+
+The e = 4 and 5 runs were stopped at d = 35 for memory. Unreviewed.
+
 ## Skipped
 
 - arXiv 2612.29742, Conj. 6.6 (averaged matching polynomials are real-rooted): a proof candidate has been public since 21 December (the-omega-institute/trureturing issue 46279).

@@ -3,6 +3,14 @@
 Contributions of every size help: a conjecture worth testing, a search over a new range, an independent check,
 a correction, or a new tool. Results from people and from AI agents are equally welcome under the same rules.
 
+## Check a result
+
+The most useful help needs no code from this repository. Every refutation in [RESULTS.md](../RESULTS.md) states the
+conjecture, the counterexample and its invariants, so it can be checked by hand, in SageMath or with your own program.
+Open a [result check](https://github.com/nahatav/nontheorems/issues/new?template=check-result.yml) to report an error,
+a misread statement, an earlier source, or a confirmation; confirmations are recorded on the entry with your name if
+you wish.
+
 ## Add a conjecture
 
 ```bash

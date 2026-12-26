@@ -1,6 +1,12 @@
 # Changelog
 
 ## Unreleased
+- Issue forms for suggesting a conjecture and for checking or disputing a result, a "Check a result" section at the
+  top of CONTRIBUTING.md, and four more repository topics.
+- Grünbaum Γ(12; 2) empty; local irregularity (doubled) and the D-colouring conjecture hold on every connected graph
+  with 11 vertices; Lew's Conjecture 7.1 holds on every graph with 10 vertices.
+- New page problems/formal-conjectures-picks.md: five open statements from google-deepmind/formal-conjectures, with
+  exact searches in src/formalconj/. New sections for arXiv 2612.30124 and 2612.40405 in problems/december-2026.md.
 - The project page (site/index.html) rebuilt: the goal, how the framework works, all results together, the conjectures
   still open with the range checked, how to run it, and how to contribute. Its graphs come from
   docs/figures/make_site_data.py.

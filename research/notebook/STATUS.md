@@ -123,6 +123,12 @@ WSL queue: `~/hunt/out/runq.sh` starts the next line of `jobs.txt` whenever fewe
   finished order-256 cases hit the 3-hour limit undecided, so these need a faster method, not more time.
 
 ## Finished 26 December
+- Grünbaum's conjecture, Γ(12; 2): empty (48,211,095,992 connected graphs on 12 vertices with minimum degree ≥ 4, 16 cloud jobs) ([notes](../../problems/grunbaum-longest-cycles.md)).
+- Local irregularity, doubled version, every connected graph on 11 vertices (1,006,700,565): all colourable ([notes](../../problems/local-irregularity.md)).
+- D-colouring conjecture, every connected graph on 11 vertices: none needs more than C(Δ+1, 2) colours ([notes](../../problems/d-colouring-diamonds.md)).
+- Lew's Conjecture 7.1 and its signless version, every graph on 10 vertices: hold, with 619 and 14 equality cases ([notes](../../problems/lew-brouwer-complexes.md)).
+- Five statements picked from google-deepmind/formal-conjectures (A391791, A394752, A399658, Toda primes, the sum S(k)): no counterexample; A391791 was already disproved asymptotically by others ([notes](../../problems/formal-conjectures-picks.md)).
+- t̄(n) congruences (arXiv 2612.30124) to 2·10⁷ and KLR graded dimensions (arXiv 2612.40405) to d = 35-40: hold ([notes](../../problems/december-2026.md)).
 - Overfull conjecture, every connected graph on 11 vertices (1,006,695,041 with Δ > n/3): holds ([notes](../../problems/overfull.md)).
 - Lužar–Soták problems on 2-homogeneous colourings, all 7,319,447 connected cubic graphs on 22 vertices: none needs 5 colours; exactly one bridgeless exception ([notes](../../problems/homogeneous-colouring-cubic.md)).
 - Balister–Győri–Schelp conjecture, s = 6 with up to 8 distinct requests, s = 7 with up to 7 and s = 8 with up to 4: no counterexample ([notes](../../problems/balister-gyori-schelp.md)).

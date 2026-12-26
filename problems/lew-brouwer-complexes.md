@@ -49,6 +49,8 @@ $`r = 2, 3`$, clique size up to 5 and independent set up to 6 (`src/simplicial/l
 | Conjecture 1.5, $`r = 3`$ | every set of tetrahedra on 6 vertices | 32,767 | none |
 | Conjecture 7.1 | every graph on 4 to 9 vertices | 288,259 | none |
 | signless version | every graph on 4 to 9 vertices | 288,259 | none |
+| Conjecture 7.1 | every graph on 10 vertices | 12,005,168 | none (619 with equality at some 1 < k < 10) |
+| signless version | every graph on 10 vertices | 12,005,168 | none (14 with equality) |
 | Conjecture 7.1 | every threshold graph on 2 to 18 vertices | 262,142 | none |
 | Conjecture 7.1 | every cograph on 2 to 16 vertices, by spectrum and degrees | 5,547,384 | none |
 

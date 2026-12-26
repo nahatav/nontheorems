@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Browse the results
+    url: https://nahatav.github.io/nontheorems/
+    about: The project site lists every conjecture searched, refuted and still open.
+  - name: How to contribute
+    url: https://github.com/nahatav/nontheorems/blob/main/.github/CONTRIBUTING.md
+    about: Adding conjectures, reporting counterexamples and adding search tools.
