@@ -103,9 +103,6 @@ claims checked only to small bounds. Pushing famous conjectures one vertex furth
 
 ## Running now
 Local (at most 8 threads):
-- Dupuis–Wagon conjecture (arXiv 2612.40234): Hamilton paths between all admissible pairs in vertex-transitive graphs
-  beyond 31 vertices: generalized Petersen graphs, coset graphs of PSL(2,p), PGL(2,p), A₆, S₆, A₇, cubic Cayley graphs
-  of non-abelian groups, cyclic covers of small symmetric cubic graphs ([notes](../../problems/dupuis-wagon.md)).
 - Universal decomposability of near-regular tournaments, order 12 with every length multiset (21 of 128 parts done)
   ([notes](../../problems/december-2026.md)).
 - Locally irregular 2-colourings of snarks (arXiv 2612.37965, Conjecture 2): order 22 done (1,448 snarks of girth at
@@ -125,6 +122,7 @@ WSL queue: `~/hunt/out/runq.sh` starts the next line of `jobs.txt` whenever fewe
   finished order-256 cases hit the 3-hour limit undecided, so these need a faster method, not more time.
 
 ## Finished 26 December
+- Dupuis–Wagon conjecture (arXiv 2612.40234): 1,409 vertex-transitive graphs to 306 vertices, 1,360 above the published check of 31; the only failures are the known exceptions, each confirmed by SAT ([notes](../../problems/dupuis-wagon.md)).
 - Cops and attacking robbers (arXiv 2612.35905, Question 7.2): a C₄-free graph on 13 vertices with c = 2 and cc = 4, one vertex fewer than the paper's example; and no graph on 11 or fewer vertices has cc ≥ 4, so the least order of a graph with cc = 4 is 12 (a cubic graph of girth 5); both checked by two independent solvers ([notes](../../problems/december-2026.md)).
 - Snarks (arXiv 2612.37965, Conjecture 2): every snark of girth at least 4 on 22 vertices has a locally irregular 2-colouring ([notes](../../problems/december-2026.md)).
 - Universal decomposability of near-regular tournaments (arXiv 2612.36766, Problem 5.1): all 19,434,757 of order 12 against the 1,183 length multisets nearest the known obstruction, and 9.6 million samples of order 14: no counterexample ([notes](../../problems/december-2026.md)).

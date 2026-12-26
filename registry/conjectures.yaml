@@ -571,9 +571,9 @@
   statement: "Every Hamiltonian vertex-transitive graph is Hamilton-laceable if bipartite and Hamilton-connected otherwise, except the cycles C_n (n >= 5) and the dodecahedral graph."
   objects: graphs
   status: open
-  checked: "1,361 vertex-transitive graphs to 240 vertices, 1,333 above the published bound of 31 (Archimedean solids, symmetric cubic graphs and their triangle replacements, vertex-transitive generalized Petersen graphs, coset graphs of PSL(2,q), PGL(2,q), A5, S5, A6, S6, cubic Cayley graphs of non-abelian groups); failures only at the known exceptions; covers running"
+  checked: "1,409 vertex-transitive graphs to 306 vertices, 1,360 above the published bound of 31 (Archimedean solids, symmetric cubic graphs and their triangle replacements, vertex-transitive generalized Petersen graphs, coset graphs of PSL(2,q), PGL(2,q), A5, S5, A6, S6, cubic Cayley graphs of non-abelian groups, cyclic covers of small symmetric cubic graphs); failures only at the known exceptions"
   notes: problems/dupuis-wagon.md
-  code: [src/vertextransitive/hstar.c, src/vertextransitive/hamdp.c, src/vertextransitive/named_graphs.py, src/vertextransitive/coset_graphs.py, src/vertextransitive/cayley_graphs.py, src/vertextransitive/truncations.py, src/vertextransitive/vtcheck.sh, src/vertextransitive/hpsat_lib.py, src/vertextransitive/drive.py, src/vertextransitive/cayley_graphs_more.py, src/vertextransitive/covers.py]
+  code: [src/vertextransitive/hstar.c, src/vertextransitive/hamdp.c, src/vertextransitive/named_graphs.py, src/vertextransitive/coset_graphs.py, src/vertextransitive/cayley_graphs.py, src/vertextransitive/truncations.py, src/vertextransitive/vtcheck.sh, src/vertextransitive/hpsat_lib.py, src/vertextransitive/drive.py, src/vertextransitive/cayley_graphs_more.py, src/vertextransitive/covers.py, src/vertextransitive/dedupe.sh]
   prior_work: {date: 2026-12-26, searched: [OEIS, GitHub code, GitHub issues, web], found: "verified to 31 vertices (MathWorld); asymptotic version proved in arXiv 2612.40234"}
 - id: arxiv-2612.40225-od
   title: Oriented diameter of Hamiltonian graphs with given minimum degree

@@ -39,16 +39,16 @@ vertex-transitive by construction. Within each family, isomorphic copies were re
 |---|---|---|---|
 | Archimedean solids with icosahedral or octahedral symmetry (coordinates; truncations built combinatorially) | 11 | 24–120 | all H*-connected |
 | Symmetric cubic graphs: Nauru, Tutte 8-cage, Dyck, Foster (LCF notation), the Klein cubic graph and the Biggs–Smith graph (coset graphs of PSL(2,7) and PSL(2,17)); also the vertex-transitive cubic graphs with LCF codes [15, −15]²⁰ and [−7, 7]²⁴ | 8 | 24–102 | all H*-connected |
-| Triangle replacements T(G) of K₄, K₃,₃, the cube, Petersen, Heawood, Möbius–Kantor, Pappus, the dodecahedron, Desargues, Nauru, the Tutte 8-cage, Dyck and Klein (vertex-transitive because G is arc-transitive) | 13; T(Foster) and T(Biggs–Smith) running | 12–168 | all H*-connected except T(Petersen), a known non-Hamiltonian exception |
+| Triangle replacements T(G) of K₄, K₃,₃, the cube, Petersen, Heawood, Möbius–Kantor, Pappus, the dodecahedron, Desargues, Nauru, the Tutte 8-cage, Dyck and Klein (vertex-transitive because G is arc-transitive) | 15 (with T(Foster) and T(Biggs–Smith)) | 12–306 | all H*-connected except T(Petersen), a known non-Hamiltonian exception |
 | Vertex-transitive generalized Petersen graphs: GP(n, k) with k² ≡ ±1 (mod n), n ≤ 120, and GP(24, 5) | 239 | 10–240 | all H*-connected except GP(5, 2), the Petersen graph |
 | Coset graphs Cos(G, H, D) of PSL(2,q) and PGL(2,q) for q = 7, 11, 13, of PSL(2,17), and of A₅, S₅, A₆, S₆; valency 3 or 4 | 428 | 40–240 | all H*-connected except the triangle-replaced Coxeter graph (84 vertices), a known exception, found without being looked for |
 | Cubic Cayley graphs of non-abelian groups: dihedral (412), Frobenius Z_p ⋊ Z_k (44), A₄ × Z_k, S₄ × Z₂ and A₅ × Z₂ (116), split metacyclic Z_m ⋊ Z_n (87), GL(2,3) (6) | 665 | 32–128 | all H*-connected |
+| Regular Z_k covers (k ≤ 8) of K₄, K₃,₃, the cube, Petersen, Heawood, Möbius–Kantor, Pappus, the dodecahedron, Desargues, Coxeter and T(Petersen), kept when vertex-transitive and not isomorphic to a graph above (`covers.py`, `dedupe.sh`) | 46 | 8–112 | all H*-connected except the dodecahedron (a double cover of the Petersen graph), a known exception, found without being looked for |
 
-In all, 1,361 graphs are settled, 1,333 of them with more than 31 vertices. The only failures are the three known
+In all, 1,409 graphs are settled, 1,360 of them with more than 31 vertices. The only failures are the four known
 exceptions above. The coset-graph search reaches every vertex-transitive graph in principle (Sabidussi), here restricted
-to subgroups H found from one or two random generators. A search of regular cyclic covers of the Petersen graph, the
-dodecahedron, the Coxeter graph and other small symmetric cubic graphs, kept when vertex-transitive, is running. Its aim
-is to probe graphs close to the known exceptions.
+to subgroups H found from one or two random generators. The cyclic covers probe graphs close to the known exceptions; the
+only failure among them is the dodecahedron itself.
 
 ## Result
 
