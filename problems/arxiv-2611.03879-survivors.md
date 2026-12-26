@@ -30,3 +30,27 @@ the complete binary tree with 255 vertices (R = 116.05, as reported) and also th
 R = rad + sqrt(2) - 3/2 holds with equality: R(P_n) = (n-3)/2 + sqrt(2) and rad = n/2. The flags came from floating-point
 rounding; comparisons involving approximate invariants now allow a relative tolerance of 1e-9 (with a test). Rerun: none of the
 14,109 family members up to 260 vertices violates CH.
+
+## Study of N2b (LE ≥ 2(n − α)), 26 December 2026
+
+**Where a counterexample could live.**
+- On d-regular graphs LE equals the ordinary energy E, so N2b is N2 there (a proof of N2 was announced in July 2026).
+  Regular graphs are out.
+- If LE ≥ E held, N2b would follow from N2. But Gutman's LE ≥ E fails for some graphs (Stevanović, Stanković and
+  Milošević, 2009), so a counterexample has to be irregular, with LE well below E.
+- Writing LE = 2 max_k (k·d̄ − s_k), where s_k is the sum of the k smallest Laplacian eigenvalues, shows what has to
+  happen: every choice of k must leave s_k large.
+
+**Families ruled out.**
+- *Chains of t cliques K_k joined by single edges* (n = tk, α = t). Exactly LE − 2(n − α) = 4(t − 1)/k − 2S, with S
+  the sum of the t smallest Laplacian eigenvalues; this was confirmed numerically for t ≤ 10, k ≤ 10. By Ky Fan's
+  inequality, applied to the normalised clique indicators, S ≤ 2(t − 1)/k. So the slack is positive for every t and
+  k, even though it tends to 0 like 1/k: near-tight but safe. This is a proof, not a search.
+- *Threshold graphs*, whose Laplacian spectrum is the conjugate of the degree sequence (Merris), with α = 1 + the
+  number of isolated steps: all threshold graphs to 20 vertices hold. The minimum slack, 0, is at K_n.
+- *Complete multipartite graphs*, with Laplacian eigenvalues 0, n^(p−1) and (n − nᵢ)^(nᵢ−1): all of them to 60
+  vertices hold. The slack is exactly 0 at every balanced K_{a,…,a}, so these and K_n are the equality graphs.
+
+**Next.** A counterexample would have to be a small irregular perturbation of an equality graph that lowers LE faster
+than 2(n − α). `src/spectral/n2b_perturb.py` tries every one- and two-edge edit of K_{a,…,a} up to 40 vertices
+(running). Code: `src/spectral/n2b_families.py`, `src/spectral/n2b_perturb.py`.

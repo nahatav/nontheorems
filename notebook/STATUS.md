@@ -75,6 +75,11 @@ claims checked only to small bounds. Pushing famous conjectures one vertex furth
 - C. Extremal clauses ("the unique graph attaining ... is ..."): every stated equality case gets checked, since these
   failed most often.
 - D. OEIS: a systematic pass over "Conjecture:" entries with a stated checked bound, ranked by a failure heuristic.
+- F. Study before searching. Every target gets a written study in its `problems/` page first: the evidence behind it
+  (what was checked and how far), the proofs of special cases and where their method stops, the equality and
+  near-equality graphs, and what a counterexample would have to look like. That leads to whole families ruled out by
+  proof, and to searches aimed at the remaining gap: perturbations of equality cases, asymptotics of competing
+  families, and structured constructions. Worked example: N2b in `problems/arxiv-2611.03879-survivors.md`.
 - E. Named conjectures only where a structure gives a real chance (gadgets, products, Cayley and strongly regular
   graphs, as with the homogeneous colouring exceptions); no more blanket one-vertex extensions after the runs in flight.
 - OEIS: more uncovered claims where a heuristic predicts failure (squarefree, "always prime", "never zero"), see [notes](../problems/oeis-conjectures.md).
