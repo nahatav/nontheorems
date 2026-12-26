@@ -71,6 +71,56 @@ paper's d = 5 value q⁻⁴ + 11q⁻² + 33 + 42q² + 25q⁴ + 7q⁶ + q⁸.
 
 The e = 4 and 5 runs were stopped at d = 35 for memory. Unreviewed.
 
+## Spanning trees with prescribed odd vertices under Ore's condition (Wang and Wu, arXiv 2612.41223, Question 4.2): no counterexample
+
+Let G have order n and satisfy d(x) + d(y) ≥ n + 1 for every nonadjacent pair. The question asks whether, for every
+nonempty set S ⊆ V(G) of even size, G has a spanning tree in which the vertices of S have degree 1 or 3 and all other
+vertices have degree 2. The paper proves this when the degree-sum bound also holds on the edges inside S (Theorem 1.2),
+so only sets S containing an adjacent pair x, y with d(x) + d(y) ≤ n are open.
+
+`src/dec2026/ore_trees.c` tests every such pair (G, S) by exhaustive backtracking: the tree grows from vertex 0, each new
+vertex gets its target degree (both 1 and 3 are tried on S), and the children of each vertex are added in increasing
+order, so every tree is generated once. On all 112 connected graphs of order 6, with the Ore condition switched off, it
+finds the same 1,627 failing pairs as a brute-force enumeration of all spanning trees (`src/dec2026/ore_trees_brute.py`).
+The Ore condition forces minimum degree 3 and, at order 11, at least 33 edges, so `geng -c -d3` with that edge bound
+loses nothing (at order 10 the bound of 27 edges gives the same 22,103 Ore graphs).
+Order 12 needs a different generator: the complement of an Ore graph has degree sum at most n − 3 on every edge, a
+hereditary condition suited to vertex-by-vertex extension.
+
+| n | connected graphs with δ ≥ 3 | Ore graphs | with an adjacent pair of degree sum ≤ n | open sets S tested | failures |
+|---|---|---|---|---|---|
+| 6 to 9 | 87,000 | 1,587 | 202 | 14,100 | none |
+| 10 | 5,203,110 | 22,103 | 8,101 | 1,145,936 | none |
+| 11 | 89,295,776 (with at least 33 edges) | 1,021,541 | 121,039 | 40,466,032 | none |
+
+No earlier check was found (arXiv, OEIS and GitHub search, 26 December). Unreviewed.
+
+## Universally decomposable near-regular tournaments of orders 12 and 14 (arXiv 2612.36766, Problem 5.1): running
+
+A tournament of even order n is near-regular if half its vertices have out-degree n/2 and half n/2 − 1. It is universally
+decomposable if for every k ≥ n/2 and every sequence of positive lengths summing to n(n − 1)/2 its arcs split into k
+directed trails of those lengths. The paper shows that all near-regular tournaments of order at most 11 have this property,
+that some of every even order n ≥ 16 do not, and asks about orders 12 and 14.
+
+It is enough to take k = n/2 (a longer list is reached by cutting one trail into pieces). Then every trail is open,
+starts at a distinct vertex of out-degree n/2 and ends at a distinct vertex of out-degree n/2 − 1, so
+`src/dec2026/tourn_ud.c` places the k − 1 shortest trails by exhaustive backtracking (after quick randomized attempts) and
+accepts when the remaining arcs are weakly connected, since they then form one open Euler trail between the two unused
+end vertices. It reproduces the paper's results at orders 4 to 10 (13,333 tournaments at order 10, every one of the 1,747
+length multisets) and finds the failure of the paper's construction at orders 16 and 18 (`src/dec2026/tourn_ud_example.py`)
+for the lengths 1, …, 1 and the rest.
+
+The paper's counterexamples use the lengths 1, …, 1 and the rest, where the n/2 − 1 trails of length one must form a
+matching from the out-degree-n/2 half V⁺ to the other half V⁻. Such a matching is missing only if some a vertices of V⁺
+send all their arcs into V⁻ to b ≤ a − 2 vertices. Counting the out-degree of those a vertices gives b ≥ (a + 1)/2, and
+counting the out-degree of the n/2 − b vertices of V⁻ that beat all a of them gives n/2 − 1 ≥ a + (n/2 − b − 1)/2.
+Together these force n ≥ 16, so at orders 12 and 14 that list can fail only through the connectivity of the remaining
+arcs, and any other counterexample would use other lengths.
+
+At order 12 there are about 19.6 million near-regular tournaments (`gentourng -d5 -D6`) and 19,858 multisets of six
+lengths. Two runs are in progress: every tournament against the 1,183 multisets whose five shortest lengths sum to at most
+25, together with the nearly equal ones, and every tournament against all 19,858 multisets.
+
 ## Skipped
 
 - arXiv 2612.29742, Conj. 6.6 (averaged matching polynomials are real-rooted): a proof candidate has been public since 21 December (the-omega-institute/trureturing issue 46279).

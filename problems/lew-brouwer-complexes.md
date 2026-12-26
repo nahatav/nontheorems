@@ -49,12 +49,25 @@ $`r = 2, 3`$, clique size up to 5 and independent set up to 6 (`src/simplicial/l
 | Conjecture 1.5, $`r = 3`$ | every set of tetrahedra on 6 vertices | 32,767 | none |
 | Conjecture 7.1 | every graph on 4 to 9 vertices | 288,259 | none |
 | signless version | every graph on 4 to 9 vertices | 288,259 | none |
-| Conjecture 7.1 | every graph on 10 vertices | 12,005,168 | none (619 with equality at some 1 < k < 10) |
+| Conjecture 7.1 | every graph on 10 vertices | 12,005,168 | none (619 with equality at some k; closest strict case 0.0039) |
 | signless version | every graph on 10 vertices | 12,005,168 | none (14 with equality) |
+| Conjecture 7.1 | every graph on 11 vertices | 1,018,997,864 | none (1,239 with equality at some k; closest strict case 0.0027) |
+| signless version | every graph on 11 vertices | 1,018,997,864 | none (15 with equality; closest strict case 0.128) |
 | Conjecture 7.1 | every threshold graph on 2 to 18 vertices | 262,142 | none |
 | Conjecture 7.1 | every cograph on 2 to 16 vertices, by spectrum and degrees | 5,547,384 | none |
 
-Equality in Conjecture 7.1 is common: 153 graphs on 8 vertices attain it. For a threshold graph the Laplacian spectrum
+Equality in Conjecture 7.1 is common: 153 graphs on 8 vertices attain it at some k (the stars with isolated vertices
+attain it at k = 1, where the bound reads μ₁ ≤ m + 1). The 10- and 11-vertex runs use `src/spectral/lew71.c`, which
+agrees with `lew71.py` at 8 and 9 vertices; "closest strict case" is the smallest positive slack over all graphs and k.
+
+The closest strict cases at 10 and 11 vertices share one shape: two adjacent hubs of degree n − 2 joined to every
+vertex of a threshold core, each hub with a pendant vertex of its own. Apart from a pair of eigenvalues near
+n − 1 and a pair near 1, their Laplacian eigenvalues are integers. Following this family with random
+and structured cores (`src/spectral/lew71_family.py`), the smallest slack stays positive and decreases roughly like
+n⁻³: 0.0039 at 10 vertices, 0.00034 at 20 and 0.000067 at 33. Varying the gadget (one to four hubs, up to three
+pendant-like vertices attached to one or two hubs, empty or complete cores, 20,920 graphs up to 22 vertices,
+`src/spectral/lew71_gadgets.py`) gives no negative slack. The bound is asymptotically tight along this family, but it
+holds there. For a threshold graph the Laplacian spectrum
 is the conjugate of its degree sequence (Merris), so there the check is exact integer arithmetic; the code confirms
 this spectrum against numerical eigenvalues for every threshold graph to 8 vertices.
 

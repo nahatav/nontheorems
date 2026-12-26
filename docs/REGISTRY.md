@@ -4,7 +4,7 @@ Generated from `registry/conjectures.yaml` by `python -m nontheorems tables`. Do
 
 Every entry is unreviewed. "Refuted" means a counterexample passed independent computer checks; "proved" means a proof was written here; neither has been examined by experts.
 
-dropped: 2 · open: 78 · proved: 4 · refuted: 20
+dropped: 2 · open: 80 · proved: 4 · refuted: 20
 
 ## Refuted
 
@@ -111,7 +111,7 @@ dropped: 2 · open: 78 · proved: 4 · refuted: 20
 | [Rall's 1/2-conjecture and the minimum-degree-2 1/2-conjecture on the domination game](../problems/domination-game-half.md) | [arXiv C. Bujtás, V. Iršič, S. Klavžar, arXiv 2010.14273; open in google-deepmind/formal-conjectures](https://arxiv.org/abs/2010.14273) | every connected graph to 11 vertices (1,006,700,565 at n = 11), played exactly where 2 gamma - 1 > ceil(n/2); the paper's equality counts (5, 23, 5 at n = 6, 8, 9) reproduced | - |
 | [D-colouring conjecture: proper edge colourings with rainbow diamonds use at most C(Delta+1, 2) colours](../problems/d-colouring-diamonds.md) | [arXiv Conjecture 1.4 of arXiv 2606.06831; open in google-deepmind/formal-conjectures](https://arxiv.org/abs/2606.06831) | every connected graph to 11 vertices (1,801,243 at n = 10 and 243,888,862 at n = 11 with Delta >= 6 and more than C(Delta+1, 2) edges); exact index checked by a second program to 7 vertices | - |
 | [Balister-Gyori-Schelp conjecture: zero-sum nonzero requests in F_2^s are the differences of a pairing](../problems/balister-gyori-schelp.md) | [P. N. Balister, E. Gyori, R. H. Schelp, Eur. J. Combin. 32 (2011) 533-537; known cases in arXiv 2607.08630; open in google-deepmind/formal-conjectures](https://arxiv.org/abs/2607.08630) | every request multiset with at most 8 distinct values at s = 6 (one request set per GL(6,2)-orbit; 2,052,245 instances at t = 8) and at most 7 at s = 7, and at most 4 at s = 8 (16,678,620 instances, every request set), outside the proved hyperplane case | - |
-| [Lew's extensions of Brouwer's conjecture (simplicial complexes, Conjecture 1.5; graphs, Conjecture 7.1)](../problems/lew-brouwer-complexes.md) | [arXiv 2508.04209](https://arxiv.org/abs/2508.04209) | Conjecture 1.5 for every set of triangles (r = 2) and of tetrahedra (r = 3) on 5 and 6 vertices, and a first-order perturbation test at all equality joins of split graphs; Conjecture 7.1 and the signless version for every graph to 10 vertices (12,005,168 at n = 10); Conjecture 7.1 for every threshold graph to 18 vertices and every cograph to 16 vertices (both exact, integer spectra) | - |
+| [Lew's extensions of Brouwer's conjecture (simplicial complexes, Conjecture 1.5; graphs, Conjecture 7.1)](../problems/lew-brouwer-complexes.md) | [arXiv 2508.04209](https://arxiv.org/abs/2508.04209) | Conjecture 1.5 for every set of triangles (r = 2) and of tetrahedra (r = 3) on 5 and 6 vertices, and a first-order perturbation test at all equality joins of split graphs; Conjecture 7.1 and the signless version for every graph to 11 vertices (1,018,997,864 at n = 11); Conjecture 7.1 for every threshold graph to 18 vertices and every cograph to 16 vertices (both exact, integer spectra) | - |
 | [The 1-2 conjecture](../problems/one-two-conjecture.md) | [J. Przybyło and M. Woźniak, On a 1,2 conjecture, DMTCS 12 (2010)](https://dmtcs.episciences.org/491) | all graphs with at most 11 vertices (1,006,700,565 connected at n = 11) | - |
 | [Total colouring conjecture](../problems/total-colouring.md) | [M. Behzad (1965); V. G. Vizing (1964); see the survey arXiv 1812.05833](https://arxiv.org/abs/1812.05833) | all graphs with at most 10 vertices (8,375,875 connected graphs in the open range 6 <= Delta < 3n/4 at n = 10); n = 11 queued | - |
 | [Erdős–Nešetřil strong edge colouring bound at maximum degree 4](../problems/erdos-149.md) | [Erdős Problem 149 (Erdős and Nešetřil)](https://www.erdosproblems.com/149) | all connected graphs with at most 13 vertices (37,111,262 with at least 21 edges at n = 13); 14 queued | - |
@@ -122,6 +122,8 @@ dropped: 2 · open: 78 · proved: 4 · refuted: 20
 | [Lower bounds for the arithmetic sum S(k) of Berndt, Bhat, Meyer, Xie and Zaharescu](../problems/formal-conjectures-picks.md) | [arXiv 2501.03234, Conjectures 1.1, 4.1-4.3](https://arxiv.org/abs/2501.03234) | primes k <= 300,000 (min S(k)/k for k > 3119 is 3.0254 at k = 4139); primes to 10^6 queued | - |
 | [Congruences for t-bar(n), Conjectures 8.1-8.11](../problems/december-2026.md) | [arXiv 2612.30124](https://arxiv.org/abs/2612.30124) | every instance with argument <= 2*10^7 (3,682,508 instances) | - |
 | [Unimodality and log-concavity of graded dimensions of cyclotomic KLR algebras](../problems/december-2026.md) | [arXiv 2612.40405, Conjectures 1 and 2](https://arxiv.org/abs/2612.40405) | e = 2, 3, 6 with d <= 40; e = 4, 5 with d <= 35 | - |
+| [Spanning trees with prescribed odd vertices under the Ore condition](../problems/december-2026.md) | [arXiv 2612.41223, Question 4.2](https://arxiv.org/abs/2612.41223) | every connected graph to 11 vertices (40,466,032 open pairs (G, S) at n = 11) | - |
+| [Universal decomposability of near-regular tournaments of orders 12 and 14](../problems/december-2026.md) | [arXiv 2612.36766, Problem 5.1](https://arxiv.org/abs/2612.36766) | orders 4 to 10 reproduced; order 12 running (about 19.6 million tournaments) | - |
 
 ## Dropped
 

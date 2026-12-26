@@ -123,6 +123,8 @@ WSL queue: `~/hunt/out/runq.sh` starts the next line of `jobs.txt` whenever fewe
   finished order-256 cases hit the 3-hour limit undecided, so these need a faster method, not more time.
 
 ## Finished 26 December
+- Lew's Conjecture 7.1 and its signless version on every graph with 11 vertices (1,018,997,864): no counterexample; the smallest positive slack fell from 0.0039 at 10 vertices to 0.0027 ([notes](../../problems/lew-brouwer-complexes.md)).
+- Wang–Wu Question 4.2 (spanning trees with prescribed odd vertices under Ore's condition) on every graph to 11 vertices (40,466,032 open pairs at n = 11): no counterexample ([notes](../../problems/december-2026.md)).
 - Foley–Hoàng–Merkel conjecture, every connected (claw, net)-free graph on 13 vertices (22,882,200): all e-positive ([notes](../../problems/foley-hoang-merkel.md)).
 - Grünbaum's conjecture, Γ(12; 2): empty (48,211,095,992 connected graphs on 12 vertices with minimum degree ≥ 4, 16 cloud jobs) ([notes](../../problems/grunbaum-longest-cycles.md)).
 - Local irregularity, doubled version, every connected graph on 11 vertices (1,006,700,565): all colourable ([notes](../../problems/local-irregularity.md)).
