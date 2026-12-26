@@ -126,7 +126,7 @@ Spine 0–1, 1–2, 2–3, 3–4; leaves 0–5, 1–6, 2–7, 3–8, 4–9 (the 
 ## Acknowledgements
 
 The searches and checks behind this note were carried out with the help of AI models. Every value was recomputed with
-independent exact code, and the proof above was checked by hand.
+independent exact code, and the proof above uses only arithmetic that can be checked by hand.
 
 ## References
 
