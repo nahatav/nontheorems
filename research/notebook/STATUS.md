@@ -105,9 +105,11 @@ claims checked only to small bounds. Pushing famous conjectures one vertex furth
 Local (at most 8 threads):
 - Dupuis–Wagon conjecture (arXiv 2612.40234): Hamilton paths between all admissible pairs in vertex-transitive graphs
   beyond 31 vertices: generalized Petersen graphs, coset graphs of PSL(2,p), PGL(2,p), A₆, S₆, A₇, cubic Cayley graphs
-  of non-abelian groups ([notes](../../problems/dupuis-wagon.md)).
+  of non-abelian groups, cyclic covers of small symmetric cubic graphs ([notes](../../problems/dupuis-wagon.md)).
 - Universal decomposability of near-regular tournaments, order 12 with every length multiset (parts 96–127 of 128), and
   constrained samples of order 14 ([notes](../../problems/december-2026.md)).
+- Locally irregular 2-colourings of snarks (arXiv 2612.37965, Conjecture 2): every snark of girth at least 4 with 22
+  and 24 vertices, from nauty's geng ([notes](../../problems/december-2026.md)).
 
 Extra machine (an 8-core Colab runtime, through `nontheorems/worker.py`):
 - Dahlberg–She–van Willigenburg conjecture, every tree of maximum degree 4 with 23 and 24 vertices ([notes](../../problems/dsw-trees-e-positivity.md)).

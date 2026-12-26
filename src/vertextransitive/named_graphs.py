@@ -76,7 +76,7 @@ def gpg(n, k):
     for i in range(n): G.add_edge(('o', i), ('o', (i + 1) % n)); G.add_edge(('o', i), ('i', i)); G.add_edge(('i', i), ('i', (i + k) % n))
     return G
 def lcf():
-    L = {'Dyck_F032A': ([5, -5, 13, -13], 8), 'F040A': ([15, -15], 20), 'F048A': ([-7, 7], 24),
+    L = {'Dyck_F032A': ([5, -5, 13, -13], 8), 'LCF_15_m15_x20': ([15, -15], 20), 'LCF_m7_7_x24': ([-7, 7], 24),
          'Foster_F090A': ([17, -9, 37, -37, 9, -17], 15), 'Tutte8cage_F030A': ([-13, -9, 7, -7, 9, 13], 5),
          'Nauru_F024A': ([5, -9, 7, -7, 9, -5], 4), 'F056B_KleinCubic': None}
     for name, v in L.items():

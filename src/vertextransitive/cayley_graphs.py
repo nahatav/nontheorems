@@ -25,7 +25,7 @@ def cyc(n, shift=0, tot=None):
 def perm_from_map(f, n): return tuple(f(i) for i in range(n))
 def groups(maxo):
     out = {}
-    for n in range(16, maxo // 2 + 1):
+    for n in (range(16, maxo // 2 + 1) if 'D' in sys.argv[3:] else []):
         out[f'D{2*n}'] = [perm_from_map(lambda i: (i + 1) % n, n), perm_from_map(lambda i: (-i) % n, n)]
     for p in [11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, 53, 59, 61]:
         for k in range(3, p):

@@ -4,7 +4,7 @@ Generated from `registry/conjectures.yaml` by `python -m nontheorems tables`. Do
 
 Every entry is unreviewed. "Refuted" means a counterexample passed independent computer checks; "proved" means a proof was written here; neither has been examined by experts.
 
-dropped: 2 · open: 80 · proved: 4 · refuted: 20
+dropped: 2 · open: 81 · proved: 4 · refuted: 20
 
 ## Refuted
 
@@ -75,7 +75,7 @@ dropped: 2 · open: 80 · proved: 4 · refuted: 20
 | [Spectral conjectures that resisted an AI campaign (N2, N2b, C21s, CH)](../problems/arxiv-2611.03879-survivors.md) | [arXiv arXiv 2611.03879, Section 10](https://arxiv.org/abs/2611.03879) | all connected graphs to n = 11 (1,006,700,565 at n = 11), floating point with tolerance 1e-7 | - |
 | [Median eigenvalues under an average-degree bound](../problems/arxiv-2603.27434-median.md) | [arXiv arXiv 2603.27434, Conjecture 6.4](https://arxiv.org/abs/2603.27434) | all graphs to n = 9; every graph whose components have at most 8 vertices | - |
 | [Sullivan's second neighbourhood conjecture](../problems/sullivan-second-neighbourhood.md) | [arXiv Sullivan 2006; arXiv 2603.29626, Conjecture 6.1](https://arxiv.org/abs/2603.29626) | all oriented graphs to n = 8 (575,016,219 at n = 8) | - |
-| [Dupuis-Wagon conjecture: Hamiltonian vertex-transitive graphs are Hamilton-connected or Hamilton-laceable](../problems/dupuis-wagon.md) | [arXiv arXiv 2612.40234, Conjecture 1.1 (Li and Han); Dupuis and Wagon, Ars Math. Contemp. 9 (2015), Questions 4.1 and 4.3](https://arxiv.org/abs/2612.40234) | named vertex-transitive graphs to 240 vertices beyond the published check to 31 (Archimedean solids, symmetric cubic graphs, their triangle replacements, vertex-transitive generalized Petersen graphs, coset graphs of PSL(2,p)); running | - |
+| [Dupuis-Wagon conjecture: Hamiltonian vertex-transitive graphs are Hamilton-connected or Hamilton-laceable](../problems/dupuis-wagon.md) | [arXiv arXiv 2612.40234, Conjecture 1.1 (Li and Han); Dupuis and Wagon, Ars Math. Contemp. 9 (2015), Questions 4.1 and 4.3](https://arxiv.org/abs/2612.40234) | 1,356 vertex-transitive graphs to 240 vertices, 1,328 above the published bound of 31 (Archimedean solids, symmetric cubic graphs and their triangle replacements, vertex-transitive generalized Petersen graphs, coset graphs of PSL(2,q), PGL(2,q), A5, S5, A6, S6, cubic Cayley graphs of non-abelian groups); failures only at the known exceptions; covers running | - |
 | [Oriented diameter of Hamiltonian graphs with given minimum degree](../problems/arxiv-2612.40225-oriented-diameter.md) | [arXiv arXiv 2612.40225, Section 6](https://arxiv.org/abs/2612.40225) | all connected graphs with minimum degree at least 3 to n = 11 (577,076,528 at n = 11); 4-regular to n = 15, 5-regular to n = 14 | - |
 | [Perfect restricted s-bases in finite abelian groups](../problems/arxiv-2211.13675-perfect-bases.md) | [arXiv B. Bajnok, C. Berson, H. A. Just, Involve 15 (2022); arXiv 2211.13675, Questions 6, 7, 10, 11](https://arxiv.org/abs/2211.13675) | exhaustive, no new basis: Q6 Z3 x Z21; Q7 orders 26, 42, 57, 99, 120, 163; Q10 all groups of order 64 at s = 3; Q11 orders 93, 130, 176 (Z176, Z4 x Z44). Orders 219, 247, 386 undecided at 3 h; more running | - |
 | [Positive coefficients in expansions of Habiro elements](../problems/arxiv-2204.02628-habiro-positivity.md) | [arXiv Goswami, Jha, Kim, Osburn, Math. Z. 304 (2023); arXiv 2204.02628, Conjecture 4.1 (2), (3)](https://arxiv.org/abs/2204.02628) | exact coefficients n <= 40 for m <= 10 (all l) and k <= 15: all positive | - |
@@ -123,6 +123,7 @@ dropped: 2 · open: 80 · proved: 4 · refuted: 20
 | [Congruences for t-bar(n), Conjectures 8.1-8.11](../problems/december-2026.md) | [arXiv 2612.30124](https://arxiv.org/abs/2612.30124) | every instance with argument <= 2*10^7 (3,682,508 instances) | - |
 | [Unimodality and log-concavity of graded dimensions of cyclotomic KLR algebras](../problems/december-2026.md) | [arXiv 2612.40405, Conjectures 1 and 2](https://arxiv.org/abs/2612.40405) | e = 2, 3, 6 with d <= 40; e = 4, 5 with d <= 35 | - |
 | [Spanning trees with prescribed odd vertices under the Ore condition](../problems/december-2026.md) | [arXiv 2612.41223, Question 4.2](https://arxiv.org/abs/2612.41223) | every connected graph to 11 vertices (40,466,032 open pairs (G, S) at n = 11) | - |
+| [Snarks of girth at least 4 have irregular chromatic index 2](../problems/december-2026.md) | [arXiv 2612.37965, Conjecture 2](https://arxiv.org/abs/2612.37965) | paper's table reproduced for all orders to 20; order 22 girth >= 4 running (338 snarks so far, all 2-colourable); order 24 queued | - |
 | [Universal decomposability of near-regular tournaments of orders 12 and 14](../problems/december-2026.md) | [arXiv 2612.36766, Problem 5.1](https://arxiv.org/abs/2612.36766) | orders 4 to 10 reproduced; all 19,434,757 near-regular tournaments of order 12 against 1,183 length multisets (the full 19,858 running); 3.1 million samples at order 14 | - |
 
 ## Dropped

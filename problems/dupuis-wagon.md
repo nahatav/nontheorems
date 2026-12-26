@@ -22,26 +22,33 @@ no check beyond 31 vertices found.
 
 ## What we checked
 
-Since the graphs are vertex-transitive, it is enough to join vertex 0 to every admissible end. `src/vertextransitive/hstar.c`
-searches for each Hamilton path by depth-first search with exhaustive pruning (an unvisited vertex keeps two available
-neighbours, forced moves, the unvisited part stays connected), and when its node limit is reached it tries randomized
-restarts. Every path found is checked edge by edge. A report of no path comes only from a completed exhaustive search.
-Controls: the dodecahedron fails at exactly 6 of its 19 ends, the Petersen and Coxeter graphs and the cycles fail, and the
-cube, Heawood, Desargues and K₃,₃ pass. These all agree with an independent bitmask dynamic program
-(`src/vertextransitive/hamdp.c`). Vertex-transitivity of every named graph was confirmed with nauty
-(`src/vertextransitive/vtcheck.sh`: one canonical form with a single vertex fixed, for every choice of that vertex).
+Since the graphs are vertex-transitive, it is enough to join vertex 0 to every admissible end. For each end,
+`src/vertextransitive/hstar.c` first tries short randomized depth-first searches and Pósa rotations, then an exhaustive
+depth-first search with pruning (every unvisited vertex keeps two available neighbours, forced moves, the unvisited part
+stays connected) up to a node limit. Every path found is checked edge by edge. Every end the search leaves open, and every
+end it reports impossible, then goes to a SAT encoding solved by CaDiCaL (`src/vertextransitive/hpsat_lib.py`: one arc out
+of and into each inner vertex, positions in order encoding), whose paths are decoded and checked again
+(`src/vertextransitive/drive.py`). So every reported failure has two independent proofs. Controls: the dodecahedron
+fails at exactly 6 of its 19 ends, the Petersen and Coxeter graphs and the cycles fail, and the cube, Heawood, Desargues
+and K₃,₃ pass. The search, the SAT encoding and a bitmask dynamic program (`src/vertextransitive/hamdp.c`) agree on all of
+them. Vertex-transitivity of every named graph and truncation was confirmed with nauty (`src/vertextransitive/vtcheck.sh`:
+one canonical form with a single vertex fixed, for every choice of that vertex). Coset and Cayley graphs are
+vertex-transitive by construction. Within each family, isomorphic copies were removed with nauty.
 
 | Family | Graphs | Orders | Result |
 |---|---|---|---|
 | Archimedean solids with icosahedral or octahedral symmetry (coordinates; truncations built combinatorially) | 11 | 24–120 | all H*-connected |
 | Symmetric cubic graphs: Nauru, Tutte 8-cage, Dyck, Foster (LCF notation), the Klein cubic graph and the Biggs–Smith graph (coset graphs of PSL(2,7) and PSL(2,17)); also the vertex-transitive cubic graphs with LCF codes [15, −15]²⁰ and [−7, 7]²⁴ | 8 | 24–102 | all H*-connected |
-| Triangle replacements T(G) of the symmetric cubic graphs above and of K₄, K₃,₃, the cube, Petersen, Heawood, Möbius–Kantor, Pappus, the dodecahedron and Desargues (vertex-transitive because G is arc-transitive) | 13 so far; T(Foster) and T(Biggs–Smith) running | 12–168 | all H*-connected except T(Petersen), a known non-Hamiltonian exception |
-| Vertex-transitive generalized Petersen graphs GP(n, k), k² ≡ ±1 (mod n), n ≤ 120 | 134 of 238 so far | 10–240 | all H*-connected except GP(5, 2), the Petersen graph |
-| Coset graphs Cos(G, H, D) of PSL(2,p), p = 7, 11, 13, 17, valency 3 or 4, isomorphism classes by nauty | 192 (running) | 42–220 | all finished ones H*-connected except the triangle-replaced Coxeter graph (84 vertices), a known exception, found without being looked for |
+| Triangle replacements T(G) of K₄, K₃,₃, the cube, Petersen, Heawood, Möbius–Kantor, Pappus, the dodecahedron, Desargues, Nauru, the Tutte 8-cage, Dyck and Klein (vertex-transitive because G is arc-transitive) | 13; T(Foster) and T(Biggs–Smith) running | 12–168 | all H*-connected except T(Petersen), a known non-Hamiltonian exception |
+| Vertex-transitive generalized Petersen graphs: GP(n, k) with k² ≡ ±1 (mod n), n ≤ 120, and GP(24, 5) | 234 of 239; 5 rerunning | 10–240 | all H*-connected except GP(5, 2), the Petersen graph |
+| Coset graphs Cos(G, H, D) of PSL(2,q) and PGL(2,q) for q = 7, 11, 13, of PSL(2,17), and of A₅, S₅, A₆, S₆; valency 3 or 4 | 428 | 40–240 | all H*-connected except the triangle-replaced Coxeter graph (84 vertices), a known exception, found without being looked for |
+| Cubic Cayley graphs of non-abelian groups: dihedral (412), Frobenius Z_p ⋊ Z_k (44), A₄ × Z_k, S₄ × Z₂ and A₅ × Z₂ (116), split metacyclic Z_m ⋊ Z_n (87), GL(2,3) (6) | 665 | 32–128 | all H*-connected |
 
-The coset-graph search reaches every vertex-transitive graph in principle (Sabidussi), here restricted to subgroups H found
-from one or two random generators. The runs continue with PGL(2,11), PGL(2,13), A₆, S₆, A₇ and S₅, and with cubic
-Cayley graphs of dihedral groups, Frobenius groups Z_p ⋊ Z_k, A₅, S₅, S₄ × Z₂ and A₄ × Z_k.
+In all, 1,356 graphs are settled, 1,328 of them with more than 31 vertices. The only failures are the three known
+exceptions above. The coset-graph search reaches every vertex-transitive graph in principle (Sabidussi), here restricted
+to subgroups H found from one or two random generators. A search of regular cyclic covers of the Petersen graph, the
+dodecahedron, the Coxeter graph and other small symmetric cubic graphs, kept when vertex-transitive, is running. Its aim
+is to probe graphs close to the known exceptions.
 
 ## Result
 

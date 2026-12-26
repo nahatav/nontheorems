@@ -131,6 +131,25 @@ the closest the counting argument allows to the paper's obstruction, and then ra
 at order 16 with 5 and 3 vertices finds the paper's failure in every sample. The order-14 runs are samples, not a complete
 search.
 
+## Locally irregular 2-colourings of snarks (Botler and Lomenha, arXiv 2612.37965, Conjecture 2): no counterexample so far
+
+A colouring of the edges is locally irregular if in each colour class adjacent vertices have different degrees. The
+conjecture says that every snark of girth at least 4 has such a colouring with 2 colours. The paper checks every snark
+with at most 20 vertices; a snark here is a bridgeless cubic graph that is not 3-edge-colourable. No later check found.
+
+For a cubic graph, a red/blue colouring is locally irregular exactly when every edge joins two vertices with different red
+degrees, since the blue degree is 3 minus the red degree. `src/snarks/snirr.c` reads connected cubic graphs from nauty's
+geng, keeps the bridgeless ones without a Tait colouring, and searches for such a red set edge by edge. Each colouring
+found is checked again. It reproduces the paper's Table 1 exactly for every order from 10 to 20: at order 20, all 510,489
+connected cubic graphs give 1,388 snarks, 1,295 with a 2-colouring and 93 without, all 93 of girth 3.
+
+| Order | Graphs generated | Snarks of girth ≥ 4 | With a locally irregular 2-colouring |
+|---|---|---|---|
+| 10 to 20 (all girths) | 556,463 cubic | 199 (167 at order 20) | all |
+| 22 (girth ≥ 4, part 1 of 5) | 289,767 triangle-free cubic | 338 | all |
+
+Orders 22 (remaining parts) and 24 (girth at least 4) are running.
+
 ## Skipped
 
 - arXiv 2612.29742, Conj. 6.6 (averaged matching polynomials are real-rooted): a proof candidate has been public since 21 December (the-omega-institute/trureturing issue 46279).
