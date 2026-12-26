@@ -1,50 +1,76 @@
-# A Brouwer-type inequality for uniform caterpillars
+# A counterexample to a Brouwer-type bound for uniform caterpillars
 
-Theorem 3.2 of Alali, Rani, Mir and Nisar [1] fails for the comb on 10 vertices, the smallest uniform caterpillar
-with $`\ell \ge 1`$ that it covers: the six largest distance Laplacian eigenvalues of the comb sum to 189.74, above
-the bound of 181.
+Valmik Nahata · December 2026 · computer-checked, not peer reviewed
 
-## Statement
+*Abstract.* Theorem 3.2 of Alali, Rani, Mir and Nisar [1] bounds the sum of the largest distance Laplacian
+eigenvalues of a uniform caterpillar by its Wiener index plus a binomial coefficient. We show that the comb on ten
+vertices violates the bound, with a short proof from its characteristic polynomial, and that every comb whose spine
+has five to nine vertices violates it too.
 
-A caterpillar is a tree that becomes a path, its spine, when the leaves are removed. It is uniform if every internal
-vertex of the spine has exactly $`\ell`$ leaves. Theorem 3.2 of [1] says that a uniform caterpillar $`G`$ of order
-$`n`$ and diameter at least six satisfies, for every $`1 \le r \le n-1`$,
+## 1. The theorem
+
+A caterpillar is a tree that becomes a path, its spine, when its leaves are removed. It is uniform if every internal
+vertex of the spine carries exactly $`\ell`$ leaves. For a connected graph $`G`$ with distance matrix $`D`$, let
+$`\mathrm{Tr}`$ be the vector of row sums of $`D`$ (the transmissions), let $`L = \mathrm{diag}(\mathrm{Tr}) - D`$ be
+the distance Laplacian [2], and let $`U_r(G)`$ be the sum of its $`r`$ largest eigenvalues. The Wiener index
+$`W(G)`$ is the sum of all distances. Theorem 3.2 of [1] states that a uniform caterpillar $`G`$ of order $`n`$ and
+diameter at least six satisfies
 
 ```math
-U_r(G) \;\le\; W(G) + \binom{r+2}{3},
+U_r(G) \;\le\; W(G) + \binom{r+2}{3} \qquad (1 \le r \le n-1). \tag{1}
 ```
 
-where $`U_r`$ is the sum of the $`r`$ largest eigenvalues of the distance Laplacian $`\mathrm{diag}(\mathrm{Tr}) - D`$
-[2] ($`D`$ is the distance matrix and $`\mathrm{Tr}`$ the vector of its row sums) and $`W`$ is the Wiener index, the
-sum of all distances.
-
-## Counterexample
+## 2. The counterexample
 
 <p align="center">
   <img src="figures/caterpillar-comb.png" width="460" alt="The comb on 10 vertices: a spine of five vertices with one leaf at each">
   <br>
-  <sub>Figure 1. The comb on 10 vertices. Spine vertices are black, leaves blue.</sub>
+  <sub>Figure 1. The comb C on ten vertices. Spine vertices are black, leaves blue.</sub>
 </p>
 
-Claim 1. The comb on 10 vertices, a path on five vertices with one leaf at each, is a uniform caterpillar with
-$`\ell = 1`$, order 10, diameter 6 and Wiener index 125, and to two decimals
+Let $`C`$ be the comb of Figure 1: a path on five vertices with one leaf at each. It is a uniform caterpillar with
+$`\ell = 1`$, order 10 and diameter 6, so (1) applies to it.
+
+**Proposition 1.** *The comb satisfies* $`U_6(C) > 187`$*, while* $`W(C) + \binom{8}{3} = 181`$*. Hence* $`C`$ *violates*
+*(1) at* $`r = 6`$*.*
+
+*Proof.* The transmissions of $`C`$ are 25, 19, 17, 19, 25 on the spine and 33, 27, 25, 27, 33 on the leaves, so
+$`W(C) = 125`$ and $`\mathrm{tr}\, L = 2W(C) = 250`$. A direct computation gives the characteristic polynomial of $`L`$
+as $`x\, f(x)\, g(x)`$, where
 
 ```math
-U_5 \approx 162.57 > 160, \qquad U_6 \approx 189.74 > 181, \qquad U_7 \approx 211.57 > 209,
+\begin{aligned}
+f(x) &= x^4 - 120x^3 + 5282x^2 - 101112x + 709885,\\
+g(x) &= x^5 - 130x^4 + 6682x^3 - 169692x^2 + 2128325x - 10542770.
+\end{aligned}
 ```
 
-where each right-hand side is $`W + \binom{r+2}{3}`$. So it breaks Theorem 3.2. Its six largest distance Laplacian
-eigenvalues are 41.50, 34.36, 31.04, 28.48, 27.20 and 27.16.
+The two factors come from the reflection of $`C`$, which splits $`L`$ into an antisymmetric part of dimension 4 and a
+symmetric part of dimension 6. The matrix $`L`$ is positive semidefinite, and 0 is a simple eigenvalue because $`C`$
+is connected, so the nine roots of $`fg`$ are positive and sum to 250. Hence $`U_6(C) = 250 - s`$, where $`s`$ is the
+sum of the three smallest roots of $`fg`$.
 
-## Further examples
+Now $`f(0) = 709885 > 0`$ and $`f(21) = -944 < 0`$, so $`f`$ has a root in $`(0, 21)`$. Also $`g(0) = -10542770`$,
+$`g(19) = 2800`$ and $`g(23) = -1456`$, so $`g`$ has a root in $`(0, 19)`$ and another in $`(19, 23)`$. These are three
+of the nine roots, and their sum is less than $`21 + 19 + 23 = 63`$. So $`s < 63`$ and $`U_6(C) > 187`$. Finally
+$`W(C) + \binom{8}{3} = 125 + 56 = 181`$. $`\blacksquare`$
 
-With one leaf per spine vertex, the theorem fails for spines of 5 to 9 vertices and holds from 10 on.
+Numerically the six largest eigenvalues are 41.4995, 34.3574, 31.0374, 28.4767, 27.2028 and 27.1615, and (1) fails
+at $`r = 5, 6, 7`$:
 
-<p align="center"><sub>Table 1. Uniform caterpillars with one leaf per spine vertex that break Theorem 3.2, at the r
-where the excess is largest.</sub></p>
+```math
+U_5(C) \approx 162.57 > 160, \qquad U_6(C) \approx 189.74 > 181, \qquad U_7(C) \approx 211.57 > 209 .
+```
+
+## 3. Further failures
+
+With one leaf at every spine vertex, (1) fails for spines of five to nine vertices and holds from ten on. Table 1 lists
+the excess at the worst $`r`$.
+
+<p align="center"><sub>Table 1. Combs that violate (1), at the r where the excess is largest.</sub></p>
 
 <table align="center">
-  <tr><th>spine vertices</th><th>n</th><th>diameter</th><th>r</th><th>U<sub>r</sub> − W − C(r+2, 3)</th></tr>
+  <tr><th>spine</th><th>n</th><th>diameter</th><th>r</th><th>U<sub>r</sub> − W − C(r+2, 3)</th></tr>
   <tr><td align="right">5</td><td align="right">10</td><td align="right">6</td><td align="right">6</td><td align="right">8.74</td></tr>
   <tr><td align="right">6</td><td align="right">12</td><td align="right">7</td><td align="right">7</td><td align="right">10.11</td></tr>
   <tr><td align="right">7</td><td align="right">14</td><td align="right">8</td><td align="right">8</td><td align="right">9.32</td></tr>
@@ -53,22 +79,22 @@ where the excess is largest.</sub></p>
 </table>
 
 The definition leaves the two end vertices of the spine free. We tried every uniform caterpillar of diameter at least
-six with $`\ell = 1`$ to 4, a spine of up to 15 vertices and up to 4 leaves at each end: 489 different trees. Of these,
-16 fail, all with $`\ell = 1`$ and a spine of 5 to 9 vertices. If $`\ell = 0`$ is allowed, the caterpillar is a path,
-and every path on 7 to 25 vertices fails, by an amount that grows with $`n`$. The full search record is on the
-[problem page](../problems/distance-laplacian-brouwer.md).
+six with $`\ell = 1`$ to 4, a spine of up to 15 vertices and up to 4 leaves at each end, 489 trees in all. Of these, 16
+violate (1), all with $`\ell = 1`$ and a spine of five to nine vertices. If $`\ell = 0`$ is allowed the caterpillar is
+a path, and every path on 7 to 25 vertices violates (1), by an amount that grows with $`n`$. The full search record is
+on the [problem page](../problems/distance-laplacian-brouwer.md).
 
-## Remarks
+## 4. Discussion
 
-The last step of the proof says "for sufficiently large n", so the argument covers only large caterpillars, while the
-statement covers every diameter from six. The failures stop once the caterpillar grows (a spine of 10 or more
-vertices, or two or more leaves per spine vertex), which fits that reading. A version for $`n`$ large enough, or for
-$`\ell \ge 2`$, may well be true: we found no failure there.
+The last step of the proof in [1] says "for sufficiently large n", so the argument covers only large caterpillars,
+while the statement covers every diameter from six. The failures stop once the caterpillar grows (a spine of ten or
+more vertices, or two or more leaves per spine vertex), which fits that reading. A version of (1) for $`n`$ large
+enough, or for $`\ell \ge 2`$, may well be true; we found no failure there.
 
-## How to check
+## Appendix A. Verification
 
-The short script below needs only Python and numpy. It builds the comb, computes all distances, and prints
-$`U_r`$, the bound $`W + \binom{r+2}{3}`$ and their difference for $`r = 5, 6, 7`$.
+The script below needs only Python and numpy. It rebuilds the comb, computes all distances, and prints $`U_r`$, the
+right-hand side of (1) and their difference for $`r = 5, 6, 7`$.
 
 ```python
 import numpy as np
@@ -84,9 +110,8 @@ for r in (5, 6, 7):
     print(r, round(ev[:r].sum(), 3), bound, round(ev[:r].sum() - bound, 3))
 ```
 
-For a proof rather than a floating-point check, the repository's script computes each integer characteristic
-polynomial exactly, isolates every root in a rational interval, and compares the certified lower bound for $`U_r`$
-with the bound:
+The repository's check computes each integer characteristic polynomial exactly and isolates every root in a rational
+interval, which certifies all the values above.
 
 ```
 git clone https://github.com/nahatav/nontheorems && cd nontheorems && pip install -r requirements.txt
@@ -97,8 +122,6 @@ python verify/check_dl_brouwer.py
 
 Spine 0–1, 1–2, 2–3, 3–4; leaves 0–5, 1–6, 2–7, 3–8, 4–9 (the labels in Figure 1). In graph6: `IhEA@?OA?`.
 </details>
-
-Not yet reviewed.
 
 ## References
 
