@@ -20,6 +20,6 @@ Controls: C₅ and the Petersen graph need 5; the C₅ blow-up needs 20 and is f
 | 11 | 5,705 | all 20-colourable |
 | 12 | 1,032,644 | all 20-colourable |
 | 13 | 37,111,262 | all 20-colourable |
-| 14 | — | queued in 8 parts (`sec14_*.txt`) |
+| 14 | 166,646,739 so far (2 of 8 parts) | all 20-colourable; running |
 
 Unreviewed.

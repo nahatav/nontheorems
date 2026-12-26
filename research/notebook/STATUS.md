@@ -103,7 +103,7 @@ claims checked only to small bounds. Pushing famous conjectures one vertex furth
 
 ## Running now
 Local (at most 8 threads):
-- Universal decomposability of near-regular tournaments, order 12 with every length multiset (30 of 128 parts done)
+- Universal decomposability of near-regular tournaments, order 12 with every length multiset (33 of 128 parts done)
   ([notes](../../problems/december-2026.md)).
 - Dahlberg–She–van Willigenburg conjecture, trees of maximum degree 4 with 24 vertices, parts 2, 3, 6, 7 of 8
   ([notes](../../problems/dsw-trees-e-positivity.md)).
@@ -113,12 +113,15 @@ Extra machine (an 8-core Colab runtime, through `nontheorems/worker.py`): back o
 The jobs it was running then are recorded as far as they got (DSvW at 24 vertices, parts 0, 1, 4, 5 of 8; tournaments,
 15 parts) and their unfinished parts run locally (above). It now runs:
 - Universal decomposability of near-regular tournaments, order 12, parts 48–95 of 128 ([notes](../../problems/december-2026.md)).
-- Erdős–Nešetřil strong edge colouring at maximum degree 4, 14 vertices with 21–28 edges (`sec14_*`).
-- The Brankov–Hansen–Stevanović bounds on all connected subquartic graphs with 12 vertices
-  ([notes](../../problems/laplacian-radius-bounds.md)).
+- Erdős–Nešetřil strong edge colouring at maximum degree 4, 14 vertices with 21–28 edges (`sec14_*`; 2 of 8 parts done, no counterexample).
+
+Queued on it after those: the Brankov–Hansen–Stevanović bounds on all connected subquartic graphs with 12 vertices
+([notes](../../problems/laplacian-radius-bounds.md)).
 
 ## Queued next
-WSL queue: `~/hunt/out/runq.sh` starts the next line of `jobs.txt` whenever fewer than 8 searches run (started lines go to `jobs.started`; each writes its own `.txt`).
+Local: a launcher starts the next queued search whenever the 1-minute load falls below 7.5. Next are the 22-vertex
+snark recount (running) and the 29 remaining local tournament parts of order 12. The older WSL queue
+(`~/hunt/out/runq.sh`, `jobs.txt`) has started all of its 196 jobs.
 - Parked: the 8 remaining perfect-basis cases of order 256 and the one of order 562 (`~/hunt/out/jobs.parked`). All 12
   finished order-256 cases hit the 3-hour limit undecided, so these need a faster method, not more time.
 
