@@ -79,7 +79,7 @@
 
 ## Running now
 Local queue (8 threads):
-- Aouchiche–Hansen distance Laplacian at 11 vertices (`dlc11_*`) and λ₂(D) annealing (`d2a_*`), then the queue below.
+- λ₂(D) ≤ n/2 − 2 at 11 vertices (`d2b11_*`), then the queue below.
 
 Extra machine (an 8-core Colab runtime, through `nontheorems/worker.py`):
 - Total colouring conjecture, 11 vertices with maximum degree at most 8 (`tc11_*`; 4 of 8 parts done, no counterexample).
@@ -101,11 +101,12 @@ WSL queue: `~/hunt/out/runq.sh` starts the next line of `jobs.txt` whenever fewe
 - The remaining perfect-basis cases of order 256, and order 562, last.
 
 ## Finished 25 December
+- λ₂(D) ≤ n/2 − 2 (arXiv 1805.09661, Problem 4): all connected graphs on 10 vertices, and annealing at 13 to 25 vertices: no violation, equality only at K_{n/2,n/2} ([notes](../problems/spectral-sum-bounds.md)).
 - Lužar–Soták problems on 2-homogeneous colourings, every connected cubic graph to 16 vertices: none needs 5 colours ([notes](../problems/homogeneous-colouring-cubic.md)).
 - Grünbaum's conjecture (1974), path version for k = 2 at its first open order: Π(10; 2) is empty ([notes](../problems/grunbaum-longest-cycles.md)).
 - Minimally tough chordal graphs (Dallard et al., Conjecture 1.2), every connected chordal graph to 11 vertices: none is minimally t-tough with t > 1/2 ([notes](../problems/minimally-tough-chordal.md)).
 - Laplacian spectral radius Bounds 44 and 46, 90-minute annealing at 14 to 40 vertices on Colab: equality at best, never a violation ([notes](../problems/laplacian-radius-bounds.md)).
-- Aouchiche–Hansen distance Laplacian conjectures, all connected graphs on 10 vertices: the open parts hold, with unique maximisers ([notes](../problems/aouchiche-hansen-distance-laplacian.md)).
+- Aouchiche–Hansen distance Laplacian conjectures, all connected graphs on 10 and 11 vertices: the open parts hold, with unique maximisers ([notes](../problems/aouchiche-hansen-distance-laplacian.md)).
 - Barrett–Evans–Hall–Kempton conjectures on algebraic connectivity (arXiv 2201.04225), every connected graph to 10 vertices: both hold ([notes](../problems/barrett-evans-hall-kempton.md)).
 - Mojallal Laplacian energy claims, all connected graphs on 10 and 11 vertices: hold; the pineapple is the unique maximiser ([notes](../problems/mojallal-laplacian-energy.md)).
 - DeLaViña–Waller annealing at 19 to 41 vertices: nothing above the bound ([notes](../problems/delavina-waller-wiener.md)).

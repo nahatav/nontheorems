@@ -24,6 +24,8 @@ Searched 25 December 2026 (web, arXiv): no later proof found.
 
 **Checked here** (`src/remoteness/d2b.c`, and a separate Python/numpy run that agrees): all connected graphs with
 at most 9 vertices. No violation; equality only at K₂,₂, K₃,₃ and K₄,₄. The closest graph at odd n is 0.08 below the
-bound at n = 9. 10 and 11 vertices are queued (`d2b10`, `d2b11_*`).
+bound at n = 9. All 11,716,571 connected graphs on 10 vertices: no violation, equality only at K₅,₅. 11 vertices are
+running (`d2b11_*`).
 
-**Local search beyond that** (`src/remoteness/d2anneal.c`): simulated annealing on edge flips, restarting from random graphs and from perturbed K_{a,n−a}. In 20-second tests it finds the exhaustive optimum at n = 8 and 9 (excess −0.0826 at 9) and reaches equality at n = 12. 30-minute runs at 13, 15, 16, 20, 25 and 30 vertices are queued (`d2a_*`).
+**Local search beyond that** (`src/remoteness/d2anneal.c`): simulated annealing on edge flips, restarting from random graphs and from perturbed K_{a,n−a}. In 20-second tests it finds the exhaustive optimum at n = 8 and 9 (excess −0.0826 at 9) and reaches equality at n = 12. 30-minute runs never exceed the bound: best excess −0.057 (n = 13), −0.050 (15), 0 (16, equality at K₈,₈), 0 (20,
+K₁₀,₁₀) and −0.030 (25).

@@ -35,5 +35,7 @@ unicyclic graphs, with the graphs attaining them):
 
 - all 11,716,571 connected graphs on 10 vertices: the path is the unique maximiser of ∂ᴸ₂ (value 45) and of ∂ᴸ₁, and
   the kite is the unique unicyclic maximiser of both.
+- all 1,006,700,565 connected graphs on 11 vertices: the path is again the unique maximiser of ∂ᴸ₁ and ∂ᴸ₂
+  (∂ᴸ₂ = 55 = C(11, 2)), and the kite is the unique unicyclic maximiser of both.
 
-11 vertices are running (`dlc11_*`). Unreviewed.
+Unreviewed.
