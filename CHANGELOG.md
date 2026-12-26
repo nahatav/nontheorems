@@ -4,9 +4,9 @@
 - Domination game 1/2-conjectures (`src/domgame/gamedom.c`): exact minimax, reproducing the source's equality counts; both hold to 9 vertices.
 - Local irregularity conjectures, total and doubled (`src/colouring/liri.c`): hold for every connected graph to 9 and 10 vertices.
 - Lužar–Soták problems on 2-homogeneous colourings of cubic graphs (`src/colouring/homcol.c`): least colours or none, for every connected cubic graph to 16 vertices; none needs 5.
-- Grünbaum's conjecture on longest cycles and paths (`src/longpath/grunbaum.c`): Π(10; 2), the first open order of the path version for k = 2, is empty; the k = 1 control finds the Petersen graph.
+- Grünbaum's conjecture on longest cycles and paths (`src/longpath/grunbaum.c`): Π(10; 2) and Γ(11; 2), the first open orders for k = 2, are empty; the k = 1 control finds the Petersen graph.
 - Minimally tough chordal graphs (`src/tough/`): a chordal graph generator, checked against OEIS A058862, and exact toughness; no counterexample to Conjecture 1.2 of arXiv 2210.00383 to 11 vertices.
-- Barrett–Evans–Hall–Kempton conjectures on algebraic connectivity (`src/laplacian/bekh.c`): both hold for every connected graph to 10 vertices.
+- Barrett–Evans–Hall–Kempton conjectures on algebraic connectivity (`src/laplacian/bekh.c`): both hold for every connected graph to 11 vertices.
 - Forest cut conjecture of arXiv 2409.17724 (`src/forestcut/fcut.c`): every connected graph to 10 vertices with fewer than 3n − 6 edges has a forest cut.
 - Thomassen's chord conjecture, Harvey's conjecture and Zhan's conjecture (`src/longpath/zhan.c`): a subset dynamic program over path vertex sets; all hold for every 2-connected graph to 9 vertices.
 - The four open TxGraffiti conjectures of arXiv 2507.17780 (`src/txgraffiti/txg.c`): exhaustive search rediscovers the friendship graph F₄ against Conjecture 4; all four turned out to be settled by others already.

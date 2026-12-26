@@ -19,6 +19,7 @@ diameter 3 and complement diameter 3 for Conjecture 2, using λ₂(Gᶜ) = n −
 |---|---|---|---|---|
 | ≤ 9 | 174,900 | 97 | 102,311 | 414 |
 | 10 | 7,558,634 | 275 | 4,135,644 | 2,088 |
+| 11 | 636,104,972 | 1,252 | 324,710,970 | 24,692 |
 
 No violation of either conjecture. Many graphs tie, since adding edges between pendant twins leaves λ₂ unchanged.
-11 vertices are queued. Unreviewed.
+Unreviewed.

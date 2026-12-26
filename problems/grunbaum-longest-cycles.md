@@ -18,6 +18,7 @@ finds exactly one graph, the Petersen graph, the only hypohamiltonian graph on 1
 |---|---|---|---|---|
 | Π(n; 2) | 7–9 | 86,981 (minimum degree ≥ 3) | 4 | none |
 | Π(n; 2) | **10** (first open order) | 5,203,110 (minimum degree ≥ 3) | 29 | **none** |
+| Γ(n; 2) | **11** (first open order) | 187,095,836 (connected, minimum degree ≥ 4) | 283 | **none** |
 
-So Π(10; 2) is empty: the path version holds at its first open order for k = 2. Γ(11; 2) and Π(11; 2) are queued.
+So Π(10; 2) and Γ(11; 2) are empty: both versions hold at their first open order for k = 2. Π(11; 2) is running.
 Unreviewed.
