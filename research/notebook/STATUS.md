@@ -106,21 +106,24 @@ Local (at most 8 threads):
 - Dupuis–Wagon conjecture (arXiv 2612.40234): Hamilton paths between all admissible pairs in vertex-transitive graphs
   beyond 31 vertices: generalized Petersen graphs, coset graphs of PSL(2,p), PGL(2,p), A₆, S₆, A₇, cubic Cayley graphs
   of non-abelian groups, cyclic covers of small symmetric cubic graphs ([notes](../../problems/dupuis-wagon.md)).
-- Universal decomposability of near-regular tournaments, order 12 with every length multiset (parts 96–127 of 128)
+- Universal decomposability of near-regular tournaments, order 12 with every length multiset (21 of 128 parts done)
   ([notes](../../problems/december-2026.md)).
 - Locally irregular 2-colourings of snarks (arXiv 2612.37965, Conjecture 2): order 22 done (1,448 snarks of girth at
   least 4, all 2-colourable); order 24 running ([notes](../../problems/december-2026.md)).
 - Cops and attacking robbers (arXiv 2612.35905, Question 7.2): connected graphs on 12 vertices with degrees 2 to 5, for
   a 12-vertex graph with c = 2 and cc = 4.
 
-Extra machine (an 8-core Colab runtime, through `nontheorems/worker.py`):
-- Dahlberg–She–van Willigenburg conjecture, every tree of maximum degree 4 with 24 vertices ([notes](../../problems/dsw-trees-e-positivity.md)).
-- Universal decomposability of near-regular tournaments, order 12, every length multiset, parts 0–95 of 128 (parts 96–127 run locally) ([notes](../../problems/december-2026.md)).
-- Queued there: Erdős–Nešetřil strong edge colouring at maximum degree 4, 14 vertices with 21–28 edges (`sec14_*`), and the Brankov–Hansen–Stevanović bounds on all connected subquartic graphs with 12 vertices ([notes](../../problems/laplacian-radius-bounds.md)).
+Extra machine (an 8-core Colab runtime, through `nontheorems/worker.py`): silent since 15:30 UTC on 26 December. Its
+finished parts are recorded (DSvW at 24 vertices, parts 0, 1, 4, 5 of 8; tournaments, 15 of parts 0–95), and the
+unfinished ones now run locally as threads free up. Its queue (Erdős–Nešetřil strong edge colouring at 14 vertices,
+`sec14_*`; the Brankov–Hansen–Stevanović bounds on subquartic graphs with 12 vertices) waits for it to return.
+- Dahlberg–She–van Willigenburg conjecture, trees of maximum degree 4 with 24 vertices, parts 2, 3, 6, 7 of 8, locally
+  ([notes](../../problems/dsw-trees-e-positivity.md)).
+- Wenger graph W₂(4): SAT search for cycles of 124 and 126 vertices ([notes](../../problems/arxiv-2612.38329-wenger.md)).
 
 ## Queued next
 WSL queue: `~/hunt/out/runq.sh` starts the next line of `jobs.txt` whenever fewer than 8 searches run (started lines go to `jobs.started`; each writes its own `.txt`).
-- Parked: the 8 remaining perfect-basis cases of order 256 and the one of order 562 (`~/hunt/out/jobs.parked`). All 4
+- Parked: the 8 remaining perfect-basis cases of order 256 and the one of order 562 (`~/hunt/out/jobs.parked`). All 12
   finished order-256 cases hit the 3-hour limit undecided, so these need a faster method, not more time.
 
 ## Finished 26 December
