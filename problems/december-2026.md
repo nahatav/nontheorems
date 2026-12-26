@@ -213,6 +213,26 @@ for the fan on 7 vertices, and with every bound lowered it reports those graphs 
 No counterexample to 11 vertices. Graphs with 12 vertices need a planar-graph generator (plantri), since filtering all
 12-vertex graphs for planarity is out of reach.
 
+## Bounded ratios of Lorentzian matrices (Tang and Wang, arXiv 2612.38194, Conjecture 1.6)
+
+A symmetric matrix with nonnegative entries is Lorentzian if it has at most one positive eigenvalue. For an integer
+vector h with entries summing to 1, put R_h(P) = ∏ p_ii^{h_i(h_i−1)/2} ∏_{i<j} p_ij^{h_i h_j} and d(h) = (Σ h_i² − 1)/2.
+Conjecture 1.6 says R_h(P) ≤ 2^{d(h)} for every Lorentzian P with positive entries. By their Proposition 1.7 it is
+equivalent to C(u_s) = 2^s for every s ≥ 1, where u_s has s + 1 entries 1 and s entries −1 and C(u_s) is the supremum
+of R over positive Lorentzian matrices of order 2s + 1. They prove 2^s ≤ C(u_s) < (4√3)^s and report no computer
+search. Prior work (26 December): GitHub code and issues for the paper number show only a listing.
+
+`src/lorentzian/search.py` climbs in log-entry space from the all-ones matrix, keeping only moves that leave at most one
+positive eigenvalue. R is unchanged by scaling P and by P → DPD, and the diagonal entries at +1 positions do not occur
+in R, so they are held near 0, where lowering them only lowers the eigenvalues. A matrix with R > 2^s is rounded to
+rationals and rechecked exactly (positive entries, inertia by exact elimination, R exactly) before it is reported. As a
+control, s = 1 reaches R = 1.99999999729, just below the known value 2; a short run for s = 2 reached 3.397 of 4.
+
+| s | order | runs | best R | 2^s |
+|---|---|---|---|---|
+| 1 | 3 | 6 restarts (control) | 1.99999999729 | 2 |
+| 2 to 5 | 5 to 11 | 400 restarts each, queued | | |
+
 ## Skipped
 
 - arXiv 2612.29742, Conj. 6.6 (averaged matching polynomials are real-rooted): a proof candidate has been public since 21 December (the-omega-institute/trureturing issue 46279).
@@ -226,7 +246,7 @@ False, but refuted by others a day earlier (rediscovered here at n = 23): see [t
 ## Not yet examined
 
 2612.15484 (strong edge colouring of bipartite graphs, Ore-degree), 2612.18870 (bonsai trees determine a tree, checked to 26 vertices; read, low priority: the invariants carry far more information than there are trees), 2611.39941 (p-adic valuation of A392714), 2612.11603 (gcd of central binomials; an odd-row counterexample is already public, formal-conjectures issues 11179 and 9803).
-Added on 24 December: 2612.38194 (Lorentzian matrices, C(u_s) = 2^s), 2612.02839 (weighted burning, ceil(sqrt(n w_max)) rounds for trees), 2612.20358 (concurrence sum bound).
+Added on 24 December: 2612.02839 (weighted burning, ceil(sqrt(n w_max)) rounds for trees), 2612.20358 (concurrence sum bound).
 The line "no earlier claim found" that stood here rested on issue search only. GitHub code search (24 December) shows active work by others on
 2612.15484 (lflowers01/bipartite-strong-edge-ore), 2612.18870 and 2612.02839 (rainwangphy/aftd), and 2612.20358 (DelicateNorman/pc-open-questions-20261216).
-Only listings were found for 2612.38194 and 2611.39941. The same search also shows others working on 2612.27023, 2612.21013, 2612.26228 and 2606.21532; not read yet.
+Only listings were found for 2611.39941 (2612.38194 is now examined above). 2611.39941 needs c(p) for primes p ≥ 23, a sum over permutations of 46 or more points, beyond the authors' p ≤ 21; set aside. The same search also shows others working on 2612.27023, 2612.21013, 2612.26228 and 2606.21532; not read yet.

@@ -120,7 +120,8 @@ Queued on it after those: the Brankov–Hansen–Stevanović bounds on all conne
 
 ## Queued next
 Local: a launcher starts the next queued search whenever the 1-minute load falls below 7.5. Next are the 22-vertex
-snark recount (running) and the 29 remaining local tournament parts of order 12. The older WSL queue
+snark recount (running), the Tang–Wang Lorentzian-matrix search for s = 2 to 5
+([notes](../../problems/december-2026.md)), and the 29 remaining local tournament parts of order 12. The older WSL queue
 (`~/hunt/out/runq.sh`, `jobs.txt`) has started all of its 196 jobs.
 - Parked: the 8 remaining perfect-basis cases of order 256 and the one of order 562 (`~/hunt/out/jobs.parked`). All 12
   finished order-256 cases hit the 3-hour limit undecided, so these need a faster method, not more time.

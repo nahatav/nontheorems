@@ -1,6 +1,8 @@
 # Changelog
 
 ## Unreleased
+- New target: Tang and Wang's Conjecture 1.6 on bounded ratios of Lorentzian matrices (arXiv 2612.38194), through
+  their equivalent form C(u_s) = 2^s. `src/lorentzian/search.py` reaches 2 from below for s = 1; runs for s = 2 to 5 queued.
 - Results standardized. The non-counterexample findings live in `registry/findings.yaml`, and `python -m nontheorems
   tables` writes them into README.md, RESULTS.md and the project page, so the three cannot drift apart. RESULTS.md has
   one structure: Counterexamples, Other findings, Refuted first by others, Searched without success, Claimed proofs

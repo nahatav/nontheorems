@@ -4,7 +4,7 @@ Generated from `registry/conjectures.yaml` by `python -m nontheorems tables`. Do
 
 Every entry is unreviewed. "Refuted" means a counterexample passed independent computer checks; "proved" means a proof was written here; neither has been examined by experts.
 
-dropped: 2 · open: 83 · proved: 4 · refuted: 20
+dropped: 2 · open: 84 · proved: 4 · refuted: 20
 
 ## Refuted
 
@@ -125,7 +125,8 @@ dropped: 2 · open: 83 · proved: 4 · refuted: 20
 | [Spanning trees with prescribed odd vertices under the Ore condition](../problems/december-2026.md) | [arXiv 2612.41223, Question 4.2](https://arxiv.org/abs/2612.41223) | every connected graph to 11 vertices (40,466,032 open pairs (G, S) at n = 11) | - |
 | [Snarks of girth at least 4 have irregular chromatic index 2](../problems/december-2026.md) | [arXiv 2612.37965, Conjecture 2](https://arxiv.org/abs/2612.37965) | paper's table reproduced for all orders to 20; all snarks of girth >= 4 on 22 and 24 vertices (1,448 and 14,059) are 2-colourable | - |
 | [Least order of a graph with attacking cop number 4, and with cc - c >= 2](../problems/december-2026.md) | [arXiv 2612.35905, Question 7.2 and the remark after it](https://arxiv.org/abs/2612.35905) | a C4-free graph on 13 vertices with c = 2 and cc = 4 (the known example has 14); a cubic graph on 12 vertices with c = 3 and cc = 4; no graph with cc >= 4 on at most 11 vertices, so the least order with cc = 4 is 12 and the least order with cc - c >= 2 is 12 or 13; on 12 vertices no graph with all degrees from 2 to 5 has c = 2 and cc = 4 (333,204,830 graphs) | - |
-| [Song et al. conjecture on r-dynamic colourings of planar graphs](../problems/december-2026.md) | [H. Song, S. Fan, Y. Chen, L. Sun, H.-J. Lai, Discrete Math. 315-316 (2014) 47-52; restated as Conjecture 1 of arXiv 2612.15099](https://arxiv.org/abs/2612.15099) | every connected planar graph with at most 10 vertices, every r from 3 to the maximum degree (17,449,299 at 11 vertices) | - |
+| [Song et al. conjecture on r-dynamic colourings of planar graphs](../problems/december-2026.md) | [H. Song, S. Fan, Y. Chen, L. Sun, H.-J. Lai, Discrete Math. 315-316 (2014) 47-52; restated as Conjecture 1 of arXiv 2612.15099](https://arxiv.org/abs/2612.15099) | every connected planar graph with at most 11 vertices, every r from 3 to the maximum degree (17,449,299 at 11 vertices) | - |
+| [Tang-Wang conjecture: bounded ratios of Lorentzian matrices, C(u_s) = 2^s](../problems/december-2026.md) | [arXiv 2612.38194, Conjecture 1.6 and Proposition 1.7](https://arxiv.org/abs/2612.38194) | s = 1 control reaches 2 from below; local search for s = 2 to 5 queued | - |
 | [Universal decomposability of near-regular tournaments of orders 12 and 14](../problems/december-2026.md) | [arXiv 2612.36766, Problem 5.1](https://arxiv.org/abs/2612.36766) | orders 4 to 10 reproduced; all 19,434,757 near-regular tournaments of order 12 against 1,183 length multisets (the full 19,858 running); 9.6 million samples at order 14 | - |
 
 ## Dropped
