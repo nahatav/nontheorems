@@ -124,6 +124,8 @@ WSL queue: `~/hunt/out/runq.sh` starts the next line of `jobs.txt` whenever fewe
   finished order-256 cases hit the 3-hour limit undecided, so these need a faster method, not more time.
 
 ## Finished 26 December
+- Cops and attacking robbers (arXiv 2612.35905, Question 7.2): a C₄-free graph on 13 vertices with c = 2 and cc = 4, one vertex fewer than the paper's example, and a cubic graph on 12 vertices with c = 3 and cc = 4; both checked by two independent solvers ([notes](../../problems/december-2026.md)).
+- Snarks (arXiv 2612.37965, Conjecture 2): every snark of girth at least 4 on 22 vertices has a locally irregular 2-colouring ([notes](../../problems/december-2026.md)).
 - Universal decomposability of near-regular tournaments (arXiv 2612.36766, Problem 5.1): all 19,434,757 of order 12 against the 1,183 length multisets nearest the known obstruction, and 9.6 million samples of order 14: no counterexample ([notes](../../problems/december-2026.md)).
 - OEIS A399658 (a(n) ≥ n² − 5n) to n = 2¹⁹: holds ([notes](../../problems/formal-conjectures-picks.md)).
 - Total colouring conjecture on every graph with at most 11 vertices (869,368,023 connected graphs in the open range at n = 11): no counterexample ([notes](../../problems/total-colouring.md)).

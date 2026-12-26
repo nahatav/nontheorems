@@ -150,7 +150,7 @@ connected cubic graphs give 1,388 snarks, 1,295 with a 2-colouring and 93 withou
 
 Order 24 (girth at least 4) is running.
 
-## Cops and attacking robbers: the smallest graph with attacking cop number 4 (arXiv 2612.35905, Section 7)
+## Cops and attacking robbers: a 13-vertex graph with cc − c = 2 (arXiv 2612.35905, Question 7.2)
 
 In Cops and Attacking Robbers the robber may move onto an adjacent cop and remove it. The least number of cops that always
 win is cc(G), and c(G) ≤ cc(G) ≤ min(γ(G), 2c(G)), where γ is the domination number. The paper (Brendle, Lacaze-Masmonteil
@@ -171,12 +171,22 @@ n − 4.
 | connected circulants on 11 to 16 vertices | 29 | none |
 | cubic graphs on 12, 14, 16 vertices | 45, 509, 4,060 | 1, 9, 49, all with c = 3 |
 | graphs on 12 vertices with degrees 3 and 4; quartic graphs on 12 and 13 vertices | 6,123; 6; 185 | 1 (the cubic one below) |
+| C₄-free graphs with minimum degree ≥ 3 on 12, 13, 14 vertices | 4, 158, 4,297 | 1 (c = 3); 7, one with c = 2; 47, one with c = 2 |
+
+The one C₄-free graph on 14 vertices with c = 2 and cc = 4 is isomorphic to the paper's graph G₂ (Construction 3.2),
+which the paper proves has c = 2 and cc = 4. This is a check on the programs.
+
+The C₄-free graph G₁₃ on 13 vertices with edges 0–5, 0–7, 0–8, 0–12, 1–6, 1–7, 1–11, 2–6, 2–8, 2–10, 3–7, 3–9, 3–10, 4–8,
+4–9, 4–11, 5–10, 5–11, 5–12, 6–9, 6–12, 9–12, 10–11 (graph6 `` L?ABEagE`gH``c ``; 23 edges, degrees 3 and 4, three
+triangles, 8 automorphisms) has c = 2 and cc = 4. Both programs find that one cop loses and two cops win the ordinary
+game, and that three attacking cops lose and four win. So cc − c = 2 on 13 vertices, one fewer than the paper's G₂, and the
+least order asked for in Question 7.2 with k = 2 is at most 13. It is at least 11, since no graph on 10 or fewer vertices
+has cc ≥ 4.
 
 The cubic graph on 12 vertices with edges 0–5, 0–7, 0–8, 1–6, 1–7, 1–11, 2–6, 2–8, 2–10, 3–7, 3–9, 3–10, 4–8, 4–9, 4–11,
-5–10, 5–11, 6–9 (graph6 `` K?ABEagE`gH_ ``) has girth 5, 16 automorphisms, γ = 4, c = 3 and cc = 4: both programs find that
-three attacking cops lose and that three ordinary cops win, and γ = 4 gives cc ≤ 4. So the least order of a connected
-graph with cc = 4 is 11 or 12, and the order-11 run decides it. No graph found here has cc − c ≥ 2 on fewer than 14
-vertices.
+5–10, 5–11, 6–9 (graph6 `` K?ABEagE`gH_ ``) has girth 5, 16 automorphisms, γ = 4, c = 3 and cc = 4, again by both programs.
+So the least order of a connected graph with cc = 4 is 11 or 12; the order-11 run decides it. G₁₃ is this graph with one
+vertex joined to 0, 5, 6 and 9, and the edge 10–11 added.
 
 ## Skipped
 
