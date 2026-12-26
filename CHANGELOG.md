@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- Thomassen's chord conjecture, Harvey's conjecture and Zhan's conjecture (`src/longpath/zhan.c`): a subset dynamic program over path vertex sets; all hold for every 2-connected graph to 9 vertices.
 - The four open TxGraffiti conjectures of arXiv 2507.17780 (`src/txgraffiti/txg.c`): exhaustive search rediscovers the friendship graph F₄ against Conjecture 4; all four turned out to be settled by others already.
 - Dahlberg–She–van Willigenburg conjecture on trees: exact e-expansions by counting cuts with a tree dynamic program (`src/chromsym/treepos.c`); no tree of maximum degree 4 is e-positive to 17 vertices (12 in 2020).
 - Foley–Hoàng–Merkel conjecture: a generator for connected (claw, net)-free graphs and exact e-expansions of chromatic symmetric functions (`src/chromsym/epos.c`); all e-positive to 11 vertices, two beyond the 2019 check.

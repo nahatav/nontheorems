@@ -87,6 +87,7 @@ Extra machine (an 8-core Colab runtime, through `nontheorems/worker.py`):
 - Erdős–Nešetřil strong edge colouring at maximum degree 4, 14 vertices with 21–28 edges (`sec14_*`).
 - Laplacian spectral radius bounds: all subquartic graphs on 12 vertices (control), equitable partitions with 3 and 4 classes, and annealing for Bounds 44 and 46 at 14 to 40 vertices ([notes](../problems/laplacian-radius-bounds.md)).
 - Dahlberg–She–van Willigenburg conjecture, every tree of maximum degree 4 with 18 to 24 vertices.
+- Thomassen, Harvey and Zhan conjectures, every 2-connected graph with 10 vertices.
 - Foley–Hoàng–Merkel conjecture, every connected (claw, net)-free graph with 13 vertices ([notes](../problems/foley-hoang-merkel.md)).
 
 ## Queued next
@@ -100,6 +101,7 @@ WSL queue: `~/hunt/out/runq.sh` starts the next line of `jobs.txt` whenever fewe
 - The remaining perfect-basis cases of order 256, and order 562, last.
 
 ## Finished 25 December
+- Thomassen, Harvey and Zhan conjectures on longest cycles and paths, every 2-connected graph to 9 vertices: all hold ([notes](../problems/thomassen-harvey-zhan.md)).
 - TxGraffiti conjectures of arXiv 2507.17780: Conjecture 4 fails first at 9 vertices (the friendship graph F₄), as found earlier by others; the other three are settled too ([notes](../problems/txgraffiti-2507.17780.md)).
 - Dahlberg–She–van Willigenburg conjecture on trees, every tree to 17 vertices: no tree of maximum degree 4 or more is e-positive ([notes](../problems/dsw-trees-e-positivity.md)).
 - Foley–Hoàng–Merkel conjecture, every connected (claw, net)-free graph to 12 vertices (1,570,272 at 12): all e-positive ([notes](../problems/foley-hoang-merkel.md)).
