@@ -96,12 +96,13 @@ WSL queue: `~/hunt/out/runq.sh` starts the next line of `jobs.txt` whenever fewe
 - DeLaViña–Waller annealing at 19 to 41 vertices (`dwa_*`, rerun after the restart).
 - Spectral radius against an induced subgraph (arXiv 2610.29048, a claimed proof), all graphs with 9 vertices (`indsub9_*`, [notes](../problems/induced-subgraph-spectral-radius.md)).
 - Mojallal's eigenvalue-sum bound and the pineapple (arXiv 2609.06442), all connected graphs with 10 and 11 vertices (`lek10`, `lek11_*`, [notes](../problems/mojallal-laplacian-energy.md)).
-- Aouchiche–Hansen distance Laplacian Conjectures 5.1–5.3, 10 and 11 vertices (`dlc10`, `dlc11_*`, [notes](../problems/aouchiche-hansen-distance-laplacian.md)).
+- Aouchiche–Hansen distance Laplacian Conjectures 5.1–5.3, 11 vertices (`dlc11_*`, [notes](../problems/aouchiche-hansen-distance-laplacian.md)).
 - λ₂(D) ≤ n/2 − 2 (arXiv 1805.09661, Problem 4): annealing at 13 to 30 vertices (`d2a_*`), then all graphs with 10 and 11 vertices (`d2b10`, `d2b11_*`); signless Laplacian Brouwer bound (arXiv 2609.31355), 10 and 11 vertices (`qb10`, `qb11_*`) ([notes](../problems/spectral-sum-bounds.md)).
 - Overfull conjecture, all graphs with 11 vertices (`of11_*`, [notes](../problems/overfull.md)).
 - The remaining perfect-basis cases of order 256, and order 562, last.
 
 ## Finished 25 December
+- Aouchiche–Hansen distance Laplacian conjectures, all connected graphs on 10 vertices: the open parts hold, with unique maximisers ([notes](../problems/aouchiche-hansen-distance-laplacian.md)).
 - Barrett–Evans–Hall–Kempton conjectures on algebraic connectivity (arXiv 2201.04225), every connected graph to 10 vertices: both hold ([notes](../problems/barrett-evans-hall-kempton.md)).
 - Mojallal Laplacian energy claims, all connected graphs on 10 vertices: hold; the pineapple is the unique maximiser ([notes](../problems/mojallal-laplacian-energy.md)).
 - DeLaViña–Waller annealing at 19 to 41 vertices: nothing above the bound ([notes](../problems/delavina-waller-wiener.md)).

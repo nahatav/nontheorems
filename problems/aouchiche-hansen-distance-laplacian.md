@@ -33,4 +33,7 @@ unicyclic graphs, with the graphs attaining them):
   C(n, 2);
 - all unicyclic graphs with 10 to 14 vertices: the kite is the unique maximiser of both ∂ᴸ₁ and ∂ᴸ₂.
 
-10 and 11 vertices (all connected graphs) are queued (`dlc10`, `dlc11_*`). Unreviewed.
+- all 11,716,571 connected graphs on 10 vertices: the path is the unique maximiser of ∂ᴸ₂ (value 45) and of ∂ᴸ₁, and
+  the kite is the unique unicyclic maximiser of both.
+
+11 vertices are running (`dlc11_*`). Unreviewed.
