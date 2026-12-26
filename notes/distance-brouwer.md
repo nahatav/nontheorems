@@ -1,61 +1,79 @@
-# Brouwer-type bounds for distance Laplacians
+<h1 align="center">A six-vertex tree violating a Brouwer-type bound for the distance signless Laplacian</h1>
 
-The Brouwer-type conjecture of Alhevaz, Baghipur, Ganie and Pirzada [1] for the distance signless Laplacian fails for
-a tree on 6 vertices: its three largest eigenvalues sum to 43.52, above the bound of 42.
-
-## Statement
-
-The conjecture is from [1], as stated in [2]. If $`G`$ is a connected graph of order $`n`$ that is not a path, then
-for $`k = 2, \dots, n`$
-
-```math
-M_k(G) \;\le\; W(G) + \binom{k+2}{3},
-```
-
-where $`M_k`$ is the sum of the $`k`$ largest eigenvalues of the distance signless Laplacian
-$`\mathrm{diag}(\mathrm{Tr}) + D`$ ($`D`$ is the distance matrix and $`\mathrm{Tr}`$ the vector of its row sums) and
-$`W`$ is the Wiener index, the sum of all distances.
-
-## Counterexample
+*Abstract.* Alhevaz, Baghipur, Ganie and Pirzada [1] conjectured that the sum of the $`k`$ largest eigenvalues of the
+distance signless Laplacian of a connected graph, other than a path, is at most its Wiener index plus
+$`\binom{k+2}{3}`$. A tree on 6 vertices violates this at $`k = 3`$: the sum exceeds 42.5, while the bound is 42. The
+proof uses the factored characteristic polynomial and three sign changes. Exhaustive search finds 314 counterexamples
+on 6 to 9 vertices and none on fewer.
 
 <p align="center">
   <img src="figures/distance-brouwer-tree.png" width="420" alt="A path on five vertices with one extra leaf at its second-to-last vertex">
   <br>
-  <sub>Figure 1. A path on five vertices with one extra leaf at its second-to-last vertex.</sub>
+  <sub>Figure 1. The tree <i>T</i>: a path on five vertices with one extra leaf at its second-to-last vertex.</sub>
 </p>
 
-Claim 1. The tree in Figure 1 has 6 vertices, diameter 4 and Wiener index 32, and to two decimals
+## 1. Introduction
+
+Let $`G`$ be a connected graph with distance matrix $`D`$, and let $`\mathrm{Tr}`$ be the vector of row sums of $`D`$,
+the transmissions. The distance signless Laplacian of $`G`$ is $`Q = \mathrm{diag}(\mathrm{Tr}) + D`$. Write
+$`M_k(G)`$ for the sum of its $`k`$ largest eigenvalues and $`W(G)`$ for the Wiener index, the sum of all distances
+between pairs of vertices. The conjecture of [1], restated in [2], is that every connected graph $`G`$ of order $`n`$
+that is not a path satisfies
 
 ```math
-M_3 \approx 43.52 \;>\; 42 = W + \binom{5}{3}.
+M_k(G) \;\le\; W(G) + \binom{k+2}{3} \quad \text{for } 2 \le k \le n. \qquad\qquad (1)
 ```
 
-So it breaks the conjecture at $`k = 3`$. Its distance signless Laplacian eigenvalues are 22.80, 10.72, 10.00, 8.31,
-7.11 and 5.06. The bound holds at every other $`k`$ for this tree.
+**Proposition 1.** *The tree* $`T`$ *of Figure 1 satisfies* $`M_3(T) > 42.5`$*, while* $`W(T) + \binom{5}{3} = 42`$*.
+Hence* $`T`$ *violates (1) at* $`k = 3`$*.*
 
-## Further examples
+## 2. Proof of Proposition 1
 
-<p align="center"><sub>Table 1. Connected graphs, other than paths, that break the bound.</sub></p>
+Label the path 0–1–2–3–4 and the extra leaf 5, attached to 3. The transmissions are 14, 10, 8, 8, 12, 12, so
+$`W(T) = 32`$ and $`\mathrm{tr}\, Q = 64`$. The characteristic polynomial of $`Q`$ is $`(x - 10)\, g(x)`$, where
+
+```math
+g(x) = x^5 - 54x^4 + 1068x^3 - 9900x^2 + 43528x - 73056 .
+```
+
+The factor $`x - 10`$ belongs to the eigenvector $`e_4 - e_5`$, which swaps sign under the reflection exchanging the
+two leaves at 3. The matrix $`Q`$ is diagonally dominant with a positive diagonal, so all its eigenvalues are
+non-negative, and $`M_3(T) = 64 - s`$, where $`s`$ is the sum of the three smallest eigenvalues.
+
+Now $`g(0) = -73056`$, $`g(\tfrac{11}{2}) = \tfrac{5791}{32}`$, $`g(\tfrac{15}{2}) = -\tfrac{1197}{32}`$ and
+$`g(\tfrac{17}{2}) = \tfrac{949}{32}`$, so $`g`$ has roots in $`(0, \tfrac{11}{2})`$, $`(\tfrac{11}{2}, \tfrac{15}{2})`$
+and $`(\tfrac{15}{2}, \tfrac{17}{2})`$. These are three eigenvalues of $`Q`$ with sum less than
+$`\tfrac{11}{2} + \tfrac{15}{2} + \tfrac{17}{2} = \tfrac{43}{2}`$, so $`s < \tfrac{43}{2}`$ and
+$`M_3(T) > \tfrac{85}{2}`$. Finally $`W(T) + \binom{5}{3} = 32 + 10 = 42`$. $`\blacksquare`$
+
+To two decimal places the eigenvalues of $`Q`$ are 22.80, 10.72, 10.00, 8.30, 7.11 and 5.06, so $`M_3(T) \approx 43.52`$.
+The bound holds at every other $`k`$ for this tree.
+
+## 3. Further counterexamples
+
+An exhaustive search of all connected graphs on 4 to 9 vertices, other than paths, gives the counts in Table 1. Two of
+the six graphs on 6 vertices are trees. Every counterexample found has diameter at least 4 and fails at a middle value
+of $`k`$, never at $`k = n - 1`$ or $`k = n`$, the cases that [1] proves.
+
+<p align="center"><sub>Table 1. Connected graphs, other than paths, that violate (1).</sub></p>
 
 <table align="center">
   <tr><th>vertices</th><td align="right">4</td><td align="right">5</td><td align="right">6</td><td align="right">7</td><td align="right">8</td><td align="right">9</td></tr>
-  <tr><th>graphs that fail</th><td align="right">0</td><td align="right">0</td><td align="right">6</td><td align="right">16</td><td align="right">61</td><td align="right">231</td></tr>
+  <tr><th>counterexamples</th><td align="right">0</td><td align="right">0</td><td align="right">6</td><td align="right">16</td><td align="right">61</td><td align="right">231</td></tr>
 </table>
 
-Two of the six on 6 vertices are trees. Every failure has diameter at least 4 and fails at a middle value of $`k`$,
-never at $`k = n-1`$ or $`k = n`$, the cases the paper proves.
-
-## Remarks
+## 4. Discussion
 
 The same papers state an analogue for the distance Laplacian $`\mathrm{diag}(\mathrm{Tr}) - D`$, due to Zhou, Wang
-and Chai [3]: $`U_r(G) \le W(G) + \binom{r+2}{3}`$. As quoted, it already fails for the path $`P_4`$ at $`r = 2`$: the
-spectrum is $`0, 6, 7 \pm \sqrt5`$, so $`U_2 = 13 + \sqrt5 \approx 15.24`$, above $`W + \binom{4}{3} = 14`$. We have
-not been able to read [3], which may exclude such graphs, so this part is not counted as a result.
+and Chai [3]: $`U_r(G) \le W(G) + \binom{r+2}{3}`$, where $`U_r`$ is the sum of the $`r`$ largest eigenvalues. As
+quoted in [2], it already fails for the path $`P_4`$ at $`r = 2`$: the spectrum is $`0, 6, 7 \pm \sqrt5`$, so
+$`U_2 = 13 + \sqrt5 \approx 15.24`$, above $`W + \binom{4}{3} = 14`$. We have not been able to read [3], which may
+exclude such graphs, so we do not count this as a result.
 
-## How to check
+## Appendix A. Verification
 
-The short script below needs only Python and numpy. It builds the tree, computes all distances, and prints $`M_k`$ and
-the bound $`W + \binom{k+2}{3}`$ for every $`k`$.
+The script below needs only Python and numpy. It builds the tree, computes all distances, and prints $`M_k(T)`$ and
+the bound $`W(T) + \binom{k+2}{3}`$ for every $`k`$.
 
 ```python
 import numpy as np
@@ -71,27 +89,32 @@ for k in range(2, n + 1):
     print(k, round(ev[:k].sum(), 3), W + comb(k + 2, 3))
 ```
 
-For a proof rather than a floating-point check, the repository's script computes each integer characteristic
-polynomial exactly and isolates every root in a rational interval. The counts in Table 1 come from a search of all
-connected graphs on up to 9 vertices.
+The repository's script computes each integer characteristic polynomial exactly and isolates every root in a rational
+interval. The counts in Table 1 come from a search of all connected graphs on up to 9 vertices.
 
 ```
 git clone https://github.com/nahatav/nontheorems && cd nontheorems && pip install -r requirements.txt
 python verify/check_dl_brouwer.py
 ```
 
-<details><summary>The six graphs on 6 vertices, in graph6</summary>
+<details><summary>The six counterexamples on 6 vertices, in graph6</summary>
 
-`E?qo` (the tree in Figure 1, edges 0–1, 1–2, 2–3, 3–4, 3–5), `ECR_` (tree), `ECZ_`, `ECZO`, `ECZG`, `EQj_`
+`E?qo` (the tree of Figure 1, edges 0–1, 1–2, 2–3, 3–4, 3–5), `ECR_` (tree), `ECZ_`, `ECZO`, `ECZG`, `EQj_`
 </details>
 
-Not yet reviewed.
+## Acknowledgements
+
+The searches and checks behind this note were carried out with the help of AI models. Every value was recomputed with
+independent exact code, and the proof above uses only arithmetic that can be checked by hand.
 
 ## References
 
-1. A. Alhevaz, M. Baghipur, H. A. Ganie and S. Pirzada, *Brouwer type conjecture for the eigenvalues of distance
-   signless Laplacian matrix of a graph*, Linear Multilinear Algebra 69 (2021) 2423–2440,
+1. A. Alhevaz, M. Baghipur, H. A. Ganie, and S. Pirzada, *Brouwer type conjecture for the eigenvalues of distance
+   signless Laplacian matrix of a graph*, Linear Multilinear Algebra **69** (2021), no. 13, 2423–2440,
    [doi:10.1080/03081087.2019.1679074](https://doi.org/10.1080/03081087.2019.1679074).
-2. U. Mushtaq, S. Pirzada and S. Khan, Rev. Un. Mat. Argentina 69 (2026),
+2. U. Mushtaq, S. Pirzada, and S. Khan, *On the sum of the eigenvalues of the distance Laplacian matrix of graphs
+   with diameter three and four*, Rev. Un. Mat. Argentina **69** (2026), 193–202,
    [doi:10.33044/revuma.5147](https://doi.org/10.33044/revuma.5147).
-3. Zhou, Wang and Chai, Comput. Appl. Math. (2025), as cited in [2].
+3. Y. Zhou, L. Wang, and Y. Chai, *Brouwer type conjecture for the eigenvalues of distance Laplacian matrix of a
+   graph*, Comput. Appl. Math. **44** (2025), no. 3, Paper No. 138,
+   [doi:10.1007/s40314-025-03095-0](https://doi.org/10.1007/s40314-025-03095-0).

@@ -1,18 +1,10 @@
-# Intersecting integer partitions
+<h1 align="center">The smallest counterexamples to Borg's conjecture on intersecting partitions</h1>
 
-Borg's conjecture on intersecting partitions [1], already refuted by Person and Schweser [2], first fails at
-$`(n, k) = (29, 8)`$ for partitions into exactly $`k`$ parts, and at $`n = 57`$ for partitions with any number of parts.
-What is new here is these smallest cases.
-
-## Statement
-
-The conjecture is from [1]. Two partitions of $`n`$ intersect if they have a part in common. Among all partitions of
-$`n`$, and among the partitions of $`n`$ into exactly $`k`$ parts, the partitions that contain a 1 form a largest
-intersecting family. The journal version excludes $`(n, k) = (8, 3)`$.
-
-The conjecture was refuted in [2], with examples at $`(n, k) = (31, 8)`$ and at $`n = 57`$.
-
-## Counterexample
+*Abstract.* Borg [1] conjectured that among the partitions of $`n`$, and among the partitions of $`n`$ into exactly
+$`k`$ parts, those that contain a part equal to 1 form a largest intersecting family. Person and Schweser [2]
+recently refuted this, with examples at $`(n, k) = (31, 8)`$ and at $`n = 57`$. We determine the smallest
+counterexamples: the conjecture first fails at $`(n, k) = (29, 8)`$, where an explicit intersecting family has 439
+members against 436, and at $`n = 57`$ when the number of parts is free. The first of these has a short counting proof.
 
 <p align="center">
   <img src="figures/intersecting-partitions.png" width="560" alt="The 30 partitions of 29 into 8 parts that contain 2, 3 and 4 but no 1">
@@ -20,28 +12,58 @@ The conjecture was refuted in [2], with examples at $`(n, k) = (31, 8)`$ and at 
   <sub>Figure 1. The 30 partitions of 29 into 8 parts that contain 2, 3 and 4 but no 1.</sub>
 </p>
 
-Take the partitions that contain 1 and at least one of 2, 3, 4, together with the partitions that contain all of 2, 3
-and 4. Any two of them share a part.
+## 1. Introduction
 
-Claim 1. For partitions of 29 into 8 parts this family is larger than the star of partitions that contain a 1:
+Two partitions of $`n`$ intersect if they have a part in common, and a family of partitions is intersecting if any
+two of its members intersect. Let $`P(n, k)`$ be the set of partitions of $`n`$ into exactly $`k`$ parts, and let the
+star $`S(n, k)`$ be the set of those that contain a 1. Borg [1] conjectured that $`S(n, k)`$ is a largest
+intersecting subfamily of $`P(n, k)`$, and likewise for the partitions of $`n`$ with any number of parts. The journal
+version of [1] excludes the case $`(n, k) = (8, 3)`$.
+
+Let $`F(n, k)`$ consist of the partitions in $`P(n, k)`$ that contain 1 and at least one of 2, 3, 4, together with
+those that contain all of 2, 3 and 4.
+
+**Proposition 1.** *The family* $`F(29, 8)`$ *is intersecting, and*
 
 ```math
-439 \;>\; 436 .
+\lvert F(29, 8)\rvert \;=\; 439 \;>\; 436 \;=\; \lvert S(29, 8)\rvert .
 ```
 
-It gains the 30 partitions in Figure 1 and loses 27. For partitions of 57 with any number of parts, the same family
-has 527,254 members, against 526,823 in the star. This is the largest possible, so the family in [2] is a largest one.
+*Hence the star is not a largest intersecting family of partitions of 29 into 8 parts.*
 
-## Further examples
+## 2. Proof of Proposition 1
 
-These are the smallest cases. Apart from $`(8, 3)`$, the conjecture holds for every $`(n, k)`$ with $`n \le 28`$, and
-for every $`n \le 56`$ without a fixed number of parts. Table 1 lists every case up to $`n = 35`$ where the star is
-not largest.
+Two members of $`F`$ that both contain 1 share the part 1, and two members that both contain 2, 3 and 4 share all
+three. A member that contains 1 also contains one of 2, 3, 4, which it shares with any member of the second kind. So
+$`F`$ is intersecting.
 
-<p align="center"><sub>Table 1. Partitions of n into k parts where the star is not a largest intersecting family, n ≤ 35.</sub></p>
+Passing from $`S`$ to $`F`$ gains the partitions that contain 2, 3 and 4 but no 1, and loses those that contain 1 but
+none of 2, 3, 4. Removing one 2, one 3 and one 4 from a gained partition, then subtracting 1 from each of the five
+remaining parts, gives a bijection with the partitions of 15 into exactly 5 parts, of which there are 30. A lost
+partition has $`8 - j`$ parts equal to 1 and $`j`$ parts that are at least 5, summing to $`21 + j`$. Subtracting 4
+from each large part leaves a partition of $`21 - 3j`$ into exactly $`j`$ parts, and for $`j = 1, \dots, 5`$ these
+number $`1, 7, 12, 6, 1`$; for $`j \ge 6`$ there are none, since $`21 - 3j < j`$. So 27 partitions are lost, and
+$`\lvert F\rvert = \lvert S\rvert + 30 - 27 = \lvert S\rvert + 3`$. Direct enumeration gives $`\lvert P(29, 8)\rvert = 525`$
+and $`\lvert S(29, 8)\rvert = 436`$, the number of partitions of 28 into 7 parts. $`\blacksquare`$
+
+The gained partitions are shown in Figure 1; both lists are given in Appendix A.
+
+## 3. The smallest cases
+
+For partitions of 57 with any number of parts, the family defined in the same way has 527,254 members, against
+526,823 in the star. A computation shows that this is the largest possible, so the family of [2] is a largest one at
+$`n = 57`$.
+
+Apart from $`(8, 3)`$, the conjecture holds for every $`(n, k)`$ with $`n \le 28`$, and for every $`n \le 56`$
+without a fixed number of parts. These cases are settled by matching each partition without a 1 to a disjoint
+partition with a 1, which bounds any intersecting family by the star, and the few cases where no such matching was
+found are solved exactly. So $`(29, 8)`$ and $`57`$ are the smallest counterexamples. Table 1 lists every case up to
+$`n = 35`$ in which the star is not largest; the rows with $`n \ge 30`$ come from a single program.
+
+<p align="center"><sub>Table 1. Partitions of <i>n</i> into <i>k</i> parts where the star is not a largest intersecting family, <i>n</i> ≤ 35.</sub></p>
 
 <table align="center">
-  <tr><th>n</th><th>k</th><th>partitions containing 1</th><th>largest family</th></tr>
+  <tr><th><i>n</i></th><th><i>k</i></th><th>star</th><th>largest family</th></tr>
   <tr><td align="right">8</td><td align="right">3</td><td align="right">3</td><td align="right">4</td></tr>
   <tr><td align="right">29</td><td align="right">8</td><td align="right">436</td><td align="right">439</td></tr>
   <tr><td align="right">30</td><td align="right">8</td><td align="right">522</td><td align="right">525</td></tr>
@@ -52,12 +74,10 @@ not largest.
   <tr><td align="right">35</td><td align="right">8 / 9 / 10</td><td align="right">1175 / 1297 / 1291</td><td align="right">1195 / 1317 / 1299</td></tr>
 </table>
 
-Rows with $`n \ge 30`$ come from a single program.
+## Appendix A. Verification
 
-## How to check
-
-The short script below needs only Python. It lists the partitions of 29 into 8 parts, counts the star and the family,
-and checks that any two members of the family share a part.
+The script below needs only Python. It lists the partitions of 29 into 8 parts, counts the star and the family, and
+checks that any two members of the family share a part.
 
 ```python
 import itertools
@@ -73,9 +93,7 @@ print(len(P), len(star), len(family))                             # 525 436 439
 print(all(a & b for a, b in itertools.combinations(family, 2)))   # any two share a part
 ```
 
-That 439 is the largest possible, and that smaller cases have no such family, needs the repository's scripts. Smaller
-cases are ruled out by matching each partition without a 1 to a disjoint partition with a 1, which bounds any
-intersecting family by the star. The few remaining cases are solved exactly.
+That 439 is the largest possible, and that smaller cases have no such family, needs the repository's scripts.
 
 ```
 git clone https://github.com/nahatav/nontheorems && cd nontheorems && pip install -r requirements.txt
@@ -91,10 +109,14 @@ Gained (no 1; 2, 3 and 4 all present): 12+4+3+2+2+2+2+2, 11+4+3+3+2+2+2+2, 10+4+
 Lost (a 1, but none of 2, 3, 4): 22+1+1+1+1+1+1+1, 18+5+1+1+1+1+1+1, 17+6+1+1+1+1+1+1, 16+7+1+1+1+1+1+1, 15+8+1+1+1+1+1+1, 14+9+1+1+1+1+1+1, 14+5+5+1+1+1+1+1, 13+10+1+1+1+1+1+1, 13+6+5+1+1+1+1+1, 12+11+1+1+1+1+1+1, 12+7+5+1+1+1+1+1, 12+6+6+1+1+1+1+1, 11+8+5+1+1+1+1+1, 11+7+6+1+1+1+1+1, 10+9+5+1+1+1+1+1, 10+8+6+1+1+1+1+1, 10+7+7+1+1+1+1+1, 10+5+5+5+1+1+1+1, 9+9+6+1+1+1+1+1, 9+8+7+1+1+1+1+1, 9+6+5+5+1+1+1+1, 8+8+8+1+1+1+1+1, 8+7+5+5+1+1+1+1, 8+6+6+5+1+1+1+1, 7+7+6+5+1+1+1+1, 7+6+6+6+1+1+1+1, 6+5+5+5+5+1+1+1
 </details>
 
-Not yet reviewed.
+## Acknowledgements
+
+The searches and checks behind this note were carried out with the help of AI models. Every value was recomputed with
+independent exact code, and the proof above uses only arithmetic that can be checked by hand.
 
 ## References
 
-1. P. Borg, *Intersecting integer partitions*, [arXiv 1304.6563](https://arxiv.org/abs/1304.6563).
+1. P. Borg, *Intersecting integer partitions*, Australas. J. Combin. **66** (2016), no. 2, 265–275; preprint
+   [arXiv:1304.6563](https://arxiv.org/abs/1304.6563).
 2. Y. Person and T. Schweser, *Intersecting integer partitions: star bounds and counterexamples at every scale*,
-   [arXiv 2610.01747](https://arxiv.org/abs/2610.01747) (2026).
+   preprint (2026), [arXiv:2610.01747](https://arxiv.org/abs/2610.01747).

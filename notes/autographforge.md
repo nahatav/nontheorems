@@ -1,43 +1,67 @@
-# AutoGraphForge conjectures
+<h1 align="center">Counterexamples to 158 AutoGraphForge statements about graph invariants</h1>
 
-158 of the statements about graph invariants published by AutoGraphForge [1] fail. For example, statement `94a61388`
-fails for a graph on 12 vertices with independence number 4 and connected zero forcing number 9.
-
-## Statement
-
-AutoGraphForge [1] publishes machine-generated statements about graph invariants, each of which survived its own tests
-on 348,207 graphs. They appear below under their own statement IDs, with the invariant names used in its code.
-
-## Counterexample
+*Abstract.* AutoGraphForge [1] publishes machine-generated inequalities and implications between graph invariants,
+each of which held on all 348,207 graphs in its test set. We show that 158 of them are false, each by an explicit
+graph whose invariants are computed by two independent programs. As an example, statement `94a61388` asserts that a
+$`K_4`$-free claw-free graph has connected zero forcing number at most twice its independence number; a graph on 12
+vertices has connected zero forcing number 9 and independence number 4. We give a short proof of this case.
 
 <p align="center">
   <img src="figures/autographforge.png" width="380" alt="A triangle with a triangle hanging from each corner">
   <br>
-  <sub>Figure 1. The graph on 12 vertices: a triangle with a triangle hanging from each corner.</sub>
+  <sub>Figure 1. The graph <i>G</i> on 12 vertices: a triangle with a triangle hanging from each corner.</sub>
 </p>
 
-Statement `94a61388` says that if $`G`$ is $`K_4`$-free and claw-free, its connected zero forcing number is at most
-twice its independence number.
+## 1. Introduction
 
-Claim 1. The graph in Figure 1 is $`K_4`$-free and claw-free, has independence number 4, and has connected zero
-forcing number
+The statements of [1] appear below under their own identifiers, with the invariant names used in its code. A zero
+forcing set of a graph is a set of initially blue vertices from which every vertex turns blue under the rule that a
+blue vertex with exactly one white neighbor turns that neighbor blue. The connected zero forcing number $`Z_c(G)`$ is
+the least size of a zero forcing set that induces a connected subgraph, and $`\alpha(G)`$ is the independence number.
+Statement `94a61388` says that every $`K_4`$-free and claw-free graph $`G`$ satisfies
 
 ```math
-Z_c(G) = 9 \;>\; 8 = 2 \cdot 4 .
+Z_c(G) \;\le\; 2\,\alpha(G). \qquad\qquad (1)
 ```
 
-So it breaks statement `94a61388`.
+**Proposition 1.** *The graph* $`G`$ *of Figure 1 is* $`K_4`$*-free and claw-free, and*
+$`Z_c(G) = 9 > 8 = 2\,\alpha(G)`$*. Hence* $`G`$ *violates (1).*
 
-## Further examples
+## 2. Proof of Proposition 1
 
-Table 1 at the bottom of the page lists every statement that fails, with the two values on the graph found for it. A
-single number is exact. An interval $`[a, b]`$ is a certified range, used for large graphs, and the statement fails
-because one side's range lies entirely beyond the other. Many of the statements overlap or fail for the same few
-reasons.
+The graph consists of a central triangle $`x_1 x_2 x_3`$ and three outer triangles $`a_i b_i c_i`$, with $`a_i`$ joined
+to $`x_i`$. In the labels of Appendix A the central triangle is 7, 8, 9, and the outer triangles are 1, 2, 3 and
+6, 4, 5 and 10, 0, 11, listed with $`a_i`$ first. Every vertex has degree at most 3, and the neighbors of each vertex
+of degree 3 contain an edge but no triangle, so $`G`$ is claw-free and $`K_4`$-free. The four triangles partition the
+vertices, so $`\alpha(G) \le 4`$, and $`\{b_1, b_2, b_3, x_1\}`$ is independent, so $`\alpha(G) = 4`$.
 
-## How to check
+For the lower bound on $`Z_c`$, note that $`b_i`$ and $`c_i`$ have the same closed neighborhood. A zero forcing set
+$`S`$ must contain one of them: otherwise, consider the first of the two to turn blue, say $`b_i`$, forced by a vertex
+$`w`$. Then $`w`$ is adjacent to $`b_i`$, hence also to $`c_i`$, which is still white, so $`w`$ has two white
+neighbors and cannot force. So $`S`$ meets each pair $`\{b_i, c_i\}`$. If $`S`$ also induces a connected subgraph, it
+contains a path from the triangle $`a_1 b_1 c_1`$ to the other outer triangles, and any such path passes through
+$`a_1`$ and then $`x_1`$; likewise for $`i = 2, 3`$. So $`S`$ contains one of $`b_i, c_i`$ together with $`a_i`$ and
+$`x_i`$ for each $`i`$, and $`\lvert S\rvert \ge 9`$.
 
-The short script below needs Python and networkx. It checks that the graph is $`K_4`$-free and claw-free, and finds the
+Conversely, $`S = \{a_i, b_i, x_i : i = 1, 2, 3\}`$ induces a connected subgraph, and each $`b_i`$ has $`c_i`$ as its only
+white neighbor, so $`S`$ forces every vertex. Hence $`Z_c(G) = 9`$. $`\blacksquare`$
+
+## 3. The other statements
+
+Appendix B lists all 158 statements that fail, with the two values on the graph found for each. A single number is
+exact. An interval $`[a, b]`$ is a certified range, used for large graphs, and the statement fails because the range
+of one side lies entirely beyond the other. Each graph's invariants were computed by two separate programs, with exact
+solvers for the small graphs.
+
+## 4. Discussion
+
+Many of the statements overlap or fail for the same few reasons; for instance, the graph of Figure 1 refutes six
+statements at once. Every statement held on the 348,207 graphs tested in [1], while the counterexamples here have
+between 12 and 900 vertices.
+
+## Appendix A. Verification
+
+The script below needs Python and networkx. It checks that the graph is $`K_4`$-free and claw-free, and finds the
 independence number and the connected zero forcing number by trying every vertex set.
 
 ```python
@@ -63,9 +87,9 @@ czf = min(r for r in range(1, len(V) + 1) for S in itertools.combinations(V, r)
 print(k4_free, claw_free, alpha, czf)               # True True 4 9
 ```
 
-In the repository every value in Table 1 is computed by two separate programs, with exact solvers for the small
+In the repository every value in Appendix B is computed by two separate programs, with exact solvers for the small
 graphs. The graphs are in [agf_witnesses.jsonl](../results/agf_witnesses.jsonl) (the first 45) and
-[agf_witnesses2.jsonl](../results/agf_witnesses2.jsonl) (the other 113), in sparse6, one line per ID.
+[agf_witnesses2.jsonl](../results/agf_witnesses2.jsonl) (the other 113), in sparse6, one line per identifier.
 
 ```
 git clone https://github.com/nahatav/nontheorems && cd nontheorems && pip install -r requirements.txt
@@ -77,14 +101,16 @@ cd verify && python check_agf2.py ../results/agf_witnesses2.jsonl out.jsonl
 The `g++` line builds the exact solver for the double Roman domination number, which five statements need; without it
 the script checks the other 40 and lists those five as needing the solver.
 
-<details><summary>Edge list and graph6 of the example</summary>
+<details><summary>Edge list and graph6 of the graph in Figure 1</summary>
 
 0–10, 0–11, 1–2, 1–3, 1–7, 2–3, 4–5, 4–6, 5–6, 6–8, 7–8, 7–9, 8–9, 9–10, 10–11
 
 graph6 `KJ?GY?B?[?o@`
 </details>
 
-<details open><summary>Table 1. All 158 statements that fail</summary>
+## Appendix B. The 158 statements that fail
+
+<details open><summary>Table 1. Every statement that fails, with the order of the counterexample and the two values on it</summary>
 
 | ID | Statement | Vertices | Values on the graph found |
 |---|---|---|---|
@@ -249,9 +275,12 @@ graph6 `KJ?GY?B?[?o@`
 
 </details>
 
-Not yet reviewed.
+## Acknowledgements
+
+The searches and checks behind this note were carried out with the help of AI models. Every value was recomputed with
+independent exact code, and the proof above uses only arithmetic that can be checked by hand.
 
 ## References
 
-1. *AutoGraphForge: towards automated graph theory discovery*, [arXiv 2609.03478](https://arxiv.org/abs/2609.03478)
-   (2026).
+1. J. Pastorek, *AutoGraphForge: towards automated graph theory discovery*, preprint (2026),
+   [arXiv:2609.03478](https://arxiv.org/abs/2609.03478).
