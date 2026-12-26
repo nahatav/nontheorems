@@ -98,6 +98,7 @@ WSL queue: `~/hunt/out/runq.sh` starts the next line of `jobs.txt` whenever fewe
 - The remaining perfect-basis cases of order 256, and order 562, last.
 
 ## Finished 25 December
+- Foley–Hoàng–Merkel conjecture, every connected (claw, net)-free graph to 11 vertices (158,791 at 11): all e-positive ([notes](../problems/foley-hoang-merkel.md)).
 - Lin–Das–Wu theorems, all 1,006,700,565 connected graphs on 11 vertices: all hold; the star stays the only exception to the equality clause of Theorem 3.2.
 - Laplacian spectral radius bounds, all 11,716,571 connected graphs on 10 vertices: Bounds 44 and 46 and the 22 bounds proved in arXiv 2606.14550 hold; 21 already-refuted bounds fail, giving their smallest counterexamples (10 vertices).
 - Laplacian spectral radius Bounds 44 and 46 (Brankov, Hansen, Stevanović 2006; the last two open of 68): hold for all connected graphs to 9 vertices and for every equitable partition with 2 or 3 classes and small entries; the same search rediscovers 30 known refutations.

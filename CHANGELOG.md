@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- Foley–Hoàng–Merkel conjecture: a generator for connected (claw, net)-free graphs and exact e-expansions of chromatic symmetric functions (`src/chromsym/epos.c`); all e-positive to 11 vertices, two beyond the 2019 check.
 - Laplacian spectral radius from local degrees: the two still-open bounds of Brankov, Hansen and Stevanović (2006),
   with an exhaustive checker for all 68 (`src/laplacian/bhs.c`) and an equitable-partition search (`src/laplacian/eqp.c`)
   that rediscovers 30 known refutations as a control.
