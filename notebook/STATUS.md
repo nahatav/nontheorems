@@ -62,6 +62,21 @@
 - WOWII 318 (hand proof) and 343 (computer-assisted, all trees): [notes](../problems/wowii-leftovers.md)
 
 ## Next
+**Plan from 26 December: aim at conjectures likely to be false.** Every counterexample so far came from bounds and
+extremal claims in spectral, distance and topological-index papers, from machine-made conjectures, and from OEIS
+claims checked only to small bounds. Pushing famous conjectures one vertex further has found nothing. So:
+- A. One fast harness (`src/harness/`) with a large invariant library: spectra of A, L, Q, normalised L, D, Dᴸ, Dᴽ;
+  energies, Estrada-type, Randić, ABC, GA, Sombor, Zagreb and other indices; Wiener-type, eccentricity, proximity and
+  remoteness. It tests hundreds of stated inequalities and extremal clauses in one pass over every graph to 10
+  vertices and every tree to 20, then anneals the closest cases at 20 to 60 vertices.
+- B. Mine those conjectures in bulk: arXiv math.CO 2012 to 2026 ("we conjecture", "it is conjectured", "open
+  problem", "we propose"), the AIMS Math, LAA, LMA, MATCH, DAM and Kragujevac papers they cite, and AutoGraphiX,
+  Graffiti and TxGraffiti lists. Record each as a one-line spec, with prior work checked in bulk before compute.
+- C. Extremal clauses ("the unique graph attaining ... is ..."): every stated equality case gets checked, since these
+  failed most often.
+- D. OEIS: a systematic pass over "Conjecture:" entries with a stated checked bound, ranked by a failure heuristic.
+- E. Named conjectures only where a structure gives a real chance (gadgets, products, Cayley and strongly regular
+  graphs, as with the homogeneous colouring exceptions); no more blanket one-vertex extensions after the runs in flight.
 - OEIS: more uncovered claims where a heuristic predicts failure (squarefree, "always prime", "never zero"), see [notes](../problems/oeis-conjectures.md).
 - Signature proof: an independent line-by-line check of L1, L2, L4 (see [notes](../problems/signature-cycles.md)).
 - Product conjecture 2505.07305 Conj. 4.3: finish the proof ([what is missing](../problems/inertia-product.md)).
