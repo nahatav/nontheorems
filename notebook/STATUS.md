@@ -85,7 +85,8 @@ Extra machine (an 8-core Colab runtime, through `nontheorems/worker.py`):
 - DeLaViña–Waller annealing, one hour each at 23, 27, 33 and 35 vertices ([notes](../problems/delavina-waller-wiener.md)).
 - Total colouring conjecture, 11 vertices with maximum degree at most 8 (`tc11_*`).
 - Erdős–Nešetřil strong edge colouring at maximum degree 4, 14 vertices with 21–28 edges (`sec14_*`).
-- Laplacian spectral radius bounds: all subquartic graphs on 12 vertices (control), and equitable partitions with 3 and 4 classes ([notes](../problems/laplacian-radius-bounds.md)).
+- Laplacian spectral radius bounds: all subquartic graphs on 12 vertices (control), equitable partitions with 3 and 4 classes, and annealing for Bounds 44 and 46 at 14 to 40 vertices ([notes](../problems/laplacian-radius-bounds.md)).
+- Foley–Hoàng–Merkel conjecture, every connected (claw, net)-free graph with 12 and 13 vertices ([notes](../problems/foley-hoang-merkel.md)).
 
 ## Queued next
 WSL queue: `~/hunt/out/runq.sh` starts the next line of `jobs.txt` whenever fewer than 8 searches run (started lines go to `jobs.started`; each writes its own `.txt`).
