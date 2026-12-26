@@ -3,7 +3,7 @@
 problems/*.md use these sections, in this order, each only if it has content:
     Statement, What is known, What we checked, Result
 notes/*.md (reader pages) use, in this order:
-    Statement, Counterexample, Further examples, Remarks, How to check
+    Statement, Counterexample, Further examples, Remarks, How to check, References
 and show a figure of the counterexample. Pages that collect many separate conjectures (COLLECTIONS) keep one section
 per conjecture. Everywhere: no bold label opening a paragraph or list item, and no TeX macros GitHub cannot render."""
 import re
@@ -11,7 +11,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 PROBLEM_SECTIONS = ["Statement", "What is known", "What we checked", "Result"]
-NOTE_SECTIONS = ["Statement", "Counterexample", "Further examples", "Remarks", "How to check"]
+NOTE_SECTIONS = ["Statement", "Counterexample", "Further examples", "Remarks", "How to check", "References"]
 COLLECTIONS = {"aim-problem-lists", "arxiv-scan", "december-2026", "oeis-conjectures", "recent-papers", "tree-ordering",
                "wowii-leftovers", "wowii-leftovers-2", "erdos-falsifiable", "real-roots", "spectral-sum-bounds",
                "arxiv-2506.07264-square-energy", "erdos-699", "oeis-new-2026-12", "openconjecture-triage",
