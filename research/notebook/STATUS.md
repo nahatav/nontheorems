@@ -113,7 +113,7 @@ Extra machine (an 8-core Colab runtime, through `nontheorems/worker.py`): back o
 The jobs it was running then are recorded as far as they got (DSvW at 24 vertices, parts 0, 1, 4, 5 of 8; tournaments,
 15 parts) and their unfinished parts run locally (above). It now runs:
 - Universal decomposability of near-regular tournaments, order 12, parts 48–95 of 128 ([notes](../../problems/december-2026.md)).
-- Erdős–Nešetřil strong edge colouring at maximum degree 4, 14 vertices with 21–28 edges (`sec14_*`; 2 of 8 parts done, no counterexample).
+- Erdős–Nešetřil strong edge colouring at maximum degree 4, 14 vertices with 21–28 edges (`sec14_*`; 4 of 8 parts done, no counterexample).
 
 Queued on it after those: the Brankov–Hansen–Stevanović bounds on all connected subquartic graphs with 12 vertices
 ([notes](../../problems/laplacian-radius-bounds.md)).

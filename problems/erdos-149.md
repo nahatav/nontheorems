@@ -20,6 +20,6 @@ Controls: C₅ and the Petersen graph need 5; the C₅ blow-up needs 20 and is f
 | 11 | 5,705 | all 20-colourable |
 | 12 | 1,032,644 | all 20-colourable |
 | 13 | 37,111,262 | all 20-colourable |
-| 14 | 166,646,739 so far (2 of 8 parts) | all 20-colourable; running |
+| 14 | 326,056,550 so far (4 of 8 parts) | all 20-colourable; running |
 
 Unreviewed.
