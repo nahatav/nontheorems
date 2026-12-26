@@ -19,8 +19,8 @@ pineapple in claim 2.
 all connected graphs with 4 to 9 vertices. There are no violations of claim 1, and every equality is the pineapple. For claim 2,
 the pineapple is the unique maximiser for n = 5 to 9, and at n = 4 it ties with two other graphs, as the n > 4 condition
 allows. At 10 vertices (all 11,716,571 connected graphs) claim 1 holds, its only equality cases are the pineapple, and
-the pineapple PA₁₀,₇ is the unique maximiser of Laplacian energy (32.4). At 11 vertices, 7 of 8 parts (883,792,674 graphs) show no violation of claim 1, and no graph reaches the
-pineapple's Laplacian energy 39.09 except the pineapple itself. The last part is running.
+the pineapple PA₁₀,₇ is the unique maximiser of Laplacian energy (32.4). At 11 vertices (all 1,006,700,565 connected graphs) claim 1 holds and the pineapple PA₁₁,₈ is the unique maximiser
+(Laplacian energy 39.09; the next best is 38.55).
 
 **Prior work.** 25 Dec 2026: the paper is the only source found for the bound; the VDJT conjecture had been checked by its
 authors on small graphs.
