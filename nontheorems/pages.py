@@ -5,7 +5,7 @@ problems/*.md use these sections, in this order, each only if it has content:
 notes/*.md (reader pages) use, in this order:
     Statement, Counterexample, Further examples, Remarks, How to check
 and show a figure of the counterexample. A reader page may instead be laid out as a short paper: numbered sections
-("1. The conjecture", ...), then appendices ("Appendix A. ..."), then References; there a bold theorem label such as
+("1. The conjecture", ...), then appendices ("Appendix A. ..."), Acknowledgements, References and How to cite this note; there a bold theorem label such as
 "**Proposition 1.**" may open a paragraph. Pages that collect many separate conjectures (COLLECTIONS) keep one section
 per conjecture. Everywhere: no bold label opening a paragraph or list item, and no TeX macros GitHub cannot render."""
 import re
@@ -36,13 +36,15 @@ def _order(found, allowed):
     return [s for s in found if s not in allowed], idx == sorted(idx) and len(idx) == len(set(idx))
 
 def _paper_ok(found):
-    """Numbered sections 1, 2, ... in order, then appendices, then References."""
+    """Numbered sections 1, 2, ... in order, then appendices, Acknowledgements, References, How to cite this note."""
     k = 0; stage = 0
     for s in found:
         m = re.match(r"(\d+)\. ", s)
         if m and stage == 0 and int(m.group(1)) == k + 1: k += 1
         elif s.startswith("Appendix") and stage <= 1: stage = 1
-        elif s == "References" and stage <= 1: stage = 2
+        elif s == "Acknowledgements" and stage <= 1: stage = 2
+        elif s == "References" and stage <= 2: stage = 3
+        elif s == "How to cite this note" and stage <= 3: stage = 4
         else: return False
     return k >= 1
 
