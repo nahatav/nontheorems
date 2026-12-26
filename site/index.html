@@ -91,6 +91,7 @@ footer{margin-top:64px;padding-top:20px}
   td,td:first-child,td:last-child{display:block;grid-column:2;padding:0 0 2px;border:0}td.pic{grid-column:1}
   .pic{grid-column:1;grid-row:1/span 3;align-self:center;width:auto}.pic svg{width:76px}
   .val{white-space:normal}
+  .plain tbody tr{grid-template-columns:minmax(0,1fr)}.plain td,.plain td:first-child,.plain td:last-child{grid-column:1}
   .bars li{grid-template-columns:minmax(0,1fr);padding:8px 0}.bar{margin:0;border:0}
   .code{font-size:12.5px;padding:14px}#bibtex .code{white-space:pre-wrap}
 }
@@ -132,6 +133,25 @@ footer{margin-top:64px;padding-top:20px}
       </tbody>
     </table>
     <figcaption>The names link to the exact statements, definitions and proofs.</figcaption>
+  </figure>
+</section>
+
+<section id="findings">
+  <h2>Other findings</h2>
+  <p>Not every search ends in a counterexample. These are smaller examples, corrected equality cases, proofs, and checks taken well past the published range. Like the counterexamples, they are verified by computer and awaiting review by specialists.</p>
+  <figure>
+    <table class="plain">
+      <thead><tr><th>Statement</th><th>Stated by</th><th>What we found</th></tr></thead>
+      <tbody>
+        <tr><td class="name"><a href="https://github.com/nahatav/nontheorems/blob/main/problems/december-2026.md">Cops and attacking robbers</a></td><td class="src">Brendle, Lacaze-Masmonteil and Ueckerdt, 2026</td><td>A 13-vertex graph whose attacking cop number exceeds its cop number by 2, one vertex fewer than the published example. A graph needing 4 attacking cops first appears at 12 vertices.</td></tr>
+        <tr><td class="name"><a href="https://github.com/nahatav/nontheorems/blob/main/problems/laplacian-radius-bounds.md">Laplacian spectral radius bounds</a></td><td class="src">Brankov, Hansen and Stevanović, 2006</td><td>21 bounds already refuted with 12 or more vertices first fail at 10, the smallest possible.</td></tr>
+        <tr><td class="name"><a href="https://github.com/nahatav/nontheorems/blob/main/problems/agx-ecc-remoteness.md">Eccentricity minus remoteness</a></td><td class="src">Aouchiche and Hansen, 2011</td><td>The bound holds, but for odd n the extremal graph is the path, not the cycle.</td></tr>
+        <tr><td class="name"><a href="https://github.com/nahatav/nontheorems/blob/main/problems/lin-das-wu-remoteness.md">Remoteness and the least distance eigenvalue</a></td><td class="src">Lin, Das and Wu, 2016</td><td>The bound holds, but the star also attains it; the complete graph was said to be the only case.</td></tr>
+        <tr><td class="name"><a href="https://github.com/nahatav/nontheorems/blob/main/problems/wowii-leftovers-2.md">Graffiti.pc and OEIS conjectures</a></td><td class="src">Written on the Wall II; OEIS</td><td>Proofs of seven Written on the Wall II conjectures and three OEIS conjectures.</td></tr>
+        <tr><td class="name"><a href="https://github.com/nahatav/nontheorems/blob/main/problems/dupuis-wagon.md">Hamilton paths in vertex-transitive graphs</a></td><td class="src">Dupuis and Wagon, 2015</td><td>No counterexample among 1,409 graphs up to 306 vertices; the published check stopped at 31.</td></tr>
+      </tbody>
+    </table>
+    <figcaption>Every finding is listed, with links, in <a href="https://github.com/nahatav/nontheorems/blob/main/RESULTS.md#also-in-this-repository">RESULTS.md</a>.</figcaption>
   </figure>
 </section>
 
