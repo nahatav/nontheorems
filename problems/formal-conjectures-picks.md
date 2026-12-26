@@ -44,9 +44,9 @@ All programs are in `src/formalconj/` and use exact integer arithmetic.
 |---|---|---|---|
 | A391791 | dynamic programming over (coins left, basket difference), layer by layer, values scaled by 2^k so they stay integers (`baskets.c`; `baskets_brute.py` plays the game directly for n ≤ 8) | n ≤ 23 | holds; reproduces all 22 listed terms and finds a(23) = 884,741,548 |
 | A394752 | Grundy values from the move rule, with a test for ultimate periodicity (`octal.c`) | heaps ≤ 10⁶ | no P-position after 286; every value is at most 256, and no period p ≤ N/3 can be confirmed within N = 10⁶, so periodicity does not yet prove the conjecture |
-| A399658 | direct simulation (`walk.c`) | n ≤ 100,000 | holds; min (a(n) − n²)/n = −3.3854 at n = 16,384, as in the entry |
+| A399658 | direct simulation (`walk.c`) | n ≤ 524,288 = 2¹⁹ | holds; min (a(n) − n²)/n = −3.3854 at n = 16,384, as in the entry; at n = 2¹⁹ the value is −2.9992 |
 | Toda primes | sieve over p − 1 dividing 4n (`toda.c`) | n ≤ 3·10⁸ | every n has at least two |
-| S(k) | S(k) as a sum of floor sums, O(log k) per term (`thetaS2.c`), checked against direct summation for k < 300 | primes k ≤ 300,000 | all four bounds hold; min S(k)/k for k > 3119 is 3.0254, at k = 4139 |
+| S(k) | S(k) as a sum of floor sums, O(log k) per term (`thetaS2.c`), checked against direct summation for k < 300 | primes k ≤ 10⁶ (52,501 above 300,000 on the cloud machine) | all four bounds hold; min S(k)/k for k > 3119 is 3.0254, at k = 4139, and 4.6045 (k = 750,749) above 300,000 |
 
 The A391791 computation stops below the range already checked by others, so it adds nothing new to that problem. Its
 use is as a fast exact solver, since a run at n = 23 takes about 30 seconds. Unreviewed.

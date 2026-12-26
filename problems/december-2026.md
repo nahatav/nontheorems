@@ -95,7 +95,7 @@ hereditary condition suited to vertex-by-vertex extension.
 
 No earlier check was found (arXiv, OEIS and GitHub search, 26 December). Unreviewed.
 
-## Universally decomposable near-regular tournaments of orders 12 and 14 (arXiv 2612.36766, Problem 5.1): running
+## Universally decomposable near-regular tournaments of orders 12 and 14 (arXiv 2612.36766, Problem 5.1): no counterexample so far
 
 A tournament of even order n is near-regular if half its vertices have out-degree n/2 and half n/2 − 1. It is universally
 decomposable if for every k ≥ n/2 and every sequence of positive lengths summing to n(n − 1)/2 its arcs split into k
@@ -117,9 +117,19 @@ counting the out-degree of the n/2 − b vertices of V⁻ that beat all a of the
 Together these force n ≥ 16, so at orders 12 and 14 that list can fail only through the connectivity of the remaining
 arcs, and any other counterexample would use other lengths.
 
-At order 12 there are about 19.6 million near-regular tournaments (`gentourng -d5 -D6`) and 19,858 multisets of six
-lengths. Two runs are in progress: every tournament against the 1,183 multisets whose five shortest lengths sum to at most
-25, together with the nearly equal ones, and every tournament against all 19,858 multisets.
+At order 12 there are 19,434,757 near-regular tournaments (`gentourng -d5 -D6`) and 19,858 multisets of six lengths.
+
+| Run | Tournaments | Length multisets | Checks | Result |
+|---|---|---|---|---|
+| order 12, five shortest lengths summing to at most 25, and the nearly equal ones | all 19,434,757 | 1,183 | 22,991,317,531 | all decomposable |
+| order 12, every multiset | 165,205 so far (1 of 128 parts) | 19,858 | 3,280,640,890 | all decomposable; running |
+| order 14, random walks from a circulant (`src/dec2026/tourn_sample.c`) | 900,000 samples | 493 | | all decomposable |
+| order 14, samples with a near-Hall obstruction built in (`src/dec2026/tourn_constrained.c`) | 2,235,000 samples | 1,336 | | all decomposable |
+
+The constrained samples at order 14 fix a set A of 4 or 5 vertices of V⁺ whose arcs into V⁻ all go to 3 or 4 vertices,
+the closest the counting argument allows to the paper's obstruction, and then randomize every other arc. The same sampler
+at order 16 with 5 and 3 vertices finds the paper's failure in every sample. The order-14 runs are samples, not a complete
+search.
 
 ## Skipped
 

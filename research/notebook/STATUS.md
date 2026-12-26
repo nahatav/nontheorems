@@ -102,10 +102,12 @@ claims checked only to small bounds. Pushing famous conjectures one vertex furth
 - Perfect matching scheme, second eigenvalue (2510.17135): proofs claimed in lefttosolve2/open-math-agents and others.
 
 ## Running now
-Local queue (8 threads):
-- Perfect-basis cases of order 256 (`pb 4 9 16 ...`, the last 3 running), and Lew's Conjecture 7.1 with its signless
-  version on every graph with 10 vertices, in four parts each. The runs on 6-vertex complexes, 9-vertex graphs and
-  cographs to 16 vertices found no counterexample ([notes](../../problems/lew-brouwer-complexes.md)).
+Local (at most 8 threads):
+- Dupuis–Wagon conjecture (arXiv 2612.40234): Hamilton paths between all admissible pairs in vertex-transitive graphs
+  beyond 31 vertices: generalized Petersen graphs, coset graphs of PSL(2,p), PGL(2,p), A₆, S₆, A₇, cubic Cayley graphs
+  of non-abelian groups ([notes](../../problems/dupuis-wagon.md)).
+- Universal decomposability of near-regular tournaments, order 12 with every length multiset (parts 96–127 of 128), and
+  constrained samples of order 14 ([notes](../../problems/december-2026.md)).
 
 Extra machine (an 8-core Colab runtime, through `nontheorems/worker.py`):
 - Dahlberg–She–van Willigenburg conjecture, every tree of maximum degree 4 with 23 and 24 vertices ([notes](../../problems/dsw-trees-e-positivity.md)).
@@ -118,6 +120,8 @@ WSL queue: `~/hunt/out/runq.sh` starts the next line of `jobs.txt` whenever fewe
   finished order-256 cases hit the 3-hour limit undecided, so these need a faster method, not more time.
 
 ## Finished 26 December
+- Universal decomposability of near-regular tournaments (arXiv 2612.36766, Problem 5.1): all 19,434,757 of order 12 against the 1,183 length multisets nearest the known obstruction, and 3.1 million samples of order 14: no counterexample ([notes](../../problems/december-2026.md)).
+- OEIS A399658 (a(n) ≥ n² − 5n) to n = 2¹⁹: holds ([notes](../../problems/formal-conjectures-picks.md)).
 - Total colouring conjecture on every graph with at most 11 vertices (869,368,023 connected graphs in the open range at n = 11): no counterexample ([notes](../../problems/total-colouring.md)).
 - Lew's Conjecture 7.1 and its signless version on every graph with 11 vertices (1,018,997,864): no counterexample; the smallest positive slack fell from 0.0039 at 10 vertices to 0.0027 ([notes](../../problems/lew-brouwer-complexes.md)).
 - Wang–Wu Question 4.2 (spanning trees with prescribed odd vertices under Ore's condition) on every graph to 11 vertices (40,466,032 open pairs at n = 11): no counterexample ([notes](../../problems/december-2026.md)).
