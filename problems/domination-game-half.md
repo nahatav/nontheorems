@@ -18,5 +18,7 @@ at least 3 and minimum degree at least 2: 5 on 6 vertices, none on 7, 23 on 8 an
 | n | connected graphs | result |
 |---|---|---|
 | ≤ 9 | 273,192 (all played) | both conjectures hold |
+| 10 | 11,716,571 (9,665 played; 239 with δ ≥ 2) | both hold |
+| 11, parts 0–4 of 8 | 609,721,955 (572,005 played; 28,828 with δ ≥ 2) | both hold |
 
-10 vertices (a replication of the paper's check) and 11 vertices (new) are queued. Unreviewed.
+The 10-vertex result replicates the paper's check. Parts 5–7 of 11 vertices are running. Unreviewed.

@@ -17,4 +17,6 @@ K₅ have no forest cut, the wheel W₅ has one.
 | 10 | 7,085,140 | none (largest smallest forest cut: 5 vertices) |
 | 11, minimum degree ≥ 3 | 110,499,502 | none (largest smallest forest cut: 5 vertices) |
 
-A partial check at 12 vertices (minimum degree ≥ 4, at most 29 edges) is running. Unreviewed.
+| 12, minimum degree ≥ 4, at most 29 edges (partial) | 315,712,480 | none (largest smallest forest cut: 5 vertices) |
+
+Unreviewed.

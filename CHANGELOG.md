@@ -1,6 +1,8 @@
 # Changelog
 
 ## Unreleased
+- No counterexamples in new runs: DSvW trees to 22 vertices; forest cuts at 12 vertices (minimum degree ≥ 4, at most
+  29 edges, 315,712,480 graphs); domination game 1/2-conjectures at 10 vertices and 5 of 8 parts at 11.
 - D-colouring conjecture (arXiv 2606.06831, rainbow diamonds, `src/colouring/dcol.c`): holds for every connected
   graph to 9 vertices; exact index cross-checked by a second program; 10 and 11 queued.
 - Homogeneous colourings of cubic graphs (Lužar–Soták 5.1, 5.2): to 20 vertices none needs 5 colours. A new bridgeless
