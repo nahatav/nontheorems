@@ -17,7 +17,7 @@ $`W(G)`$ is the sum of all distances. Theorem 3.2 of [1] states that a uniform c
 diameter at least six satisfies
 
 ```math
-U_r(G) \;\le\; W(G) + \binom{r+2}{3} \qquad (1 \le r \le n-1). \tag{1}
+U_r(G) \;\le\; W(G) + \binom{r+2}{3} \qquad (1 \le r \le n-1) \qquad\qquad (1)
 ```
 
 ## 2. The counterexample

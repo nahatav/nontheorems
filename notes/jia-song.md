@@ -15,7 +15,7 @@ $`D`$. Conjecture 3.8 of [1], listed as open in the 2023 survey [2], states that
 $`K_n`$ nor $`K_n - e`$, then
 
 ```math
-\rho(G) + \partial_2(G) \;\ge\; \frac{n}{n-1} + \frac{n-1-\sqrt{(n-1)^2+8}}{2}, \tag{1}
+\rho(G) + \partial_2(G) \;\ge\; \frac{n}{n-1} + \frac{n-1-\sqrt{(n-1)^2+8}}{2} \qquad\qquad (1)
 ```
 
 with equality only for $`K_n`$ minus two disjoint edges.
