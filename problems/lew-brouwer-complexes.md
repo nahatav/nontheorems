@@ -48,7 +48,7 @@ $`r = 2, 3`$, clique size up to 5 and independent set up to 6 (`src/simplicial/l
 | Conjecture 7.1 | every graph on 4 to 8 vertices | 13,591 | none |
 | signless version | every graph on 4 to 8 vertices | 13,591 | none |
 | Conjecture 7.1 | every threshold graph on 2 to 18 vertices | 262,142 | none |
-| Conjecture 7.1 | every cograph on 2 to 13 vertices, by spectrum and degrees | 182,713 | none |
+| Conjecture 7.1 | every cograph on 2 to 13 vertices, by spectrum and degrees | 183,440 | none |
 
 Equality in Conjecture 7.1 is common: 153 graphs on 8 vertices attain it. For a threshold graph the Laplacian spectrum
 is the conjugate of its degree sequence (Merris), so there the check is exact integer arithmetic; the code confirms
