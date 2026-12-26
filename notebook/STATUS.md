@@ -87,6 +87,7 @@ Extra machine (an 8-core Colab runtime, through `nontheorems/worker.py`):
 - Laplacian spectral radius bounds: all subquartic graphs on 12 vertices (control), equitable partitions with 4 classes ([notes](../problems/laplacian-radius-bounds.md)).
 - Dahlberg–She–van Willigenburg conjecture, every tree of maximum degree 4 with 22 to 24 vertices ([notes](../problems/dsw-trees-e-positivity.md)).
 - Barrett–Evans–Hall–Kempton conjectures, every connected graph on 11 vertices ([notes](../problems/barrett-evans-hall-kempton.md)).
+- Local irregularity conjectures: total version at 10 vertices, doubled version at 11 ([notes](../problems/local-irregularity.md)).
 - Lužar–Soták problems on 2-homogeneous colourings, connected cubic graphs on 18 to 22 vertices ([notes](../problems/homogeneous-colouring-cubic.md)).
 - Grünbaum's conjecture for k = 2: Γ(11; 2) (first open order of the cycle version) and Π(11; 2) ([notes](../problems/grunbaum-longest-cycles.md)).
 - Minimally tough chordal graphs, every connected chordal graph on 12 vertices ([notes](../problems/minimally-tough-chordal.md)).
@@ -100,6 +101,7 @@ WSL queue: `~/hunt/out/runq.sh` starts the next line of `jobs.txt` whenever fewe
 - The remaining perfect-basis cases of order 256, and order 562, last.
 
 ## Finished 25 December
+- Local irregularity conjectures (total version to 9 vertices, doubled version to 10): every connected graph is colourable ([notes](../problems/local-irregularity.md)).
 - λ₂(D) ≤ n/2 − 2 (arXiv 1805.09661, Problem 4): all connected graphs on 10 vertices, and annealing at 13 to 25 vertices: no violation, equality only at K_{n/2,n/2} ([notes](../problems/spectral-sum-bounds.md)).
 - Lužar–Soták problems on 2-homogeneous colourings, every connected cubic graph to 16 vertices: none needs 5 colours ([notes](../problems/homogeneous-colouring-cubic.md)).
 - Grünbaum's conjecture (1974), path version for k = 2 at its first open order: Π(10; 2) is empty ([notes](../problems/grunbaum-longest-cycles.md)).
