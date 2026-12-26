@@ -46,10 +46,14 @@ The two open bounds, with d_i, m_i the data at one end of an edge and d_j, m_j a
 | 2 classes, entries ≤ 12 | 24,336 | holds | holds |
 | 3 classes in a path, entries ≤ 8 | 2,985,984 | holds | holds |
 | 3 classes in a triangle, entries ≤ 7 | 1,318,400 | holds | holds |
+| 4 classes in a path, entries ≤ 8 (partial) | | holds | holds |
+| 4 classes in a star, entries ≤ 8 (partial) | | holds | holds |
+| 3 classes in a path, entries ≤ 16 (partial) | | holds | holds |
 
 In each case the bounds hold, with equality only for biregular bipartite quotients, where every bound in the list is
-tight by construction. Running on the extra machine: 4 classes (path and star, entries ≤ 8), 3 classes up to 16, 2 classes
-up to 80.
+tight by construction. The larger runs also rediscover 13, 17–22, 24 and 30, so 42 of the 44 bounds refuted by 2026
+come out of this search; only 45 and 47 do not. The partial runs are still going on the extra machine, as is 2 classes up
+to 80.
 
 3. *Annealing beyond the exhaustive range* (`src/laplacian/lanneal.c`): edge toggles on connected graphs, maximising
    (μ − bound)/μ. As a control it finds counterexamples to Bounds 36 and 54 at 12 vertices within 15 seconds. For Bounds

@@ -25,5 +25,6 @@ arc graphs are e-positive. The proof is not checked here.
 | 4 to 9 | 4,995 | all e-positive (as reported in 2019) |
 | 10 | 22,386 | all e-positive |
 | 11 | 158,791 | all e-positive |
+| 12 | 1,570,272 | all e-positive |
 
-12 and 13 vertices are queued. Consistent with the claimed proof. Unreviewed.
+13 vertices are running. Consistent with the claimed proof. Unreviewed.
