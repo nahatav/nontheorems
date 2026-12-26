@@ -110,8 +110,8 @@ Local (at most 8 threads):
   ([notes](../../problems/december-2026.md)).
 - Locally irregular 2-colourings of snarks (arXiv 2612.37965, Conjecture 2): order 22 done (1,448 snarks of girth at
   least 4, all 2-colourable); order 24 running ([notes](../../problems/december-2026.md)).
-- Cops and attacking robbers (arXiv 2612.35905, Question 7.2): every connected graph on 11 vertices with domination
-  number at least 4, to settle whether the least order of a graph with attacking cop number 4 is 11 or 12.
+- Cops and attacking robbers (arXiv 2612.35905, Question 7.2): connected graphs on 12 vertices with degrees 2 to 5, for
+  a 12-vertex graph with c = 2 and cc = 4.
 
 Extra machine (an 8-core Colab runtime, through `nontheorems/worker.py`):
 - Dahlberg–She–van Willigenburg conjecture, every tree of maximum degree 4 with 23 and 24 vertices ([notes](../../problems/dsw-trees-e-positivity.md)).
@@ -124,7 +124,7 @@ WSL queue: `~/hunt/out/runq.sh` starts the next line of `jobs.txt` whenever fewe
   finished order-256 cases hit the 3-hour limit undecided, so these need a faster method, not more time.
 
 ## Finished 26 December
-- Cops and attacking robbers (arXiv 2612.35905, Question 7.2): a C₄-free graph on 13 vertices with c = 2 and cc = 4, one vertex fewer than the paper's example, and a cubic graph on 12 vertices with c = 3 and cc = 4; both checked by two independent solvers ([notes](../../problems/december-2026.md)).
+- Cops and attacking robbers (arXiv 2612.35905, Question 7.2): a C₄-free graph on 13 vertices with c = 2 and cc = 4, one vertex fewer than the paper's example; and no graph on 11 or fewer vertices has cc ≥ 4, so the least order of a graph with cc = 4 is 12 (a cubic graph of girth 5); both checked by two independent solvers ([notes](../../problems/december-2026.md)).
 - Snarks (arXiv 2612.37965, Conjecture 2): every snark of girth at least 4 on 22 vertices has a locally irregular 2-colouring ([notes](../../problems/december-2026.md)).
 - Universal decomposability of near-regular tournaments (arXiv 2612.36766, Problem 5.1): all 19,434,757 of order 12 against the 1,183 length multisets nearest the known obstruction, and 9.6 million samples of order 14: no counterexample ([notes](../../problems/december-2026.md)).
 - OEIS A399658 (a(n) ≥ n² − 5n) to n = 2¹⁹: holds ([notes](../../problems/formal-conjectures-picks.md)).

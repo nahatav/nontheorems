@@ -150,7 +150,7 @@ connected cubic graphs give 1,388 snarks, 1,295 with a 2-colouring and 93 withou
 
 Order 24 (girth at least 4) is running.
 
-## Cops and attacking robbers: a 13-vertex graph with cc − c = 2 (arXiv 2612.35905, Question 7.2)
+## Cops and attacking robbers: a 13-vertex graph with cc − c = 2, and cc = 4 first at 12 vertices (arXiv 2612.35905, Question 7.2)
 
 In Cops and Attacking Robbers the robber may move onto an adjacent cop and remove it. The least number of cops that always
 win is cc(G), and c(G) ≤ cc(G) ≤ min(γ(G), 2c(G)), where γ is the domination number. The paper (Brendle, Lacaze-Masmonteil
@@ -167,7 +167,8 @@ n − 4.
 | Graphs | γ ≥ 4 | cc = 4 |
 |---|---|---|
 | all connected graphs with at most 10 vertices | 9,862 | none (c = 2, cc = 3 for 148 graphs on 10 vertices; the rest cc ≤ 2) |
-| connected graphs on 11 vertices, maximum degree ≤ 7 | running | |
+| all 566,987,982 connected graphs on 11 vertices with maximum degree ≤ 7 (every graph with γ ≥ 4 has maximum degree ≤ n − 4) | 738,353 | none (18,437 with c = 2, cc = 3; the rest cc ≤ 2) |
+| connected graphs on 12 vertices with degrees between 2 and 5 | running | |
 | connected circulants on 11 to 16 vertices | 29 | none |
 | cubic graphs on 12, 14, 16 vertices | 45, 509, 4,060 | 1, 9, 49, all with c = 3 |
 | graphs on 12 vertices with degrees 3 and 4; quartic graphs on 12 and 13 vertices | 6,123; 6; 185 | 1 (the cubic one below) |
@@ -180,12 +181,12 @@ The C₄-free graph G₁₃ on 13 vertices with edges 0–5, 0–7, 0–8, 0–1
 4–9, 4–11, 5–10, 5–11, 5–12, 6–9, 6–12, 9–12, 10–11 (graph6 `` L?ABEagE`gH``c ``; 23 edges, degrees 3 and 4, three
 triangles, 8 automorphisms) has c = 2 and cc = 4. Both programs find that one cop loses and two cops win the ordinary
 game, and that three attacking cops lose and four win. So cc − c = 2 on 13 vertices, one fewer than the paper's G₂, and the
-least order asked for in Question 7.2 with k = 2 is at most 13. It is at least 11, since no graph on 10 or fewer vertices
+least order asked for in Question 7.2 with k = 2 is at most 13. It is at least 12, since no graph on 11 or fewer vertices
 has cc ≥ 4.
 
 The cubic graph on 12 vertices with edges 0–5, 0–7, 0–8, 1–6, 1–7, 1–11, 2–6, 2–8, 2–10, 3–7, 3–9, 3–10, 4–8, 4–9, 4–11,
 5–10, 5–11, 6–9 (graph6 `` K?ABEagE`gH_ ``) has girth 5, 16 automorphisms, γ = 4, c = 3 and cc = 4, again by both programs.
-So the least order of a connected graph with cc = 4 is 11 or 12; the order-11 run decides it. G₁₃ is this graph with one
+No graph on 11 or fewer vertices has cc = 4, so the least order of a connected graph with cc = 4 is 12. G₁₃ is this graph with one
 vertex joined to 0, 5, 6 and 9, and the edge 10–11 added.
 
 ## Skipped
