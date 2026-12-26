@@ -25,7 +25,11 @@ multiset. Controls: every case with s ≤ 5 and t ≤ 5 (2,529,135 instances at 
 |---|---|---|---|
 | 6 | 3 | 735 | none |
 | 6 | 4 | 191,100 | none |
+| 6 | 5 | 90,388,095 | none |
 | 7 | 3 | 3,255 | none |
+| 7 | 4 | 1,887,900 | none |
+| 8 | 3 | 13,671 | none |
+| 8 | 4 | 16,678,620 | none |
 
 ### Up to symmetry
 

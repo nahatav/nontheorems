@@ -12,3 +12,5 @@ drafts/
 scans/*
 !scans/README.md
 !scans/index.csv
+verify/droman
+verify/droman.exe

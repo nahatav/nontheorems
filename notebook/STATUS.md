@@ -106,12 +106,13 @@ Local queue (8 threads):
 - Perfect-basis cases of order 256 (`pb 4 9 ...`), then the queue below.
 
 Extra machine (an 8-core Colab runtime, through `nontheorems/worker.py`):
+- Lew's conjectures (arXiv 2508.04209): Conjecture 1.5 on every complex with 6 vertices, Conjecture 7.1 and the signless version on every graph with 9 and 10 vertices ([notes](../problems/lew-brouwer-complexes.md)).
+- D-colouring conjecture (arXiv 2606.06831), connected graphs on 11 vertices, all 8 parts rerun with the fixed program ([notes](../problems/d-colouring-diamonds.md)).
 - Total colouring conjecture, 11 vertices with maximum degree at most 8 (`tc11_*`; 4 of 8 parts done, no counterexample).
 - Erdős–Nešetřil strong edge colouring at maximum degree 4, 14 vertices with 21–28 edges (`sec14_*`).
 - Laplacian spectral radius bounds: all subquartic graphs on 12 vertices (control), equitable partitions with 4 classes ([notes](../problems/laplacian-radius-bounds.md)).
 - Dahlberg–She–van Willigenburg conjecture, every tree of maximum degree 4 with 23 and 24 vertices ([notes](../problems/dsw-trees-e-positivity.md)).
 - Local irregularity conjectures: total version at 10 vertices, doubled version at 11 ([notes](../problems/local-irregularity.md)).
-- D-colouring conjecture (arXiv 2606.06831), connected graphs on 11 vertices ([notes](../problems/d-colouring-diamonds.md)).
 - Grünbaum's conjecture for k = 2: Γ(12; 2) (about 5 × 10¹⁰ graphs, 16 parts) ([notes](../problems/grunbaum-longest-cycles.md)).
 - Foley–Hoàng–Merkel conjecture, connected (claw, net)-free graphs with 13 vertices, 1 of 4 parts done, the rest queued ([notes](../problems/foley-hoang-merkel.md)).
 
@@ -122,7 +123,7 @@ WSL queue: `~/hunt/out/runq.sh` starts the next line of `jobs.txt` whenever fewe
 ## Finished 26 December
 - Overfull conjecture, every connected graph on 11 vertices (1,006,695,041 with Δ > n/3): holds ([notes](../problems/overfull.md)).
 - Lužar–Soták problems on 2-homogeneous colourings, all 7,319,447 connected cubic graphs on 22 vertices: none needs 5 colours; exactly one bridgeless exception ([notes](../problems/homogeneous-colouring-cubic.md)).
-- Balister–Győri–Schelp conjecture, s = 6 with up to 8 distinct requests and s = 7 with up to 7: no counterexample ([notes](../problems/balister-gyori-schelp.md)).
+- Balister–Győri–Schelp conjecture, s = 6 with up to 8 distinct requests, s = 7 with up to 7 and s = 8 with up to 4: no counterexample ([notes](../problems/balister-gyori-schelp.md)).
 
 ## Finished 25 December
 - Signless Laplacian Brouwer bound (arXiv 2609.31355), all graphs on 10 and 11 vertices (1,018,997,864 at 11): holds ([notes](../problems/spectral-sum-bounds.md)).

@@ -1,9 +1,14 @@
 # Changelog
 
 ## Unreleased
+- New target: Lew's extensions of Brouwer's conjecture (arXiv 2508.04209), Conjecture 1.5 for simplicial complexes and
+  Conjecture 7.1 for graphs. No counterexample on 5-vertex complexes, graphs to 8 vertices or threshold graphs to 18.
+- AutoGraphForge check: the page now gives the command that builds the exact double Roman domination solver, and
+  without it the script lists the five statements that need it instead of reporting them as failures (all 45 confirm
+  with the solver).
 - Lužar–Soták 2-homogeneous colourings: all 7,319,447 connected cubic graphs on 22 vertices; none needs 5 colours,
   and exactly one bridgeless graph has no such colouring (the K₄ construction).
-- Balister–Győri–Schelp: s = 6 with 8 distinct values and s = 7 with 4 to 7, no request list without a matching.
+- Balister–Győri–Schelp: s = 6 with 8 distinct values, s = 7 with 4 to 7 and s = 8 with 3 and 4, no request list without a matching.
 - Foley–Hoàng–Merkel: a quarter of the connected (claw, net)-free graphs on 13 vertices, all e-positive.
 - D-colouring: the Python recheck agrees on all 11,117 connected graphs on 8 vertices; `dcol` now reports a graph
   whose search passes the node limit as UNDECIDED instead of stopping the run.

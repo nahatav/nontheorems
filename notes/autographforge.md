@@ -30,9 +30,13 @@ Every value is computed by two separate programs, with exact solvers for the sma
 [agf_witnesses2.jsonl](../results/agf_witnesses2.jsonl) (the other 113), in sparse6, one line per ID.
 
 ```
-python verify/check_agf.py
+g++ -O2 -o verify/droman verify/droman.cpp
+python verify/check_agf.py verify/droman
 cd verify && python check_agf2.py ../results/agf_witnesses2.jsonl out.jsonl
 ```
+
+The first line builds the exact solver for the double Roman domination number, which five statements need; without it
+the script checks the other 40 and lists those five as needing the solver.
 
 <details><summary>Edge list and graph6 of the example</summary>
 

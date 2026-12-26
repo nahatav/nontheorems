@@ -1,0 +1,65 @@
+# Lew's extensions of Brouwer's conjecture
+
+## Statement
+
+From A. Lew, [arXiv 2508.04209](https://arxiv.org/abs/2508.04209). Write $`\lambda_1 \ge \lambda_2 \ge \dots`$ for
+eigenvalues, $`f_r(X)`$ for the number of $`r`$-dimensional faces of a simplicial complex $`X`$, and
+$`d_1 \ge d_2 \ge \dots`$ for the degrees of a graph.
+
+### Conjecture 1.5 (simplicial complexes)
+
+For a simplicial complex $`X`$, $`1 \le r \le \dim X`$ and $`1 \le k \le f_{r-1}(X)`$,
+
+```math
+\sum_{i=1}^{k} \lambda_i\bigl(L_{r-1}^{+}(X)\bigr) \;\le\; f_r(X) + \binom{k}{2} + rk .
+```
+
+For $`r = 1`$ this is Brouwer's conjecture.
+
+### Conjecture 7.1 (graphs)
+
+For a graph $`G = (V, E)`$ with Laplacian $`L(G)`$ and $`1 \le k \le |V|`$,
+
+```math
+\sum_{i=1}^{k} \lambda_i\bigl(L(G)\bigr) \;\le\; |E| + \frac{k}{2} + \frac12 \sum_{i=1}^{k} \min\{d_i, k\}.
+```
+
+It implies Brouwer's conjecture. The paper adds that a signless version may hold as well; we test the same bound for
+the signless Laplacian $`Q(G) = D + A`$.
+
+## What is known
+
+The case $`k = 1`$ of Conjecture 1.5 follows from a theorem of Fan, Wu and Wang (Proposition 7.4). The bound cannot be
+improved: joining a simplex of $`r - 1`$ vertices to a graph that attains Brouwer's bound, such as a clique $`A`$ of
+$`k`$ vertices joined to an independent set, gives equality (Proposition 7.3). Conjecture 7.1 was proposed after
+computer experiments on small graphs; the paper does not say how far they went. Both are open as far as we know.
+
+## What we checked
+
+The nonzero spectrum of $`L_{r-1}^+ = \partial_r \partial_r^{T}`$ equals that of $`\partial_r^{T}\partial_r`$, which
+depends only on the $`r`$-faces, so for Conjecture 1.5 it is enough to try every set of $`r`$-faces
+(`src/simplicial/lew_exhaust.py`). Controls: equality holds, to rounding, on joins of the split graphs above for
+$`r = 2, 3`$, clique size up to 5 and independent set up to 6 (`src/simplicial/lew.py`).
+
+| target | objects | count | violations |
+|---|---|---|---|
+| Conjecture 1.5, $`r = 2`$ | every set of triangles on 5 vertices | 1,023 | none |
+| Conjecture 1.5, $`r = 3`$ | every set of tetrahedra on 5 vertices | 31 | none |
+| Conjecture 7.1 | every graph on 4 to 8 vertices | 13,591 | none |
+| signless version | every graph on 4 to 8 vertices | 13,591 | none |
+| Conjecture 7.1 | every threshold graph on 2 to 18 vertices | 262,142 | none |
+
+Equality in Conjecture 7.1 is common: 153 graphs on 8 vertices attain it. For a threshold graph the Laplacian spectrum
+is the conjugate of its degree sequence (Merris), so there the check is exact integer arithmetic; the code confirms
+this spectrum against numerical eigenvalues for every threshold graph to 8 vertices.
+
+At an equality complex of Conjecture 1.5, adding an $`r`$-face $`\tau`$ with $`\lVert P_k \partial\tau \rVert^2 > 1`$,
+or removing one with $`\lVert P_k \partial\tau \rVert^2 < 1`$, would break the bound to first order ($`P_k`$ is the
+projection onto the top $`k`$ eigenvectors of $`L_{r-1}^+`$). Over the joins of split graphs with $`r = 2, 3`$,
+$`k \le 6`$, an independent set of up to 8 vertices and one spare vertex, the largest value for a face that could be
+added is 0.867 and the smallest for a face that could be removed is 1.205, so no single-face change breaks it.
+
+## Result
+
+No counterexample yet. Queued: Conjecture 1.5 for every set of triangles and every set of tetrahedra on 6 vertices,
+and Conjecture 7.1 with its signless version for every graph on 9 and 10 vertices. Unreviewed.
