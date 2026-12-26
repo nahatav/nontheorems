@@ -79,7 +79,7 @@
 
 ## Running now
 Local queue (8 threads):
-- Signless Laplacian Brouwer bound at 11 vertices (`qb11_*`) and the overfull conjecture at 11 (`of11_*`), then the queue below.
+- The overfull conjecture at 11 vertices (`of11_*`), then the queue below.
 
 Extra machine (an 8-core Colab runtime, through `nontheorems/worker.py`):
 - Total colouring conjecture, 11 vertices with maximum degree at most 8 (`tc11_*`; 4 of 8 parts done, no counterexample).
@@ -95,12 +95,11 @@ Extra machine (an 8-core Colab runtime, through `nontheorems/worker.py`):
 
 ## Queued next
 WSL queue: `~/hunt/out/runq.sh` starts the next line of `jobs.txt` whenever fewer than 8 searches run (started lines go to `jobs.started`; each writes its own `.txt`).
-- Signless Laplacian Brouwer bound (arXiv 2609.31355), 11 vertices (`qb11_*`) ([notes](../problems/spectral-sum-bounds.md)).
 - Overfull conjecture, all graphs with 11 vertices (`of11_*`, [notes](../problems/overfull.md)).
 - The remaining perfect-basis cases of order 256, and order 562, last.
 
 ## Finished 25 December
-- Signless Laplacian Brouwer bound (arXiv 2609.31355), all 12,005,168 graphs on 10 vertices: holds ([notes](../problems/spectral-sum-bounds.md)).
+- Signless Laplacian Brouwer bound (arXiv 2609.31355), all graphs on 10 and 11 vertices (1,018,997,864 at 11): holds ([notes](../problems/spectral-sum-bounds.md)).
 - Local irregularity conjectures (total version to 9 vertices, doubled version to 10): every connected graph is colourable ([notes](../problems/local-irregularity.md)).
 - λ₂(D) ≤ n/2 − 2 (arXiv 1805.09661, Problem 4): all connected graphs on 10 and 11 vertices, and annealing at 13 to 30 vertices: no violation, equality only at K_{n/2,n/2} ([notes](../problems/spectral-sum-bounds.md)).
 - Lužar–Soták problems on 2-homogeneous colourings, every connected cubic graph to 20 vertices: none needs 5 colours; a new bridgeless exception on 22 vertices ([notes](../problems/homogeneous-colouring-cubic.md)).

@@ -14,7 +14,8 @@ plus isolated vertices. That proof is recent and unrefereed, so the sharp equali
 **Checked here** (`src/remoteness/qb.c`, all graphs, connected or not): no violation and no equality outside the
 stated cases for every graph with at most 9 vertices (274,668 at n = 9). As a control, `qb -l` (the Laplacian, which
 is Brouwer's conjecture) finds Brouwer's known equality cases, such as K₆ at k = 5. All 12,005,168 graphs on 10 vertices:
-no violation and no unexpected equality. 11 vertices are running (`qb11_*`).
+no violation and no unexpected equality. The same holds for all 1,018,997,864 graphs on 11 vertices; the closest
+non-equality case is 0.69 below the bound (k = 3).
 
 ## 2. Second largest distance eigenvalue (arXiv 1805.09661, Problem 4)
 
