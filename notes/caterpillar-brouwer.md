@@ -30,7 +30,7 @@ Claim 1. The comb on 10 vertices, a path on five vertices with one leaf at each,
 $`\ell = 1`$, order 10 and diameter 6. Its Wiener index is 125, and $`U_r > W + \binom{r+2}{3}`$ for $`r = 5, 6, 7`$,
 as Table 1 shows. So it breaks Theorem 3.2.
 
-<p align="center"><sub>Table 1. The comb against the bound of Theorem 3.2.</sub></p>
+<sub>Table 1. The comb against the bound of Theorem 3.2.</sub>
 
 | $`r`$ | $`U_r`$ | $`W + \binom{r+2}{3}`$ | gap |
 |---:|---:|---:|---:|
@@ -44,7 +44,7 @@ The six largest eigenvalues are 41.50, 34.36, 31.04, 28.48, 27.20 and 27.16.
 
 With one leaf per spine vertex, the theorem fails for spines of 5 to 9 vertices and holds from 10 on.
 
-<p align="center"><sub>Table 2. Uniform caterpillars with one leaf per spine vertex that break Theorem 3.2.</sub></p>
+<sub>Table 2. Uniform caterpillars with one leaf per spine vertex that break Theorem 3.2.</sub>
 
 | spine vertices | order $`n`$ | diameter | worst $`r`$ | gap |
 |---:|---:|---:|---:|---:|
