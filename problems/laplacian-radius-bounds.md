@@ -30,11 +30,12 @@ The two open bounds, with d_i, m_i the data at one end of an edge and d_j, m_j a
    |---|---|---|---|
    | all connected, to 9 vertices | hold | hold | hold (as in 2006) |
    | all 11,716,571 connected on 10 vertices | hold; smallest slack 0.0226 (44) and 0.0971 (46) | hold | 21 of them already fail |
+   | all 1,006,700,565 connected on 11 vertices | hold; smallest slack 0.0461 (44) and 0.1228 (46) | hold | 24 of them fail |
 
    At 10 vertices, bounds 29, 36, 41, 43, 49, 50, 52–55 and 57–67 fail, with margins from 0.0022 to over 0.2 (48
    graphs, rechecked with numpy). Since nothing fails at 9, these are the smallest counterexamples to those 21 bounds;
-   the published ones have 12 or more vertices. Running: 11 vertices, and all subquartic graphs on 12 vertices (the
-   2024 paper's graph SQ* breaks 23 bounds there).
+   the published ones have 12 or more vertices. Bounds 15, 31 and 68 fail first at 11 vertices. Running: all subquartic
+   graphs on 12 vertices (the 2024 paper's graph SQ* breaks 23 bounds there).
 2. *Equitable partitions* (`src/laplacian/eqp.c`). If each vertex of class i has B[i][j] neighbours in class j, the
    largest eigenvalue of diag(d) − B is a Laplacian eigenvalue, so it is a lower bound for μ, while every bound depends only
    on the class data. When the pattern of B is a tree, suitable class sizes always exist, so this searches graphs of any

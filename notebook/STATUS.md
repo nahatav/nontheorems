@@ -101,6 +101,7 @@ WSL queue: `~/hunt/out/runq.sh` starts the next line of `jobs.txt` whenever fewe
 - The remaining perfect-basis cases of order 256, and order 562, last.
 
 ## Finished 25 December
+- Laplacian spectral radius bounds, all 1,006,700,565 connected graphs on 11 vertices: Bounds 44 and 46 and the 22 proved bounds hold; bounds 15, 31 and 68 fail first here.
 - Thomassen, Harvey and Zhan conjectures on longest cycles and paths, every 2-connected graph to 9 vertices: all hold ([notes](../problems/thomassen-harvey-zhan.md)).
 - TxGraffiti conjectures of arXiv 2507.17780: Conjecture 4 fails first at 9 vertices (the friendship graph F₄), as found earlier by others; the other three are settled too ([notes](../problems/txgraffiti-2507.17780.md)).
 - Dahlberg–She–van Willigenburg conjecture on trees, every tree to 17 vertices: no tree of maximum degree 4 or more is e-positive ([notes](../problems/dsw-trees-e-positivity.md)).
