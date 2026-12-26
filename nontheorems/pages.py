@@ -2,18 +2,15 @@
 
 problems/*.md use these sections, in this order, each only if it has content:
     Statement, What is known, What we checked, Result
-notes/*.md (reader pages) use, in this order:
-    Statement, Counterexample, Further examples, Remarks, How to check
-and show a figure of the counterexample. A reader page may instead be laid out as a short paper: numbered sections
-("1. The conjecture", ...), then appendices ("Appendix A. ..."), Acknowledgements, References and How to cite this note; there a bold theorem label such as
-"**Proposition 1.**" may open a paragraph. Pages that collect many separate conjectures (COLLECTIONS) keep one section
+notes/*.md (reader pages) are laid out as short papers (templates/note.md): a centred title, an abstract, a figure,
+numbered sections ("1. Introduction", ...), then appendices ("Appendix A. Verification", ...), Acknowledgements and
+References. A bold theorem label such as "**Proposition 1.**" may open a paragraph there. Pages that collect many separate conjectures (COLLECTIONS) keep one section
 per conjecture. Everywhere: no bold label opening a paragraph or list item, and no TeX macros GitHub cannot render."""
 import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 PROBLEM_SECTIONS = ["Statement", "What is known", "What we checked", "Result"]
-NOTE_SECTIONS = ["Statement", "Counterexample", "Further examples", "Remarks", "How to check", "References"]
 COLLECTIONS = {"aim-problem-lists", "arxiv-scan", "december-2026", "oeis-conjectures", "recent-papers", "tree-ordering",
                "wowii-leftovers", "wowii-leftovers-2", "erdos-falsifiable", "real-roots", "spectral-sum-bounds",
                "arxiv-2506.07264-square-energy", "erdos-699", "oeis-new-2026-12", "openconjecture-triage",
@@ -36,7 +33,7 @@ def _order(found, allowed):
     return [s for s in found if s not in allowed], idx == sorted(idx) and len(idx) == len(set(idx))
 
 def _paper_ok(found):
-    """Numbered sections 1, 2, ... in order, then appendices, Acknowledgements, References, How to cite this note."""
+    """Numbered sections 1, 2, ... in order, then appendices, Acknowledgements, References."""
     k = 0; stage = 0
     for s in found:
         m = re.match(r"(\d+)\. ", s)
@@ -44,7 +41,6 @@ def _paper_ok(found):
         elif s.startswith("Appendix") and stage <= 1: stage = 1
         elif s == "Acknowledgements" and stage <= 1: stage = 2
         elif s == "References" and stage <= 2: stage = 3
-        elif s == "How to cite this note" and stage <= 3: stage = 4
         else: return False
     return k >= 1
 
@@ -57,13 +53,16 @@ def check(root=ROOT):
             if LEAD.match(line) and not line.lstrip().startswith("|") and not THEOREM.match(line):
                 errors.append(f"{rel}:{n}: bold lead-in")
         if path.name == "README.md" or path.stem in COLLECTIONS: continue
-        if path.parent.name == "notes" and _sections(text)[:1] and _sections(text)[0].startswith("1. "):
-            if not _paper_ok(_sections(text)): errors.append(f"{rel}: paper layout wants 1., 2., ..., Appendix, References")
+        if path.parent.name == "notes":
+            if not _paper_ok(_sections(text)):
+                errors.append(f"{rel}: want sections 1., 2., ..., then Appendix ..., Acknowledgements, References")
+            if not text.startswith('<h1 align="center">'): errors.append(f"{rel}: want a centred <h1> title")
+            if "*Abstract.*" not in text: errors.append(f"{rel}: no abstract")
             if "<img" not in text: errors.append(f"{rel}: no figure")
+            if "**Proposition 1.**" not in text and "**Theorem 1.**" not in text:
+                errors.append(f"{rel}: no numbered main result")
             continue
-        allowed = NOTE_SECTIONS if path.parent.name == "notes" else PROBLEM_SECTIONS
-        extra, ordered = _order(_sections(text), allowed)
+        extra, ordered = _order(_sections(text), PROBLEM_SECTIONS)
         if extra: errors.append(f"{rel}: sections not in the standard set: {', '.join(extra)}")
-        if not ordered: errors.append(f"{rel}: sections out of order (want {', '.join(allowed)})")
-        if path.parent.name == "notes" and "<img" not in text: errors.append(f"{rel}: no figure")
+        if not ordered: errors.append(f"{rel}: sections out of order (want {', '.join(PROBLEM_SECTIONS)})")
     return errors

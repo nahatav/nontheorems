@@ -13,10 +13,14 @@ You are working in a framework for finding counterexamples to published conjectu
 6. Small, reproducible code. Searches stream objects and keep only hits; checks run with `python verify/<script>.py <witness>`.
 7. Nothing leaves the repository (emails to authors, database edits, posts) without a human's approval.
 8. One format for every page. Problem pages follow `templates/problem.md` (Statement, What is known, What we checked,
-   Result); reader pages in `notes/` follow `templates/note.md` (the result in the opening lines, then Statement,
-   Counterexample, Further examples, Remarks, How to check, References) and show a centred, captioned figure drawn in the
-   shared style of `notes/figures/draw.py`, a numbered claim with its values on one displayed line, centred HTML tables,
-   and a short tested script that checks the claim. Leave out a section with nothing in it; do not invent others. Plain sentences, no bold labels at the start of a paragraph, every number recomputed,
-   and math that GitHub renders (`\mathrm`, not `\operatorname`). `validate` checks this.
+   Result). Reader pages in `notes/` are short papers that follow `templates/note.md`: a centred title naming the
+   counterexample, an abstract with the actual numbers, a centred captioned figure drawn in the shared style of
+   `notes/figures/draw.py`, then 1. Introduction (definitions, the conjecture as a numbered display, and
+   **Proposition 1.** in italics), 2. Proof of Proposition 1 (exact, by hand where possible, ending in a square),
+   further sections as needed, Appendix A. Verification (a short tested script, the repository check, the object's
+   data), Acknowledgements (the use of AI models) and References in AMS style taken from the publisher's record. The
+   bold theorem label is the only bold that may open a paragraph. Plain sentences, every number recomputed, centred
+   HTML tables, and math that GitHub renders (`\mathrm`, not `\operatorname`; `\qquad\qquad (1)`, not `\tag`).
+   `validate` checks this.
 
 Before finishing a task: `python -m nontheorems validate && python -m nontheorems tables && python -m nontheorems verify --ci`.
