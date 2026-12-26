@@ -207,7 +207,7 @@ for the fan on 7 vertices, and with every bound lowered it reports those graphs 
 |---|---|---|
 | all 71,885 connected planar graphs on 9 vertices | 71,883 | all |
 | all 1,052,805 connected planar graphs on 10 vertices | 2,103,958 | all |
-| all connected planar graphs on 11 vertices | queued | |
+| all connected planar graphs on 11 vertices | running | |
 
 No counterexample to 10 vertices.
 

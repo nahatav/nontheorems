@@ -114,6 +114,8 @@ unfinished ones now run locally as threads free up. Its queue (Erdős–Nešetř
 `sec14_*`; the Brankov–Hansen–Stevanović bounds on subquartic graphs with 12 vertices) waits for it to return.
 - Dahlberg–She–van Willigenburg conjecture, trees of maximum degree 4 with 24 vertices, parts 2, 3, 6, 7 of 8, locally
   ([notes](../../problems/dsw-trees-e-positivity.md)).
+- Song et al. conjecture on r-dynamic colourings: every connected planar graph on 11 vertices
+  ([notes](../../problems/december-2026.md)).
 - Wenger graph W₂(4): SAT search for cycles of 124 and 126 vertices ([notes](../../problems/arxiv-2612.38329-wenger.md)).
 
 ## Queued next
