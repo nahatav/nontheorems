@@ -4,7 +4,7 @@ Generated from `registry/conjectures.yaml` by `python -m nontheorems tables`. Do
 
 Every entry is unreviewed. "Refuted" means a counterexample passed independent computer checks; "proved" means a proof was written here; neither has been examined by experts.
 
-dropped: 1 · open: 62 · proved: 4 · refuted: 20
+dropped: 1 · open: 63 · proved: 4 · refuted: 20
 
 ## Refuted
 
@@ -102,6 +102,7 @@ dropped: 1 · open: 62 · proved: 4 · refuted: 20
 | [Foley–Hoàng–Merkel conjecture: (claw, net)-free graphs are e-positive](../problems/foley-hoang-merkel.md) | [A. M. Foley, C. T. Hoàng, O. D. Merkel, Electron. J. Combin. 26 (2019) P3.51, Conjecture 22](https://arxiv.org/abs/1808.03391) | every connected (claw, net)-free graph to 12 vertices (1,570,272 at n = 12); exact integer e-expansions | - |
 | [Dahlberg–She–van Willigenburg conjecture: trees with a vertex of degree 4 are not e-positive](../problems/dsw-trees-e-positivity.md) | [S. Dahlberg, A. She, S. van Willigenburg, Electron. J. Combin. 27 (2020) P1.2](https://arxiv.org/abs/1901.02468) | every tree with at most 19 vertices (maximum degree 4: 124,438 at n = 19, 98,095 of them in the open class); exact e-expansions | - |
 | [Thomassen's chord conjecture, Harvey's conjecture and Zhan's conjecture on longest cycles and paths](../problems/thomassen-harvey-zhan.md) | [C. Thomassen (1976); D. Harvey (2017); X. Zhan; as stated in arXiv 2402.04572](https://arxiv.org/abs/2402.04572) | every 2-connected graph to 9 vertices (194,066 at n = 9); Zhan tested with k = connectivity | - |
+| [Forest cuts in sparse graphs: fewer than 3n - 6 edges forces a forest cut](../problems/forest-cuts.md) | [V. Chernyshev, J. Rauch, D. Rautenbach, arXiv 2409.17724; open in google-deepmind/formal-conjectures](https://arxiv.org/abs/2409.17724) | every connected graph to 10 vertices with m < 3n - 6 (7,085,140 at n = 10) | - |
 | [The 1-2 conjecture](../problems/one-two-conjecture.md) | [J. Przybyło and M. Woźniak, On a 1,2 conjecture, DMTCS 12 (2010)](https://dmtcs.episciences.org/491) | all graphs with at most 11 vertices (1,006,700,565 connected at n = 11) | - |
 | [Total colouring conjecture](../problems/total-colouring.md) | [M. Behzad (1965); V. G. Vizing (1964); see the survey arXiv 1812.05833](https://arxiv.org/abs/1812.05833) | all graphs with at most 10 vertices (8,375,875 connected graphs in the open range 6 <= Delta < 3n/4 at n = 10); n = 11 queued | - |
 | [Erdős–Nešetřil strong edge colouring bound at maximum degree 4](../problems/erdos-149.md) | [Erdős Problem 149 (Erdős and Nešetřil)](https://www.erdosproblems.com/149) | all connected graphs with at most 13 vertices (37,111,262 with at least 21 edges at n = 13); 14 queued | - |

@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- Forest cut conjecture of arXiv 2409.17724 (`src/forestcut/fcut.c`): every connected graph to 10 vertices with fewer than 3n − 6 edges has a forest cut.
 - Thomassen's chord conjecture, Harvey's conjecture and Zhan's conjecture (`src/longpath/zhan.c`): a subset dynamic program over path vertex sets; all hold for every 2-connected graph to 9 vertices.
 - The four open TxGraffiti conjectures of arXiv 2507.17780 (`src/txgraffiti/txg.c`): exhaustive search rediscovers the friendship graph F₄ against Conjecture 4; all four turned out to be settled by others already.
 - Dahlberg–She–van Willigenburg conjecture on trees: exact e-expansions by counting cuts with a tree dynamic program (`src/chromsym/treepos.c`); no tree of maximum degree 4 is e-positive to 17 vertices (12 in 2020).

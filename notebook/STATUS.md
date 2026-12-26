@@ -86,6 +86,7 @@ Extra machine (an 8-core Colab runtime, through `nontheorems/worker.py`):
 - Erdős–Nešetřil strong edge colouring at maximum degree 4, 14 vertices with 21–28 edges (`sec14_*`).
 - Laplacian spectral radius bounds: all subquartic graphs on 12 vertices (control), equitable partitions with 3 and 4 classes, and annealing for Bounds 44 and 46 at 14 to 40 vertices ([notes](../problems/laplacian-radius-bounds.md)).
 - Dahlberg–She–van Willigenburg conjecture, every tree of maximum degree 4 with 20 to 24 vertices ([notes](../problems/dsw-trees-e-positivity.md)).
+- Forest cut conjecture, 11 vertices with minimum degree at least 3 ([notes](../problems/forest-cuts.md)).
 - Thomassen, Harvey and Zhan conjectures, every 2-connected graph with 10 vertices ([notes](../problems/thomassen-harvey-zhan.md)).
 - Foley–Hoàng–Merkel conjecture, every connected (claw, net)-free graph with 13 vertices ([notes](../problems/foley-hoang-merkel.md)).
 
@@ -100,6 +101,7 @@ WSL queue: `~/hunt/out/runq.sh` starts the next line of `jobs.txt` whenever fewe
 - The remaining perfect-basis cases of order 256, and order 562, last.
 
 ## Finished 25 December
+- Forest cut conjecture (arXiv 2409.17724), every connected graph to 10 vertices with fewer than 3n − 6 edges: all have a forest cut ([notes](../problems/forest-cuts.md)).
 - Laplacian spectral radius bounds, all 1,006,700,565 connected graphs on 11 vertices: Bounds 44 and 46 and the 22 proved bounds hold; bounds 15, 31 and 68 fail first here.
 - Thomassen, Harvey and Zhan conjectures on longest cycles and paths, every 2-connected graph to 9 vertices: all hold ([notes](../problems/thomassen-harvey-zhan.md)).
 - TxGraffiti conjectures of arXiv 2507.17780: Conjecture 4 fails first at 9 vertices (the friendship graph F₄), as found earlier by others; the other three are settled too ([notes](../problems/txgraffiti-2507.17780.md)).
