@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- Lužar–Soták problems on 2-homogeneous colourings of cubic graphs (`src/colouring/homcol.c`): least colours or none, for every connected cubic graph to 16 vertices; none needs 5.
 - Grünbaum's conjecture on longest cycles and paths (`src/longpath/grunbaum.c`): Π(10; 2), the first open order of the path version for k = 2, is empty; the k = 1 control finds the Petersen graph.
 - Minimally tough chordal graphs (`src/tough/`): a chordal graph generator, checked against OEIS A058862, and exact toughness; no counterexample to Conjecture 1.2 of arXiv 2210.00383 to 11 vertices.
 - Barrett–Evans–Hall–Kempton conjectures on algebraic connectivity (`src/laplacian/bekh.c`): both hold for every connected graph to 10 vertices.
