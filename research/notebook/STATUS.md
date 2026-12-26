@@ -110,8 +110,6 @@ Local (at most 8 threads):
   ([notes](../../problems/december-2026.md)).
 - Locally irregular 2-colourings of snarks (arXiv 2612.37965, Conjecture 2): order 22 done (1,448 snarks of girth at
   least 4, all 2-colourable); order 24 running ([notes](../../problems/december-2026.md)).
-- Cops and attacking robbers (arXiv 2612.35905, Question 7.2): connected graphs on 12 vertices with degrees 2 to 5, for
-  a 12-vertex graph with c = 2 and cc = 4.
 
 Extra machine (an 8-core Colab runtime, through `nontheorems/worker.py`): silent since 15:30 UTC on 26 December. Its
 finished parts are recorded (DSvW at 24 vertices, parts 0, 1, 4, 5 of 8; tournaments, 15 of parts 0–95), and the

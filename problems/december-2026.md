@@ -168,7 +168,7 @@ n − 4.
 |---|---|---|
 | all connected graphs with at most 10 vertices | 9,862 | none (c = 2, cc = 3 for 148 graphs on 10 vertices; the rest cc ≤ 2) |
 | all 566,987,982 connected graphs on 11 vertices with maximum degree ≤ 7 (every graph with γ ≥ 4 has maximum degree ≤ n − 4) | 738,353 | none (18,437 with c = 2, cc = 3; the rest cc ≤ 2) |
-| connected graphs on 12 vertices with degrees between 2 and 5 | running | |
+| all 333,204,830 connected graphs on 12 vertices with every degree between 2 and 5 | 3,917,799 | 1 (the cubic one below, c = 3); none with c = 2 |
 | connected circulants on 11 to 16 vertices | 29 | none |
 | cubic graphs on 12, 14, 16 vertices | 45, 509, 4,060 | 1, 9, 49, all with c = 3 |
 | graphs on 12 vertices with degrees 3 and 4; quartic graphs on 12 and 13 vertices | 6,123; 6; 185 | 1 (the cubic one below) |
@@ -182,7 +182,8 @@ The C₄-free graph G₁₃ on 13 vertices with edges 0–5, 0–7, 0–8, 0–1
 triangles, 8 automorphisms) has c = 2 and cc = 4. Both programs find that one cop loses and two cops win the ordinary
 game, and that three attacking cops lose and four win. So cc − c = 2 on 13 vertices, one fewer than the paper's G₂, and the
 least order asked for in Question 7.2 with k = 2 is at most 13. It is at least 12, since no graph on 11 or fewer vertices
-has cc ≥ 4.
+has cc ≥ 4. On 12 vertices, no graph with every degree between 2 and 5 has c = 2 and cc = 4; graphs with a vertex of degree 1
+or of degree 6 to 8 remain, so 12 is not yet excluded.
 
 The cubic graph on 12 vertices with edges 0–5, 0–7, 0–8, 1–6, 1–7, 1–11, 2–6, 2–8, 2–10, 3–7, 3–9, 3–10, 4–8, 4–9, 4–11,
 5–10, 5–11, 6–9 (graph6 `` K?ABEagE`gH_ ``) has girth 5, 16 automorphisms, γ = 4, c = 3 and cc = 4, again by both programs.
