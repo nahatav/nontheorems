@@ -43,17 +43,16 @@ The two open bounds, with d_i, m_i the data at one end of an edge and d_j, m_j a
 
 | Partitions | Tried | Bound 44 | Bound 46 |
 |---|---|---|---|
-| 2 classes, entries ≤ 12 | 24,336 | holds | holds |
-| 3 classes in a path, entries ≤ 8 | 2,985,984 | holds | holds |
-| 3 classes in a triangle, entries ≤ 7 | 1,318,400 | holds | holds |
-| 4 classes in a path, entries ≤ 8 (partial) | | holds | holds |
-| 4 classes in a star, entries ≤ 8 (partial) | | holds | holds |
-| 3 classes in a path, entries ≤ 16 (partial) | | holds | holds |
+| 2 classes, entries ≤ 80 | 41,990,400 | holds | holds |
+| 3 classes in a path, entries ≤ 16 | 321,978,368 | holds | holds |
+| 3 classes in a triangle, entries ≤ 12 | 56,471,688 | holds (smallest gap 0.7%) | holds (3.4%) |
+| 4 classes in a path, entries ≤ 8 (running) | | holds so far | holds so far |
+| 4 classes in a star, entries ≤ 8 (running) | | holds so far | holds so far |
+| 3 to 5 classes, entries up to 200, local search | | reaches equality only | reaches equality only |
 
 In each case the bounds hold, with equality only for biregular bipartite quotients, where every bound in the list is
-tight by construction. The larger runs also rediscover 13, 17–22, 24 and 30, so 42 of the 44 bounds refuted by 2026
-come out of this search; only 45 and 47 do not. The partial runs are still going on the extra machine, as is 2 classes up
-to 80.
+tight by construction (or, for the triangle, stay at least 0.7% below). The larger runs also rediscover 13, 17–22, 24,
+30 and 45, so 43 of the 44 bounds refuted by 2026 come out of this search; only 47 does not.
 
 3. *Annealing beyond the exhaustive range* (`src/laplacian/lanneal.c`): edge toggles on connected graphs, maximising
    (μ − bound)/μ. As a control it finds counterexamples to Bounds 36 and 54 at 12 vertices within 15 seconds. For Bounds
