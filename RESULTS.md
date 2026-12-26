@@ -111,5 +111,11 @@ overlap or fail for the same few reasons, so they amount to far fewer than 158 s
 | [Erdős Problem 64](problems/erdos-64.md) (Erdős–Gyárfás) | annealing over cubic graphs, 50 to 120 vertices |
 | [Distance antimagic conjecture](problems/aim-problem-lists.md) | all graphs to 11 vertices |
 | [DeLaViña–Waller conjecture](problems/delavina-waller-wiener.md) | all graphs on 7, 9 and 11 vertices, 13 vertices with at most 20 edges, trees to 21; annealing at 13 to 17 |
+| [Dahlberg–She–van Willigenburg conjecture](problems/dsw-trees-e-positivity.md) (trees of maximum degree ≥ 4 are not e-positive) | all trees to 23 vertices |
+| [Dupuis–Wagon conjecture](problems/dupuis-wagon.md) (Hamilton paths in vertex-transitive graphs) | 1,409 vertex-transitive graphs to 306 vertices, past the published 31 |
+| [Botler–Lomenha conjecture](problems/december-2026.md) (locally irregular 2-colourings of snarks of girth ≥ 4) | all snarks to 24 vertices |
+| [Song et al. conjecture](problems/december-2026.md) (r-dynamic colourings of planar graphs) | all planar graphs to 10 vertices |
 
-Three recent claimed proofs were also tested on every small graph without finding a problem: arXiv [2609.06442](problems/mojallal-laplacian-energy.md) (to 9 vertices), [2610.29048](problems/induced-subgraph-spectral-radius.md) (to 8) and [2609.31355](problems/spectral-sum-bounds.md) (to 9). The [registry](docs/REGISTRY.md) lists every conjecture searched and how far each was checked.
+*Open questions answered or improved.* Cops and attacking robbers ([arXiv 2612.35905](problems/december-2026.md), Question 7.2): a 13-vertex graph with c = 2 and cc = 4, one vertex fewer than the published example, and the least order of a graph with attacking cop number 4 is 12.
+
+Three recent claimed proofs were also tested on every small graph without finding a problem: arXiv [2609.06442](problems/mojallal-laplacian-energy.md) (to 9 vertices), [2610.29048](problems/induced-subgraph-spectral-radius.md) (to 9) and [2609.31355](problems/spectral-sum-bounds.md) (to 9). The [registry](docs/REGISTRY.md) lists every conjecture searched and how far each was checked.

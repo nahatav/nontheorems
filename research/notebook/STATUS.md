@@ -103,7 +103,7 @@ claims checked only to small bounds. Pushing famous conjectures one vertex furth
 
 ## Running now
 Local (at most 8 threads):
-- Universal decomposability of near-regular tournaments, order 12 with every length multiset (26 of 128 parts done)
+- Universal decomposability of near-regular tournaments, order 12 with every length multiset (29 of 128 parts done)
   ([notes](../../problems/december-2026.md)).
 - Dahlberg–She–van Willigenburg conjecture, trees of maximum degree 4 with 24 vertices, parts 2, 3, 6, 7 of 8
   ([notes](../../problems/dsw-trees-e-positivity.md)).
@@ -111,10 +111,13 @@ Local (at most 8 threads):
   ([notes](../../problems/december-2026.md)).
 - Wenger graph W₂(4): SAT search for cycles of 124 and 126 vertices ([notes](../../problems/arxiv-2612.38329-wenger.md)).
 
-Extra machine (an 8-core Colab runtime, through `nontheorems/worker.py`): silent since 15:30 UTC on 26 December. Its
-finished parts are recorded (DSvW at 24 vertices, parts 0, 1, 4, 5 of 8; tournaments, 15 of parts 0–95), and the
-unfinished ones above now run locally. Its queue (Erdős–Nešetřil strong edge colouring at 14 vertices, `sec14_*`; the
-Brankov–Hansen–Stevanović bounds on subquartic graphs with 12 vertices) waits for it to return.
+Extra machine (an 8-core Colab runtime, through `nontheorems/worker.py`): back on 26 December after a stop at 15:30 UTC.
+The jobs it was running then are recorded as far as they got (DSvW at 24 vertices, parts 0, 1, 4, 5 of 8; tournaments,
+15 parts) and their unfinished parts run locally (above). It now runs:
+- Universal decomposability of near-regular tournaments, order 12, parts 48–95 of 128 ([notes](../../problems/december-2026.md)).
+- Erdős–Nešetřil strong edge colouring at maximum degree 4, 14 vertices with 21–28 edges (`sec14_*`).
+- The Brankov–Hansen–Stevanović bounds on all connected subquartic graphs with 12 vertices
+  ([notes](../../problems/laplacian-radius-bounds.md)).
 
 ## Queued next
 WSL queue: `~/hunt/out/runq.sh` starts the next line of `jobs.txt` whenever fewer than 8 searches run (started lines go to `jobs.started`; each writes its own `.txt`).

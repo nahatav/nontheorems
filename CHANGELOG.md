@@ -1,6 +1,9 @@
 # Changelog
 
 ## Unreleased
+- Snarks of girth ≥ 4 to 24 vertices; new target, the Song et al. conjecture on r-dynamic colourings of planar graphs
+  (all planar graphs to 10 vertices). RESULTS.md lists the new named searches and the cops result; the project page's
+  counts updated (109 conjectures tracked, 76 open beyond those listed).
 - Cops and attacking robbers (arXiv 2612.35905, Question 7.2): a 13-vertex graph with c = 2 and cc = 4, one vertex fewer
   than the paper's example; no graph on 11 or fewer vertices has cc ≥ 4, so cc = 4 first occurs at 12 vertices. Exact
   solvers in src/cops/, each value confirmed by an independent second solver.
