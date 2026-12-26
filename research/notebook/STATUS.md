@@ -103,7 +103,7 @@ claims checked only to small bounds. Pushing famous conjectures one vertex furth
 
 ## Running now
 Local (at most 8 threads):
-- Universal decomposability of near-regular tournaments, order 12 with every length multiset (21 of 128 parts done)
+- Universal decomposability of near-regular tournaments, order 12 with every length multiset (26 of 128 parts done)
   ([notes](../../problems/december-2026.md)).
 - Locally irregular 2-colourings of snarks (arXiv 2612.37965, Conjecture 2): order 22 done (1,448 snarks of girth at
   least 4, all 2-colourable); order 24 running ([notes](../../problems/december-2026.md)).
