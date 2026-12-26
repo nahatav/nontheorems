@@ -115,7 +115,9 @@ overlap or fail for the same few reasons, so they amount to far fewer than 158 s
 | [Dupuis–Wagon conjecture](problems/dupuis-wagon.md) (Hamilton paths in vertex-transitive graphs) | 1,409 vertex-transitive graphs to 306 vertices, past the published 31 |
 | [Botler–Lomenha conjecture](problems/december-2026.md) (locally irregular 2-colourings of snarks of girth ≥ 4) | all snarks to 24 vertices |
 | [Song et al. conjecture](problems/december-2026.md) (r-dynamic colourings of planar graphs) | all planar graphs to 11 vertices |
+| [Sarmah–Kalita Conjecture 6.12](problems/arxiv-2612.14686-c6.12.md) (divisor sums c(2^n) mod 4) | every n from 2 to 52 (authors: 30) |
+| [Alanazi–Saikia Conjectures 7.1 and 7.2](problems/arxiv-2612.27900-overpartitions.md) (restricted overpartitions) | series to 2·10^7 terms, including cases the authors did not check |
 
-*Open questions answered or improved.* Cops and attacking robbers ([arXiv 2612.35905](problems/december-2026.md), Question 7.2): a 13-vertex graph with c = 2 and cc = 4, one vertex fewer than the published example, and the least order of a graph with attacking cop number 4 is 12.
+*Open questions answered or improved.* Cops and attacking robbers ([arXiv 2612.35905](problems/december-2026.md), Question 7.2): a 13-vertex graph with c = 2 and cc = 4, one vertex fewer than the published example, and the least order of a graph with attacking cop number 4 is 12. The r-good primes of [arXiv 2612.35186](problems/arxiv-2612.35186-rgood.md): every prime from 61 to 397 is r-good for r = 2 to 5, each proved by a certificate (the authors list primes to 59).
 
 Three recent claimed proofs were also tested on every small graph without finding a problem: arXiv [2609.06442](problems/mojallal-laplacian-energy.md) (to 9 vertices), [2610.29048](problems/induced-subgraph-spectral-radius.md) (to 9) and [2609.31355](problems/spectral-sum-bounds.md) (to 9). The [registry](docs/REGISTRY.md) lists every conjecture searched and how far each was checked.
