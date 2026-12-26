@@ -79,6 +79,10 @@ What still pays:
   family at much larger n directly (square energy: cycles with hanging paths up to 300 vertices).
 
 ## Leads, 25 December (night)
+- **google-deepmind/formal-conjectures as a target list and a prior-work check.** Its files tag each statement
+  `research open` or `research solved`, with links to disproofs. All four TxGraffiti conjectures of arXiv 2507.17780 were
+  settled there before we looked. Next: list the `research open` files under `FormalConjectures/Arxiv/` and
+  `FormalConjectures/Wikipedia/` that are finite graph or integer statements, and check each against the registry first.
 - **Equitable partitions as a search space** (`src/laplacian/eqp.c`). For any bound built from local degree data, the
   quotient matrix of an equitable partition gives a sound lower bound for the spectral side and the exact value of the
   local side, over graphs of every size at once. It rediscovered 30 known refutations of the Brankov–Hansen–Stevanović
