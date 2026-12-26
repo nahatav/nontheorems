@@ -40,9 +40,10 @@ eigenvalues are 41.50, 34.36, 31.04, 28.48, 27.20 and 27.16.
 
 With one leaf per spine vertex, the theorem fails for spines of 5 to 9 vertices and holds from 10 on.
 
+<p align="center"><sub>Table 1. Uniform caterpillars with one leaf per spine vertex that break Theorem 3.2, at the r
+where the excess is largest.</sub></p>
+
 <table align="center">
-  <caption><sub>Table 1. Uniform caterpillars with one leaf per spine vertex that break Theorem 3.2, at the r where the
-  excess is largest.</sub></caption>
   <tr><th>spine vertices</th><th>n</th><th>diameter</th><th>r</th><th>U<sub>r</sub> − W − C(r+2, 3)</th></tr>
   <tr><td align="right">5</td><td align="right">10</td><td align="right">6</td><td align="right">6</td><td align="right">8.74</td></tr>
   <tr><td align="right">6</td><td align="right">12</td><td align="right">7</td><td align="right">7</td><td align="right">10.11</td></tr>
