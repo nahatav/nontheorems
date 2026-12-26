@@ -72,6 +72,11 @@
 2. Conjectures whose authors tested only small cases AND whose claim is about large n (exhaustive search to 10 rarely breaks the others).
 3. Remaining rows of Table 1 in arXiv 2611.03879 at orders above 400.
 4. Erdos 151, 488, 617, 149.
+5. Digraph Reed conjecture (Kawarabayashi and Picasarri-Arrieta, arXiv 2407.05827). A minimal counterexample is
+   k-dicritical, so k − 1 ≤ Δ̃ ≤ 2k − 3 − ω; the digraph Brooks theorem rules out k = 3 and k = 4 with digons. The first
+   open case is an oriented 4-dichromatic graph with d⁺d⁻ ≤ 16 at every vertex. It needs a dedicated generator.
+6. Balister–Győri–Schelp conjecture (arXiv 2607.08630; proved for s ≤ 5): at s = 6, check every request list with at
+   most 3 or 4 distinct vectors, up to GL(6, 2).
 
 ## Already settled by others, dropped 24 December
 - Defective colouring of clique blow-ups (2411.06941): refuted in 2504.01548; best constant is exactly 2, claimed in 2609.17557.
