@@ -169,7 +169,7 @@ WSL queue: `~/hunt/out/runq.sh` starts the next line of `jobs.txt` whenever fewe
 - Lin–Das–Wu (arXiv 1507.07083, DAM 2016): Theorems 1.1(i), 3.2 and 3.6 hold for all connected graphs to 10 vertices, but the star meets the bound of Theorem 3.2 for every n, against its equality clause (exact proof in the notes).
 - DeLaViña–Waller conjecture (open since 2008): holds for all graphs on 7 and 9 vertices (a tree ties the cycle at both), sparse graphs on 11, 13 and 15 vertices, and all trees to 21; the closest miss is a tree at 13 vertices (270 against 273).
 - Perfect bases: orders 232, 256 (Z256, Z2 × Z128), 299, 382, 386 and 466 undecided at the 3-hour limit.
-- arXiv 2610.29048 (claimed proof of Li–Wang–Guo): the bound and its equality characterisation hold for all graphs to 8 vertices and five values of α.
+- arXiv 2610.29048 (claimed proof of Li–Wang–Guo): the bound and its equality characterisation hold for all graphs to 9 vertices and five values of α.
 - Mojallal (arXiv 2609.06442, a claimed proof): the eigenvalue-sum bound and the unique maximality of the pineapple for Laplacian energy hold for all connected graphs to 9 vertices.
 - Geneson Question 8.6 (variance of the probabilistic metric dimension): for 9 and 10 vertices the standard-notion maximisers are exactly K_n and the star, as the paper suggests ([notes](../../problems/arxiv-2612.35538-pdim.md)).
 - Aouchiche–Hansen Conjecture 5.3 (path maximises ∂ᴸ₂, n ≠ 7): holds for all graphs to 9 vertices, trees to 20 and unicyclic graphs to 14 (kite parts too), but the equality clause fails at n = 5, where the spider S(1,1,2) ties P5 exactly. A minor slip.

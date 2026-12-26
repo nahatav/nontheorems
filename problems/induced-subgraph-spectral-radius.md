@@ -29,5 +29,5 @@ H with t pendant edges added at v.
 t ≥ 1 is classified against (i) and (ii), and any other is printed.
 
 All graphs with up to 8 vertices (12,346 at n = 8): no violation, and every equality case is of type (i) or (ii)
-(n = 8: 14,916 and 126). At 9 vertices, 7 of 8 parts (216,166 graphs) show no violation and only type (i) and (ii)
-equality cases; the last part is running.
+(n = 8: 14,916 and 126). All 274,668 graphs with 9 vertices: no violation, and every equality case is of type (i) or (ii)
+(114,689 and 255).
