@@ -25,7 +25,7 @@ we learned from, what each does well, and what we took. Corrections are welcome.
 |---|---|---|
 | Erdős problems database (teorth/erdosproblems) | One structured file with a schema; status per problem, generated statistics | `registry/conjectures.yaml` with `registry/schema.json`, and generated tables |
 | Formal Conjectures (google-deepmind/formal-conjectures) | Precise statements in Lean, with agent instructions and a dev container | `AGENTS.md`, the dev container; planned: Lean statements for our refutations |
-| Left to Solve / Open Math Agents | Public registry with a "verify it yourself" guide and machine-readable verdicts | `VERIFY.md`, JSON verdicts from `nontheorems verify --json` |
+| Left to Solve / Open Math Agents | Public registry with a "verify it yourself" guide and machine-readable verdicts | [`docs/verify.md`](verify.md), JSON verdicts from `nontheorems verify --json` |
 | OEIS counterexample collections | Each disproof shipped with a checking program and, often, a Lean proof | Independent `verify/` programs for every refutation |
 | OEIS Open (Epoch AI, arXiv 2608.11941; Tsoukalas et al.) | 492 OEIS conjectures in Lean, 147 settled by language models at $50 each; corpus of 2,649 OEIS conjectures | A prior-work source to check before claiming an OEIS result (our A403966 and A083020 are not in it), and a target list |
 | count-ex-machina (arXiv 2608.29595) | An open archive of AI-found counterexamples with strict admission rules: the item must be a statement, not a request, and must come with a checkable certificate | The statement-versus-request test in triage; a possible place to deposit our results once reviewed |

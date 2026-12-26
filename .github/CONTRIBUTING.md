@@ -11,7 +11,7 @@ python -m nontheorems new arxiv-XXXX.XXXXX --title "..." --ref XXXX.XXXXX --stat
 ```
 
 This creates `problems/<id>.md` from the template and an `open` entry in `registry/conjectures.yaml`.
-Follow the [playbooks](playbooks/README.md). Update `checked` with exactly what you searched, even if you found nothing.
+Follow the [playbooks](../playbooks/README.md). Update `checked` with exactly what you searched, even if you found nothing.
 
 ## Report a counterexample
 

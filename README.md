@@ -2,6 +2,7 @@
 
 <p align="center">
 <a href="#results-so-far"><picture><source media="(prefers-color-scheme: dark)" srcset="figures/button-results-dark.png"><img src="figures/button-results-light.png" alt="Results" width="100"></picture></a>&nbsp;
+<a href="notes/README.md"><picture><source media="(prefers-color-scheme: dark)" srcset="figures/button-notes-dark.png"><img src="figures/button-notes-light.png" alt="Notes" width="86"></picture></a>&nbsp;
 <a href="#methods"><picture><source media="(prefers-color-scheme: dark)" srcset="figures/button-methods-dark.png"><img src="figures/button-methods-light.png" alt="Methods" width="106"></picture></a>&nbsp;
 <a href="RESULTS.md"><picture><source media="(prefers-color-scheme: dark)" srcset="figures/button-proofs-dark.png"><img src="figures/button-proofs-light.png" alt="Details" width="96"></picture></a>&nbsp;
 <a href="CHANGELOG.md"><picture><source media="(prefers-color-scheme: dark)" srcset="figures/button-changes-dark.png"><img src="figures/button-changes-light.png" alt="Changelog" width="116"></picture></a>
@@ -33,16 +34,19 @@ Nontheorems is an open framework for finding counterexamples to published conjec
 | [**Machine-generated inequalities**](notes/autographforge.md) | [arXiv 2609.03478](https://arxiv.org/abs/2609.03478) | 158 fail, many for the same few reasons. | Certified bounds; two exact solvers |
 <!-- results-table:end -->
 
-Each counterexample is an explicit object that can be rechecked in seconds, and two of them (independent domination and
-unimodal intervals) are also proved by the Lean kernel ([`lean/`](lean)). We found no earlier source for any finding in the
+Each result has a [note](notes/README.md) written as a short paper: the statement as published, the counterexample, a
+proof that can be checked by hand wherever the result allows one, and a script that rechecks it in seconds. Two of them
+(independent domination and unimodal intervals) are also proved by the Lean kernel ([`lean/`](lean)). We found no earlier source for any finding in the
 table. Another 26 failures had already been published, and [we credit them](RESULTS.md#also-in-this-repository).
 Conjectures that survived are kept with the range searched, among them Brouwer's conjecture, Seymour's second
 neighbourhood conjecture, the 1-2 conjecture and the DeLaViña–Waller conjecture
 ([named searches](RESULTS.md#also-in-this-repository); every entry is in the [registry](docs/REGISTRY.md)).
 
 ```bash
-pip install -r requirements.txt && python -m nontheorems verify --ci     # every check, about a minute; see VERIFY.md
+pip install -r requirements.txt && python -m nontheorems verify --ci     # every fast check, about a minute
 ```
+
+What each check does, and what it does not cover, is in [docs/verify.md](docs/verify.md).
 
 ## Methods
 
@@ -82,13 +86,16 @@ lean lean/Nontheorems/Wowii425e.lean                # a Lean certificate (core l
 |:--|:--|
 | [`registry/`](registry) | One entry per conjecture: statement, source, status, range checked, prior work, verify steps |
 | [`nontheorems/`](nontheorems) | Command line; graph search over nauty, SAT encoding, invariant library, squarefree scans, annealing |
-| [`playbooks/`](playbooks), [`problems/`](problems) | The stages, and notes for each conjecture |
-| [`src/`](src), [`verify/`](verify), [`lean/`](lean) | Search programs, independent checks, and Lean certificates |
+| [`notes/`](notes) | One short paper per result, written for the authors of the original statement |
+| [`playbooks/`](playbooks), [`problems/`](problems) | The stages, and the full search record for each conjecture |
+| [`src/`](src), [`verify/`](verify), [`lean/`](lean) | Search programs (one folder per topic), independent checks, and Lean certificates |
+| [`results/`](results) | Witnesses and logs that the checks read |
 | [`certificates/`](certificates) | One page per result: statement, source, how it was checked, prior-work date, review status, commands |
 | [`notebook/`](notebook) | Working log and plans, kept as written |
 | [`benchmark/`](benchmark) | Known-false conjectures for measuring a system |
+| [`docs/`](docs), [`templates/`](templates) | The full registry table, related work, the verify guide, and page templates |
 
-To add a conjecture, a counterexample or a tool, see [CONTRIBUTING.md](CONTRIBUTING.md). [Related work](docs/related-work.md)
+To add a conjecture, a counterexample or a tool, see [CONTRIBUTING.md](.github/CONTRIBUTING.md). [Related work](docs/related-work.md)
 covers the projects we learned from and others doing similar work, among them [Formal Conjectures](https://github.com/google-deepmind/formal-conjectures),
 the [Erdős problems database](https://github.com/teorth/erdosproblems) and [OpenEvolve](https://github.com/codelion/openevolve).
 
