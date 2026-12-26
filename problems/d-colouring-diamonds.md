@@ -13,8 +13,8 @@ C(Δ + 1, 2) colours suffice, and whether one fewer does. Graphs with at most C(
 skipped. A disconnected graph colours component by component, so connected graphs suffice.
 
 Controls: `dcol exact` gives χ'_D(K_{Δ+1}) = 6, 10, 15, 21, 28 for Δ = 3, …, 7, and C₅ needs 3 = C(3, 2) colours.
-An independent Python program (diamonds listed explicitly as subgraphs, then plain backtracking) recomputes χ'_D for
-every connected graph to 7 vertices.
+`verify/check_d_colouring.py` (diamonds listed explicitly as subgraphs, then plain backtracking) recomputes χ'_D
+and agrees on all 995 connected graphs to 7 vertices.
 
 | n | connected graphs | with m > C(Δ+1, 2), Δ ≥ 6 | needing more than C(Δ+1, 2) |
 |---|---|---|---|
