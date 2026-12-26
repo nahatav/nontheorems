@@ -106,7 +106,7 @@ overlap or fail for the same few reasons, so they amount to far fewer than 158 s
 | [Sullivan's second neighbourhood conjecture](problems/sullivan-second-neighbourhood.md) | all oriented graphs to 8 vertices |
 | [The 1-2 conjecture](problems/one-two-conjecture.md) | all graphs to 11 vertices |
 | [Total colouring conjecture](problems/total-colouring.md) | all graphs to 10 vertices |
-| [Overfull conjecture](problems/overfull.md) | all connected graphs to 10 vertices |
+| [Overfull conjecture](problems/overfull.md) | all connected graphs to 11 vertices |
 | [Erdős Problem 149](problems/erdos-149.md) (strong edge colouring), maximum degree 4 | all connected graphs to 13 vertices |
 | [Erdős Problem 64](problems/erdos-64.md) (Erdős–Gyárfás) | annealing over cubic graphs, 50 to 120 vertices |
 | [Distance antimagic conjecture](problems/aim-problem-lists.md) | all graphs to 11 vertices |

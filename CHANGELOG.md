@@ -1,6 +1,9 @@
 # Changelog
 
 ## Unreleased
+- The project page (site/index.html) rebuilt: the goal, how the framework works, all results together, the conjectures
+  still open with the range checked, how to run it, and how to contribute. Its graphs come from
+  figures/make_site_data.py.
 - Lew's extensions of Brouwer's conjecture: no counterexample on every complex with 6 vertices (r = 2, 3), every graph
   with 9 vertices, or every cograph to 16 vertices. The 10-vertex graphs are queued.
 - All nine notes rewritten as short papers: a title naming the counterexample, an abstract with the numbers, the
