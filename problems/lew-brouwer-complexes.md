@@ -45,10 +45,12 @@ $`r = 2, 3`$, clique size up to 5 and independent set up to 6 (`src/simplicial/l
 |---|---|---|---|
 | Conjecture 1.5, $`r = 2`$ | every set of triangles on 5 vertices | 1,023 | none |
 | Conjecture 1.5, $`r = 3`$ | every set of tetrahedra on 5 vertices | 31 | none |
-| Conjecture 7.1 | every graph on 4 to 8 vertices | 13,591 | none |
-| signless version | every graph on 4 to 8 vertices | 13,591 | none |
+| Conjecture 1.5, $`r = 2`$ | every set of triangles on 6 vertices | 1,048,575 | none |
+| Conjecture 1.5, $`r = 3`$ | every set of tetrahedra on 6 vertices | 32,767 | none |
+| Conjecture 7.1 | every graph on 4 to 9 vertices | 288,259 | none |
+| signless version | every graph on 4 to 9 vertices | 288,259 | none |
 | Conjecture 7.1 | every threshold graph on 2 to 18 vertices | 262,142 | none |
-| Conjecture 7.1 | every cograph on 2 to 13 vertices, by spectrum and degrees | 183,440 | none |
+| Conjecture 7.1 | every cograph on 2 to 16 vertices, by spectrum and degrees | 5,547,384 | none |
 
 Equality in Conjecture 7.1 is common: 153 graphs on 8 vertices attain it. For a threshold graph the Laplacian spectrum
 is the conjugate of its degree sequence (Merris), so there the check is exact integer arithmetic; the code confirms
@@ -70,5 +72,5 @@ added is 0.867 and the smallest for a face that could be removed is 1.205, so no
 
 ## Result
 
-No counterexample yet. Queued: Conjecture 1.5 for every set of triangles and every set of tetrahedra on 6 vertices,
-Conjecture 7.1 with its signless version for every graph on 9 vertices, and Conjecture 7.1 on every cograph on 14 to 16 vertices. Unreviewed.
+No counterexample. On 9 vertices, 308 graphs attain equality in Conjecture 7.1 and 12 in the signless version; on 6
+vertices, equality is attained to rounding by some sets of triangles and of tetrahedra, as on 5. Unreviewed.

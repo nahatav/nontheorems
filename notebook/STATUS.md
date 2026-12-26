@@ -103,9 +103,9 @@ claims checked only to small bounds. Pushing famous conjectures one vertex furth
 
 ## Running now
 Local queue (8 threads):
-- Perfect-basis cases of order 256 (`pb 4 9 ...`, the last 8 running), then Lew's conjectures: Conjecture 1.5 on every
-  complex with 6 vertices, Conjecture 7.1 and its signless version on every graph with 9 vertices, and 7.1 on every
-  cograph to 16 vertices ([notes](../problems/lew-brouwer-complexes.md)).
+- Perfect-basis cases of order 256 (`pb 4 9 16 ...`, the last 3 running), and Lew's Conjecture 7.1 with its signless
+  version on every graph with 10 vertices, in four parts each. The runs on 6-vertex complexes, 9-vertex graphs and
+  cographs to 16 vertices found no counterexample ([notes](../problems/lew-brouwer-complexes.md)).
 
 Extra machine (an 8-core Colab runtime, through `nontheorems/worker.py`):
 - D-colouring conjecture (arXiv 2606.06831), connected graphs on 11 vertices, all 8 parts rerun with the fixed program ([notes](../problems/d-colouring-diamonds.md)).

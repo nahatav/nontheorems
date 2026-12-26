@@ -1,6 +1,8 @@
 # Changelog
 
 ## Unreleased
+- Lew's extensions of Brouwer's conjecture: no counterexample on every complex with 6 vertices (r = 2, 3), every graph
+  with 9 vertices, or every cograph to 16 vertices. The 10-vertex graphs are queued.
 - All nine notes rewritten as short papers: a title naming the counterexample, an abstract with the numbers, the
   conjecture as a numbered display, Proposition 1 with a proof (by hand for eight of the nine), verification in an
   appendix, acknowledgements, and references in AMS style from the publishers' records. The validator now enforces
