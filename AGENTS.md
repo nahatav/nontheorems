@@ -14,7 +14,7 @@ You are working in a framework for finding counterexamples to published conjectu
 7. Nothing leaves the repository (emails to authors, database edits, posts) without a human's approval.
 8. One format for every page. Problem pages follow `templates/problem.md` (Statement, What is known, What we checked,
    Result); reader pages in `notes/` follow `templates/note.md` (Statement, Counterexample, Further examples, Remarks,
-   How to check, References) and show a figure drawn in the shared style of `notes/figures/draw.py`. Leave out a section with nothing
+   How to check) and show a figure drawn in the shared style of `notes/figures/draw.py`. Leave out a section with nothing
    in it; do not invent others. Plain sentences, no bold labels at the start of a paragraph, every number recomputed,
    and math that GitHub renders (`\mathrm`, not `\operatorname`). `validate` checks this.
 
