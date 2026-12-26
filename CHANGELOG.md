@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- Domination game 1/2-conjectures (`src/domgame/gamedom.c`): exact minimax, reproducing the source's equality counts; both hold to 9 vertices.
 - Local irregularity conjectures, total and doubled (`src/colouring/liri.c`): hold for every connected graph to 9 and 10 vertices.
 - Lužar–Soták problems on 2-homogeneous colourings of cubic graphs (`src/colouring/homcol.c`): least colours or none, for every connected cubic graph to 16 vertices; none needs 5.
 - Grünbaum's conjecture on longest cycles and paths (`src/longpath/grunbaum.c`): Π(10; 2), the first open order of the path version for k = 2, is empty; the k = 1 control finds the Petersen graph.

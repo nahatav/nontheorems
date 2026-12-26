@@ -4,7 +4,7 @@ Generated from `registry/conjectures.yaml` by `python -m nontheorems tables`. Do
 
 Every entry is unreviewed. "Refuted" means a counterexample passed independent computer checks; "proved" means a proof was written here; neither has been examined by experts.
 
-dropped: 1 · open: 68 · proved: 4 · refuted: 20
+dropped: 1 · open: 69 · proved: 4 · refuted: 20
 
 ## Refuted
 
@@ -108,6 +108,7 @@ dropped: 1 · open: 68 · proved: 4 · refuted: 20
 | [Grunbaum's conjecture: no graph whose induced subgraphs on n - k vertices are all Hamiltonian (traceable) while the longest cycle (path) has n - k vertices, k >= 2](../problems/grunbaum-longest-cycles.md) | [B. Grunbaum (1974); open cases as in M. Kashima, K. Ozeki, L. Zhang, arXiv 2602.19669](https://arxiv.org/abs/2602.19669) | Pi(10; 2), the first open order of the path version, is empty (all 5,203,110 graphs on 10 vertices with minimum degree >= 3); control: k = 1 finds exactly the Petersen graph at n = 10 | - |
 | [Lužar-Soták problems on 2-homogeneous colourings of cubic graphs (at most 4 colours suffice; finitely many bridgeless exceptions)](../problems/homogeneous-colouring-cubic.md) | [arXiv B. Lužar, R. Soták, Problems 5.1 and 5.2 in Open problems of the 33rd Workshop on Cycles and Colourings, arXiv 2511.02892; open in google-deepmind/formal-conjectures](https://arxiv.org/abs/2511.02892) | every connected cubic graph to 16 vertices: none needs 5 colours; bridgeless graphs without a 2-homogeneous colouring: K4, three on 10 vertices, one each on 14 and 16 | - |
 | [Total Local Irregularity Conjecture (tlir <= 2) and the Local Irregularity Conjecture for 2-multigraphs](../problems/local-irregularity.md) | [arXiv O. Baudon, J. Bensmail, J. Przybylo, M. Wozniak (2015), as in arXiv 2603.13178; I. Grzelec, M. Wozniak, arXiv 2208.08809; both open in google-deepmind/formal-conjectures](https://arxiv.org/abs/2603.13178) | every connected graph to 9 vertices (total version) and to 10 vertices (doubled version, 11,716,571 at n = 10) | - |
+| [Rall's 1/2-conjecture and the minimum-degree-2 1/2-conjecture on the domination game](../problems/domination-game-half.md) | [arXiv C. Bujtás, V. Iršič, S. Klavžar, arXiv 2010.14273; open in google-deepmind/formal-conjectures](https://arxiv.org/abs/2010.14273) | every connected graph to 9 vertices played exactly; the paper's equality counts (5, 23, 5 at n = 6, 8, 9) reproduced | - |
 | [The 1-2 conjecture](../problems/one-two-conjecture.md) | [J. Przybyło and M. Woźniak, On a 1,2 conjecture, DMTCS 12 (2010)](https://dmtcs.episciences.org/491) | all graphs with at most 11 vertices (1,006,700,565 connected at n = 11) | - |
 | [Total colouring conjecture](../problems/total-colouring.md) | [M. Behzad (1965); V. G. Vizing (1964); see the survey arXiv 1812.05833](https://arxiv.org/abs/1812.05833) | all graphs with at most 10 vertices (8,375,875 connected graphs in the open range 6 <= Delta < 3n/4 at n = 10); n = 11 queued | - |
 | [Erdős–Nešetřil strong edge colouring bound at maximum degree 4](../problems/erdos-149.md) | [Erdős Problem 149 (Erdős and Nešetřil)](https://www.erdosproblems.com/149) | all connected graphs with at most 13 vertices (37,111,262 with at least 21 edges at n = 13); 14 queued | - |

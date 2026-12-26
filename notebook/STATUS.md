@@ -87,6 +87,7 @@ Extra machine (an 8-core Colab runtime, through `nontheorems/worker.py`):
 - Laplacian spectral radius bounds: all subquartic graphs on 12 vertices (control), equitable partitions with 4 classes ([notes](../problems/laplacian-radius-bounds.md)).
 - Dahlberg–She–van Willigenburg conjecture, every tree of maximum degree 4 with 22 to 24 vertices ([notes](../problems/dsw-trees-e-positivity.md)).
 - Barrett–Evans–Hall–Kempton conjectures, every connected graph on 11 vertices ([notes](../problems/barrett-evans-hall-kempton.md)).
+- The 1/2-conjectures on the domination game (Rall; Bujtás, Iršič, Klavžar), 10 and 11 vertices ([notes](../problems/domination-game-half.md)).
 - Local irregularity conjectures: total version at 10 vertices, doubled version at 11 ([notes](../problems/local-irregularity.md)).
 - Lužar–Soták problems on 2-homogeneous colourings, connected cubic graphs on 18 to 22 vertices ([notes](../problems/homogeneous-colouring-cubic.md)).
 - Grünbaum's conjecture for k = 2: Γ(11; 2) (first open order of the cycle version) and Π(11; 2) ([notes](../problems/grunbaum-longest-cycles.md)).
