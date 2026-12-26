@@ -4,7 +4,7 @@ Generated from `registry/conjectures.yaml` by `python -m nontheorems tables`. Do
 
 Every entry is unreviewed. "Refuted" means a counterexample passed independent computer checks; "proved" means a proof was written here; neither has been examined by experts.
 
-dropped: 1 · open: 64 · proved: 4 · refuted: 20
+dropped: 1 · open: 65 · proved: 4 · refuted: 20
 
 ## Refuted
 
@@ -104,6 +104,7 @@ dropped: 1 · open: 64 · proved: 4 · refuted: 20
 | [Thomassen's chord conjecture, Harvey's conjecture and Zhan's conjecture on longest cycles and paths](../problems/thomassen-harvey-zhan.md) | [C. Thomassen (1976); D. Harvey (2017); X. Zhan; as stated in arXiv 2402.04572](https://arxiv.org/abs/2402.04572) | every 2-connected graph to 9 vertices (194,066 at n = 9); Zhan tested with k = connectivity | - |
 | [Forest cuts in sparse graphs: fewer than 3n - 6 edges forces a forest cut](../problems/forest-cuts.md) | [V. Chernyshev, J. Rauch, D. Rautenbach, arXiv 2409.17724; open in google-deepmind/formal-conjectures](https://arxiv.org/abs/2409.17724) | every connected graph to 10 vertices with m < 3n - 6 (7,085,140 at n = 10) | - |
 | [Algebraic connectivity lower bound from far vertices, and the dandelion conjecture (Barrett, Evans, Hall, Kempton)](../problems/barrett-evans-hall-kempton.md) | [arXiv W. Barrett, E. Evans, H. T. Hall, M. Kempton, arXiv 2201.04225, Conjectures 1 and 2; Conjecture 1 open in google-deepmind/formal-conjectures](https://arxiv.org/abs/2201.04225) | every connected graph to 10 vertices (7,558,634 of diameter 3 or 4 and 4,135,644 with both diameters 3 at n = 10) | - |
+| [No non-complete chordal graph is minimally t-tough for t > 1/2 (Dallard, Fernandez, Katona, Milanic, Varga)](../problems/minimally-tough-chordal.md) | [arXiv C. Dallard et al., arXiv 2210.00383, Conjecture 1.2; t > 1 open in google-deepmind/formal-conjectures (Arxiv/2603.05100)](https://arxiv.org/abs/2210.00383) | every connected chordal graph to 11 vertices (1,247,691 at n = 11, matching OEIS A058862); exact toughness | - |
 | [The 1-2 conjecture](../problems/one-two-conjecture.md) | [J. Przybyło and M. Woźniak, On a 1,2 conjecture, DMTCS 12 (2010)](https://dmtcs.episciences.org/491) | all graphs with at most 11 vertices (1,006,700,565 connected at n = 11) | - |
 | [Total colouring conjecture](../problems/total-colouring.md) | [M. Behzad (1965); V. G. Vizing (1964); see the survey arXiv 1812.05833](https://arxiv.org/abs/1812.05833) | all graphs with at most 10 vertices (8,375,875 connected graphs in the open range 6 <= Delta < 3n/4 at n = 10); n = 11 queued | - |
 | [Erdős–Nešetřil strong edge colouring bound at maximum degree 4](../problems/erdos-149.md) | [Erdős Problem 149 (Erdős and Nešetřil)](https://www.erdosproblems.com/149) | all connected graphs with at most 13 vertices (37,111,262 with at least 21 edges at n = 13); 14 queued | - |
