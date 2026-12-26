@@ -48,10 +48,19 @@ $`r = 2, 3`$, clique size up to 5 and independent set up to 6 (`src/simplicial/l
 | Conjecture 7.1 | every graph on 4 to 8 vertices | 13,591 | none |
 | signless version | every graph on 4 to 8 vertices | 13,591 | none |
 | Conjecture 7.1 | every threshold graph on 2 to 18 vertices | 262,142 | none |
+| Conjecture 7.1 | every cograph on 2 to 13 vertices, by spectrum and degrees | 182,713 | none |
 
 Equality in Conjecture 7.1 is common: 153 graphs on 8 vertices attain it. For a threshold graph the Laplacian spectrum
 is the conjugate of its degree sequence (Merris), so there the check is exact integer arithmetic; the code confirms
 this spectrum against numerical eigenvalues for every threshold graph to 8 vertices.
+
+Of the 146 graphs on 8 vertices with equality at some $`1 < k < 8`$, 120 are threshold graphs and the rest are
+cographs too (for example $`K_2`$ joined to $`3K_2`$). Every cograph has an integer Laplacian spectrum: a disjoint
+union takes the union of the spectra, and the complement of a graph on $`n`$ vertices turns each nonzero eigenvalue
+$`\mu`$ into $`n - \mu`$. Both sides of the inequality depend only on the spectrum and the degrees, so
+`src/spectral/lew71_cographs.py` builds every cograph as that pair and checks it exactly. Its counts of distinct pairs
+(24, 66 and 178 on 5, 6 and 7 vertices) agree with a direct enumeration of $`P_4`$-free graphs from `geng`. Equality
+at a middle $`k`$ is common: 4,955 of the 123,384 pairs on 13 vertices.
 
 At an equality complex of Conjecture 1.5, adding an $`r`$-face $`\tau`$ with $`\lVert P_k \partial\tau \rVert^2 > 1`$,
 or removing one with $`\lVert P_k \partial\tau \rVert^2 < 1`$, would break the bound to first order ($`P_k`$ is the
@@ -62,4 +71,4 @@ added is 0.867 and the smallest for a face that could be removed is 1.205, so no
 ## Result
 
 No counterexample yet. Queued: Conjecture 1.5 for every set of triangles and every set of tetrahedra on 6 vertices,
-and Conjecture 7.1 with its signless version for every graph on 9 and 10 vertices. Unreviewed.
+Conjecture 7.1 with its signless version for every graph on 9 vertices, and Conjecture 7.1 on every cograph on 14 to 16 vertices. Unreviewed.

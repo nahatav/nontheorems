@@ -1,6 +1,8 @@
 # Changelog
 
 ## Unreleased
+- Lew's Conjecture 7.1 holds on every cograph to 13 vertices (exact integer spectra), the class that contains
+  all its equality cases on 8 vertices.
 - New target: Lew's extensions of Brouwer's conjecture (arXiv 2508.04209), Conjecture 1.5 for simplicial complexes and
   Conjecture 7.1 for graphs. No counterexample on 5-vertex complexes, graphs to 8 vertices or threshold graphs to 18.
 - AutoGraphForge check: the page now gives the command that builds the exact double Roman domination solver, and
