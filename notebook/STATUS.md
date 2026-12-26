@@ -85,7 +85,8 @@ Extra machine (an 8-core Colab runtime, through `nontheorems/worker.py`):
 - Total colouring conjecture, 11 vertices with maximum degree at most 8 (`tc11_*`; 4 of 8 parts done, no counterexample).
 - Erdős–Nešetřil strong edge colouring at maximum degree 4, 14 vertices with 21–28 edges (`sec14_*`).
 - Laplacian spectral radius bounds: all subquartic graphs on 12 vertices (control), equitable partitions with 3 and 4 classes, and annealing for Bounds 44 and 46 at 14 to 40 vertices ([notes](../problems/laplacian-radius-bounds.md)).
-- Dahlberg–She–van Willigenburg conjecture, every tree of maximum degree 4 with 20 to 24 vertices ([notes](../problems/dsw-trees-e-positivity.md)).
+- Dahlberg–She–van Willigenburg conjecture, every tree of maximum degree 4 with 21 to 24 vertices ([notes](../problems/dsw-trees-e-positivity.md)).
+- Barrett–Evans–Hall–Kempton conjectures, every connected graph on 11 vertices ([notes](../problems/barrett-evans-hall-kempton.md)).
 - Forest cut conjecture, 11 vertices with minimum degree at least 3 ([notes](../problems/forest-cuts.md)).
 - Thomassen, Harvey and Zhan conjectures, every 2-connected graph with 10 vertices ([notes](../problems/thomassen-harvey-zhan.md)).
 - Foley–Hoàng–Merkel conjecture, every connected (claw, net)-free graph with 13 vertices ([notes](../problems/foley-hoang-merkel.md)).
@@ -101,13 +102,14 @@ WSL queue: `~/hunt/out/runq.sh` starts the next line of `jobs.txt` whenever fewe
 - The remaining perfect-basis cases of order 256, and order 562, last.
 
 ## Finished 25 December
+- Barrett–Evans–Hall–Kempton conjectures on algebraic connectivity (arXiv 2201.04225), every connected graph to 10 vertices: both hold ([notes](../problems/barrett-evans-hall-kempton.md)).
 - Mojallal Laplacian energy claims, all connected graphs on 10 vertices: hold; the pineapple is the unique maximiser ([notes](../problems/mojallal-laplacian-energy.md)).
 - DeLaViña–Waller annealing at 19 to 41 vertices: nothing above the bound ([notes](../problems/delavina-waller-wiener.md)).
 - Forest cut conjecture (arXiv 2409.17724), every connected graph to 10 vertices with fewer than 3n − 6 edges: all have a forest cut ([notes](../problems/forest-cuts.md)).
 - Laplacian spectral radius bounds, all 1,006,700,565 connected graphs on 11 vertices: Bounds 44 and 46 and the 22 proved bounds hold; bounds 15, 31 and 68 fail first here.
 - Thomassen, Harvey and Zhan conjectures on longest cycles and paths, every 2-connected graph to 9 vertices: all hold ([notes](../problems/thomassen-harvey-zhan.md)).
 - TxGraffiti conjectures of arXiv 2507.17780: Conjecture 4 fails first at 9 vertices (the friendship graph F₄), as found earlier by others; the other three are settled too ([notes](../problems/txgraffiti-2507.17780.md)).
-- Dahlberg–She–van Willigenburg conjecture on trees, every tree to 19 vertices: no tree of maximum degree 4 or more is e-positive ([notes](../problems/dsw-trees-e-positivity.md)).
+- Dahlberg–She–van Willigenburg conjecture on trees, every tree to 20 vertices: no tree of maximum degree 4 or more is e-positive ([notes](../problems/dsw-trees-e-positivity.md)).
 - Foley–Hoàng–Merkel conjecture, every connected (claw, net)-free graph to 12 vertices (1,570,272 at 12): all e-positive ([notes](../problems/foley-hoang-merkel.md)).
 - Lin–Das–Wu theorems, all 1,006,700,565 connected graphs on 11 vertices: all hold; the star stays the only exception to the equality clause of Theorem 3.2.
 - Laplacian spectral radius bounds, all 11,716,571 connected graphs on 10 vertices: Bounds 44 and 46 and the 22 bounds proved in arXiv 2606.14550 hold; 21 already-refuted bounds fail, giving their smallest counterexamples (10 vertices).

@@ -28,5 +28,6 @@ nauty's `gentreeg -D4` (maximum degree at most 4).
 | 17 | 19,796 | 16,246 | none |
 | 18 | 49,503 | 39,841 | none |
 | 19 | 124,438 | 98,095 | none |
+| 20 | 314,086 | 242,510 | none |
 
-20 to 24 vertices are running. Unreviewed.
+21 to 24 vertices are running. Unreviewed.
