@@ -51,7 +51,7 @@ def parse(s):
     H=[a for a in H if a[2:]!=('nontrivial',) ];return dict(text=s,H=H,C=C,key=(frozenset(key(a) for a in H if a[-1]!='connected'),frozenset(key(a) for a in C)))
 def load(S):
     kn=[re.sub(r'\s+',' ',r['statement']) for r in csv.DictReader(open(S+'/ref.csv',encoding='utf8'))]+list(json.load(open(S+'/mentioned.json',encoding='utf8')))
-    try:kn+=[json.loads(l)['statement'] for f in ('','2') for l in open(f'results/agf_witnesses{f}.jsonl',encoding='utf8')]
+    try:kn+=[json.loads(l)['statement'] for f in ('','2') for l in open(f'verify/results/agf_witnesses{f}.jsonl',encoding='utf8')]
     except FileNotFoundError:pass
     K=set();T=set(kn)
     for s in kn:

@@ -1,4 +1,4 @@
-"""Merge hunt2/big2 hits into results/agf_witnesses2.jsonl: smallest graph per statement, up to 3 alternatives kept in the scratch file."""
+"""Merge hunt2/big2 hits into verify/results/agf_witnesses2.jsonl: smallest graph per statement, up to 3 alternatives kept in the scratch file."""
 import sys,json,glob,hashlib,collections,networkx as nx
 S=sys.argv[1];sys.path.insert(0,'src/agf');import gen
 L,_=gen.load(S);ok={s['text'] for s in L};C=collections.defaultdict(list)

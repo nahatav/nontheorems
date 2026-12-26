@@ -9,7 +9,7 @@ m-vertex H and n ≥ m, both equal to m·C(n+1, 2); (3.12) every Ferrers rook gr
 
 ### Status
 
-Proved by others: alvinhhh/solved-conjectures, `results/slow-coloring` (24 December 2026, Lean-verified, unrefereed),
+Proved by others: alvinhhh/solved-conjectures, `verify/results/slow-coloring` (24 December 2026, Lean-verified, unrefereed),
 which shows equality on every induced subgraph exactly for claw-free graphs. Not ours.
 
 ## What we checked

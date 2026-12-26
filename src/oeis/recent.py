@@ -1,5 +1,5 @@
 """Harvest conjecture comments from the most recently created OEIS entries.
-usage: python src/oeis/recent.py PAGES OUT.jsonl   (10 entries per page, newest first; OUT belongs in scans/, which git ignores)"""
+usage: python src/oeis/recent.py PAGES OUT.jsonl   (10 entries per page, newest first; OUT belongs in research/scans/, which git ignores)"""
 import json, os, re, sys, time
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
 from nontheorems.priorwork import _get                      # retries; OEIS refuses some requests at random

@@ -1,4 +1,4 @@
-"""Recheck of results/agf_witnesses.jsonl with code that shares nothing with src/agf.
+"""Recheck of verify/results/agf_witnesses.jsonl with code that shares nothing with src/agf.
 usage: check_agf.py [droman command]
 Five statements need the exact double Roman domination number. Without the solver only a lower bound is available, and
 those five are reported as NEEDS-SOLVER, not as failures. To check them too:
@@ -97,7 +97,7 @@ def side(e,f): # linear expression: sum of coefficient * invariant + constant
     g=lambda t:eval(x,{'X':t,'F':F});assert g(F(1))>g(F(0));return names[0],g(F(f(names[0])))
 if __name__=='__main__':
     C={};bad=0;tot=0;wait=0;exact=len(sys.argv)>1
-    for l in open('results/agf_witnesses.jsonl',encoding='utf8'):
+    for l in open('verify/results/agf_witnesses.jsonl',encoding='utf8'):
         w=json.loads(l);G=nx.from_sparse6_bytes(w['sparse6'].encode());q=C.setdefault(w['sparse6'],Q(nx.Graph(G)));h,c=w['statement'].split('⇒');a,b=c.split('≤');tot+=1
         ok=all(q.cls(x) for x in re.findall(r'\((\w+)\)',h))
         L=side(a,q.lo);R=side(b,q.hi) if re.search('[a-z]',b) else ('const',F(eval(b)))

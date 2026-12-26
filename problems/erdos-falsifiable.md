@@ -1,6 +1,6 @@
 # Erdős problems that a finite counterexample could settle
 
-Survey of 25 December 2026. Source list: the community database (github.com/teorth/erdosproblems, `data/problems.yaml`), which tags 29 open problems as *falsifiable*. Statements were read from the formal-conjectures Lean files (github.com/google-deepmind/formal-conjectures) and the problem pages and forum threads on erdosproblems.com, which were read in a browser.
+Survey of 25 December 2026. Source list: the community database (github.com/teorth/erdosproblems, `research/data/problems.yaml`), which tags 29 open problems as *falsifiable*. Statements were read from the formal-conjectures Lean files (github.com/google-deepmind/formal-conjectures) and the problem pages and forum threads on erdosproblems.com, which were read in a browser.
 
 ## Finding
 

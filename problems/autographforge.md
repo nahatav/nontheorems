@@ -24,7 +24,7 @@ Machine-generated graph inequalities, published by their authors as surviving co
 - Search: 5 workers for 7 minutes on graphs with 12-32 vertices, plus the large-graph pool with certified bounds. 3,910 statements were open at the start.
 - SciPy's solver crashes at random on some inputs. Workers restart with a new seed, and nothing rests on its values alone.
 
-Graphs are in `results/agf_witnesses2.jsonl`. `[a,b]` is a certified interval.
+Graphs are in `verify/results/agf_witnesses2.jsonl`. `[a,b]` is a certified interval.
 
 | ID | Statement | n | Values |
 |---|---|---|---|
@@ -163,7 +163,7 @@ Caveats on novelty:
 
 ### Refuted statements
 
-Graphs are in `results/agf_witnesses.jsonl` (sparse6). `[a,b]` is a certified interval, `?` an unused bound.
+Graphs are in `verify/results/agf_witnesses.jsonl` (sparse6). `[a,b]` is a certified interval, `?` an unused bound.
 
 | ID | Statement | n | Graph | Values |
 |---|---|---|---|---|

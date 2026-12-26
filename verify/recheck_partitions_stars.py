@@ -1,7 +1,7 @@
 """Second independent check of arXiv 1304.6563 at (n, k) = (29, 8) (written 25 Dec 2026): own partition generator, the stored
 family is pairwise intersecting and larger than the star of every part, not only the part 1. usage: python verify/recheck_partitions_stars.py"""
 import json, itertools
-d = json.load(open("results/partitions_29_8.json")); W = {frozenset(s) for s in d["supports"]}
+d = json.load(open("verify/results/partitions_29_8.json")); W = {frozenset(s) for s in d["supports"]}
 def parts(n, k, mx):
     if k == 0:
         if n == 0: yield ()

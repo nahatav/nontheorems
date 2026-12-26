@@ -6,7 +6,7 @@ def scaffold(cid, title, kind, ref, statement, objects):
     note = ROOT / "problems" / f"{cid}.md"
     if note.exists():
         raise SystemExit(f"{note} already exists")
-    tmpl = (ROOT / "templates" / "problem.md").read_text(encoding="utf8")
+    tmpl = (ROOT / "research" / "templates" / "problem.md").read_text(encoding="utf8")
     note.write_text(tmpl.replace("{{title}}", title).replace("{{kind}}", kind).replace("{{ref}}", ref)
                     .replace("{{statement}}", statement), encoding="utf8", newline="\n")
     q = lambda s: '"' + s.replace("\\", "\\\\").replace('"', '\\"') + '"'

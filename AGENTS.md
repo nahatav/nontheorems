@@ -1,7 +1,7 @@
 # Instructions for AI agents
 
 You are working in a framework for finding counterexamples to published conjectures. Follow the playbooks in
-`playbooks/` in order of evidence, not strictly in sequence. These rules are not negotiable:
+`docs/playbooks/` in order of evidence, not strictly in sequence. These rules are not negotiable:
 
 1. Prior work first. Before computing anything, run `python -m nontheorems priorwork "<query>"` and the manual checklist.
    Search again before calling any result new.
@@ -12,8 +12,8 @@ You are working in a framework for finding counterexamples to published conjectu
 5. Honest novelty. Mark `novelty: already-known` whenever an earlier source exists, even one that appeared after you started.
 6. Small, reproducible code. Searches stream objects and keep only hits; checks run with `python verify/<script>.py <witness>`.
 7. Nothing leaves the repository (emails to authors, database edits, posts) without a human's approval.
-8. One format for every page. Problem pages follow `templates/problem.md` (Statement, What is known, What we checked,
-   Result). Reader pages in `notes/` are short papers that follow `templates/note.md`: a centred title naming the
+8. One format for every page. Problem pages follow `research/templates/problem.md` (Statement, What is known, What we checked,
+   Result). Reader pages in `notes/` are short papers that follow `research/templates/note.md`: a centred title naming the
    counterexample, an abstract with the actual numbers, a centred captioned figure drawn in the shared style of
    `notes/figures/draw.py`, then 1. Introduction (definitions, the conjecture as a numbered display, and
    **Proposition 1.** in italics), 2. Proof of Proposition 1 (exact, by hand where possible, ending in a square),

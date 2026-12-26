@@ -5,7 +5,7 @@ with the search that found it, and the registry says what output each check must
 
 ```bash
 git clone <this repository> && cd nontheorems
-pip install -r requirements.txt            # or: docker build -t nontheorems . && docker run --rm -it nontheorems bash
+pip install -r requirements.txt            # or: docker build -f .devcontainer/Dockerfile -t nontheorems . && docker run --rm -it nontheorems bash
 python -m nontheorems verify --ci          # the fast checks, about a minute
 python -m nontheorems verify               # everything, including checks that need compiled programs or long runs
 python -m nontheorems verify oeis-A403966  # one entry

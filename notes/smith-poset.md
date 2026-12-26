@@ -89,7 +89,7 @@ print(counts)                                        # [1, 1, 1, 3, 2, 3, 1]
 ```
 
 The counts are also computed by two separate programs in the repository and proved in Lean 4
-([GraphPoset.lean](../lean/Nontheorems/GraphPoset.lean)).
+([GraphPoset.lean](../verify/lean/Nontheorems/GraphPoset.lean)).
 
 ```
 git clone https://github.com/nahatav/nontheorems && cd nontheorems && pip install -r requirements.txt

@@ -28,7 +28,7 @@ two-phase states, global value iteration, networkx for claw-freeness).
 
 | Conjecture | Range | Result |
 |---|---|---|
-| 22 (claw-free) | all connected claw-free graphs, n ≤ 9 | **fails first at n = 9**: 151 graphs with dmg = 2, zdmg = 9 (`data/zombie/clawfree9_counterexamples.txt`); none with n ≤ 8. Both solvers agree on the two checked. |
+| 22 (claw-free) | all connected claw-free graphs, n ≤ 9 | **fails first at n = 9**: 151 graphs with dmg = 2, zdmg = 9 (`research/data/zombie/clawfree9_counterexamples.txt`); none with n ≤ 8. Both solvers agree on the two checked. |
 | 22, families | C_m plus a triangle on one edge plus a path of p vertices at its apex, n ≤ 16 | ratio up to 5 (C6, p = 3, n = 10: dmg 2, zdmg 10) |
 | 21 (chordal) | all connected chordal graphs, n ≤ 9 (13,947) | holds; consistent with the published 12-vertex counterexample |
 | 24 (bridgeless cubic) | all, n = 10, 12, 14 (579 graphs) | holds |

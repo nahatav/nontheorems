@@ -38,7 +38,7 @@ repository (AI agents; arXiv papers from 26 Oct to 25 Nov 2026), the Omega Insti
 (refutations proved in Lean), repositories working through the Cazenave spectral corpus, and the OpenConjecture and
 OpenProblemBench benchmarks (arXiv 2610.40382, 2612.38824), which find counterexamples for roughly a third of randomly
 sampled recent conjectures. Public lists of AI-assisted results (the AIMath list cited in arXiv 2608.29595 counted 506 by
-August 2026) and catalogues such as mathconjectures.com are now part of every prior-work search. [the plan](../notebook/plan.md) describes how we position against them.
+August 2026) and catalogues such as mathconjectures.com are now part of every prior-work search. [the plan](../research/notebook/plan.md) describes how we position against them.
 
 ## Where this framework differs
 

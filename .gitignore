@@ -9,8 +9,8 @@ bin/
 verdicts.json
 drafts/
 # full scan output quotes the papers; only the index and README are public
-scans/*
-!scans/README.md
-!scans/index.csv
+research/scans/*
+!research/scans/README.md
+!research/scans/index.csv
 verify/droman
 verify/droman.exe

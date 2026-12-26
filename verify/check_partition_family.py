@@ -1,4 +1,4 @@
-"""Independent check of results/partitions_n_k.json: list all partitions of n into k parts as tuples (sympy), keep those whose set of parts is stored, test every pair."""
+"""Independent check of verify/results/partitions_n_k.json: list all partitions of n into k parts as tuples (sympy), keep those whose set of parts is stored, test every pair."""
 import json,sys,itertools as I
 from sympy.utilities.iterables import partitions
 for f in sys.argv[1:]:

@@ -1,7 +1,7 @@
 """Check a Lean certificate with the Lean kernel and report the axioms its theorems use.
 Finds `lean` from $LEAN, then PATH, then ~/.elan. Passes only if Lean exits cleanly, prints no error, and every
 `#print axioms` line names nothing beyond propext, Quot.sound and Classical.choice.
-usage: python verify/check_lean.py lean/Nontheorems/Wowii425e.lean"""
+usage: python verify/check_lean.py verify/lean/Nontheorems/Wowii425e.lean"""
 import glob, os, re, shutil, subprocess, sys
 
 def find_lean():
@@ -15,7 +15,7 @@ def find_lean():
     sys.exit("lean not found: set LEAN or install elan")
 
 f = sys.argv[1]
-root = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "lean")   # holds lean-toolchain, read by elan
+root = os.path.join(os.path.dirname(os.path.abspath(__file__)), "lean")   # holds lean-toolchain, read by elan
 p = subprocess.run([find_lean(), os.path.relpath(os.path.abspath(f), root)], cwd=root, capture_output=True, text=True,
                    timeout=1200, encoding="utf8", errors="replace")
 out = p.stdout + p.stderr

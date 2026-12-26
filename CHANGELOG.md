@@ -3,7 +3,7 @@
 ## Unreleased
 - The project page (site/index.html) rebuilt: the goal, how the framework works, all results together, the conjectures
   still open with the range checked, how to run it, and how to contribute. Its graphs come from
-  figures/make_site_data.py.
+  docs/figures/make_site_data.py.
 - Lew's extensions of Brouwer's conjecture: no counterexample on every complex with 6 vertices (r = 2, 3), every graph
   with 9 vertices, or every cograph to 16 vertices. The 10-vertex graphs are queued.
 - All nine notes rewritten as short papers: a title naming the counterexample, an abstract with the numbers, the
@@ -124,7 +124,7 @@
 ## 0.2.0, 25 December 2026
 **Results**
 - Lean proofs, checked by the kernel with the core library only, for the 12-vertex counterexample to WOWII 425e and for the
-  7-vertex connected counterexample to arXiv 1806.01821 Conjecture 5.2 (`lean/`).
+  7-vertex connected counterexample to arXiv 1806.01821 Conjecture 5.2 (`verify/lean/`).
 - New ranges with no counterexample: Davila's zombie damage Conjecture 24 (all bridgeless cubic graphs to 16 vertices),
   Liu–Sun–Das Conjecture 5.1 (n = 4 to 10), the oriented diameter conjecture of arXiv 2612.40225 (n ≤ 9, and n = 10, 11
   for high minimum degree), r-good primes (arXiv 2612.35186, primes to 397 for r = 2 to 5), and the OEIS conjectures in
@@ -134,9 +134,9 @@
 **Framework**
 - Prior-work search now covers GitHub issues and the repositories of other refutation projects, and runs before any computing.
 - New solvers: exact zombie damage, slow colouring game, r-good primes.
-- Scanner strips email addresses; only an index of scanned statements is published (`scans/index.csv`).
+- Scanner strips email addresses; only an index of scanned statements is published (`research/scans/index.csv`).
 - README results table gains a "Checked by" column; citation file and BibTeX entry.
-- Working notes moved to `notebook/`; one generated certificate page per result (`certificates/`).
+- Working notes moved to `research/notebook/`; one generated certificate page per result (`verify/certificates/`).
 - `make` builds every C++ program; CI builds them, checks the Lean certificates, and runs more tests against known answers.
 
 ## 0.1.0, 24 December 2026

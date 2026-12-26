@@ -9,7 +9,7 @@ jobs:
       - uses: actions/setup-python@v5
         with: {python-version: "3.12"}
       - run: sudo apt-get update && sudo apt-get install -y nauty cadical && (sudo apt-get install -y libnauty-dev || sudo apt-get install -y libnauty2-dev)
-      - name: Install Lean (the version in lean/lean-toolchain)
+      - name: Install Lean (the version in verify/lean/lean-toolchain)
         run: |
           curl -sSfL --retry 5 --retry-delay 10 --retry-all-errors https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"

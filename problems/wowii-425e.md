@@ -35,7 +35,7 @@ That is not proof that none exists. Nothing has been submitted anywhere.
 
 ### Lean
 
-`lean/Nontheorems/Wowii425e.lean` proves, with the Lean 4 kernel (core library only, `decide +kernel`), that
+`verify/lean/Nontheorems/Wowii425e.lean` proves, with the Lean 4 kernel (core library only, `decide +kernel`), that
 `K_??ww[XJNNd` is a simple connected graph with |T_min| = 1, no edges in G[D], every independent dominating set of size
 at least 5, and one of size exactly 5. The final theorem `not_425e` states that no independent dominating set meets the
 bound. Axioms: propext, Quot.sound. Changing any claimed value makes the file fail to check.

@@ -2,7 +2,7 @@
 
 problems/*.md use these sections, in this order, each only if it has content:
     Statement, What is known, What we checked, Result
-notes/*.md (reader pages) are laid out as short papers (templates/note.md): a centred title, an abstract, a figure,
+notes/*.md (reader pages) are laid out as short papers (research/templates/note.md): a centred title, an abstract, a figure,
 numbered sections ("1. Introduction", ...), then appendices ("Appendix A. Verification", ...), Acknowledgements and
 References. A bold theorem label such as "**Proposition 1.**" may open a paragraph there. Pages that collect many separate conjectures (COLLECTIONS) keep one section
 per conjecture. Everywhere: no bold label opening a paragraph or list item, and no TeX macros GitHub cannot render."""

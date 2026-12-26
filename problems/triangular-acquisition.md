@@ -23,7 +23,7 @@ An earlier version of this note said there was no earlier claim. That was wrong:
 
 ### Rediscovered here: a_t(T_23) <= 73, formula 74
 
-`results/triangular/T23_73.txt` (the 73 footprints) and `T23_73_moves.txt` (456 moves). `verify/play_acq.py` (standard library only, no shared code) rebuilds the
+`verify/results/triangular/T23_73.txt` (the 73 footprints) and `T23_73_moves.txt` (456 moves). `verify/play_acq.py` (standard library only, no shared code) rebuilds the
 grid from corner points and replays every move under the game's rule: 73 stacks are left.
 How it was found: only tilings with 120-degree rotational symmetry (`fold.py`, `foldx.cpp`), which divides cells and allowed loss by three.
 Symmetric tilings below the formula were ruled out exactly for n = 16 (37 parts), 18 (45), 20 (55, 56), 21 (60), 22 (67), 24 (78), 25 (85); n = 27 (99) hit the time limit.

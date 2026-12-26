@@ -1,4 +1,4 @@
-"""check_agf2.py CANDIDATES.json OUT.jsonl : independent recheck. To recheck the stored results, pass results/agf_witnesses2.jsonl as CANDIDATES (with any OUT path) (own parser, own bounds, verify/exact.cpp for graphs with at most 34 vertices)."""
+"""check_agf2.py CANDIDATES.json OUT.jsonl : independent recheck. To recheck the stored results, pass verify/results/agf_witnesses2.jsonl as CANDIDATES (with any OUT path) (own parser, own bounds, verify/exact.cpp for graphs with at most 34 vertices)."""
 import json,sys,re,hashlib,subprocess,math,random,numpy as np,networkx as nx
 from fractions import Fraction as F
 sys.argv,av=sys.argv[:1],sys.argv;import check_agf as c1;sys.argv=av

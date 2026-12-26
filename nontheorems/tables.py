@@ -53,7 +53,7 @@ def certificate(e):
     """One page per headline result: everything a reviewer needs, in a fixed order."""
     h, pw = e["headline"], e.get("prior_work", {})
     steps = e.get("verify", [])
-    objs = sorted({a for st in steps for a in st["run"][1:] if not a.startswith(("lean/", "-")) and "/" not in a})
+    objs = sorted({a for st in steps for a in st["run"][1:] if not a.startswith(("verify/lean/", "-")) and "/" not in a})
     out = [f"# {h['name']}", "",
            "Generated from `registry/conjectures.yaml` by `python -m nontheorems tables`. Do not edit by hand.", "",
            "| | |", "|:--|:--|",
@@ -69,9 +69,9 @@ def certificate(e):
     out += ["", "## Check it", "", "```bash", f"python -m nontheorems verify {e['id']}      # every step below", "```", ""]
     for st in steps:
         out.append(f"- `python {' '.join(st['run'])}`" + (f" prints a line matching `{st['expect']}`" if st.get("expect") else ""))
-    out += ["", f"Proofs and discussion: [RESULTS.md](../RESULTS.md#{h['anchor']}); working notes: [{e['notes']}](../{e['notes']})."]
+    out += ["", f"Proofs and discussion: [RESULTS.md](../../RESULTS.md#{h['anchor']}); working notes: [{e['notes']}](../../{e['notes']})."]
     if e.get("code"):
-        out.append("Search code: " + ", ".join(f"[`{c}`](../{c})" for c in e["code"]) + ".")
+        out.append("Search code: " + ", ".join(f"[`{c}`](../../{c})" for c in e["code"]) + ".")
     return "\n".join(out) + "\n"
 
 def certificate_pages(entries):
@@ -83,9 +83,9 @@ def certificate_pages(entries):
     return pages
 
 def write_all(entries):
-    (ROOT / "certificates").mkdir(exist_ok=True)
+    (ROOT / "verify" / "certificates").mkdir(exist_ok=True)
     for name, text in certificate_pages(entries).items():
-        (ROOT / "certificates" / name).write_text(text, encoding="utf8", newline="\n")
+        (ROOT / "verify" / "certificates" / name).write_text(text, encoding="utf8", newline="\n")
     (ROOT / "docs").mkdir(exist_ok=True)
     (ROOT / "docs" / "REGISTRY.md").write_text(registry_page(entries), encoding="utf8", newline="\n")
     return update_readme(entries)

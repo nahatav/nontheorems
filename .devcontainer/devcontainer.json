@@ -1,6 +1,6 @@
 {
   "name": "nontheorems",
-  "build": {"dockerfile": "../Dockerfile", "context": ".."},
+  "build": {"dockerfile": "Dockerfile", "context": ".."},
   "workspaceFolder": "/work",
   "workspaceMount": "source=${localWorkspaceFolder},target=/work,type=bind",
   "postCreateCommand": "python -m nontheorems validate && python -m pytest -q tests"

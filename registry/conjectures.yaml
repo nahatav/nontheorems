@@ -20,7 +20,7 @@
     - run: [verify/check_425e.py, "K_??ww[XJNNd", "Ko?BBHe]JrNd"]
       expect: "count reading 5>4 True"
       ci: true
-    - run: [verify/check_lean.py, lean/Nontheorems/Wowii425e.lean]
+    - run: [verify/check_lean.py, verify/lean/Nontheorems/Wowii425e.lean]
       expect: "checked by the Lean kernel"
       ci: true
       timeout: 1200
@@ -138,7 +138,7 @@
     - run: [verify/check_graph_poset.py, "G?zVf_"]
       expect: "all induced subgraph classes by order: \\[1, 2, 3, 6, 5, 6, 2, 1\\]"
       ci: true
-    - run: [verify/check_lean.py, lean/Nontheorems/GraphPoset.lean]
+    - run: [verify/check_lean.py, verify/lean/Nontheorems/GraphPoset.lean]
       expect: "checked by the Lean kernel"
       ci: true
       timeout: 1200
@@ -189,7 +189,7 @@
     - run: [verify/recheck_partitions_stars.py]
       expect: "family larger: True"
       ci: true
-    - run: [verify/check_partition_family.py, results/partitions_29_8.json]
+    - run: [verify/check_partition_family.py, verify/results/partitions_29_8.json]
       expect: "larger than star True"
       ci: true
   prior_work: {date: 2026-12-24, searched: [arXiv, web, GitHub code]}
@@ -349,7 +349,7 @@
   result: "Refuted by others on 23 December 2026; found again here at n = 23."
   notes: problems/triangular-acquisition.md
   verify:
-    - run: [verify/play_acq.py, results/triangular/T23_73.txt]
+    - run: [verify/play_acq.py, verify/results/triangular/T23_73.txt]
       expect: "73 stacks left"
       ci: true
   prior_work: {date: 2026-12-24, searched: [arXiv, web]}
@@ -507,7 +507,7 @@
   result: "Proved by others (alvinhhh/solved-conjectures, 24 Dec 2026, Lean). Our exact solver agrees on all H with <= 4 vertices and all Ferrers boards with <= 16 cells."
   notes: problems/arxiv-2612.32287-slowcolor.md
   code: [src/slowcolor/sc.cpp]
-  prior_work: {date: 2026-12-25, searched: [arXiv, GitHub code], found: "alvinhhh/solved-conjectures results/slow-coloring"}
+  prior_work: {date: 2026-12-25, searched: [arXiv, GitHub code], found: "alvinhhh/solved-conjectures verify/results/slow-coloring"}
 - id: arxiv-2612.35186
   title: "Non-r-good primes for r-colored partitions (speculation in Conj. 2.5)"
   source: {kind: arxiv, ref: "arXiv 2612.35186, Conjecture 2.5", url: "https://arxiv.org/abs/2612.35186"}

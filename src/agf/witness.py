@@ -11,7 +11,7 @@ for nm,G in big.pool():
     if len(P)==len(need):break
 for s,h in B.items():
     if s not in W or h[0]<W[s]['n']:W[s]=dict(n=h[0],graph=h[1],values=h[2],G=P[h[1]])
-with open('results/agf_witnesses.jsonl','w',encoding='utf8') as f:
+with open('verify/results/agf_witnesses.jsonl','w',encoding='utf8') as f:
     for s,w in sorted(W.items(),key=lambda x:x[1]['n']):
         G=w.pop('G');f.write(json.dumps(dict(id=hashlib.sha256(s.encode()).hexdigest()[:8],statement=s,**w,sparse6=nx.to_sparse6_bytes(G,header=False).decode().strip()),ensure_ascii=False)+'\n')
 print(len(W),'witnesses')

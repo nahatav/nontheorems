@@ -1,11 +1,11 @@
-<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="figures/title-dark.png"><img src="figures/title-light.png" alt="Nontheorems. Searching for counterexamples to conjectures with AI" width="100%"></picture></p>
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/figures/title-dark.png"><img src="docs/figures/title-light.png" alt="Nontheorems. Searching for counterexamples to conjectures with AI" width="100%"></picture></p>
 
 <p align="center">
-<a href="#results-so-far"><picture><source media="(prefers-color-scheme: dark)" srcset="figures/button-results-dark.png"><img src="figures/button-results-light.png" alt="Results" width="100"></picture></a>&nbsp;
-<a href="notes/README.md"><picture><source media="(prefers-color-scheme: dark)" srcset="figures/button-notes-dark.png"><img src="figures/button-notes-light.png" alt="Notes" width="86"></picture></a>&nbsp;
-<a href="#methods"><picture><source media="(prefers-color-scheme: dark)" srcset="figures/button-methods-dark.png"><img src="figures/button-methods-light.png" alt="Methods" width="106"></picture></a>&nbsp;
-<a href="RESULTS.md"><picture><source media="(prefers-color-scheme: dark)" srcset="figures/button-proofs-dark.png"><img src="figures/button-proofs-light.png" alt="Details" width="96"></picture></a>&nbsp;
-<a href="CHANGELOG.md"><picture><source media="(prefers-color-scheme: dark)" srcset="figures/button-changes-dark.png"><img src="figures/button-changes-light.png" alt="Changelog" width="116"></picture></a>
+<a href="#results-so-far"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/figures/button-results-dark.png"><img src="docs/figures/button-results-light.png" alt="Results" width="100"></picture></a>&nbsp;
+<a href="notes/README.md"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/figures/button-notes-dark.png"><img src="docs/figures/button-notes-light.png" alt="Notes" width="86"></picture></a>&nbsp;
+<a href="#methods"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/figures/button-methods-dark.png"><img src="docs/figures/button-methods-light.png" alt="Methods" width="106"></picture></a>&nbsp;
+<a href="RESULTS.md"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/figures/button-proofs-dark.png"><img src="docs/figures/button-proofs-light.png" alt="Details" width="96"></picture></a>&nbsp;
+<a href="CHANGELOG.md"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/figures/button-changes-dark.png"><img src="docs/figures/button-changes-light.png" alt="Changelog" width="116"></picture></a>
 </p>
 
 <br>
@@ -14,7 +14,7 @@ Nontheorems is an open framework for finding counterexamples to published conjec
 
 <br>
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="figures/framework-v2-dark.png"><img src="figures/framework-v2-light.png" alt="The framework. Collect: 25,875 arXiv abstracts, of which 2,861 state a conjecture and 1,884 of those are not on public lists; prior work is searched first, and a conjecture is kept if a finite example could refute it and it is still open. Prove: a chain of steps from claim to proof; where a step fails, ask what kind of object makes it fail. Its properties describe a possible counterexample, and the search returns patterns in small cases. Estimate: expected failures grow with size, and the search should reach the size where they pass one. Search: every small case, growing families and guided descent, using SAT, integer programming, exact solvers and annealing. Verify: the search program and a separate program must agree exactly, then Lean and minimality proofs, then the literature is searched again. Record: refuted (certificate page), proved (proof written), still open (range stated) or already known (source credited)." width="100%"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="docs/figures/framework-v2-dark.png"><img src="docs/figures/framework-v2-light.png" alt="The framework. Collect: 25,875 arXiv abstracts, of which 2,861 state a conjecture and 1,884 of those are not on public lists; prior work is searched first, and a conjecture is kept if a finite example could refute it and it is still open. Prove: a chain of steps from claim to proof; where a step fails, ask what kind of object makes it fail. Its properties describe a possible counterexample, and the search returns patterns in small cases. Estimate: expected failures grow with size, and the search should reach the size where they pass one. Search: every small case, growing families and guided descent, using SAT, integer programming, exact solvers and annealing. Verify: the search program and a separate program must agree exactly, then Lean and minimality proofs, then the literature is searched again. Record: refuted (certificate page), proved (proof written), still open (range stated) or already known (source credited)." width="100%"></picture>
 
 <sub>**The framework.** Each dot is ten abstracts. Proof, estimate and search run together, and each one steers the others. A candidate counts only after separate code confirms it.</sub>
 
@@ -36,7 +36,7 @@ Nontheorems is an open framework for finding counterexamples to published conjec
 
 Each result has a [note](notes/README.md) written as a short paper: the statement as published, the counterexample, a
 proof that can be checked by hand wherever the result allows one, and a script that rechecks it in seconds. Two of them
-(independent domination and unimodal intervals) are also proved by the Lean kernel ([`lean/`](lean)). We found no earlier source for any finding in the
+(independent domination and unimodal intervals) are also proved by the Lean kernel ([`verify/lean/`](verify/lean)). We found no earlier source for any finding in the
 table. Another 26 failures had already been published, and [we credit them](RESULTS.md#also-in-this-repository).
 Conjectures that survived are kept with the range searched, among them Brouwer's conjecture, Seymour's second
 neighbourhood conjecture, the 1-2 conjecture and the DeLaViña–Waller conjecture
@@ -67,33 +67,32 @@ known answers. Prior work comes first because several groups now settle fresh co
 
 ## Using the framework
 
-The method is written as [playbooks](playbooks/README.md) that a person or an AI agent can follow ([agent instructions](AGENTS.md)).
+The method is written as [playbooks](docs/playbooks/README.md) that a person or an AI agent can follow ([agent instructions](AGENTS.md)).
 The Python package handles the bookkeeping and the common searches:
 
 ```bash
 pip install -e .                                   # or the Docker image / dev container
-python -m nontheorems scan --category math.CO --max 200 --out scans/co.jsonl   # harvest conjectures from full texts
-python -m nontheorems rank scans/co.jsonl           # reading list by triage score
+python -m nontheorems scan --category math.CO --max 200 --out research/scans/co.jsonl   # harvest conjectures from full texts
+python -m nontheorems rank research/scans/co.jsonl           # reading list by triage score
 python -m nontheorems priorwork "<phrase>"          # arXiv, OEIS, GitHub code and issues
 python -m nontheorems graphcheck "gamma <= n/2" --orders 3-10 --connected   # every graph in range
 python -m nontheorems graphcheck "..." --optimise 30 --connected           # optimise the violation beyond that
 python -m nontheorems new <id> --title "..." --ref <source> --statement "..."
 python -m nontheorems validate | verify --ci | tables
-lean lean/Nontheorems/Wowii425e.lean                # a Lean certificate (core library only)
+lean verify/lean/Nontheorems/Wowii425e.lean                # a Lean certificate (core library only)
 ```
 
-| Path | Contents |
+| Folder | Contents |
 |:--|:--|
 | [`registry/`](registry) | One entry per conjecture: statement, source, status, range checked, prior work, verify steps |
-| [`nontheorems/`](nontheorems) | Command line; graph search over nauty, SAT encoding, invariant library, squarefree scans, annealing |
 | [`notes/`](notes) | One short paper per result, written for the authors of the original statement |
-| [`playbooks/`](playbooks), [`problems/`](problems) | The stages, and the full search record for each conjecture |
-| [`src/`](src), [`verify/`](verify), [`lean/`](lean) | Search programs (one folder per topic), independent checks, and Lean certificates |
-| [`results/`](results) | Witnesses and logs that the checks read |
-| [`certificates/`](certificates) | One page per result: statement, source, how it was checked, prior-work date, review status, commands |
-| [`notebook/`](notebook) | Working log and plans, kept as written |
-| [`benchmark/`](benchmark) | Known-false conjectures for measuring a system |
-| [`docs/`](docs), [`templates/`](templates) | The full registry table, related work, the verify guide, and page templates |
+| [`problems/`](problems) | The full search record for each conjecture, including the searches that found nothing |
+| [`nontheorems/`](nontheorems) | Command line; graph search over nauty, SAT encoding, invariant library, squarefree scans, annealing |
+| [`src/`](src) | Search programs, one folder per topic |
+| [`verify/`](verify) | Independent checks, with the per-result [certificates](verify/certificates), stored [witnesses](verify/results) and [Lean proofs](verify/lean) |
+| [`docs/`](docs) | The [playbooks](docs/playbooks/README.md), the full [registry table](docs/REGISTRY.md), [related work](docs/related-work.md), the [verify guide](docs/verify.md) and figures |
+| [`research/`](research) | Working notebook, arXiv and OEIS scans, the benchmark of known-false conjectures, and page templates |
+| [`site/`](site), [`tests/`](tests) | The project page and the unit tests |
 
 The project page is at [nahatav.github.io/nontheorems](https://nahatav.github.io/nontheorems/). To add a conjecture, a counterexample or a tool, see [CONTRIBUTING.md](.github/CONTRIBUTING.md). [Related work](docs/related-work.md)
 covers the projects we learned from and others doing similar work, among them [Formal Conjectures](https://github.com/google-deepmind/formal-conjectures),

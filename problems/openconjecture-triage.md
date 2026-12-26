@@ -2,7 +2,7 @@
 
 OpenConjecture (Hugging Face `OpenConjecture/openconjecture`, read through the dataset viewer) holds 4,415 statements
 extracted from arXiv papers since February 2026. Filtering to math.CO and math.NT, statements about finite objects, and
-papers not already in `scans/index.csv` leaves 120; 75 of them are about graphs. The extracted text drops some symbols, so
+papers not already in `research/scans/index.csv` leaves 120; 75 of them are about graphs. The extracted text drops some symbols, so
 each statement must be reread in the paper.
 
 | Paper | Statement | Decision |

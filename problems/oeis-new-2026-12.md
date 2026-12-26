@@ -1,6 +1,6 @@
 # New OEIS entries with conjectures (December 2026, keyword:new)
 
-40 entries mention a conjecture (`data/oeis-new/entries.json`; the search stops paging after about 30 results per query).
+40 entries mention a conjecture (`research/data/oeis-new/entries.json`; the search stops paging after about 30 results per query).
 Triage: most are asymptotic, about infinitely many terms, or already heavily verified (A403632 to 10^14, A403639 to 10^4).
 Checked so far:
 

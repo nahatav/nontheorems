@@ -8,7 +8,7 @@ Zenodo, GitHub and the web on 24 or 25 December 2026, dated in each registry ent
 miss things. Nothing here has been peer reviewed. Each counterexample has been confirmed by two independent programs,
 but an expert still needs to confirm that we read each conjecture as its authors meant it.
 
-<p align="center"><img src="figures/wowii-425e.png" width="520" alt="A 12-vertex graph. A smallest independent dominating set of 5 vertices is filled in blue; the single vertex in fewest triangles and the single neighbour dominator are outlined."></p>
+<p align="center"><img src="docs/figures/wowii-425e.png" width="520" alt="A 12-vertex graph. A smallest independent dominating set of 5 vertices is filled in blue; the single vertex in fewest triangles and the single neighbour dominator are outlined."></p>
 <p align="center"><sub>Figure 1. A smallest counterexample to conjecture 425e. It needs five vertices (blue) where the conjecture allows four.</sub></p>
 
 ## 1. Independent domination (Written on the Wall II, 425e)

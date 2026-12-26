@@ -1,7 +1,7 @@
 """Harvest conjectures from full texts of arXiv papers and rank them for triage.
 
-    python -m nontheorems scan --category math.CO --max 200 --out scans/co.jsonl
-    python -m nontheorems scan --ids 1806.01821 2104.05536 --out scans/picked.jsonl
+    python -m nontheorems scan --category math.CO --max 200 --out research/scans/co.jsonl
+    python -m nontheorems scan --ids 1806.01821 2104.05536 --out research/scans/picked.jsonl
 
 For each paper: fetch the HTML full text (arxiv.org/html), cut it into labelled statements ("Conjecture 4.16", "Question 5.1",
 "Open problem"), and record for each statement the nearby evidence sentence ("verified for n <= 10", "checked by computer").

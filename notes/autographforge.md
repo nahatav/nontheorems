@@ -88,8 +88,8 @@ print(k4_free, claw_free, alpha, czf)               # True True 4 9
 ```
 
 In the repository every value in Appendix B is computed by two separate programs, with exact solvers for the small
-graphs. The graphs are in [agf_witnesses.jsonl](../results/agf_witnesses.jsonl) (the first 45) and
-[agf_witnesses2.jsonl](../results/agf_witnesses2.jsonl) (the other 113), in sparse6, one line per identifier.
+graphs. The graphs are in [agf_witnesses.jsonl](../verify/results/agf_witnesses.jsonl) (the first 45) and
+[agf_witnesses2.jsonl](../verify/results/agf_witnesses2.jsonl) (the other 113), in sparse6, one line per identifier.
 
 ```
 git clone https://github.com/nahatav/nontheorems && cd nontheorems && pip install -r requirements.txt

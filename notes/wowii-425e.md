@@ -90,7 +90,7 @@ ED = sum(1 for u, v in edges if u in D and v in D)
 print(i, T, D, 4 * len(T) + ED)                                   # 5 [0] [1] 4
 ```
 
-The values are also proved in Lean 4 ([Wowii425e.lean](../lean/Nontheorems/Wowii425e.lean)).
+The values are also proved in Lean 4 ([Wowii425e.lean](../verify/lean/Nontheorems/Wowii425e.lean)).
 
 ```
 git clone https://github.com/nahatav/nontheorems && cd nontheorems && pip install -r requirements.txt
