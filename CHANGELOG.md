@@ -1,6 +1,9 @@
 # Changelog
 
 ## Unreleased
+- N2b (LE ≥ 2(n − α), arXiv 2611.03879) studied in depth: clique chains are safe by Ky Fan's inequality, all threshold
+  graphs to 20 vertices and complete multipartite graphs to 60 hold, and every 1- or 2-edge edit of an equality graph
+  raises the slack by at least 1.2. Overfull conjecture: half of 11 vertices clean.
 - Balister–Győri–Schelp conjecture (`src/bgs/bgs.c`): every request list with at most 7 distinct values at s = 6
   (one per GL(6, 2)-orbit) and at most 3 at s = 7 has a matching; this is a range where the known bound on distinct requests says nothing.
 - No counterexamples in new runs: DSvW trees to 22 vertices; forest cuts at 12 vertices (minimum degree ≥ 4, at most

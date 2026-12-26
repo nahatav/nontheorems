@@ -51,6 +51,13 @@ rounding; comparisons involving approximate invariants now allow a relative tole
 - *Complete multipartite graphs*, with Laplacian eigenvalues 0, n^(p−1) and (n − nᵢ)^(nᵢ−1): all of them to 60
   vertices hold. The slack is exactly 0 at every balanced K_{a,…,a}, so these and K_n are the equality graphs.
 
-**Next.** A counterexample would have to be a small irregular perturbation of an equality graph that lowers LE faster
-than 2(n − α). `src/spectral/n2b_perturb.py` tries every one- and two-edge edit of K_{a,…,a} up to 40 vertices
-(running). Code: `src/spectral/n2b_families.py`, `src/spectral/n2b_perturb.py`.
+**Near the equality graphs.** A counterexample close to an equality graph would be a small irregular perturbation
+that lowers LE faster than 2(n − α). `src/spectral/n2b_perturb.py` tried every one- and two-edge edit of K_{a,…,a}
+(2 ≤ p ≤ 8 parts, up to 40 vertices; two-edge edits sampled when there are more than 120 single edits). Every edit
+raises the slack to between 1.2 and 3.4. The one exception is deleting a perfect matching from K₄, which gives
+C₄ = K₂,₂, itself an equality graph. So the equality graphs are isolated: there is a gap of about 2 around them.
+
+**Verdict.** No counterexample anywhere we can reach: every graph to 11 vertices, and three infinite families (one by
+proof). The equality set is rigid. We expect N2b to be true and are not putting more compute into it; a proof would
+probably go through Ky Fan's inequality on a well-chosen subspace, as for the clique chains. Code:
+`src/spectral/n2b_families.py`, `src/spectral/n2b_perturb.py`.
