@@ -18,5 +18,6 @@ ones with t ≤ 1/2 (trees, for example).
 | ≤ 9 | 13,846 | 4,432 | none |
 | 10 | 109,538 | 39,641 | none |
 | 11 | 1,247,690 | 505,696 | none |
+| 12 | 17,566,430 | 7,931,152 | none |
 
-12 vertices (17,566,431 chordal graphs) are queued. Unreviewed.
+The generator's count at 12 (17,566,431 with K₁₂) also matches A058862. Unreviewed.

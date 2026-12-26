@@ -25,5 +25,26 @@ K₃,₃ needs exactly 4 colours.
 | 12 | 85 | 62 | 22 | 0 | 1 (0) |
 | 14 | 509 | 400 | 104 | 0 | 5 (1) |
 | 16 | 4,060 | 3,169 | 871 | 0 | 20 (1) |
+| 18 | 41,301 | 36,626 | 4,561 | 0 | 114 (0) |
+| 20 | 510,489 | 475,463 | 34,187 | 0 | 839 (0) |
+| 22 | 7,319,447 | running | | | at least 1 (at least 1) |
 
-No cubic graph to 16 vertices needs 5 colours. 18, 20 and 22 vertices are queued. Unreviewed.
+No cubic graph to 20 vertices needs 5 colours, so Problem 5.1 holds that far.
+
+**Bridgeless exceptions (Problem 5.2).** The connected bridgeless cubic graphs without a 2-homogeneous colouring found
+so far, each confirmed by `verify/check_homogeneous_cubic.py` (a separate Python search, most-constrained vertex first,
+with brute force over all 4-colourings up to 10 vertices):
+
+| graph6 | n | triangles | girth | edge-connectivity |
+|---|---|---|---|---|
+| `C~` (K₄) | 4 | 4 | 3 | 3 |
+| ``I?`bM_we?`` | 10 | 3 | 3 | 2 |
+| ``I?`amQoM?`` | 10 | 2 | 3 | 3 |
+| ``I?`c]`oM?`` | 10 | 1 | 3 | 3 |
+| `M?AAD?oqAa@cI_D_?` | 14 | 0 | 5 | 3 |
+| `O??CAA_EDCKOPOCWB_?W_` | 16 | 3 | 3 | 2 |
+| `U??????_A?C?cCe?AaACOQ_?BG?Y?@H??_c??X??` | 22 | 3 | 3 | 2 |
+
+None at 18 or 20 vertices, then at least one at 22. Several have 2-edge cuts, which suggests checking whether such
+graphs can be chained into an infinite family; that would answer 5.2 in the negative. The rest of 22 is running.
+Unreviewed.
