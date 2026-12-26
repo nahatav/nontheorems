@@ -189,6 +189,27 @@ The cubic graph on 12 vertices with edges 0–5, 0–7, 0–8, 1–6, 1–7, 1�
 No graph on 11 or fewer vertices has cc = 4, so the least order of a connected graph with cc = 4 is 12. G₁₃ is this graph with one
 vertex joined to 0, 5, 6 and 9, and the edge 10–11 added.
 
+## Dynamic colourings of planar graphs (arXiv 2612.15099, Conjecture 1)
+
+An r-dynamic (or r-hued) colouring is a proper colouring in which every vertex v sees at least min(r, d(v)) colours on its
+neighbours; χ_r(G) is the least number of colours. Song, Fan, Chen, Sun and Lai (Discrete Math. 2014) conjectured that
+every planar graph has χ_r ≤ r + 3 for r ≤ 2, χ_r ≤ r + 5 for 3 ≤ r ≤ 7, and χ_r ≤ ⌊3r/2⌋ + 1 for r ≥ 8. The cases r ≤ 2
+are proved. For r = 3 the best general bound is 9, and for r ≥ 8 it is about 2r. Gutiérrez and Ugarte (the paper above)
+give planar 3-trees with χ_r = ⌊(3r − 1)/2⌋, meeting the bound for r = 4, 5, 6, 7, 9, and report no computer search.
+
+`src/dec2026/rdyn.c` decides by exact backtracking whether a graph has an r-dynamic colouring with the conjectured number
+of colours, for every r from 3 to the maximum degree. A graph with n vertices can only fail when the bound is below n, so
+for n ≤ 11 this tests r = 3, 4 and 5. As controls it finds χ₄ = 6 for the paper's 6-vertex outerplanar example and χ₆ = 7
+for the fan on 7 vertices, and with every bound lowered it reports those graphs as failing.
+
+| Graphs | Tests (graph, r) | Within the bound |
+|---|---|---|
+| all 71,885 connected planar graphs on 9 vertices | 71,883 | all |
+| all 1,052,805 connected planar graphs on 10 vertices | 2,103,958 | all |
+| all connected planar graphs on 11 vertices | queued | |
+
+No counterexample to 10 vertices.
+
 ## Skipped
 
 - arXiv 2612.29742, Conj. 6.6 (averaged matching polynomials are real-rooted): a proof candidate has been public since 21 December (the-omega-institute/trureturing issue 46279).
