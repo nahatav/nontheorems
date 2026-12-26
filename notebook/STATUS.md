@@ -86,7 +86,6 @@ Extra machine (an 8-core Colab runtime, through `nontheorems/worker.py`):
 - Erdős–Nešetřil strong edge colouring at maximum degree 4, 14 vertices with 21–28 edges (`sec14_*`).
 - Laplacian spectral radius bounds: all subquartic graphs on 12 vertices (control), equitable partitions with 4 classes ([notes](../problems/laplacian-radius-bounds.md)).
 - Dahlberg–She–van Willigenburg conjecture, every tree of maximum degree 4 with 23 and 24 vertices ([notes](../problems/dsw-trees-e-positivity.md)).
-- The 1/2-conjectures on the domination game (Rall; Bujtás, Iršič, Klavžar), parts 5–7 of 11 vertices ([notes](../problems/domination-game-half.md)).
 - Local irregularity conjectures: total version at 10 vertices, doubled version at 11 ([notes](../problems/local-irregularity.md)).
 - Lužar–Soták problems on 2-homogeneous colourings, connected cubic graphs on 22 vertices ([notes](../problems/homogeneous-colouring-cubic.md)).
 - D-colouring conjecture (arXiv 2606.06831), connected graphs on 10 and 11 vertices ([notes](../problems/d-colouring-diamonds.md)).
@@ -110,6 +109,7 @@ WSL queue: `~/hunt/out/runq.sh` starts the next line of `jobs.txt` whenever fewe
 - Barrett–Evans–Hall–Kempton conjectures on algebraic connectivity (arXiv 2201.04225), every connected graph to 11 vertices: both hold ([notes](../problems/barrett-evans-hall-kempton.md)).
 - Mojallal Laplacian energy claims, all connected graphs on 10 and 11 vertices: hold; the pineapple is the unique maximiser ([notes](../problems/mojallal-laplacian-energy.md)).
 - DeLaViña–Waller annealing at 19 to 41 vertices: nothing above the bound ([notes](../problems/delavina-waller-wiener.md)).
+- The 1/2-conjectures on the domination game (Rall; Bujtás, Iršič, Klavžar), every connected graph to 11 vertices, one order past the source's check: both hold ([notes](../problems/domination-game-half.md)).
 - Forest cut conjecture (arXiv 2409.17724), every graph to 11 vertices with fewer than 3n − 6 edges, and 315,712,480 at 12 (minimum degree ≥ 4, at most 29 edges): all have a forest cut ([notes](../problems/forest-cuts.md)).
 - Laplacian spectral radius bounds, all 1,006,700,565 connected graphs on 11 vertices: Bounds 44 and 46 and the 22 proved bounds hold; bounds 15, 31 and 68 fail first here.
 - Thomassen, Harvey and Zhan conjectures on longest cycles and paths, every 2-connected graph to 10 vertices: all hold ([notes](../problems/thomassen-harvey-zhan.md)).
