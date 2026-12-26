@@ -1,6 +1,12 @@
 # Changelog
 
 ## Unreleased
+- Homogeneous colourings of cubic graphs (Lužar–Soták 5.1, 5.2): to 20 vertices none needs 5 colours. A new bridgeless
+  exception was found on 22 vertices and confirmed by a second program. The 10-, 16- and 22-vertex exceptions with a
+  2-edge cut are explained: they are K₄ with 1–3 triangle edges replaced by a prism gadget that forces its ends apart.
+  Chaining and nesting the gadget do not give an infinite family (`verify/homogeneous_gadget.py`).
+- λ₂(D) ≤ n/2 − 2 holds on all 1,006,700,565 graphs on 11 vertices; Grünbaum Π(11; 2) is empty; no minimally tough
+  chordal graph on 12 vertices.
 - Domination game 1/2-conjectures (`src/domgame/gamedom.c`): exact minimax, reproducing the source's equality counts; both hold to 9 vertices.
 - Local irregularity conjectures, total and doubled (`src/colouring/liri.c`): hold for every connected graph to 9 and 10 vertices.
 - Lužar–Soták problems on 2-homogeneous colourings of cubic graphs (`src/colouring/homcol.c`): least colours or none, for every connected cubic graph to 16 vertices; none needs 5.

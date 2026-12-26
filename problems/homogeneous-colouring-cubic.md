@@ -45,6 +45,17 @@ with brute force over all 4-colourings up to 10 vertices):
 | `O??CAA_EDCKOPOCWB_?W_` | 16 | 3 | 3 | 2 |
 | `U??????_A?C?cCe?AaACOQ_?BG?Y?@H??_c??X??` | 22 | 3 | 3 | 2 |
 
-None at 18 or 20 vertices, then at least one at 22. Several have 2-edge cuts, which suggests checking whether such
-graphs can be chained into an infinite family; that would answer 5.2 in the negative. The rest of 22 is running.
-Unreviewed.
+None at 18 or 20 vertices, then at least one at 22. The rest of 22 is running.
+
+**Where the 2-edge-cut exceptions come from.** Let H be the triangular prism with one triangle edge deleted, attached by
+the two ends of the deleted edge. In every valid colouring of H, its two outside neighbours get *different* colours
+(the boundary patterns are computed exactly by `verify/homogeneous_gadget.py`). The 10-, 16- and 22-vertex exceptions
+with a 2-edge cut are exactly K₄ with one, two or all three edges of one triangle replaced by H (checked with nauty
+canonical forms). The proof is two lines: the three neighbours u, v, w of the fourth vertex are pairwise forced apart
+(by an edge or by H), so that vertex sees three colours instead of two.
+
+So an infinite family for Problem 5.2 would need 2-terminal gadgets of unbounded size that force their ends apart. The
+two obvious ways to grow H lose this property: a chain of two or more copies, and H with any internal edge replaced
+by H, both allow equal end colours (same script). The search data agree: a bridgeless forcing gadget on s vertices
+would give an exception on 4 + s vertices, and there are no bridgeless exceptions at 12, 18 or 20. This is evidence
+for a positive answer to 5.2, not a proof. Unreviewed.
