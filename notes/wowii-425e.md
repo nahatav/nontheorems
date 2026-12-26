@@ -12,7 +12,7 @@ i(G) \le 4\,\lvert T_{\min}(G)\rvert + \lvert E(G[D])\rvert,
 where $`i(G)`$ is the independent domination number, $`T_{\min}(G)`$ is the set of vertices in the fewest triangles,
 and $`D`$ is the set of vertices $`v`$ with $`N[u] \subseteq N[v]`$ for some vertex $`u \ne v`$.
 
-**Status.** Listed as open.
+The conjecture is listed as open.
 
 ## Counterexample
 
@@ -23,7 +23,7 @@ A graph with 12 vertices and 27 edges.
 - $`i(G) = 5`$, for example with $`\{0, 2, 3, 4, 5\}`$.
 - $`T_{\min}(G) = \{0\}`$ and $`D = \{1\}`$, so the right-hand side is $`4 \cdot 1 + 0 = 4`$.
 
-**Smallest.** No graph on 11 or fewer vertices is a counterexample. The gap can also be made as large as you like:
+It is the smallest: no graph on 11 or fewer vertices is a counterexample. The gap can also be made as large as you like:
 adding a pendant vertex to $`K_{m,m,m}`$ gives $`i(G) = m`$, while the right-hand side stays 4.
 
 ## Checks

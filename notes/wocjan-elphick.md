@@ -7,7 +7,7 @@ at most $`(n-1)/2`$ adjacency eigenvalues in the interval $`(-1, 0)`$. A compani
 $`n^-(G) + n^-(\overline{G}) \le \tfrac32 (n-1)`$, where $`n^-`$ counts negative eigenvalues and $`\overline{G}`$ is
 the complement.
 
-**Status.** Withdrawn by the authors in 2019, after they found a circulant graph on 31 vertices with more.
+The conjecture was withdrawn by the authors in 2019, after they found a circulant graph on 31 vertices with more.
 
 ## Counterexample
 
@@ -22,7 +22,7 @@ A graph with 12 vertices and 33 edges, and characteristic polynomial
 - 6 eigenvalues lie in $`(-1, 0)`$, against $`(n-1)/2 = 5.5`$.
 - $`n^-(G) + n^-(\overline{G}) = 17`$, against $`16.5`$.
 
-**Smallest.** No graph on 11 or fewer vertices breaks either bound.
+It is the smallest: no graph on 11 or fewer vertices breaks either bound.
 
 ## Checks
 

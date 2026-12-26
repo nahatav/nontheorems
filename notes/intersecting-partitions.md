@@ -7,7 +7,7 @@ $`n`$ intersect if they have a part in common. Among all partitions of $`n`$, an
 exactly $`k`$ parts, the partitions that contain a 1 form a largest intersecting family. The journal version excludes
 $`(n, k) = (8, 3)`$.
 
-**Status.** Refuted by Y. Person and T. Schweser ([arXiv 2610.01747](https://arxiv.org/abs/2610.01747)), with examples
+The conjecture was refuted by Y. Person and T. Schweser ([arXiv 2610.01747](https://arxiv.org/abs/2610.01747)), with examples
 at $`(n, k) = (31, 8)`$ and at $`n = 57`$. What is new here is the smallest cases.
 
 ## Counterexamples
@@ -17,12 +17,12 @@ at $`(n, k) = (31, 8)`$ and at $`n = 57`$. What is new here is the smallest case
 The family: partitions that contain 1 and at least one of 2, 3, 4, together with partitions that contain all of 2, 3
 and 4. Any two of them share a part.
 
-- **Exactly $`k`$ parts.** At $`(n, k) = (29, 8)`$ the family has 439 members, against 436 partitions that contain a 1.
+- With exactly $`k`$ parts: at $`(n, k) = (29, 8)`$ the family has 439 members, against 436 partitions that contain a 1.
   It gains the 30 partitions drawn above and loses 27.
-- **Any number of parts.** At $`n = 57`$ it has 527,254 members, against 526,823. This is the largest possible, so the
+- With any number of parts: at $`n = 57`$ it has 527,254 members, against 526,823. This is the largest possible, so the
   family in arXiv 2610.01747 is a largest one.
 
-**Smallest.** Apart from $`(8, 3)`$, the conjecture holds for every $`(n, k)`$ with $`n \le 28`$, and for every
+These are the smallest cases. Apart from $`(8, 3)`$, the conjecture holds for every $`(n, k)`$ with $`n \le 28`$, and for every
 $`n \le 56`$ without a fixed number of parts.
 
 ## Checks

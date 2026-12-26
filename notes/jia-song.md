@@ -16,19 +16,23 @@ from a vertex to the others, and $`\partial_2`$ is the second largest eigenvalue
 
 ## Counterexample
 
-The bowtie: two triangles sharing a vertex.
+<img src="figures/jia-song-bowtie.png" width="300" alt="The bowtie: two triangles sharing one vertex">
+
+The bowtie: two triangles sharing a vertex. It is the smallest counterexample; no graph on 4 vertices fails.
 
 - Distance eigenvalues $`\tfrac{5 \pm \sqrt{41}}{2}`$, $`-1`$, $`-1`$, $`-3`$, so $`\partial_2 = \tfrac{5-\sqrt{41}}{2}`$.
 - $`\rho = \tfrac32`$ (a vertex of degree 2 is at distance 1 from two vertices and 2 from the other two).
 - $`\rho + \partial_2 - \text{bound} = \tfrac34 + \sqrt6 - \tfrac{\sqrt{41}}{2} \approx -0.0021`$.
 
-**A family.** Join one vertex to two disjoint copies of $`K_k`$. Then $`\rho = \tfrac32`$ and
+## A family
+
+Join one vertex to two disjoint copies of $`K_k`$. Then $`\rho = \tfrac32`$ and
 $`\partial_2 = \tfrac{(3k-1) - \sqrt{9k^2+2k+1}}{2} \to -\tfrac23`$, so $`\rho + \partial_2 \to \tfrac56`$ while the
 bound tends to 1. Joining one vertex to $`K_k`$ and $`K_{k+1}`$ fails for every $`k \ge 4`$ checked.
 
-**Smallest.** The bowtie, with 5 vertices; no graph on 4 vertices fails.
+## About the statement
 
-**About the statement.** $`K_n - e`$ meets the printed bound exactly, and $`K_n`$ minus two disjoint edges lies
+$`K_n - e`$ meets the printed bound exactly, and $`K_n`$ minus two disjoint edges lies
 above it. So the equality case does not match the formula, and the authors may have meant a different bound. These
 graphs also lie below $`\tfrac{n}{n-1}`$, the value at $`K_n`$ minus two disjoint edges, so they fail that reading too.
 

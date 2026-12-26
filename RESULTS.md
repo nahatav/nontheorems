@@ -62,15 +62,15 @@ H. Jia and H. Song (J. Inequal. Appl. 2018, Conjecture 3.8; listed as open in th
 
 ## 8. A Brouwer-type theorem for caterpillars
 
-A caterpillar is a tree that becomes a path, its spine, when the leaves are removed; it is uniform if every internal spine vertex has exactly $\ell$ leaves. Let $U_r(G)$ be the sum of the $r$ largest eigenvalues of the distance Laplacian $\operatorname{diag}(\mathrm{Tr}) - D$ and $W(G)$ the Wiener index.
+A caterpillar is a tree that becomes a path, its spine, when the leaves are removed; it is uniform if every internal spine vertex has exactly $\ell$ leaves. Let $U_r(G)$ be the sum of the $r$ largest eigenvalues of the distance Laplacian $\mathrm{diag}(\mathrm{Tr}) - D$ and $W(G)$ the Wiener index.
 
 > **Theorem 3.2** (A. S. Alali, K. Rani, S. A. Mir and J. Nisar, AIMS Math. 11(5) (2026), [doi:10.3934/math.2026625](https://doi.org/10.3934/math.2026625)). If $G$ is a uniform caterpillar of diameter at least six, then $U_r(G) \le W(G) + \binom{r+2}{3}$ for every $1 \le r \le n-1$.
 
-The comb on 10 vertices (a path on five vertices with one leaf at each) is a uniform caterpillar of diameter 6 with $W = 125$, and $U_6 > 189.7 > 125 + \binom{8}{3} = 181$. With one leaf per spine vertex, every spine of 5 to 9 vertices gives failures, whatever the number of leaves at the two ends; none occurs with 2 to 4 leaves per spine vertex or with spines of 10 to 15 vertices, which fits the "sufficiently large $n$" at the end of the proof. If $\ell = 0$ is allowed, every path on 7 to 17 vertices fails as well. Each failure is certified by rational intervals around the roots of the integer characteristic polynomial. Details: [notes/caterpillar-brouwer.md](notes/caterpillar-brouwer.md).
+The comb on 10 vertices (a path on five vertices with one leaf at each) is a uniform caterpillar of diameter 6 with $W = 125$, and $U_6 > 189.7 > 125 + \binom{8}{3} = 181$. Of 489 uniform caterpillars of diameter at least six (1 to 4 leaves per spine vertex, spines of up to 15 vertices, up to 4 leaves at each end), 16 fail, all with one leaf per spine vertex and a spine of 5 to 9 vertices. None fails with more leaves or a longer spine, which fits the "sufficiently large $n$" at the end of the proof. If $\ell = 0$ is allowed, every path on 7 to 25 vertices fails as well. Each failure is certified by rational intervals around the roots of the integer characteristic polynomial. Details: [notes/caterpillar-brouwer.md](notes/caterpillar-brouwer.md).
 
 ## 9. Brouwer-type bounds for distance Laplacians
 
-Let $M_k(G)$ be the sum of the $k$ largest eigenvalues of the distance signless Laplacian $\operatorname{diag}(\mathrm{Tr}) + D$.
+Let $M_k(G)$ be the sum of the $k$ largest eigenvalues of the distance signless Laplacian $\mathrm{diag}(\mathrm{Tr}) + D$.
 
 > **Conjecture** (A. Alhevaz, M. Baghipur, H. A. Ganie and S. Pirzada, Linear Multilinear Algebra 69 (2021), [doi:10.1080/03081087.2019.1679074](https://doi.org/10.1080/03081087.2019.1679074), as stated in Rev. Un. Mat. Argentina 69 (2026)). If $G$ is connected, of order $n$ and not a path, then $M_k(G) \le W(G) + \binom{k+2}{3}$ for $k = 2, \dots, n$.
 

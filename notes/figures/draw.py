@@ -54,4 +54,15 @@ draw(W, nx.kamada_kawai_layout(W), "wocjan-elphick.png")
 # AutoGraphForge 94a61388: KJ?GY?B?[?o@, a triangle with a triangle hanging from each corner.
 A = nx.from_graph6_bytes(b"KJ?GY?B?[?o@")
 draw(A, nx.kamada_kawai_layout(A), "autographforge.png")
+# Caterpillar theorem: the comb on 10 vertices, spine 0-1-2-3-4 with leaf i+5 at spine vertex i.
+C = nx.Graph([(i, i + 1) for i in range(4)] + [(i, i + 5) for i in range(5)])
+pos = {i: (i, 0) for i in range(5)}; pos.update({i + 5: (i, -1) for i in range(5)})
+draw(C, pos, "caterpillar-comb.png", colors={i: INK for i in range(5)}, size=(4.6, 1.7))
+# Distance signless Laplacian: path 0-1-2-3-4 with leaf 5 at vertex 3 (graph6 E?qo up to relabelling).
+T = nx.Graph([(0, 1), (1, 2), (2, 3), (3, 4), (3, 5)])
+assert nx.is_isomorphic(T, nx.from_graph6_bytes(b"E?qo"))
+draw(T, {0: (0, 0), 1: (1, 0), 2: (2, 0), 3: (3, 0), 4: (4, 0), 5: (3, -0.9)}, "distance-brouwer-tree.png", colors={3: INK}, size=(4.2, 1.5))
+# Jia-Song: the bowtie, two triangles sharing vertex 0.
+B = nx.Graph([(0, 1), (0, 2), (1, 2), (0, 3), (0, 4), (3, 4)])
+draw(B, {0: (0, 0), 1: (-1, 0.6), 2: (-1, -0.6), 3: (1, 0.6), 4: (1, -0.6)}, "jia-song-bowtie.png", colors={0: INK}, size=(3.4, 2.1))
 print("drawn")

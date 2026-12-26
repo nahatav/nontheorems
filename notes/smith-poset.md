@@ -6,7 +6,7 @@ From J. P. Smith, *The poset of graphs ordered by induced containment*, J. Combi
 [arXiv 1806.01821](https://arxiv.org/abs/1806.01821), Conjecture 5.2. Order unlabelled graphs by induced containment.
 Every interval of this poset, and of the subposet of connected graphs, has a unimodal rank sequence.
 
-**Status.** For all graphs it already fails by older work (Stanton 1987, and a 24-vertex example is noted in
+For all graphs the conjecture already fails by older work (Stanton 1987, and a 24-vertex example is noted in
 [arXiv 2602.16355](https://arxiv.org/abs/2602.16355)). We found no earlier counterexample for connected graphs.
 
 ## Counterexample
@@ -23,7 +23,7 @@ to isomorphism by number of vertices:
 - This is the rank sequence of the interval from the one-vertex graph to this graph, in the poset of connected graphs.
 - It drops from 3 to 2 and rises again to 3, so it is not unimodal.
 
-**Smallest.** No connected graph on 6 or fewer vertices gives such an interval. For all graphs, the smallest examples
+This is the smallest example: no connected graph on 6 or fewer vertices gives such an interval. For all graphs, the smallest examples
 have 8 vertices.
 
 <img src="figures/smith-poset-subgraphs.png" width="340" alt="The connected induced subgraphs by size">
