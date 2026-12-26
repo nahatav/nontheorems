@@ -1,41 +1,80 @@
 # AutoGraphForge conjectures
 
+158 of the statements about graph invariants published by AutoGraphForge [1] fail. For example, statement `94a61388`
+fails for a graph on 12 vertices with independence number 4 and connected zero forcing number 9.
+
 ## Statement
 
-AutoGraphForge ([arXiv 2609.03478](https://arxiv.org/abs/2609.03478)) publishes machine-generated statements about
-graph invariants, each of which survived its own tests on 348,207 graphs. 158 of them fail. They appear below under
-their own statement IDs, with the invariant names used in its code.
+AutoGraphForge [1] publishes machine-generated statements about graph invariants, each of which survived its own tests
+on 348,207 graphs. They appear below under their own statement IDs, with the invariant names used in its code.
 
 ## Counterexample
 
-<img src="figures/autographforge.png" width="380" alt="A triangle with a triangle hanging from each corner">
+<p align="center">
+  <img src="figures/autographforge.png" width="380" alt="A triangle with a triangle hanging from each corner">
+  <br>
+  <sub>Figure 1. The graph on 12 vertices: a triangle with a triangle hanging from each corner.</sub>
+</p>
 
-For example, statement `94a61388` says that if $`G`$ is $`K_4`$-free and claw-free, its connected zero forcing number
-is at most twice its independence number. This 12-vertex graph, a triangle with a triangle hanging from each corner, is
-$`K_4`$-free and claw-free.
+Statement `94a61388` says that if $`G`$ is $`K_4`$-free and claw-free, its connected zero forcing number is at most
+twice its independence number.
 
-- Independence number 4.
-- Connected zero forcing number 9, more than $`2 \cdot 4 = 8`$.
+Claim 1. The graph in Figure 1 is $`K_4`$-free and claw-free, has independence number 4, and has connected zero
+forcing number
+
+```math
+Z_c(G) = 9 \;>\; 8 = 2 \cdot 4 .
+```
+
+So it breaks statement `94a61388`.
 
 ## Further examples
 
-The table at the bottom lists every statement that fails, with the two values on the graph found for it. A single
-number is exact. An interval $`[a, b]`$ is a certified range, used for large graphs, and the statement fails because
-one side's range lies entirely beyond the other. Many of the statements overlap or fail for the same few reasons.
+Table 1 at the bottom of the page lists every statement that fails, with the two values on the graph found for it. A
+single number is exact. An interval $`[a, b]`$ is a certified range, used for large graphs, and the statement fails
+because one side's range lies entirely beyond the other. Many of the statements overlap or fail for the same few
+reasons.
 
 ## How to check
 
-Every value is computed by two separate programs, with exact solvers for the small graphs. The graphs are in
-[agf_witnesses.jsonl](../results/agf_witnesses.jsonl) (the first 45) and
+The short script below needs Python and networkx. It checks that the graph is $`K_4`$-free and claw-free, and finds the
+independence number and the connected zero forcing number by trying every vertex set.
+
+```python
+import itertools, networkx as nx
+G = nx.Graph([(0, 10), (0, 11), (1, 2), (1, 3), (1, 7), (2, 3), (4, 5), (4, 6), (5, 6), (6, 8), (7, 8), (7, 9),
+              (8, 9), (9, 10), (10, 11)])
+V = list(G)
+k4_free = not any(all(G.has_edge(a, b) for a, b in itertools.combinations(S, 2)) for S in itertools.combinations(V, 4))
+claw_free = not any(not any(G.has_edge(a, b) for a, b in itertools.combinations(L, 2))
+                    for v in V for L in itertools.combinations(G[v], 3))
+alpha = max(r for r in range(len(V) + 1) for S in itertools.combinations(V, r)
+            if not any(G.has_edge(a, b) for a, b in itertools.combinations(S, 2)))
+def forces_all(S):                                  # zero forcing: a blue vertex with one white neighbour turns it blue
+    blue = set(S); changed = True
+    while changed:
+        changed = False
+        for v in list(blue):
+            white = [u for u in G[v] if u not in blue]
+            if len(white) == 1: blue.add(white[0]); changed = True
+    return len(blue) == len(V)
+czf = min(r for r in range(1, len(V) + 1) for S in itertools.combinations(V, r)
+          if nx.is_connected(G.subgraph(S)) and forces_all(S))
+print(k4_free, claw_free, alpha, czf)               # True True 4 9
+```
+
+In the repository every value in Table 1 is computed by two separate programs, with exact solvers for the small
+graphs. The graphs are in [agf_witnesses.jsonl](../results/agf_witnesses.jsonl) (the first 45) and
 [agf_witnesses2.jsonl](../results/agf_witnesses2.jsonl) (the other 113), in sparse6, one line per ID.
 
 ```
+git clone https://github.com/nahatav/nontheorems && cd nontheorems && pip install -r requirements.txt
 g++ -O2 -o verify/droman verify/droman.cpp
 python verify/check_agf.py verify/droman
 cd verify && python check_agf2.py ../results/agf_witnesses2.jsonl out.jsonl
 ```
 
-The first line builds the exact solver for the double Roman domination number, which five statements need; without it
+The `g++` line builds the exact solver for the double Roman domination number, which five statements need; without it
 the script checks the other 40 and lists those five as needing the solver.
 
 <details><summary>Edge list and graph6 of the example</summary>
@@ -45,7 +84,7 @@ the script checks the other 40 and lists those five as needing the solver.
 graph6 `KJ?GY?B?[?o@`
 </details>
 
-<details open><summary>All 158 statements</summary>
+<details open><summary>Table 1. All 158 statements that fail</summary>
 
 | ID | Statement | Vertices | Values on the graph found |
 |---|---|---|---|
@@ -211,3 +250,8 @@ graph6 `KJ?GY?B?[?o@`
 </details>
 
 Not yet reviewed.
+
+## References
+
+1. *AutoGraphForge: towards automated graph theory discovery*, [arXiv 2609.03478](https://arxiv.org/abs/2609.03478)
+   (2026).
