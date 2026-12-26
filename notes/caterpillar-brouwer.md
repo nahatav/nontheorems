@@ -1,38 +1,44 @@
-# A counterexample to a Brouwer-type bound for uniform caterpillars
+<h1 align="center">A ten-vertex counterexample to a Brouwer-type bound for uniform caterpillars</h1>
 
-*Abstract.* Theorem 3.2 of Alali, Rani, Mir and Nisar [1] bounds the sum of the largest distance Laplacian
-eigenvalues of a uniform caterpillar by its Wiener index plus a binomial coefficient. We show that the comb on ten
-vertices violates the bound, with a short proof from its characteristic polynomial, and that every comb whose spine
-has five to nine vertices violates it too.
-
-## 1. The theorem
-
-A caterpillar is a tree that becomes a path, its spine, when its leaves are removed. It is uniform if every internal
-vertex of the spine carries exactly $`\ell`$ leaves. For a connected graph $`G`$ with distance matrix $`D`$, let
-$`\mathrm{Tr}`$ be the vector of row sums of $`D`$ (the transmissions), let $`L = \mathrm{diag}(\mathrm{Tr}) - D`$ be
-the distance Laplacian [2], and let $`U_r(G)`$ be the sum of its $`r`$ largest eigenvalues. The Wiener index
-$`W(G)`$ is the sum of all distances. Theorem 3.2 of [1] states that a uniform caterpillar $`G`$ of order $`n`$ and
-diameter at least six satisfies
-
-```math
-U_r(G) \;\le\; W(G) + \binom{r+2}{3} \qquad (1 \le r \le n-1) \qquad\qquad (1)
-```
-
-## 2. The counterexample
+*Abstract.* Theorem 3.2 of Alali, Rani, Mir and Nisar [1] bounds the sum of the $`r`$ largest distance Laplacian
+eigenvalues of a uniform caterpillar by its Wiener index plus $`\binom{r+2}{3}`$. The comb on ten vertices violates
+this bound: its six largest eigenvalues sum to more than 187, while the bound is 181. The proof uses only the
+characteristic polynomial and a few sign changes. Every comb whose spine has five to nine vertices is also a
+counterexample.
 
 <p align="center">
   <img src="figures/caterpillar-comb.png" width="460" alt="The comb on 10 vertices: a spine of five vertices with one leaf at each">
   <br>
-  <sub>Figure 1. The comb C on ten vertices. Spine vertices are black, leaves blue.</sub>
+  <sub>Figure 1. The comb <i>C</i> on ten vertices. Spine vertices are black, leaves blue.</sub>
 </p>
 
-Let $`C`$ be the comb of Figure 1: a path on five vertices with one leaf at each. It is a uniform caterpillar with
+## 1. Introduction
+
+Brouwer's conjecture states that the sum of the $`k`$ largest Laplacian eigenvalues of a graph with $`m`$ edges is at
+most $`m + \binom{k+1}{2}`$. Analogues have been proposed for the distance Laplacian, with the Wiener index in place
+of $`m`$. This note concerns one such analogue, stated as a theorem for uniform caterpillars.
+
+Let $`G`$ be a connected graph with distance matrix $`D`$, and let $`\mathrm{Tr}`$ be the vector of row sums of $`D`$,
+the transmissions. The distance Laplacian of $`G`$ is $`L = \mathrm{diag}(\mathrm{Tr}) - D`$, denoted $`D^L(G)`$ in
+[2]. Write $`U_r(G)`$ for the sum of its $`r`$ largest eigenvalues and $`W(G)`$ for the Wiener index, the sum of all
+distances between pairs of vertices. A caterpillar is a tree that becomes a path, its spine, when its leaves are
+removed. It is uniform if every internal vertex of the spine carries exactly $`\ell`$ leaves.
+
+Theorem 3.2 of [1] states that every uniform caterpillar $`G`$ of order $`n`$ and diameter at least six satisfies
+
+```math
+U_r(G) \;\le\; W(G) + \binom{r+2}{3} \quad \text{for } 1 \le r \le n-1. \qquad\qquad (1)
+```
+
+The comb $`C`$ of Figure 1 is a path on five vertices with one leaf at each. It is a uniform caterpillar with
 $`\ell = 1`$, order 10 and diameter 6, so (1) applies to it.
 
-**Proposition 1.** *The comb satisfies* $`U_6(C) > 187`$*, while* $`W(C) + \binom{8}{3} = 181`$*. Hence* $`C`$ *violates*
-*(1) at* $`r = 6`$*.*
+**Proposition 1.** *The comb* $`C`$ *satisfies* $`U_6(C) > 187`$*, while* $`W(C) + \binom{8}{3} = 181`$*. Hence*
+$`C`$ *violates (1) at* $`r = 6`$*.*
 
-*Proof.* The transmissions of $`C`$ are 25, 19, 17, 19, 25 on the spine and 33, 27, 25, 27, 33 on the leaves, so
+## 2. Proof of Proposition 1
+
+The transmissions of $`C`$ are 25, 19, 17, 19, 25 on the spine and 33, 27, 25, 27, 33 on the leaves, so
 $`W(C) = 125`$ and $`\mathrm{tr}\, L = 2W(C) = 250`$. A direct computation gives the characteristic polynomial of $`L`$
 as $`x\, f(x)\, g(x)`$, where
 
@@ -50,25 +56,26 @@ sum of the three smallest roots of $`fg`$.
 
 Now $`f(0) = 709885 > 0`$ and $`f(21) = -944 < 0`$, so $`f`$ has a root in $`(0, 21)`$. Also $`g(0) = -10542770`$,
 $`g(19) = 2800`$ and $`g(23) = -1456`$, so $`g`$ has a root in $`(0, 19)`$ and another in $`(19, 23)`$. These are three
-of the nine roots, and their sum is less than $`21 + 19 + 23 = 63`$. So $`s < 63`$ and $`U_6(C) > 187`$. Finally
+of the nine roots, and their sum is less than $`21 + 19 + 23 = 63`$. So $`s < 63`$ and $`U_6(C) > 187`$. Finally,
 $`W(C) + \binom{8}{3} = 125 + 56 = 181`$. $`\blacksquare`$
 
-Numerically the six largest eigenvalues are 41.4995, 34.3574, 31.0374, 28.4767, 27.2028 and 27.1615, and (1) fails
-at $`r = 5, 6, 7`$:
+To four decimal places the six largest eigenvalues are 41.4995, 34.3574, 31.0374, 28.4767, 27.2028 and 27.1615, and
+(1) fails at $`r = 5, 6, 7`$:
 
 ```math
-U_5(C) \approx 162.57 > 160, \qquad U_6(C) \approx 189.74 > 181, \qquad U_7(C) \approx 211.57 > 209 .
+U_5(C) \approx 162.57 > 160, \qquad U_6(C) \approx 189.74 > 181, \qquad U_7(C) \approx 211.57 > 209.
 ```
 
-## 3. Further failures
+## 3. Further counterexamples
 
-With one leaf at every spine vertex, (1) fails for spines of five to nine vertices and holds from ten on. Table 1 lists
-the excess at the worst $`r`$.
+With one leaf at every spine vertex, (1) fails for every spine of five to nine vertices and holds for every spine of
+ten to fifteen vertices. Table 1 gives the excess $`U_r(G) - W(G) - \binom{r+2}{3}`$ at the value of $`r`$ where it is
+largest.
 
-<p align="center"><sub>Table 1. Combs that violate (1), at the r where the excess is largest.</sub></p>
+<p align="center"><sub>Table 1. Combs that violate (1).</sub></p>
 
 <table align="center">
-  <tr><th>spine</th><th>n</th><th>diameter</th><th>r</th><th>U<sub>r</sub> − W − C(r+2, 3)</th></tr>
+  <tr><th>spine vertices</th><th><i>n</i></th><th>diameter</th><th><i>r</i></th><th>excess</th></tr>
   <tr><td align="right">5</td><td align="right">10</td><td align="right">6</td><td align="right">6</td><td align="right">8.74</td></tr>
   <tr><td align="right">6</td><td align="right">12</td><td align="right">7</td><td align="right">7</td><td align="right">10.11</td></tr>
   <tr><td align="right">7</td><td align="right">14</td><td align="right">8</td><td align="right">8</td><td align="right">9.32</td></tr>
@@ -77,21 +84,21 @@ the excess at the worst $`r`$.
 </table>
 
 The definition leaves the two end vertices of the spine free. We tried every uniform caterpillar of diameter at least
-six with $`\ell = 1`$ to 4, a spine of up to 15 vertices and up to 4 leaves at each end, 489 trees in all. Of these, 16
-violate (1), all with $`\ell = 1`$ and a spine of five to nine vertices. If $`\ell = 0`$ is allowed the caterpillar is
-a path, and every path on 7 to 25 vertices violates (1), by an amount that grows with $`n`$. The full search record is
-on the [problem page](../problems/distance-laplacian-brouwer.md).
+six with $`1 \le \ell \le 4`$, a spine of at most 15 vertices and at most 4 leaves at each end, 489 trees in all. Of
+these, 16 violate (1), all with $`\ell = 1`$ and a spine of five to nine vertices. If $`\ell = 0`$ is allowed, the
+caterpillar is a path, and every path on 7 to 25 vertices violates (1), by an amount that grows with $`n`$. The full
+search record is on the [problem page](../problems/distance-laplacian-brouwer.md).
 
 ## 4. Discussion
 
-The last step of the proof in [1] says "for sufficiently large n", so the argument covers only large caterpillars,
-while the statement covers every diameter from six. The failures stop once the caterpillar grows (a spine of ten or
-more vertices, or two or more leaves per spine vertex), which fits that reading. A version of (1) for $`n`$ large
-enough, or for $`\ell \ge 2`$, may well be true; we found no failure there.
+The last step of the proof in [1] says "for sufficiently large $`n`$", so the argument covers only large
+caterpillars, while the statement covers every diameter from six. The counterexamples stop once the caterpillar grows
+(a spine of ten or more vertices, or two or more leaves per spine vertex), which fits that reading. A version of (1)
+for $`n`$ large enough, or for $`\ell \ge 2`$, may well be true; we found no counterexample there.
 
 ## Appendix A. Verification
 
-The script below needs only Python and numpy. It rebuilds the comb, computes all distances, and prints $`U_r`$, the
+The script below needs only Python and numpy. It rebuilds the comb, computes all distances, and prints $`U_r(C)`$, the
 right-hand side of (1) and their difference for $`r = 5, 6, 7`$.
 
 ```python
@@ -128,8 +135,8 @@ independent exact code, and the proof above uses only arithmetic that can be che
 
 ## References
 
-1. A. S. Alali, K. Rani, S. A. Mir and J. Nisar, *On a spectral concentration in Brouwer-type conjecture for a uniform
-   caterpillar graphs*, AIMS Mathematics 11(5) (2026) 15199–15214,
+1. A. S. Alali, K. Rani, S. A. Mir, and J. Nisar, *On a spectral concentration in Brouwer-type conjecture for a
+   uniform caterpillar graphs*, AIMS Math. **11** (2026), no. 5, 15199–15214,
    [doi:10.3934/math.2026625](https://doi.org/10.3934/math.2026625).
-2. M. Aouchiche and P. Hansen, *Two Laplacians for the distance matrix of a graph*, Linear Algebra Appl. 439 (2013)
-   21–33.
+2. M. Aouchiche and P. Hansen, *Two Laplacians for the distance matrix of a graph*, Linear Algebra Appl. **439**
+   (2013), no. 1, 21–33, [doi:10.1016/j.laa.2013.02.030](https://doi.org/10.1016/j.laa.2013.02.030).
