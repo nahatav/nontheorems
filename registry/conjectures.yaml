@@ -293,6 +293,23 @@
       ci: true
   prior_work: {date: 2026-12-24, searched: [OEIS, GitHub code]}
 
+- id: txgraffiti-2507.17780
+  title: "TxGraffiti Conjecture 4: smallest maximal matching at most the harmonic index"
+  source: {kind: arxiv, ref: "2507.17780", url: "https://arxiv.org/abs/2507.17780"}
+  statement: "If G is a nontrivial connected graph, then mu*(G) <= H(G), where mu* is the smallest maximal matching and H the harmonic index."
+  objects: graphs
+  status: refuted
+  novelty: already-known
+  result: "The friendship graph F_4 (mu* = 4, H = 18/5) is a smallest counterexample; refuted earlier by Biyikoglu (MATCH 96) and in arXiv 2606.15761. The paper's other three conjectures are also settled by others."
+  checked: "all connected graphs to 9 vertices (8 counterexamples at 9, none below)"
+  notes: problems/txgraffiti-2507.17780.md
+  code: [src/txgraffiti/txg.c]
+  verify:
+    - run: [verify/check_friendship_harmonic.py]
+      expect: "OK: the friendship graph F_4"
+      ci: true
+  prior_work: {date: 2026-12-25, searched: [web, GitHub, google-deepmind/formal-conjectures], found: "Conjecture 4 refuted (Biyikoglu, MATCH 96; arXiv 2606.15761); Conjecture 3 refuted (formal-conjectures PR 7661); Conjecture 1 proved for Delta >= 2 (arXiv 2606.29553); Conjecture 2 refuted (arXiv 2607.23664)"}
+
 - id: arxiv-1303.3222
   title: Oboudi's orderings of trees
   source: {kind: arxiv, ref: "1303.3222", url: "https://arxiv.org/abs/1303.3222"}

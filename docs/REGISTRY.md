@@ -4,7 +4,7 @@ Generated from `registry/conjectures.yaml` by `python -m nontheorems tables`. Do
 
 Every entry is unreviewed. "Refuted" means a counterexample passed independent computer checks; "proved" means a proof was written here; neither has been examined by experts.
 
-dropped: 1 · open: 61 · proved: 4 · refuted: 19
+dropped: 1 · open: 61 · proved: 4 · refuted: 20
 
 ## Refuted
 
@@ -23,6 +23,7 @@ dropped: 1 · open: 61 · proved: 4 · refuted: 19
 | [WOWII 154, 267, 281, 287, 308, 399b, 401b, 422c, 425d](../problems/wowii-rediscovered.md) | WOWII 154, 267, 281, 287, 308, 399b, 401b, 422c, 425d | already-known | Counterexamples built here, all published earlier by others. | `verify/wow2_independent.py` |
 | [3^(3^n) + 2 is squarefree](../problems/oeis-conjectures.md) | [OEIS A083020](https://oeis.org/A083020) | already-known | 31^2 divides it for every n = 18 (mod 60). Refuted earlier in lefttosolve2/open-math-agents and VikramMenon09/oeis-counterexamples. | `verify/check_a083020.py` |
 | [Eight OEIS cellular automaton recurrences](../problems/oeis-conjectures.md) | OEIS A267514, A281739-A281742, A285842, A285945, A285946 | already-known | All fail; each failure was already noted in the entries or in lefttosolve2/open-math-agents. | `verify/check_oeis_ca.py` |
+| [TxGraffiti Conjecture 4: smallest maximal matching at most the harmonic index](../problems/txgraffiti-2507.17780.md) | [arXiv 2507.17780](https://arxiv.org/abs/2507.17780) | already-known | The friendship graph F_4 (mu* = 4, H = 18/5) is a smallest counterexample; refuted earlier by Biyikoglu (MATCH 96) and in arXiv 2606.15761. The paper's other three conjectures are also settled by others. | `verify/check_friendship_harmonic.py` |
 | [Oboudi's orderings of trees](../problems/tree-ordering.md) | [arXiv 1303.3222](https://arxiv.org/abs/1303.3222) | already-known | False at orders 8 and 10; found earlier by Beaton and Cameron (arXiv 2006.05511) and in the-omega-institute/trureturing. | `verify/check_spiders.py` |
 | [Pandey's parity conjecture; descents on skew tableaux](../problems/real-roots.md) | [arXiv 2601.03293](https://arxiv.org/abs/2601.03293) | already-known | Both fail; others published the failures first, some only days earlier. | `verify/check_skew.py` |
 | [Triangular grid acquisition](../problems/triangular-acquisition.md) | [arXiv 2612.32412, Conjecture 5.21](https://arxiv.org/abs/2612.32412) | already-known | Refuted by others on 23 December 2026; found again here at n = 23. | `verify/play_acq.py` |
