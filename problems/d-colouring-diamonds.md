@@ -20,5 +20,6 @@ and agrees on all 995 connected graphs to 7 vertices.
 |---|---|---|---|
 | ≤ 8 | 12,112 | 19 | none |
 | 9 | 261,080 | 8,784 | none |
+| 10 | 11,716,571 | 1,801,243 | none |
 
-10 and 11 vertices are queued. Apart from K_{Δ+1} and odd cycles, no graph needed exactly C(Δ + 1, 2) colours. Unreviewed.
+11 vertices are queued. Apart from K_{Δ+1} and odd cycles, no graph needed exactly C(Δ + 1, 2) colours. Unreviewed.

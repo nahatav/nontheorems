@@ -113,7 +113,7 @@ Extra machine (an 8-core Colab runtime, through `nontheorems/worker.py`):
 - Local irregularity conjectures: total version at 10 vertices, doubled version at 11 ([notes](../problems/local-irregularity.md)).
 - Lužar–Soták problems on 2-homogeneous colourings, connected cubic graphs on 22 vertices ([notes](../problems/homogeneous-colouring-cubic.md)).
 - Balister–Győri–Schelp conjecture, request lists with few distinct values at s = 6, 7, 8 ([notes](../problems/balister-gyori-schelp.md)).
-- D-colouring conjecture (arXiv 2606.06831), connected graphs on 10 and 11 vertices ([notes](../problems/d-colouring-diamonds.md)).
+- D-colouring conjecture (arXiv 2606.06831), connected graphs on 11 vertices ([notes](../problems/d-colouring-diamonds.md)).
 - Grünbaum's conjecture for k = 2: Γ(12; 2) (about 5 × 10¹⁰ graphs, 16 parts) ([notes](../problems/grunbaum-longest-cycles.md)).
 - Foley–Hoàng–Merkel conjecture, every connected (claw, net)-free graph with 13 vertices ([notes](../problems/foley-hoang-merkel.md)).
 

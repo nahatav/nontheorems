@@ -20,7 +20,8 @@ Python count.
 | n | connected graphs | total version | doubled version |
 |---|---|---|---|
 | ≤ 9 | 273,192 | all colourable | all colourable |
-| 10 | 11,716,571 | queued | all colourable |
+| 10 | 11,716,571 | all colourable | all colourable |
+| 11, part 0 of 4 | 240,722,772 | | all colourable |
 
-11 vertices (doubled) and 10 vertices (total) are queued. Unreviewed. Prior work: a formalisation of the complete
+The rest of 11 vertices (doubled) is running. Unreviewed. Prior work: a formalisation of the complete
 multipartite case of the total version (shaivsaga/formal-math-shelf); no exhaustive search found.

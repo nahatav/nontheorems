@@ -1,6 +1,8 @@
 # Changelog
 
 ## Unreleased
+- Laplacian radius bounds 44 and 46 hold on all 4-class path and star equitable partitions with entries ≤ 8 (1.7 × 10⁹
+  each); no proved bound is violated. D-colouring holds to 10 vertices; the total local irregularity conjecture to 10.
 - N2b (LE ≥ 2(n − α), arXiv 2611.03879) studied in depth: clique chains are safe by Ky Fan's inequality, all threshold
   graphs to 20 vertices and complete multipartite graphs to 60 hold, and every 1- or 2-edge edit of an equality graph
   raises the slack by at least 1.2. Overfull conjecture: half of 11 vertices clean.
