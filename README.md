@@ -95,7 +95,7 @@ lean lean/Nontheorems/Wowii425e.lean                # a Lean certificate (core l
 | [`benchmark/`](benchmark) | Known-false conjectures for measuring a system |
 | [`docs/`](docs), [`templates/`](templates) | The full registry table, related work, the verify guide, and page templates |
 
-To add a conjecture, a counterexample or a tool, see [CONTRIBUTING.md](.github/CONTRIBUTING.md). [Related work](docs/related-work.md)
+The project page is at [nahatav.github.io/nontheorems](https://nahatav.github.io/nontheorems/). To add a conjecture, a counterexample or a tool, see [CONTRIBUTING.md](.github/CONTRIBUTING.md). [Related work](docs/related-work.md)
 covers the projects we learned from and others doing similar work, among them [Formal Conjectures](https://github.com/google-deepmind/formal-conjectures),
 the [Erdős problems database](https://github.com/teorth/erdosproblems) and [OpenEvolve](https://github.com/codelion/openevolve).
 
