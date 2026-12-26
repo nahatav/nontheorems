@@ -1,7 +1,5 @@
 # A counterexample to a conjecture of Jia and Song on remoteness and the second distance eigenvalue
 
-Valmik Nahata · December 2026 · computer-checked, not peer reviewed
-
 *Abstract.* Conjecture 3.8 of Jia and Song [1] gives a lower bound for the remoteness plus the second largest distance
 eigenvalue of a connected graph. We show by an exact computation that the bowtie, two triangles sharing a vertex,
 violates it, and that a family of graphs violates it by an amount tending to 1/6. The bowtie is the smallest

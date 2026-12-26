@@ -1,7 +1,5 @@
 # A counterexample to a Brouwer-type bound for uniform caterpillars
 
-Valmik Nahata · December 2026 · computer-checked, not peer reviewed
-
 *Abstract.* Theorem 3.2 of Alali, Rani, Mir and Nisar [1] bounds the sum of the largest distance Laplacian
 eigenvalues of a uniform caterpillar by its Wiener index plus a binomial coefficient. We show that the comb on ten
 vertices violates the bound, with a short proof from its characteristic polynomial, and that every comb whose spine
