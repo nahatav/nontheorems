@@ -123,6 +123,7 @@ WSL queue: `~/hunt/out/runq.sh` starts the next line of `jobs.txt` whenever fewe
   finished order-256 cases hit the 3-hour limit undecided, so these need a faster method, not more time.
 
 ## Finished 26 December
+- Foley–Hoàng–Merkel conjecture, every connected (claw, net)-free graph on 13 vertices (22,882,200): all e-positive ([notes](../../problems/foley-hoang-merkel.md)).
 - Grünbaum's conjecture, Γ(12; 2): empty (48,211,095,992 connected graphs on 12 vertices with minimum degree ≥ 4, 16 cloud jobs) ([notes](../../problems/grunbaum-longest-cycles.md)).
 - Local irregularity, doubled version, every connected graph on 11 vertices (1,006,700,565): all colourable ([notes](../../problems/local-irregularity.md)).
 - D-colouring conjecture, every connected graph on 11 vertices: none needs more than C(Δ+1, 2) colours ([notes](../../problems/d-colouring-diamonds.md)).

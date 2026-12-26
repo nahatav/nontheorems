@@ -43,7 +43,7 @@ All programs are in `src/formalconj/` and use exact integer arithmetic.
 | Statement | Method | Range | Result |
 |---|---|---|---|
 | A391791 | dynamic programming over (coins left, basket difference), layer by layer, values scaled by 2^k so they stay integers (`baskets.c`; `baskets_brute.py` plays the game directly for n ≤ 8) | n ≤ 23 | holds; reproduces all 22 listed terms and finds a(23) = 884,741,548 |
-| A394752 | Grundy values from the move rule, with a test for ultimate periodicity (`octal.c`) | heaps ≤ 20,000 | no P-position after 286; the values grow without bound, so no period exists to prove the conjecture |
+| A394752 | Grundy values from the move rule, with a test for ultimate periodicity (`octal.c`) | heaps ≤ 10⁶ | no P-position after 286; every value is at most 256, and no period p ≤ N/3 can be confirmed within N = 10⁶, so periodicity does not yet prove the conjecture |
 | A399658 | direct simulation (`walk.c`) | n ≤ 100,000 | holds; min (a(n) − n²)/n = −3.3854 at n = 16,384, as in the entry |
 | Toda primes | sieve over p − 1 dividing 4n (`toda.c`) | n ≤ 3·10⁸ | every n has at least two |
 | S(k) | S(k) as a sum of floor sums, O(log k) per term (`thetaS2.c`), checked against direct summation for k < 300 | primes k ≤ 300,000 | all four bounds hold; min S(k)/k for k > 3119 is 3.0254, at k = 4139 |

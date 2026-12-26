@@ -30,6 +30,6 @@ arc graphs are e-positive. The proof is not checked here.
 | 10 | 22,386 | all e-positive |
 | 11 | 158,791 | all e-positive |
 | 12 | 1,570,272 | all e-positive |
-| 13, part 1 of 4 | 5,720,550 of 22,882,200 | all e-positive |
+| 13 | 22,882,200 | all e-positive |
 
-The other three parts at 13 vertices are queued. Consistent with the claimed proof. Unreviewed.
+The 13-vertex run was split into four parts of 5,720,550 graphs each (every fourth line of the list). Consistent with the claimed proof. Unreviewed.
