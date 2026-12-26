@@ -57,8 +57,9 @@ tight by construction (or, for the triangle, stay at least 0.7% below). The larg
 
 3. *Annealing beyond the exhaustive range* (`src/laplacian/lanneal.c`): edge toggles on connected graphs, maximising
    (μ − bound)/μ. As a control it finds counterexamples to Bounds 36 and 54 at 12 vertices within 15 seconds. For Bounds
-   44 and 46 at 16 vertices it reaches equality (biregular bipartite graphs) but never exceeds it. Longer runs at 16 to 30
-   vertices are queued.
+   44 and 46 at 16 vertices it reaches equality (biregular bipartite graphs) but never exceeds it. Ninety-minute runs on
+   Colab, about 4 × 10⁸ evaluations per bound, reach equality at 14, 18, 20 and 24 vertices (and 30 for Bound 46) and never
+   exceed it; at 30 and 40 vertices the best found stays below the bound.
 
 **A note on Bound 48.** As printed in the 2024 appendix, Bound 48 already fails for the path P₃: μ(P₃) = 3, while the
 bound is 10/(2 + √2) ≈ 2.93. So the appendix may differ from the 2006 original there. It is refuted either way.
