@@ -1,12 +1,62 @@
 # WOWII 425e: counterexample (no earlier refutation found)
 
-**Statement** (Graffiti.pc, Written on the Wall II, 8 Dec 2010, listed open): for a connected graph G on n > 3 vertices
+## Statement
+
+Graffiti.pc, Written on the Wall II, 8 Dec 2010, listed open: for a connected graph G on n > 3 vertices
 with D its set of neighbour dominators, i(G) <= 4|T_min(G)| + |E(G[D])|.
 
 i = independent domination number. T_min(G) = the vertices lying in the fewest triangles (def. 51).
 v is a neighbour dominator if N[u] is contained in N[v] for some other vertex u (def. 120).
 
-**It is false, and the gap is unbounded.** Take the complete tripartite graph K_{m,m,m} with parts X, Y, Z (m >= 2)
+### Reading
+
+T_min is read as a set of vertices because the statement writes |T_min(G)|. If it meant the smallest triangle
+count, the bound here is 0 and the statement fails as well.
+
+## What is known
+
+### Independent corroboration
+
+The graffiti-lean repository (evanmroche, 8 December 2026) tested 425e under the same set
+reading on all connected graphs with up to 10 vertices and on 11-vertex extensions, and found no counterexample. That
+agrees with our minimum of 12. It refuted the sister conjecture 425d instead.
+
+### Prior work searched again, 25 Dec 2026
+
+GitHub code and issues, the-omega-institute/trureturing, vjdad4m/maths, sparklesviii23/solved-conjectures, graffiti-lean, AIAYN-creator/graffiti-counterexamples: no refutation of 425e.
+
+### Prior work searched, 24 Dec 2026
+
+Official register (open, no submission), formal-conjectures issues and PRs (PR 9652 skips
+425e as undefined notation), Palomar, Zenodo, GitHub repositories and code search, AI Village log, web search. No refutation found.
+That is not proof that none exists. Nothing has been submitted anywhere.
+
+## What we checked
+
+### Lean
+
+`lean/Nontheorems/Wowii425e.lean` proves, with the Lean 4 kernel (core library only, `decide +kernel`), that
+`K_??ww[XJNNd` is a simple connected graph with |T_min| = 1, no edges in G[D], every independent dominating set of size
+at least 5, and one of size exactly 5. The final theorem `not_425e` states that no independent dominating set meets the
+bound. Axioms: propext, Quot.sound. Changing any claimed value makes the file fail to check.
+
+### Rechecked 24 December 2026
+
+With GitHub code search (the check that had been missing): no refutation of 425e found.
+
+### Rechecked 25 December 2026
+
+Statement and definitions reread in the archived WOWII pages (web.archive.org, May 2024;
+the live site was down): 425e is listed as open; T_min is "the set of vertices incident with the fewest triangles" (from 420c);
+"v (neighbor) dominates u if N[u] is contained in N[v]" (definition 120). New bitmask code (`verify/recheck_425e.py`) confirms
+both 12-vertex graphs and the family from m = 5 under either reading of the set of neighbor dominators (the vertices that
+dominate, or the vertices dominated). The minimality search used the first reading. Fresh GitHub code search: nothing.
+
+## Result
+
+### It is false, and the gap is unbounded
+
+Take the complete tripartite graph K_{m,m,m} with parts X, Y, Z (m >= 2)
 and attach one pendant vertex w to a vertex x of X.
 
 1. *T_min.* w is in no triangle; every other vertex is in at least one. So |T_min| = 1.
@@ -19,7 +69,9 @@ and attach one pendant vertex w to a vertex x of X.
 
 So i(G) = m while the bound is 4 + 0 = 4: false for every m >= 5 (first member: n = 16, m = 5).
 
-**Smallest order: 12** (computer-assisted, 24 December 2026). Two counterexamples on 12 vertices, both with i = 5 > 4,
+### Smallest order: 12
+
+Computer-assisted, 24 December 2026. Two counterexamples on 12 vertices, both with i = 5 > 4,
 |T_min| = 1, D a single vertex:
 - `K_??ww[XJNNd`, 27 edges (the T_min vertex is a pendant vertex in no triangle)
 - `Ko?BBHe]JrNd`, 29 edges (the T_min vertex has degree 2 and is in no triangle)
@@ -35,29 +87,3 @@ finds every case unsatisfiable for n = 6 to 11. For n <= 5, i <= n - (max degree
 *Trust in the encoding.* With the constant 4 replaced by 1, 2, 3 it agrees with separate brute-force code (`brute.py`) on all
 connected graphs with 5 to 9 vertices, case by case. Orders 10 and 11 were repeated without symmetry breaking: same answer.
 The unsatisfiable answers rest on CaDiCaL; no proof certificates were checked.
-
-**Lean.** `lean/Nontheorems/Wowii425e.lean` proves, with the Lean 4 kernel (core library only, `decide +kernel`), that
-`K_??ww[XJNNd` is a simple connected graph with |T_min| = 1, no edges in G[D], every independent dominating set of size
-at least 5, and one of size exactly 5. The final theorem `not_425e` states that no independent dominating set meets the
-bound. Axioms: propext, Quot.sound. Changing any claimed value makes the file fail to check.
-
-**Independent corroboration.** The graffiti-lean repository (evanmroche, 8 December 2026) tested 425e under the same set
-reading on all connected graphs with up to 10 vertices and on 11-vertex extensions, and found no counterexample. That
-agrees with our minimum of 12. It refuted the sister conjecture 425d instead.
-
-**Reading.** T_min is read as a set of vertices because the statement writes |T_min(G)|. If it meant the smallest triangle
-count, the bound here is 0 and the statement fails as well.
-
-**Prior work searched again, 25 Dec 2026:** GitHub code and issues, the-omega-institute/trureturing, vjdad4m/maths, sparklesviii23/solved-conjectures, graffiti-lean, AIAYN-creator/graffiti-counterexamples: no refutation of 425e.
-
-**Prior work searched, 24 Dec 2026:** official register (open, no submission), formal-conjectures issues and PRs (PR 9652 skips
-425e as undefined notation), Palomar, Zenodo, GitHub repositories and code search, AI Village log, web search. No refutation found.
-That is not proof that none exists. Nothing has been submitted anywhere.
-
-**Rechecked 24 December 2026** with GitHub code search (the check that had been missing): no refutation of 425e found.
-
-**Rechecked 25 December 2026.** Statement and definitions reread in the archived WOWII pages (web.archive.org, May 2024;
-the live site was down): 425e is listed as open; T_min is "the set of vertices incident with the fewest triangles" (from 420c);
-"v (neighbor) dominates u if N[u] is contained in N[v]" (definition 120). New bitmask code (`verify/recheck_425e.py`) confirms
-both 12-vertex graphs and the family from m = 5 under either reading of the set of neighbor dominators (the vertices that
-dominate, or the vertices dominated). The minimality search used the first reading. Fresh GitHub code search: nothing.

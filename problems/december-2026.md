@@ -3,6 +3,7 @@
 Prior-work check for each: GitHub issues and Zenodo by arXiv number, before running anything.
 
 ## Stern Hankel determinants (Han, arXiv 2612.26228): no counterexample
+
 H = det(s(i+j+l)) for 0 <= i,j < n, s = Stern's diatomic sequence. No earlier claim found.
 
 | Conjecture | Paper's range | Range here |
@@ -16,11 +17,13 @@ nonvanishing half is rigorous for these ranges. The predicted zeros are zero mod
 Checked against exact determinants for shifts 0-5, n <= 12, and against the paper's table for x*G1.
 
 ## Weighted graph associahedra (arXiv 2612.20745, Conj. 4.3): no counterexample, dropped
+
 Claim: P_G(y) is magic positive for every graph G and all positive integer weights y. The authors verified all graphs on at most 7 vertices.
 About 14,000 weight vectors on random graphs with 5 and 6 vertices (`src/dec2026/magic.py`, lattice counts checked against brute force): the smallest coefficients
 occur at trees with nearly all weights 1, and move away from zero as n grows. The 7-vertex run produced no tests.
 
 ## Toric line conjecture (arXiv 2612.21013, Conj. 1.3): no counterexample
+
 Claim: for r perfect matchings of a bipartite torus graph with a fixed overlay, the winding polynomial along a lattice line is e-positive. Proved for r = 2.
 Prior work: a partial result for r = 3 (OpenRSI-Foundation/physics-commons issue 2007); no refutation found.
 `src/dec2026/toric.cpp`: about 10.2 million random overlays (repeats possible) on twisted square and honeycomb tori, r = 3-6, at most 12 black vertices,
@@ -28,6 +31,7 @@ lines with up to 11 heights; plus 12 all-ones overlays. No negative coefficient.
 (The first control used a different cube, drawn on the annulus, and gave e1e2 + 15e3; the drawing was wrong, not the counting.)
 
 ## Coloring channels: is the uniform sunflower always optimal? (arXiv 2612.27023, Conj. VII.14): no counterexample
+
 Claim: among t distinct c-sets, 1/(smallest root of I(G,-z)) is largest exactly for the best uniform sunflower (G = pairs lying in a common set).
 Open for t = 4, c >= 11; t = 5, c >= 5; t >= 6, c >= 3. No earlier claim found.
 Why it looked breakable: the best core size is not an integer, so a profile between two core sizes might win.
@@ -38,14 +42,17 @@ This is a heuristic search, not a proof for any pair. Check: `verify/check_sunfl
 A first run printed false "hits": sunflowers written with a symbol "shared" by one set. They are now excluded.
 
 ## Skipped
+
 - arXiv 2612.29742, Conj. 6.6 (averaged matching polynomials are real-rooted): a proof candidate has been public since 21 December (the-omega-institute/trureturing issue 46279).
 - arXiv 2611.38934, Conj. 10.1 (partition parity bias): a proof of a parity-bias conjecture of this type is on Zenodo, and a GitHub issue covers the even case.
 - arXiv 2612.37690 (area/bounce procedure): verified by the author to n = 14, proof announced.
 
 ## Total acquisition on the triangular grid (arXiv 2612.32412)
+
 False, but refuted by others a day earlier (rediscovered here at n = 23): see [triangular-acquisition](triangular-acquisition.md).
 
 ## Not yet examined
+
 2612.15484 (strong edge colouring of bipartite graphs, Ore-degree), 2612.18870 (bonsai trees determine a tree, checked to 26 vertices; read, low priority: the invariants carry far more information than there are trees), 2611.39941 (p-adic valuation of A392714), 2612.11603 (gcd of central binomials; an odd-row counterexample is already public, formal-conjectures issues 11179 and 9803).
 Added on 24 December: 2612.38194 (Lorentzian matrices, C(u_s) = 2^s), 2612.02839 (weighted burning, ceil(sqrt(n w_max)) rounds for trees), 2612.20358 (concurrence sum bound).
 The line "no earlier claim found" that stood here rested on issue search only. GitHub code search (24 December) shows active work by others on

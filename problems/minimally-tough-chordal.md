@@ -1,12 +1,16 @@
 # Minimally tough chordal graphs (Dallard et al., Conjecture 1.2)
 
-**Statement.** A graph is *minimally t-tough* if its toughness is t and deleting any edge lowers it. C. Dallard,
+## Statement
+
+A graph is *minimally t-tough* if its toughness is t and deleting any edge lowers it. C. Dallard,
 B. Fernández, G. Y. Katona, M. Milanič and K. Varga conjectured that no non-complete chordal graph is minimally t-tough
 for any t > 1/2 ([arXiv 2210.00383](https://arxiv.org/abs/2210.00383), Conjecture 1.2). Katona and Varga proved the range
 1/2 < t ≤ 1. The case t > 1 is open in google-deepmind/formal-conjectures (`Arxiv/2603.05100`, from Gollin, Milanič and
 Ogrin, *Minimal toughness in subclasses of weakly chordal graphs*).
 
-**Check here.** `src/tough/extchordal.c` generates connected chordal graphs by adding a simplicial vertex (a vertex
+## What we checked
+
+`src/tough/extchordal.c` generates connected chordal graphs by adding a simplicial vertex (a vertex
 joined to a nonempty clique) and removing isomorphic copies with nauty's `labelg`. Its counts match OEIS
 [A058862](https://oeis.org/A058862) for n = 2 to 11. `src/tough/mintough.c` computes toughness exactly as a fraction
 over all vertex sets, and tests minimality edge by edge whenever t > 1/2. Controls: with the `all` option, general

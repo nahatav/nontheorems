@@ -1,21 +1,32 @@
 # Average eccentricity minus remoteness (Aouchiche and Hansen, AutoGraphiX)
 
-**Source.** M. Aouchiche and P. Hansen, *Proximity and remoteness in graphs: results and conjectures*, Networks 58
+## Statement
+
+### Source
+
+M. Aouchiche and P. Hansen, *Proximity and remoteness in graphs: results and conjectures*, Networks 58
 (2011) 95–102. Stated as Conjecture 2 in J. Sedlar, *Remoteness, proximity and few other distance invariants in graphs*,
 Filomat 27 (2013), [arXiv 1204.1184](https://arxiv.org/abs/1204.1184), who proved it for trees.
 
-**Statement.** For a connected graph on n ≥ 3 vertices with remoteness ρ (largest average distance from a vertex) and
+For a connected graph on n ≥ 3 vertices with remoteness ρ (largest average distance from a vertex) and
 average eccentricity ecc,
 
 ecc − ρ ≤ (3n + 1)(n − 1)/(4n) − n/2 for n odd, and ≤ (n − 1)/4 − 1/(4n − 4) for n even,
 
 with equality if and only if G is the cycle Cₙ.
 
-**Status.** Proved for trees (Sedlar 2013). The 2023 survey [arXiv 2310.12777](https://arxiv.org/abs/2310.12777)
+## What is known
+
+### Status
+
+Proved for trees (Sedlar 2013). The 2023 survey [arXiv 2310.12777](https://arxiv.org/abs/2310.12777)
 records only the tree case, and a search on 25 December 2026 found no proof for general graphs. The companion
 Conjecture 3 (ρ − r) was proved for all graphs by Hua, Chen and Das (Discrete Appl. Math. 2015), and by Wu and Zhang.
 
-**Checked here** (`src/remoteness/agx.c`, exact integer arithmetic):
+## What we checked
+
+`src/remoteness/agx.c`, in exact integer arithmetic, on
+
 - all connected graphs with at most 11 vertices (1,006,700,565 at n = 11);
 - all connected graphs with 11 to 16 vertices and at most n + 3 edges (176,177,728 at n = 16), and with 17 and 18 vertices and at most n + 2 edges (314,209,951 at n = 18).
 

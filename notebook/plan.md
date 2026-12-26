@@ -20,24 +20,24 @@ checking prior work.
 
 ## What to change
 
-1. **Prior work before compute, always.** Run `priorwork` (now including GitHub issues and the trureturing problem slugs) the
+1. Prior work before compute, always. Run `priorwork` (now including GitHub issues and the trureturing problem slugs) the
    moment a target is picked, and again before recording. Add the known competitor repositories as a dedupe list.
-2. **Breadth first.** For every harvested statement, a 15-minute first attack: read the hypotheses for degenerate cases
+2. Breadth first. For every harvested statement, a 15-minute first attack: read the hypotheses for degenerate cases
    (empty, n = 1, disconnected, equality cases), brute force the smallest sizes, and try the obvious extremal families.
    Only then decide on deep compute.
-3. **Play where bots are weak.** The LLM-first pipelines win on cheap constructions. We have an edge on
+3. Play where bots are weak. The LLM-first pipelines win on cheap constructions. We have an edge on
    - exhaustive searches that need custom exact solvers (the damage-game solver, SAT with position encodings, quadratic sieves);
    - minimality: "smallest counterexample" with exhaustive certificates, which nobody else reports;
    - conjectures that need exact computation at scale (q-series to 10⁶ terms, factoring sieves, group enumeration);
    - older literature (pre-2020 papers whose "verified for n ≤ 10" was never revisited), which the arXiv-window readers skip.
-4. **Structured families as a library.** Add generators for Turán, cocktail party, rook, Kneser, circulant, Paley, generalized
+4. Structured families as a library. Add generators for Turán, cocktail party, rook, Kneser, circulant, Paley, generalized
    Petersen, clique-with-pendants, cycle-with-attachments, and their joins and coronas to `nontheorems.graphs`, so that
    `graphcheck` tests every family to n ≈ 100 before annealing.
-5. **Better optimisation.** Seed annealing from the family library and from near-extremal small graphs (what found the
+5. Better optimisation. Seed annealing from the family library and from near-extremal small graphs (what found the
    spectral and damage cases), PatternBoost-style: keep the best 1% and mutate.
-6. **Time windows nobody covers.** Papers from 26 November 2026 onward (after broken-conjectures' window), scanned daily,
+6. Time windows nobody covers. Papers from 26 November 2026 onward (after broken-conjectures' window), scanned daily,
    with prior work checked the same day.
-7. **Certificates.** For minimality claims, save DRAT proofs (SAT) and generation counts (nauty). For each refutation, a Lean
+7. Certificates. For minimality claims, save DRAT proofs (SAT) and generation counts (nauty). For each refutation, a Lean
    statement of the counterexample when the invariants are decidable, as the others do.
 
 ## Update, 25 December (evening)
@@ -47,14 +47,14 @@ Mahoney–Rose IV (2612.32287, proved in Lean by alvinhhh/solved-conjectures the
 nine days before us), and the Liu–Sun–Das and Mubayi–Verstraëte statements (proved, or holding, in the papers themselves).
 What still pays:
 
-- **New OEIS entries.** Our only new refutation of the week (A403966) came from a two-day-old entry, and the large OEIS
+- New OEIS entries. Our only new refutation of the week (A403966) came from a two-day-old entry, and the large OEIS
   efforts work through older conjectures. Sweep `keyword:new` daily.
-- **Speculations beside conjectures.** "We speculate that 5 is the only non-2-good prime" (2612.35186) is a finite claim
+- Speculations beside conjectures. "We speculate that 5 is the only non-2-good prime" (2612.35186) is a finite claim
   checked to 59, sitting next to a non-finite conjecture that readers skip.
-- **Exact searches past the authors' bound, where the bound comes from Mathematica or Sage scripts.** The authors' own
+- Exact searches past the authors' bound, where the bound comes from Mathematica or Sage scripts. The authors' own
   ranges are usually short.
-- **Older conjecture lists with weak checking** (WOWII-style), deduplicated against graffiti-lean and vjdad4m/maths.
-- **Prior-work check in the first minute**, now including alvinhhh/solved-conjectures, sparklesviii23/solved-conjectures,
+- Older conjecture lists with weak checking (WOWII-style), deduplicated against graffiti-lean and vjdad4m/maths.
+- Prior-work check in the first minute, now including alvinhhh/solved-conjectures, sparklesviii23/solved-conjectures,
   the-omega-institute/trureturing, Lean4Human and graffiti-lean.
 
 ## Next targets
@@ -65,25 +65,25 @@ What still pays:
   (SAT with symmetry breaking).
 
 ## Sources and methods added 25 December (from other projects)
-- **AIM problem lists** (aimpl.org, 164 lists): lesser-known named problems with precise statements. 19 combinatorics and
+- AIM problem lists (aimpl.org, 164 lists): lesser-known named problems with precise statements. 19 combinatorics and
   polynomial lists harvested; continue with the rest (probability, analysis, number theory lists have finite cases too).
-- **count-ex-machina** (Sra, arXiv 2608.29595) and the AIMath list of AI proofs and disproofs: prior-work indexes to check
+- count-ex-machina (Sra, arXiv 2608.29595) and the AIMath list of AI proofs and disproofs: prior-work indexes to check
   before calling anything new. Their cases show where counterexamples are falling now: matrix inequalities, real-stable and
   real-rooted polynomials, Schur positivity, determinantal processes. These are continuous problems: search numerically
   (random restarts plus hill climbing on parameters), then certify with exact rational arithmetic or interval bounds.
   Floating point alone gives false hits on ill-conditioned inputs (Fisk search, 25 December), so the exact step is mandatory.
-- **Local search past the exhaustive range** (Wagner 2021, PatternBoost): for conjectures that hold to 10 or 11 vertices,
+- Local search past the exhaustive range (Wagner 2021, PatternBoost): for conjectures that hold to 10 or 11 vertices,
   anneal over larger graphs with the conjectured inequality as the objective (Brouwer, square energy 9.1 so far). Watch the
   trend of the smallest margin with n: a margin that shrinks toward zero is the signal to push harder or find the family.
-- **Structured families after local search**: read the extremal graphs the search finds, guess the family, and compute that
+- Structured families after local search: read the extremal graphs the search finds, guess the family, and compute that
   family at much larger n directly (square energy: cycles with hanging paths up to 300 vertices).
 
 ## Leads, 25 December (night)
-- **google-deepmind/formal-conjectures as a target list and a prior-work check.** Its files tag each statement
+- google-deepmind/formal-conjectures as a target list and a prior-work check. Its files tag each statement
   `research open` or `research solved`, with links to disproofs. All four TxGraffiti conjectures of arXiv 2507.17780 were
   settled there before we looked. Next: list the `research open` files under `FormalConjectures/Arxiv/` and
   `FormalConjectures/Wikipedia/` that are finite graph or integer statements, and check each against the registry first.
-- **Equitable partitions as a search space** (`src/laplacian/eqp.c`). For any bound built from local degree data, the
+- Equitable partitions as a search space (`src/laplacian/eqp.c`). For any bound built from local degree data, the
   quotient matrix of an equitable partition gives a sound lower bound for the spectral side and the exact value of the
   local side, over graphs of every size at once. It rediscovered 30 known refutations of the Brankov–Hansen–Stevanović
   list in seconds. Reuse it on other automatically generated local-degree bounds: signless Laplacian index bounds
@@ -91,7 +91,7 @@ What still pays:
   (2010)) left 18 of 152 cases open (q₁ against clique, chromatic, independence, domination and matching numbers, girth,
   diameter, radius, Randić index, distances). The GERAD preprint PDF is gone (404), so rebuild the open list from citing
   papers on arXiv (Abreu–Nikiforov 1209.3214 proved one, Alencar–Lima refuted two, Ning–Peng 1601.03511 on Randić).
-- **Graffiti spectral conjectures left open by Monte Carlo search** ([arXiv 2409.18626](https://arxiv.org/abs/2409.18626),
+- Graffiti spectral conjectures left open by Monte Carlo search ([arXiv 2409.18626](https://arxiv.org/abs/2409.18626),
   Table 1): 290, 284, 195, 21, 39, 143, 154, 20, 40, 254, 262, 712, 198, 714, 219, 322, 292, 295, 129, 698, 252, searched
   only by tree search up to 50 or 100 vertices, never exhaustively at small n. Two cautions before any run: the list is
   out of date (Kumar and Pragada, [arXiv 2607.19817](https://arxiv.org/abs/2607.19817), resolve 20 and 21), and the

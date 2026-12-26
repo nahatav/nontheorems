@@ -1,6 +1,8 @@
 # Foley–Hoàng–Merkel conjecture (2019)
 
-**Statement.** Every graph with no induced claw (K_{1,3}) and no induced net (a triangle with one pendant vertex at each
+## Statement
+
+Every graph with no induced claw (K_{1,3}) and no induced net (a triangle with one pendant vertex at each
 corner) has an e-positive chromatic symmetric function. This is Conjecture 22 of A. M. Foley, C. T. Hoàng and
 O. D. Merkel, *Classes of graphs with e-positive chromatic symmetric function*, Electron. J. Combin. 26 (2019), P3.51
 (arXiv 1808.03391); it is equivalent to their Conjecture 21 (a graph is strongly e-positive if and only if it is
@@ -8,7 +10,9 @@ O. D. Merkel, *Classes of graphs with e-positive chromatic symmetric function*, 
 arXiv 2612.37998 (December 2026, with a Lean formalisation), which uses Vailaya's recent theorem that proper circular
 arc graphs are e-positive. The proof is not checked here.
 
-**Check here.** `src/chromsym/epos.c`.
+## What we checked
+
+`src/chromsym/epos.c`.
 - *The class.* Both properties are hereditary, and every connected graph has a vertex whose removal leaves it
   connected, so each connected (claw, net)-free graph on n vertices is a one-vertex extension of one on n − 1. The
   program extends every graph of the level below, keeping a new vertex's neighbourhood only if it has no independent

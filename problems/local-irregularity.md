@@ -1,6 +1,8 @@
 # Local irregularity: total colourings and doubled graphs
 
-**Statements** (both open in google-deepmind/formal-conjectures).
+## Statement
+
+Both open in google-deepmind/formal-conjectures.
 - *Total Local Irregularity Conjecture* (O. Baudon, J. Bensmail, J. Przybyło and M. Woźniak, 2015; as in
   [arXiv 2603.13178](https://arxiv.org/abs/2603.13178), which proves it for cacti, subcubic graphs and split graphs).
   Colour the vertices and edges with 2 colours. The total degree of a vertex in colour i is the number of its edges of
@@ -12,7 +14,9 @@
   (2, 0), (1, 1) or (0, 2) to red and blue, and in each colour the two ends of every edge present have different
   degrees counted with multiplicity.
 
-**Check here.** `src/colouring/liri.c` backtracks over all such colourings, checking each edge as soon as both ends are
+## What we checked
+
+`src/colouring/liri.c` backtracks over all such colourings, checking each edge as soon as both ends are
 fully decided. Controls: K₂ plus an isolated vertex fails the doubled version, as it must. With one colour, the total
 version accepts exactly the locally irregular graphs, and its counts (4, 13, 64 for n = 5, 6, 7) agree with a separate
 Python count.

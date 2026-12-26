@@ -3,9 +3,12 @@
 Source: the official OEIS export (`oeis/oeisdata`), 21,582 entries containing the word "conjecture"; b-files by the bulk route their README describes. Code in `src/oeis`.
 
 ## Counterexample: A403966 ("a(n) is squarefree (n >= 7)")
+
 Entry dated 22 December 2026. a(n) = n# * Sum_{k=0..n-1} k# * Bernoulli(k, 1), with k# the primorial.
 
-**False: a(1589) is divisible by 1709^2.** a(1589) has 4,469 digits, and a(1590) = a(1589) fails too.
+### False: a(1589) is divisible by 1709^2
+
+a(1589) has 4,469 digits, and a(1590) = a(1589) fails too.
 
 Check: `verify/check_a403966.py` (integers and fractions only). It reproduces the 26 listed terms, computes the whole integer a(1589), and separately recomputes the sum modulo 1709^2 from the defining Bernoulli recurrence.
 
@@ -16,15 +19,19 @@ Check: `verify/check_a403966.py` (integers and fractions only). It reproduces th
 - Novelty: no earlier refutation found (GitHub code search, web search, 24 December). Low significance: a two-day-old remark in an entry, and a failure that heuristics predict. Not reported to OEIS.
 
 ## Found again here, others were first
-- **A083020**, "3^(3^n) + 2 is squarefree for every n" (2003). False: 31^2 divides it for every n == 18 (mod 60), 29^2 for every n == 73 (mod 84). Found by walking v -> v^3 mod q^2 over primes q (`src/oeis/a083020.cpp`) and rechecked with the exact exponent 3^18 in Python. Already refuted in lefttosolve2/open-math-agents (28 November 2026, n = 73) and listed in VikramMenon09/oeis-counterexamples (n = 18). n = 0..3 are squarefree.
-- **A096098**, conjecture (1) "every concatenation is squarefree": false on the entry's own data. a(12) = 49 divides the concatenation of a(1..11), and a(14) = 9 that of a(1..13). Trivial, and the entry already notes that 49 and 9 are terms.
+
+- A083020, "3^(3^n) + 2 is squarefree for every n" (2003). False: 31^2 divides it for every n == 18 (mod 60), 29^2 for every n == 73 (mod 84). Found by walking v -> v^3 mod q^2 over primes q (`src/oeis/a083020.cpp`) and rechecked with the exact exponent 3^18 in Python. Already refuted in lefttosolve2/open-math-agents (28 November 2026, n = 73) and listed in VikramMenon09/oeis-counterexamples (n = 18). n = 0..3 are squarefree.
+- A096098, conjecture (1) "every concatenation is squarefree": false on the entry's own data. a(12) = 49 divides the concatenation of a(1..11), and a(14) = 9 that of a(1..13). Trivial, and the entry already notes that 49 and 9 are terms.
 
 ## Settled as true here (short proofs, nobody else has reviewed them)
 
 ### A072041: every "-1, no such number" value is correct
+
 a(n) = smallest N equal to k + reverse(k) for exactly n integers k. The entry calls its -1 values conjectural, with "a rather low degree of confirmation" (later checked for k <= 10^8).
 
-**Result.** For n >= 1 the value n is attained if and only if n is 7-smooth or n is one of the exceptional totals 67, 68, 521, 524, 528, 530, 536, 544, 641, 642, 664, 668, 4123, ... So all -1 terms listed (n <= 54) are right.
+#### Result
+
+For n >= 1 the value n is attained if and only if n is 7-smooth or n is one of the exceptional totals 67, 68, 521, 524, 528, 530, 536, 544, 641, 642, 664, 668, 4123, ... So all -1 terms listed (n <= 54) are right.
 
 1. Let k have d digits. The pair sums s_i = k_i + k_(d-1-i) lie in 0..18, form a palindrome, and N = sum s_i 10^i.
 2. For fixed d, N determines s. If s and t give the same N, then e = s - t is a palindrome with entries in [-18, 18] and e_0 divisible by 10. If |e_0| = 10, the outer entry contributes 10^d in absolute value, while the entries below it contribute at most 18(10^(d-1) - 1)/9 < 10^d. So e_0 = 0, and the argument repeats inwards.
@@ -36,13 +43,16 @@ a(n) = smallest N equal to k + reverse(k) for exactly n integers k. The entry ca
 Checked by brute force: k < 10^7 gives exactly 67, 68, 521, 641, 664, 668 as counts that are not 7-smooth, at the N the automaton predicts, and the 55 listed terms agree (`verify/check_oeis_proved.py`).
 
 ### A394407: "all primes p != 3 are terms" (checked by others to 10^6)
+
 Suppose m < p and phi(m)/tau(m) = (p-1)/2. If tau(m) >= 3 then phi(m) >= 3(p-1)/2 >= p for p >= 3, impossible. If tau(m) = 2 then m is prime and m = p. If tau(m) = 1 then m = 1 and p = 3. For p = 2 the only m is 1, and 1 != 1/2.
 
 ### A256386: "all terms > 8 are primes"
+
 x*y + x + y with x, y > 1 means m + 1 is a product of two factors >= 3. The numbers without such a product are 1, 2, 4, 8, primes and doubled primes. So m > 8 is a term exactly when m-1, m, m+2, m+3 are each prime or twice a prime (or 8 = m-1, but 9 is not a term).
 If m were even, one of m, m+2 would be a multiple of 4 above 8, impossible. So m is odd, m and m+2 are prime, and (m-1)/2 and (m+3)/2 are prime. This also proves the formula by Ngom in the entry, checked there to 10^9.
 
 ### A215926: "a(n) is 1, 3, or a power of 2" (reduced to a classical open problem)
+
 a(n) = smallest deficient k with k*n non-deficient (n >= 2). Write h(m) = sigma(m)/m.
 - n even, not a multiple of 3: h(3n) = (4/3)h(n) >= (4/3)(3/2) = 2, so a(n) <= 3. If n is a multiple of 6, a(n) = 1.
 - n odd: suppose a(n) = k with 2^a < k < 2^(a+1). Then 2^a * n is deficient, so h(k) >= 2/h(n) > h(2^a) = 2 - 1/2^a. With d = 2k - sigma(k) >= 1 this gives d < k/2^a < 2, so d = 1.
@@ -50,6 +60,7 @@ a(n) = smallest deficient k with k*n non-deficient (n >= 2). Write h(m) = sigma(
 So a counterexample needs an almost perfect number (sigma(k) = 2k - 1) that is not a power of 2. None is known, so searching here is pointless. Unreviewed.
 
 ## Rediscovered: cellular automaton formulas
+
 780 cellular automaton sequences recomputed (row values to stage 400 in 2D and 500 in 1D). No mismatch with any listed term. 1,694 conjectured formulas tested, 1,680 hold, 446 skipped. All failures were known already:
 
 | Entries | First failure | Who had it |
@@ -61,16 +72,19 @@ So a counterexample needs an almost perfect number (sigma(k) = 2k - 1) that is n
 Recheck with separate code: `verify/check_oeis_ca.py` (five of the eight entries).
 
 ## Extended: A001034, orders of simple groups that are not Zumkeller
+
 The entry conjectures that every order of a noncyclic simple group is a Zumkeller number, and a later comment there already
 refutes it: a(175) = 138297600 = |PSp(4,7)| is a square, so sigma is odd, and it is "the only counterexample among the first
-457 terms". **Not ours.** Extending to the 10,000 b-file terms: 149 terms fail. The next one is a(458) = 7507189548 =
+457 terms". Not ours. Extending to the 10,000 b-file terms: 149 terms fail. The next one is a(458) = 7507189548 =
 |PSL(2,2467)|, then a(600) = |PSL(2,3547)| and a(721) = |PSL(2,4517)|; one term was left undecided. Recheck:
 `verify/check_a001034_zumkeller.py` (exact subset sums for a(175), a(458), a(600), a(721)).
 
 ## Formulas against longer b-files
+
 6,277 formulas read by machine; 57 contradict their own displayed terms (not examined, some are offset or reading problems). Of those with longer b-files, 4,190 were confirmed. Failures: A210247 and A285842, both already marked false in the entries. A285542 and A285543 looked false at n = 53 only because of floating point.
 
 ## Tested, no counterexample
+
 | Entry | Claim | Range here |
 |---|---|---|
 | A403235 | no prime power p^n (n >= 2, p != 5) is a term | to 40,000; see below |
@@ -87,9 +101,12 @@ refutes it: a(175) = 138297600 = |PSp(4,7)| is a square, so sigma is odd, and it
 | A001599 | every harmonic (Ore) number > 1 is Zumkeller (entry: checked for n <= 50) | all 10,000 b-file terms (to 20 digits): each is practical with even sigma, hence Zumkeller |
 | A402420 | 483 is the largest w with no solution of x^2 + y^3 + z^4 = w^5 | listed terms reproduced; the entry already covers w <= 10^4 and the cost grows like w^2.5, so not extended |
 
-**A403235 comes down to Wall-Sun-Sun primes** (short argument, unreviewed). For odd k the condition reads L_k * L_{2j} = +-2 (mod k). With k = p^n, L_k = 1 (mod p), so L_{2j} = +-2 (mod p). Since L_{2j} -+ 2(-1)^j is 5F_j^2 or L_j^2, the same congruence holds mod p^2. Then L_p = 1 (mod p^2), which means p is a Wall-Sun-Sun prime. None is known, so searching here is pointless.
+### A403235 comes down to Wall-Sun-Sun primes
+
+Short argument, unreviewed. For odd k the condition reads L_k * L_{2j} = +-2 (mod k). With k = p^n, L_k = 1 (mod p), so L_{2j} = +-2 (mod p). Since L_{2j} -+ 2(-1)^j is 5F_j^2 or L_j^2, the same congruence holds mod p^2. Then L_p = 1 (mod p^2), which means p is a Wall-Sun-Sun prime. None is known, so searching here is pointless.
 
 ## Next
+
 All uncovered entries kept by the filter have now been read. What is left of the shortlist:
 - A245211 ("21 is the only n with sum of d*tau(d) over proper divisors equal to n") and A245212 ("a(n) = sigma(n) only for powers of 2"): not tested.
 - A261307 ("values after a zero are prime"): reductions already exist in lefttosolve2/open-math-agents. Low priority.
@@ -100,6 +117,8 @@ All uncovered entries kept by the filter have now been read. What is left of the
 - The 57 formulas that contradict their displayed terms.
 - Dropped, with reasons: squarefree claims A302109, A225239, A096097 (settled in the entries), A127317 (needs a Wieferich prime); A103663 (about 10^-4 expected further bases).
 
-**A403966 rechecked 25 December 2026** with separate code (`verify/recheck_a403966_mod.py`): terms a(0..18) from the
+### A403966 rechecked 25 December 2026
+
+With separate code (`verify/recheck_a403966_mod.py`): terms a(0..18) from the
 definition match the OEIS data, and a(n) mod 1709^2 is 0 for n = 1589, 1590 and nonzero for n = 1588, with Bernoulli numbers
 computed modulo 1709^2. The OEIS entry (revision 15) still states the conjecture.

@@ -1,11 +1,19 @@
 # Aouchiche and Hansen's conjectures on distance Laplacian eigenvalues
 
-**Source.** M. Aouchiche and P. Hansen, *Two Laplacians for the distance matrix of a graph*, Linear Algebra Appl. 439
+## Statement
+
+### Source
+
+M. Aouchiche and P. Hansen, *Two Laplacians for the distance matrix of a graph*, Linear Algebra Appl. 439
 (2013) 21–33; preprint GERAD G-2011-77 (*A Laplacian for the distance matrix of a graph*), Conjectures 5.1–5.3. Here
 ∂ᴸ₁ ≥ ∂ᴸ₂ ≥ … are the eigenvalues of diag(Tr) − D.
 
-**Status of the parts** (from the survey in [arXiv 1705.07419](https://arxiv.org/abs/1705.07419) and a web search,
-25 December 2026):
+## What is known
+
+### Status of the parts
+
+from the survey in [arXiv 1705.07419](https://arxiv.org/abs/1705.07419) and a web search,
+25 December 2026:
 
 | Part | Statement | Status |
 |---|---|---|
@@ -19,14 +27,10 @@
 | 5.3 (d) | unicyclic, n ≥ 10: ∂ᴸ₂ ≤ ∂ᴸ₂ of the kite, equality iff kite | no proof found |
 | 5.3 (e) | unicyclic, n ≥ 6: ∂ᴸ₂ ≥ ∂ᴸ₂(Sₙ⁺), equality iff Sₙ⁺ | proved for n ≥ 7; the tie at n = 6 (C₅ with a pendant vertex) is already published |
 
-**Finding (5.3 (b)).** At n = 5 the spider S(1, 1, 2), a vertex with two leaves and a path of length 2, has
-distance Laplacian characteristic polynomial x(x − 10)(x − 6)(x² − 20x + 95). For P₅ it is
-x(x − 10)(x − 7)(x² − 23x + 122). Both have ∂ᴸ₂ = 10 exactly, so the path is not the unique maximiser at n = 5. The
-inequality still holds there. This is a slip in the equality clause, of low significance. At n = 7 the stated
-exception is the spider S(2, 2, 2). `verify/check_ah_dl2.py` checks it exactly.
+## What we checked
 
-**Checked here** (`src/remoteness/dlc.c`, which reports the extremes of ∂ᴸ₁ and ∂ᴸ₂ over all graphs, trees and
-unicyclic graphs, with the graphs attaining them):
+`src/remoteness/dlc.c`, which reports the extremes of ∂ᴸ₁ and ∂ᴸ₂ over all graphs, trees and
+unicyclic graphs, with the graphs attaining them:
 - all connected graphs with 4 to 9 vertices: every proved part agrees, which serves as a control. The open parts hold,
   apart from the n = 5 tie, and the path is the unique maximiser of ∂ᴸ₂ at n = 6, 8 and 9;
 - all trees with 10 to 20 vertices (nauty `gentreeg`): the path is the unique tree maximising ∂ᴸ₂, which equals
@@ -39,3 +43,13 @@ unicyclic graphs, with the graphs attaining them):
   (∂ᴸ₂ = 55 = C(11, 2)), and the kite is the unique unicyclic maximiser of both.
 
 Unreviewed.
+
+## Result
+
+### Finding (5.3 (b))
+
+At n = 5 the spider S(1, 1, 2), a vertex with two leaves and a path of length 2, has
+distance Laplacian characteristic polynomial x(x − 10)(x − 6)(x² − 20x + 95). For P₅ it is
+x(x − 10)(x − 7)(x² − 23x + 122). Both have ∂ᴸ₂ = 10 exactly, so the path is not the unique maximiser at n = 5. The
+inequality still holds there. This is a slip in the equality clause, of low significance. At n = 7 the stated
+exception is the spider S(2, 2, 2). `verify/check_ah_dl2.py` checks it exactly.

@@ -11,16 +11,20 @@ Statements and "open" status: official register (conjectures.json), read 24 Dece
 | 430c | already refuted (Dobzinski, on the register) |
 | 392b | already settled (formal-conjectures marks it solved) |
 
-**Search:** `src/wowii3/w.cpp`, all connected graphs with 4 to 10 vertices, connected bipartite graphs with 11. Validated against separate
+## Search
+
+`src/wowii3/w.cpp`, all connected graphs with 4 to 10 vertices, connected bipartite graphs with 11. Validated against separate
 integer-programming code (`src/wowii3/val.py`): 228 graphs, all nine slacks and the set H, no mismatch.
 Prior-work check so far: one GitHub code search per number for 232, 325, 397c, 412b, 436c. Not yet done for 412d and 418b.
 
 ## 397c: gamma_2 <= |V - N(P)| + gamma(G^2), P the pendants
+
 Let S = N(P). V - S is 2-dominating except at the set S1 of supports with exactly one neighbour outside S (their pendant). Let D dominate
 G^2. For s in S1 its pendant is within distance 2 of some d in D, so d is the pendant, s, or another neighbour of s, which lies in S.
 Replacing pendants by their supports gives T inside S, |T| <= |D|, that dominates S1. Then (V - S) + T is 2-dominating.
 
 ## 418b: i <= alpha(G - A) + |E(G[N(A)])| p, A the minimum degree vertices, p the path cover number
+
 Let N = N(A), E = |E(G[N])|. DeLaVina settles E = 0. Pick one endpoint of each edge of G[N]; call the set T, |T| <= E. Extend the
 independent set N - T to a maximal independent set J. If v is in J and A, no neighbour of v is in J, so N(v) is inside T. So
 i <= alpha(G - A) + q with q = |J and A|. Removing T isolates those q vertices, so q <= p + |T| <= p + E. It suffices that q <= E p.
@@ -31,17 +35,19 @@ i <= alpha(G - A) + q with q = |J and A|. Removing T isolates those q vertices, 
   most 2E + 1, and those with N(v) inside T and inside U - T are disjoint, so one of the two choices gives q <= E.
 
 ## 412d and 412b (bipartite G, H the union of the maximum critical independent sets)
+
 In a bipartite graph H is the union of all maximum independent sets. Gallai-Edmonds: V = D + A + C with D independent, A = N(D), C perfectly
 matched, H = D + C, and every nonempty Z in A has at least |Z| + 1 neighbours in D.
-- **412d, gamma_t <= |H|.** C totally dominates itself. If A is nonempty, Lovasz's theorem picks two D-neighbours for each a in A so that these
+- 412d, gamma_t <= |H|. C totally dominates itself. If A is nonempty, Lovasz's theorem picks two D-neighbours for each a in A so that these
   pairs form a forest F on D. A minimum vertex cover of F totally dominates A; a minimum edge cover (elements of A) plus one neighbour for each
   isolated vertex of F totally dominates D. By Konig and Gallai these use at most |D| vertices.
-- **412b, |H| >= c_L(G[N(P)]) + alpha(G[A_2]).** (The other half is on the register.) Pendants lie outside A. Let L be a largest component of
+- 412b, |H| >= c_L(G[N(P)]) + alpha(G[A_2]). (The other half is on the register.) Pendants lie outside A. Let L be a largest component of
   G[N(P)], P_L one pendant per vertex of L, S a maximum independent set of degree-2 vertices, S' = S and A. Then N(S') lies in D, has at least
   |S'| + 1 elements and misses S. If |L| >= 2, a vertex of S' in L would have its other neighbour t in L and in D, forcing t's pendant into A,
   impossible; so N(S') misses P_L, and P_L, S - S', N(S') are disjoint parts of H. If |L| = 1 the overlap is at most one vertex, paid for by the +1.
 
 ## 436c: alpha_2 <= k WP(co-G) + Delta(G[D])
+
 By the known bound only k = 1, Delta(G[D]) = 0, m = alpha_2 = WP(co-G) + 1 is left. Let S be a 2-independent m-set, O the rest. Fewer than m
 vertices have degree <= n - m, and members of S have degree <= n - m + 1, so some s in S has a partner s' in S and is adjacent to all of O.
 Then N[s'] is inside N[s], so s is in D. A pendant with its neighbour in O would put that neighbour in D next to s: impossible. A pendant in O

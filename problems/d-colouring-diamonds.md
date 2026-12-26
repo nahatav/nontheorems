@@ -1,12 +1,16 @@
 # D-colourings: proper edge colourings with rainbow diamonds
 
-**Statement.** A *D-colouring* of a graph is a proper edge colouring in which every diamond (K₄ minus an edge) gets
+## Statement
+
+A *D-colouring* of a graph is a proper edge colouring in which every diamond (K₄ minus an edge) gets
 five distinct colours; χ'_D(G) is the least number of colours. Conjecture 1.4 of
 [arXiv 2606.06831](https://arxiv.org/abs/2606.06831) (open in google-deepmind/formal-conjectures) says that
 χ'_D(G) ≤ C(Δ + 1, 2) = Δ²/2 + Δ/2 for every graph of maximum degree Δ. K_{Δ+1} attains the bound. The paper proves
 the conjecture for Δ ≤ 5 and proves χ'_D ≤ 9Δ²/16 + Δ/2 in general, so Δ = 6 with 21 colours is the first open case.
 
-**Check here.** Two edges must get different colours exactly when they share a vertex, or they are disjoint and at
+## What we checked
+
+Two edges must get different colours exactly when they share a vertex, or they are disjoint and at
 least 3 of the 4 pairs between their ends are edges (then they are opposite edges of a diamond). So χ'_D is the
 chromatic number of this conflict graph on E(G). `src/colouring/dcol.c` decides by DSatur backtracking whether
 C(Δ + 1, 2) colours suffice, and whether one fewer does. Graphs with at most C(Δ + 1, 2) edges colour trivially and are

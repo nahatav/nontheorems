@@ -2,7 +2,7 @@
 
 s⁺(G) and s⁻(G) are the sums of squares of the positive and negative adjacency eigenvalues. The base conjecture of
 Elphick, Farber, Goldberg and Wocjan, min(s⁺, s⁻) ≥ n − 1 for connected G, is proved (Liu, Tang, Zhang; arXiv 2607.18031),
-and its equality cases (Conjecture 9.2 below) are settled in arXiv 2608.17329. **Not ours.** The refinements:
+and its equality cases (Conjecture 9.2 below) are settled in arXiv 2608.17329. Not ours. The refinements:
 
 | Conjecture | Statement | Status elsewhere | Checked here |
 |---|---|---|---|

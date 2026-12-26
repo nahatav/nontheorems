@@ -2,14 +2,14 @@
 
 A candidate counts only after all four checks.
 
-1. **A second program.** Recompute the claim from the definitions with code that shares nothing with the search:
+1. A second program. Recompute the claim from the definitions with code that shares nothing with the search:
    different language or library, different algorithm where possible. Two programs must agree exactly.
-2. **Exact arithmetic.** Integers and fractions, or exact algebraic methods. No floating point in the final check.
-3. **The statement, reread.** Check the candidate against the original wording and every reading noted in triage.
-4. **The literature, again.** Search once more for the specific counterexample, its size, and the conjecture's name.
+2. Exact arithmetic. Integers and fractions, or exact algebraic methods. No floating point in the final check.
+3. The statement, reread. Check the candidate against the original wording and every reading noted in triage.
+4. The literature, again. Search once more for the specific counterexample, its size, and the conjecture's name.
    Others may have found it while you were searching.
 
-**Stronger certificates, where they apply.**
+## Stronger certificates, where they apply
 - *Lean.* For a finite claim about one explicit object, write a Lean file that states it and closes it with
   `decide +kernel`, using the core library only, and end it with `#print axioms`. `verify/check_lean.py` checks it.
 - *Minimality.* For "smallest counterexample", record how smaller sizes were excluded (exhaustive generation, SAT, a

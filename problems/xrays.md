@@ -1,8 +1,9 @@
 # X-rays of permutations and tournament scores
 
-**Status: no counterexample. Open as far as I could find (24 December 2026).**
-
 ## Statement
+
+Status: no counterexample. Open as far as I could find (24 December 2026).
+
 Davis and Schroeder, "Relating tournaments and permutations with xrays", arXiv 2606.21532, Conjecture 4.17.
 A sequence s_0 <= ... <= s_{n-1} is admissible if s_0+...+s_{t-1} >= t(t-1) for all t, with equality at t = n.
 Its shape is the partition of n formed by the multiplicities of its values. A shape is complete if every admissible
@@ -15,7 +16,8 @@ The first is also Nordh's Conjecture 10 on extremal Skolem sets.
 Published checks: all {1^a,2^b,3^e} to n = 13; {1^a,4}, {1^a,5} to a = 7; {2^a,4} to a = 5. Nordh reports his more general Conjecture 8 for sets of size <= 20.
 Prior-work search: web, GitHub, Zenodo, arXiv. No refutation or proof found.
 
-## What was run
+## What we checked
+
 1. `src/xray/xray.cpp`: exact search for phi. Agrees with all n! permutations for n = 5-9 on every shape (no errors), and reproduces
    the paper's counts 14630, 27480 and 13910 and its known failure {2^4,5}.
    About 52.5 million sequences beyond the published range, all realised. Only sequences with no earlier equality are listed, since the others split into smaller cases.
@@ -61,9 +63,13 @@ Prior-work search: web, GitHub, Zenodo, arXiv. No refutation or proof found.
    n = 38-40) hit the time limit and were all realised with a longer one. Exhaustive runs: {2^9,3} (n = 21, 13.7 million sequences) complete, all realised.
    {1,2^8,3} (n = 20): one part of five finished (15.4 million sequences, all realised), four timed out, so that shape is not settled.
 
-## Worth knowing
+### Worth knowing
+
 With all values doubled, some sequence has exactly one realisation at every size tried, n = 6 to 16, for example (2,5,9,13,17,21,25,28).
 Its excess stays at 2. So this case is always one step from failing (`src/xray/fewest.cpp`).
 
-## Next
+## Result
+
+### Next
+
 Low priority: the weakest-looking family passes easily by SAT up to n = 32. Larger K with subset pruning would be the next step.

@@ -94,8 +94,12 @@ def main(argv=None):
         print("created", scaffold(a.id, a.title, a.kind, a.ref, a.statement, a.objects)); return 0
     entries = registry.load()
     if a.cmd == "validate":
+        from . import pages
         errs = registry.validate(entries)
-        print("\n".join(errs) if errs else f"registry valid: {len(entries)} entries"); return 1 if errs else 0
+        print("\n".join(errs) if errs else f"registry valid: {len(entries)} entries")
+        perrs = pages.check()
+        print("\n".join(perrs) if perrs else "pages follow the house format")
+        return 1 if errs or perrs else 0
     if a.cmd == "verify":
         return 1 if V.verify(entries, set(a.ids) or None, a.ci, a.json) else 0
     if a.cmd == "tables":

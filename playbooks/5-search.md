@@ -13,7 +13,7 @@ Pick the tool by the shape and the range. Each row says what a negative result m
 | Annealing (`nontheorems.anneal`) | objects too large to enumerate | nothing; it is a heuristic |
 | Modular scans (`nontheorems.squarefree`) | divisibility claims about huge numbers | no q^2 up to the bound divides a term in range |
 
-**Practice.**
+## Practice
 - Validate the search on known cases first: reproduce a table from the paper, or a known small counterexample.
 - Calibrate every heuristic search on a false control statement of the same kind, and report how many evaluations it
   needed: a search that cannot refute the control says nothing about the target.

@@ -1,24 +1,24 @@
 # {{title}}
 
-**Source.** {{kind}} {{ref}} (give version, section and conjecture number).
+## Statement
+
+{{kind}} {{ref}} (version, section and conjecture number).
 
 > {{statement}}
 
-**Readings.** (quantifiers written out; every reading the wording allows)
+Write out the quantifiers, and every reading the wording allows.
 
-**Published evidence.** (what the authors or others checked)
+## What is known
 
-**Prior work.** (date; where searched; what was found)
+What the authors and others proved or checked, and the prior-work search (date, where, what was found).
 
-## Attempts
+## What we checked
 
-(proof attempts, the step that failed, the shape it suggested)
+Method and code (`src/...`), then a table of what was searched:
 
-## Searches
-
-| Range | Tool | Result |
+| Range | Objects | Result |
 |---|---|---|
 
-## Outcome
+## Result
 
-(refuted / proved / open with range / dropped, and why)
+Refuted (with the counterexample), or no counterexample in the range above, or dropped and why.

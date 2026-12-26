@@ -1,5 +1,7 @@
 # Problems around polynomials (Shapiro and coauthors, arXiv 1503.05295)
 
+## Statement
+
 A 2015 list of conjectures on real polynomials. Status of the computable ones:
 
 | Conjecture | Statement (short) | Status elsewhere | Here |
@@ -10,7 +12,9 @@ A 2015 list of conjectures on real polynomials. Status of the computable ones:
 | 10 (Forsgård, Shapiro) | real zeros ≤ v(f), from the signs of a_k² − a_{k−1}a_{k+1} | open as far as we found | searched |
 | 12 (Shapiro) | Hawaii-type inequality for even degree | resolved (arXiv 2510.08957) | not ours |
 
-**Search** (`src/forsgard/search.py`): random log-coefficients with hill climbing on (real zeros − bound), degrees 3 to
+## What we checked
+
+`src/forsgard/search.py`: random log-coefficients with hill climbing on (real zeros − bound), degrees 3 to
 20, about 150 seconds per conjecture. Real zeros are counted as sign changes of f(−eᵗ) on a 6,000-point grid, with
 terms scaled by the largest one. That count can only be too low, so it cannot report a false violation. Best found: 0
 (equality) for all three. An earlier version that counted zeros with numpy's root finder reported a violation of

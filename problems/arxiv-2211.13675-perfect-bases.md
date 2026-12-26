@@ -1,12 +1,21 @@
 # Perfect restricted s-bases in finite abelian groups
 
-**Source.** B. Bajnok, C. Berson and H. A. Just, *On perfect bases in finite abelian groups*, Involve 15 (2022), 525–536, arXiv 2211.13675, Section 4. Found through arXiv 2612.41269 (Chakraborty), which cites its Question 12.
+## Statement
 
-**Definition.** A subset A of a finite abelian group G with |A| = m is a *perfect restricted s-basis* if every element of G is the sum of at most s distinct elements of A in exactly one way (the empty sum is 0). Then |G| = Σ_{h ≤ s} C(m, h), and it is enough to check that these sums are pairwise distinct.
+### Source
 
-**Known.** m ≤ s: exactly the groups of order 2^m. m = s+1: the cyclic group of order 2^(s+1) − 1 (powers of 2). m = 2s+1: Z2^(2s) and Z2^(2s−2) × Z4. For s = 2 the complete list is Z2, Z4, Z7, Z2², Z2⁴, Z2² × Z4 (their Theorem 3).
+B. Bajnok, C. Berson and H. A. Just, *On perfect bases in finite abelian groups*, Involve 15 (2022), 525–536, arXiv 2211.13675, Section 4. Found through arXiv 2612.41269 (Chakraborty), which cites its Question 12.
 
-**Questions** (verbatim in the paper):
+### Definition
+
+A subset A of a finite abelian group G with |A| = m is a *perfect restricted s-basis* if every element of G is the sum of at most s distinct elements of A in exactly one way (the empty sum is 0). Then |G| = Σ_{h ≤ s} C(m, h), and it is enough to check that these sums are pairwise distinct.
+
+## What is known
+
+m ≤ s: exactly the groups of order 2^m. m = s+1: the cyclic group of order 2^(s+1) − 1 (powers of 2). m = 2s+1: Z2^(2s) and Z2^(2s−2) × Z4. For s = 2 the complete list is Z2, Z4, Z7, Z2², Z2⁴, Z2² × Z4 (their Theorem 3).
+
+### Questions (verbatim in the paper)
+
 - Q6. Are there noncyclic groups with a perfect restricted s-basis of size s+1?
 - Q7. Are there groups with one of size m, s+2 ≤ m ≤ 2s?
 - Q10. Are there other groups of order 2^(2s) with one of size 2s+1?
@@ -14,7 +23,7 @@
 
 The authors write that they had not found examples; the range of their search is not stated.
 
-## Search
+## What we checked
 
 `src/perfectbasis/search.c`: exhaustive backtracking over subsets {a1 < … < am} of Z_n1 × … × Z_nk, keeping the sums of at most s distinct chosen elements and pruning at the first repeat. No symmetry reduction, so every basis is found (counted as ordered sets in the element order). Group orders follow from |G| = Σ_{h ≤ s} C(m, h).
 

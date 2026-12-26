@@ -1,17 +1,25 @@
 # Trees with a vertex of degree 4 are not e-positive (Dahlberg, She and van Willigenburg, 2020)
 
-**Statement.** Conjecture of S. Dahlberg, A. She and S. van Willigenburg, *Schur and e-positivity of trees and cut
+## Statement
+
+Conjecture of S. Dahlberg, A. She and S. van Willigenburg, *Schur and e-positivity of trees and cut
 vertices*, Electron. J. Combin. 27 (2020) P1.2 ([arXiv 1901.02468](https://arxiv.org/abs/1901.02468)): the chromatic
 symmetric function of a tree with maximum degree at least 4 is not e-positive. They checked every tree with at most 12
 vertices.
 
-**Known cases.** Not e-positive if the tree has a vertex of degree at least 5 (Zheng for degree at least 6; Tom,
+## What is known
+
+### Known cases
+
+Not e-positive if the tree has a vertex of degree at least 5 (Zheng for degree at least 6; Tom,
 [arXiv 2409.12934](https://arxiv.org/abs/2409.12934)), if it is a spider of maximum degree 4, or if some vertex of degree
 4 has no leaf neighbour (Tom). Further classes: Li and coauthors,
 [arXiv 2503.09484](https://arxiv.org/abs/2503.09484). The open class: maximum degree 4, every degree-4 vertex adjacent
 to a leaf, not a spider.
 
-**Check here.** `src/chromsym/treepos.c`. X_T = Σ_S (−1)^|S| p_type(S) over edge subsets (Stanley). For a tree the sign
+## What we checked
+
+`src/chromsym/treepos.c`. X_T = Σ_S (−1)^|S| p_type(S) over edge subsets (Stanley). For a tree the sign
 depends only on the type, so a_λ is ± the number of ways to cut T into components of sizes λ, which a dynamic program over
 the rooted tree counts. Each p_λ is expanded in the e-basis through Newton's identity, in exact integers. Trees come from
 nauty's `gentreeg -D4` (maximum degree at most 4).

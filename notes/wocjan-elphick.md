@@ -1,6 +1,6 @@
 # Eigenvalues in the interval (−1, 0)
 
-## Conjecture
+## Statement
 
 From P. Wocjan and C. Elphick, [arXiv 1709.04009](https://arxiv.org/abs/1709.04009). Every graph on $`n`$ vertices has
 at most $`(n-1)/2`$ adjacency eigenvalues in the interval $`(-1, 0)`$. A companion conjecture in the same note says
@@ -24,7 +24,7 @@ A graph with 12 vertices and 33 edges, and characteristic polynomial
 
 It is the smallest: no graph on 11 or fewer vertices breaks either bound.
 
-## Checks
+## How to check
 
 Both counts are exact, by counting real roots of the characteristic polynomials of the graph and its complement in
 rational arithmetic. Smaller graphs are ruled out by an

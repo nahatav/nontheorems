@@ -2,7 +2,9 @@
 
 Survey of 25 December 2026. Source list: the community database (github.com/teorth/erdosproblems, `data/problems.yaml`), which tags 29 open problems as *falsifiable*. Statements were read from the formal-conjectures Lean files (github.com/google-deepmind/formal-conjectures) and the problem pages and forum threads on erdosproblems.com, which were read in a browser.
 
-**Finding.** These problems are heavily searched, largely with AI-assisted tools, and their forum threads record search frontiers far beyond a laptop sweep. The database tag lags behind: #488 is marked falsifiable but its page says it is disproved. Nothing here is a good target for a plain small-case search. A real attempt needs a new idea or a structured family nobody has tried.
+## Finding
+
+These problems are heavily searched, largely with AI-assisted tools, and their forum threads record search frontiers far beyond a laptop sweep. The database tag lags behind: #488 is marked falsifiable but its page says it is disproved. Nothing here is a good target for a plain small-case search. A real attempt needs a new idea or a structured family nobody has tried.
 
 | # | Problem | Where it stands (as recorded on the page or forum) | Verdict |
 |---|---|---|---|
@@ -36,4 +38,6 @@ Survey of 25 December 2026. Source list: the community database (github.com/teor
 | 1082 | Distinct distances, no three collinear | single-point version disproved (8 points); main question open | searched ([notes](erdos-1082.md)) |
 | 1160 | g(n) ≤ g(2^m) for n ≤ 2^m | holds where g is known | skip |
 
-**Possible targets**, each with low odds: #149 at Δ = 4 (a 5-colourable-type search over graphs with maximum degree 4), #743 tree packing for n = 10–12 by SAT, #114 by numerical optimisation over monic polynomials, #677 by direct search.
+## Possible targets
+
+, each with low odds: #149 at Δ = 4 (a 5-colourable-type search over graphs with maximum degree 4), #743 tree packing for n = 10–12 by SAT, #114 by numerical optimisation over monic polynomials, #677 by direct search.

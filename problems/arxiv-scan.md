@@ -1,7 +1,7 @@
 # Scan of arXiv abstracts that state a conjecture
 
 25,875 abstracts harvested; 2,861 have authors stating their own conjecture (`src/scan/filter.py`).
-Two public projects (lefttosolve2/open-math-agents, oneski/left-to-solve-dossiers) already list about 3,400 arXiv papers. **Removing those leaves 1,884 candidates**; start there. About 800 of these have been listed so far.
+Two public projects (lefttosolve2/open-math-agents, oneski/left-to-solve-dossiers) already list about 3,400 arXiv papers. Removing those leaves 1,884 candidates; start there. About 800 of these have been listed so far.
 
 | Paper | Conjecture | Outcome |
 |---|---|---|
@@ -33,6 +33,8 @@ Equality forces q = (n+1)/2 for odd n, and q = n/2 or n/2 + 1 for even n. Exhaus
 Untested, uncovered and finite: 2202.05897 (Rudin-Shapiro autocorrelations), 1012.2928 (uncoverings by spanning trees),
 2612.18870 (bonsai trees), 1609.09684 (planar triangulations), 1602.00935 (tournaments), 1308.6139 (self-complementary graphs), 1712.08666 (Euler numbers mod q).
 
-**Note on 1504.07322.** With x = 2^k, the perfect number for p = 6k+1 is x^6 (2x^6 - 1), and 2x^6 - 1 = (x^2+x-1)^3 + (x^2-x-1)^3 + 1. Multiplying the three terms by x^2 gives three positive cubes.
+## Note on 1504.07322
+
+With x = 2^k, the perfect number for p = 6k+1 is x^6 (2x^6 - 1), and 2x^6 - 1 = (x^2+x-1)^3 + (x^2-x-1)^3 + 1. Multiplying the three terms by x^2 gives three positive cubes.
 arXiv 1705.01074 already reports the case p = 1 mod 6, so this is not new. Complete search (`src/perfect/cubes.cpp`): p = 31 has exactly 8 representations, against 3 for p = 19 and 1 each for p = 5, 7, 13, 17.
 A solution for N/8 also gives one for N, and N contains the factor 2^(p-1), so larger exponents have more chances, not fewer. The remaining cases are therefore poor targets.

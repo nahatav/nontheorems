@@ -1,12 +1,16 @@
 # Erdős Problem 64 (Erdős–Gyárfás conjecture)
 
-**Statement.** Every graph with minimum degree at least 3 contains a cycle whose length is a power of 2. Open. Computer
+## Statement
+
+Every graph with minimum degree at least 3 contains a cycle whose length is a power of 2. Open. Computer
 searches show a counterexample has at least 17 vertices and a cubic one at least 30 (Markström, Royle); MathWorld reports
 cubic graphs checked to 48 vertices (not confirmed here). Markström found cubic graphs on 24 vertices whose only
 power-of-2 cycle length is 16. Proved for some classes (3-connected cubic planar, claw-free planar, diameter 2 for
 lengths 4 or 8, arXiv 2508.19302); minimal counterexamples are mostly cubic (arXiv 2605.22844).
 
-**Search here.** `src/erdosgyarfas/eg.c`: simulated annealing over connected cubic graphs on n vertices with
+## What we checked
+
+`src/erdosgyarfas/eg.c`: simulated annealing over connected cubic graphs on n vertices with
 double-edge switches, minimising 1000·#C₄ + 30·#C₈ + #C₁₆ (exact counts by bounded DFS). A graph with no C₄, C₈ or C₁₆
 is then searched for C₃₂ (and C₆₄ when n ≥ 64). Controls: cycle counts of K₄, the cube and the Petersen graph match.
 

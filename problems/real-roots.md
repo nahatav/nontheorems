@@ -5,18 +5,24 @@ Root counts are exact (integer Sturm chains, `src/roots/gp.py`), checked against
 
 ## False, but others got there first
 
-**Pandey's parity conjecture** (arXiv 2601.03293, Conj. 4.1): for n >= 2k+1, the independence polynomial of GP(n,k) is real-rooted iff k is even.
+### Pandey's parity conjecture
+
+arXiv 2601.03293, Conj. 4.1: for n >= 2k+1, the independence polynomial of GP(n,k) is real-rooted iff k is even.
 - GP(7,2) and GP(7,3) are the same graph, since 2*3 = -1 mod 7. So the statement contradicts itself. In fact GP(7,3) is real-rooted.
 - GP(9,2) has 5 real roots out of 7. The paper's own example k = 2, n = 25 has 18 real roots out of 20.
 - Already refuted by: symmetricfunctions.com, Zenodo 10.5281/zenodo.24968353, github.com/creelie/eConjectureGPParity, github.com/Grasseed/conjecture-disproofs-2026.
 - All these polynomials were log-concave for k <= 3, n <= 30 and k = 4, 5, n <= 21.
 
-**Ordinary descents on skew tableaux** (listed as open on the page): the descent polynomial over SYT of a skew shape is real-rooted.
+### Ordinary descents on skew tableaux
+
+Listed as open on the page: the descent polynomial over SYT of a skew shape is real-rooted.
 - Smallest failure found: 17 cells, shape (15,8)/(6), 5 distinct real roots out of 7. `verify/check_skew.py` lists all tableaux.
 - Shapes overlapping in one column are exactly the posets of Braenden's 2004 counterexamples, which is how it was found here.
 - Already refuted by: Zenodo records 25475139 and 25564992 (December 2026), same size, 17.
 
-**Integral polymatroids** (Thawinrak, arXiv 2612.13314, Conj. 6.3): h* is always real-rooted.
+### Integral polymatroids
+
+Thawinrak, arXiv 2612.13314, Conj. 6.3: h* is always real-rooted.
 - About 88,000 random laminar polymatroids with h*-degree <= 34 were all fine here (`src/roots/polym.py`).
 - Zenodo 25173029 (14 December 2026) reports a disproof of this and of Conj. 6.1, building on the rank-two matroid counterexamples of arXiv 2609.37439, which have several hundred elements. Not rechecked here.
 
@@ -34,4 +40,5 @@ Root counts are exact (integer Sturm chains, `src/roots/gp.py`), checked against
 Interlacing claims in these conjectures were not tested.
 
 ## Next on this page
+
 Skew Schur Ehrhart polynomials (published range |lambda| <= 8, k <= 4), balanced arrays with r >= 3, key-polynomial numerators.

@@ -1,15 +1,20 @@
 # Sullivan's second neighbourhood conjecture
 
-**Statement.** (B. D. Sullivan, survey on the Caccetta–Häggkvist conjecture, 2006; Conjecture 6.1 in arXiv 2603.29626.)
-Every oriented graph has a vertex v with |N⁺⁺(v)| ≥ |N⁻(v)|, where N⁺⁺(v) is the set of vertices at out-distance
+## Statement
+
+B. D. Sullivan, survey on the Caccetta–Häggkvist conjecture, 2006; Conjecture 6.1 in arXiv 2603.29626. Every oriented graph has a vertex v with |N⁺⁺(v)| ≥ |N⁻(v)|, where N⁺⁺(v) is the set of vertices at out-distance
 exactly 2 from v and N⁻(v) is the in-neighbourhood of v.
 
-**Known.** True for tournaments, planar oriented graphs, some oriented split graphs and almost all oriented graphs
+## What is known
+
+True for tournaments, planar oriented graphs, some oriented split graphs and almost all oriented graphs
 (Ai and Gerke, arXiv 2306.03493), and for several other classes (Li and Sheng). Seymour's version has been checked for
 all oriented graphs on at most seven vertices (Halkiewicz, arXiv 2601.21563) and holds whenever the minimum out-degree is
 at most 6, but no small-order computation of Sullivan's version was found.
 
-**Search.** `src/sullivan/sullivan.c` reads every oriented graph from `nauty-geng | nauty-directg -o` and looks for a
+## What we checked
+
+`src/sullivan/sullivan.c` reads every oriented graph from `nauty-geng | nauty-directg -o` and looks for a
 graph with no Sullivan vertex. `src/sullivan/check_small.py` is a separate brute force over all labelled orientations.
 Control: the strict version |N⁺⁺(v)| > |N⁻(v)| is false (the directed triangle), and the program finds 6, 23, 121 and
 1,063 such graphs on 3 to 6 vertices.

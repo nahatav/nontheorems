@@ -42,9 +42,9 @@ August 2026) and catalogues such as mathconjectures.com are now part of every pr
 
 ## Where this framework differs
 
-- **Targets.** It looks for lightly tested conjectures across the literature (full texts, not just abstracts; sequence databases;
+- Targets. It looks for lightly tested conjectures across the literature (full texts, not just abstracts; sequence databases;
   generated conjectures), rather than one curated list.
-- **Aim from failed proofs.** The prove step turns the first unjustified step of a proof attempt into the shape of a counterexample.
-- **Estimate before searching.** A search range is chosen so that finding nothing would mean something.
-- **Honest status.** Every result is a computer-checked candidate until experts review it; earlier work is credited even when it
+- Aim from failed proofs. The prove step turns the first unjustified step of a proof attempt into the shape of a counterexample.
+- Estimate before searching. A search range is chosen so that finding nothing would mean something.
+- Honest status. Every result is a computer-checked candidate until experts review it; earlier work is credited even when it
   appeared during our search.

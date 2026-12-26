@@ -1,6 +1,6 @@
 # Written on the Wall II, conjecture 425e
 
-## Conjecture
+## Statement
 
 From Graffiti.pc, *Written on the Wall II*, maintained by E. DeLaViña, conjecture 425e. For every connected graph
 $`G`$ on $`n > 3`$ vertices,
@@ -26,7 +26,7 @@ A graph with 12 vertices and 27 edges.
 It is the smallest: no graph on 11 or fewer vertices is a counterexample. The gap can also be made as large as you like:
 adding a pendant vertex to $`K_{m,m,m}`$ gives $`i(G) = m`$, while the right-hand side stays 4.
 
-## Checks
+## How to check
 
 The values for the 12-vertex graph are proved in Lean 4 ([Wowii425e.lean](../lean/Nontheorems/Wowii425e.lean)), and a
 SAT search rules out every smaller graph.

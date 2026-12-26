@@ -1,22 +1,30 @@
 # Zombie damage conjectures (Davila, Theo-Conjecture)
 
-**Source.** Randy Davila, *The Zombie Damage Number of a Graph*, arXiv 2607.16382v1 (17 July 2026), Section 7:
+## Statement
+
+### Source
+
+Randy Davila, *The Zombie Damage Number of a Graph*, arXiv 2607.16382v1 (17 July 2026), Section 7:
 Conjecture 21 (chordal: dmg = zdmg ≤ ⌊γ_c/2⌋), Conjecture 22 (claw-free: zdmg ≤ 4 dmg), Conjecture 24 (bridgeless cubic,
 n ≥ 10: zdmg = n). All three were produced by an automated conjecturing loop.
 
-**Prior work.** Found *after* our searches (25 December 2026): Conjecture 22 was refuted on 16 December 2026 in
+## What is known
+
+### Prior work
+
+Found *after* our searches (25 December 2026): Conjecture 22 was refuted on 16 December 2026 in
 [the-omega-institute/trureturing](https://github.com/the-omega-institute/trureturing) (`DavilaClawFreeRefutation`, a 15-vertex
 graph with zdmg = 15 and dmg ≤ 3, checked in Lean), with a parallel entry at Lean4Human. Conjecture 21 was refuted there too,
-and by a 12-vertex chordal graph in pranprann/g12-chordal-counterexample. **Both refutations are theirs.**
+and by a 12-vertex chordal graph in pranprann/g12-chordal-counterexample. Both refutations are theirs.
 
-## Tools
+## What we checked
+
+### Tools
 
 `src/damage/damage.cpp` solves both games exactly by retrograde analysis over (pursuer, robber, damaged set). It reproduces
 every value the paper proves: zdmg(C_n) = n for n ≥ 5, zdmg(K_{a,b,...}) = a + b − 2, dmg = zdmg on paths, and full damage on
 Petersen but not on K4, K3,3, the prism or the cube. `verify/check_zombie_damage.py` is an independent Python solver (explicit
 two-phase states, global value iteration, networkx for claw-freeness).
-
-## Searches
 
 | Conjecture | Range | Result |
 |---|---|---|
@@ -29,10 +37,12 @@ two-phase states, global value iteration, networkx for claw-freeness).
 The smallest 9-vertex example with fewest edges, `H?bB@`S`: a 6-cycle 1-6-2-7-3-8, a triangle 1-8-5 on one of its edges, and the
 path 5-0-4.
 
-## Outcome
+## Result
 
 Conjecture 22: refuted by others first; our addition is that the smallest counterexamples have 9 vertices (151 of them).
 Conjecture 21: refuted by others; holds for n ≤ 9. Conjecture 24: open, holds for n ≤ 14.
 
-**Lesson.** Run `nontheorems priorwork` with the conjecture's key phrase, *including GitHub issues*, before writing a solver.
+### Lesson
+
+Run `nontheorems priorwork` with the conjecture's key phrase, *including GitHub issues*, before writing a solver.
 Here it would have shown the refutation in a minute.

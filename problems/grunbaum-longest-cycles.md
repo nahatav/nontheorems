@@ -1,15 +1,21 @@
 # Grünbaum's conjecture on longest cycles and paths
 
-**Statement** (B. Grünbaum, 1974; as in [arXiv 2602.19669](https://arxiv.org/abs/2602.19669) and
-google-deepmind/formal-conjectures, `Arxiv/2602.19669`, open). Let Γ(n; k) be the graphs on n vertices whose longest
+## Statement
+
+B. Grünbaum, 1974; as in [arXiv 2602.19669](https://arxiv.org/abs/2602.19669) and
+google-deepmind/formal-conjectures, `Arxiv/2602.19669`, open. Let Γ(n; k) be the graphs on n vertices whose longest
 cycle has n − k vertices and in which every induced subgraph on n − k vertices is Hamiltonian. Let Π(n; k) be the same
 with longest paths and "traceable". For k = 1 these are the hypohamiltonian and hypotraceable graphs, which exist.
 Grünbaum conjectured that both classes are empty for all n > k ≥ 2.
 
-**Known.** M. Kashima, K. Ozeki and L. Zhang prove Γ(n; k) empty for n < k² + 2k + 3 and Π(n; k) empty for
+## What is known
+
+M. Kashima, K. Ozeki and L. Zhang prove Γ(n; k) empty for n < k² + 2k + 3 and Π(n; k) empty for
 n < k² + 2k + 2. For k = 2 the first open orders are therefore n = 11 (cycles) and n = 10 (paths).
 
-**Check here.** `src/longpath/grunbaum.c` first looks, by backtracking, for a cycle (path) with more than n − k vertices,
+## What we checked
+
+`src/longpath/grunbaum.c` first looks, by backtracking, for a cycle (path) with more than n − k vertices,
 then tests every induced subgraph on n − k vertices. A member needs minimum degree at least k + 2 (cycles) or k + 1
 (paths), so only those graphs are generated. Control: with k = 1 on all graphs with 10 vertices and minimum degree 3, it
 finds exactly one graph, the Petersen graph, the only hypohamiltonian graph on 10 vertices.

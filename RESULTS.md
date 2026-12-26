@@ -2,7 +2,7 @@
 
 [Back to the front page](README.md)
 
-"New" means that searches of arXiv, Zenodo, GitHub and the web on 24 or 25 December 2026 (dated in each registry entry) found nothing earlier. They can miss things. "Computer-assisted" means that part of the argument is a computation. **Nothing here has been peer reviewed.** Each counterexample is a computer-checked candidate: two independent programs agree on it, but an expert still needs to confirm that we read the conjecture as its authors meant it.
+"New" means that searches of arXiv, Zenodo, GitHub and the web on 24 or 25 December 2026 (dated in each registry entry) found nothing earlier. They can miss things. "Computer-assisted" means that part of the argument is a computation. Nothing here has been peer reviewed. Each counterexample is a computer-checked candidate: two independent programs agree on it, but an expert still needs to confirm that we read the conjecture as its authors meant it.
 
 <p align="center"><img src="figures/wowii-425e.png" width="520" alt="A 12-vertex graph. A smallest independent dominating set of 5 vertices is filled in blue; the single vertex in fewest triangles and the single neighbour dominator are outlined."></p>
 <p align="center"><b>Figure 1.</b> A smallest counterexample to conjecture 425e. It needs five vertices (blue) where the conjecture allows four.</p>
@@ -11,11 +11,15 @@
 
 For a connected graph $G$ let $i(G)$ be the independent domination number, $T_{\min}$ the set of vertices lying in the fewest triangles, and $D$ the set of vertices $v$ with $N[u] \subseteq N[v]$ for some $u \ne v$.
 
-> **Conjecture** (Graffiti.pc, *Written on the Wall II*, no. 425e, 8 December 2010). If $G$ is connected with $n > 3$ vertices, then $i(G) \le 4\,|T_{\min}| + |E(G[D])|$.
+> Conjecture (Graffiti.pc, *Written on the Wall II*, no. 425e, 8 December 2010). If $G$ is connected with $n > 3$ vertices, then $i(G) \le 4\,|T_{\min}| + |E(G[D])|$.
 
-**Theorem 1.** *The conjecture is false, and the gap is unbounded.* Take the complete tripartite graph $K_{m,m,m}$ and attach one pendant vertex. Then $i(G) = m$, while $|T_{\min}| = 1$ and $G[D]$ has no edges, so the bound is $4$. It fails for every $m \ge 5$.
+### Theorem 1
 
-**Theorem 2** (computer-assisted). *The smallest counterexamples have 12 vertices.* Two of them, in graph6 form, are `K_??ww[XJNNd` (27 edges) and `Ko?BBHe]JrNd` (29 edges). Both have $i(G) = 5 > 4$. Figure 1 shows the first.
+*The conjecture is false, and the gap is unbounded.* Take the complete tripartite graph $K_{m,m,m}$ and attach one pendant vertex. Then $i(G) = m$, while $|T_{\min}| = 1$ and $G[D]$ has no edges, so the bound is $4$. It fails for every $m \ge 5$.
+
+### Theorem 2
+
+(computer-assisted). *The smallest counterexamples have 12 vertices.* Two of them, in graph6 form, are `K_??ww[XJNNd` (27 edges) and `Ko?BBHe]JrNd` (29 edges). Both have $i(G) = 5 > 4$. Figure 1 shows the first.
 
 $T_{\min}$ is read as a set because the statement writes $|T_{\min}(G)|$. If it meant the smallest triangle count instead, both examples would still be counterexamples. Proof, method and checks: [problems/wowii-425e.md](problems/wowii-425e.md).
 
@@ -23,8 +27,8 @@ $T_{\min}$ is read as a set because the statement writes $|T_{\min}(G)|$. If it 
 
 Wocjan and Elphick conjectured that at most $(n-1)/2$ adjacency eigenvalues lie strictly between $-1$ and $0$, and that $n^-(G) + n^-(\overline{G}) \le \tfrac{3}{2}(n-1)$. They withdrew both after finding a counterexample on 31 vertices. We add:
 
-- **The smallest counterexample has 12 vertices** (computer-assisted): `KCOapYS^Txzr` has 6 such eigenvalues against a bound of 5.5, and negative counts summing to 17 against 16.5.
-- **The trivial bounds are asymptotically best possible.** For every $\varepsilon > 0$ some graph has at least $(1-\varepsilon)n$ eigenvalues in $(-1,0)$, so no constant below 1 can replace $\tfrac12$. The same construction rules out any constant below 2 in the second bound.
+- The smallest counterexample has 12 vertices (computer-assisted): `KCOapYS^Txzr` has 6 such eigenvalues against a bound of 5.5, and negative counts summing to 17 against 16.5.
+- The trivial bounds are asymptotically best possible. For every $\varepsilon > 0$ some graph has at least $(1-\varepsilon)n$ eigenvalues in $(-1,0)$, so no constant below 1 can replace $\tfrac12$. The same construction rules out any constant below 2 in the second bound.
 
 Proof: [problems/inertia-interval.md](problems/inertia-interval.md).
 
@@ -32,8 +36,8 @@ Proof: [problems/inertia-interval.md](problems/inertia-interval.md).
 
 Two partitions of $n$ intersect if they share a part. Borg conjectured that the partitions containing a 1 form a largest intersecting family, both among all partitions of $n$ and among those with exactly $k$ parts. [arXiv 2610.01747](https://arxiv.org/abs/2610.01747) refuted both, with examples at $n = 57$ and at $(n,k) = (31,8)$. We add (computer-assisted):
 
-- **Exactly $k$ parts.** Apart from the known exception $(8,3)$, the first failure is $(n,k) = (29,8)$: the largest intersecting family has 439 members, against 436.
-- **Any number of parts.** The conjecture holds for every $n \le 56$. At $n = 57$ the maximum is exactly 527,254, against 526,823, so the published family is a largest one.
+- Exactly $k$ parts. Apart from the known exception $(8,3)$, the first failure is $(n,k) = (29,8)$: the largest intersecting family has 439 members, against 436.
+- Any number of parts. The conjecture holds for every $n \le 56$. At $n = 57$ the maximum is exactly 527,254, against 526,823, so the published family is a largest one.
 
 Proof and tables: [problems/intersecting-partitions.md](problems/intersecting-partitions.md).
 
@@ -64,7 +68,7 @@ H. Jia and H. Song (J. Inequal. Appl. 2018, Conjecture 3.8; listed as open in th
 
 A caterpillar is a tree that becomes a path, its spine, when the leaves are removed; it is uniform if every internal spine vertex has exactly $\ell$ leaves. Let $U_r(G)$ be the sum of the $r$ largest eigenvalues of the distance Laplacian $\mathrm{diag}(\mathrm{Tr}) - D$ and $W(G)$ the Wiener index.
 
-> **Theorem 3.2** (A. S. Alali, K. Rani, S. A. Mir and J. Nisar, AIMS Math. 11(5) (2026), [doi:10.3934/math.2026625](https://doi.org/10.3934/math.2026625)). If $G$ is a uniform caterpillar of diameter at least six, then $U_r(G) \le W(G) + \binom{r+2}{3}$ for every $1 \le r \le n-1$.
+> Theorem 3.2 (A. S. Alali, K. Rani, S. A. Mir and J. Nisar, AIMS Math. 11(5) (2026), [doi:10.3934/math.2026625](https://doi.org/10.3934/math.2026625)). If $G$ is a uniform caterpillar of diameter at least six, then $U_r(G) \le W(G) + \binom{r+2}{3}$ for every $1 \le r \le n-1$.
 
 The comb on 10 vertices (a path on five vertices with one leaf at each) is a uniform caterpillar of diameter 6 with $W = 125$, and $U_6 > 189.7 > 125 + \binom{8}{3} = 181$. Of 489 uniform caterpillars of diameter at least six (1 to 4 leaves per spine vertex, spines of up to 15 vertices, up to 4 leaves at each end), 16 fail, all with one leaf per spine vertex and a spine of 5 to 9 vertices. None fails with more leaves or a longer spine, which fits the "sufficiently large $n$" at the end of the proof. If $\ell = 0$ is allowed, every path on 7 to 25 vertices fails as well. Each failure is certified by rational intervals around the roots of the integer characteristic polynomial. Details: [notes/caterpillar-brouwer.md](notes/caterpillar-brouwer.md).
 
@@ -72,7 +76,7 @@ The comb on 10 vertices (a path on five vertices with one leaf at each) is a uni
 
 Let $M_k(G)$ be the sum of the $k$ largest eigenvalues of the distance signless Laplacian $\mathrm{diag}(\mathrm{Tr}) + D$.
 
-> **Conjecture** (A. Alhevaz, M. Baghipur, H. A. Ganie and S. Pirzada, Linear Multilinear Algebra 69 (2021), [doi:10.1080/03081087.2019.1679074](https://doi.org/10.1080/03081087.2019.1679074), as stated in Rev. Un. Mat. Argentina 69 (2026)). If $G$ is connected, of order $n$ and not a path, then $M_k(G) \le W(G) + \binom{k+2}{3}$ for $k = 2, \dots, n$.
+> Conjecture (A. Alhevaz, M. Baghipur, H. A. Ganie and S. Pirzada, Linear Multilinear Algebra 69 (2021), [doi:10.1080/03081087.2019.1679074](https://doi.org/10.1080/03081087.2019.1679074), as stated in Rev. Un. Mat. Argentina 69 (2026)). If $G$ is connected, of order $n$ and not a path, then $M_k(G) \le W(G) + \binom{k+2}{3}$ for $k = 2, \dots, n$.
 
 A path on five vertices with a leaf added at its second-to-last vertex has $W = 32$ and $M_3 > 43.5 > 42$. Among connected graphs that are not paths, none fails on 5 or fewer vertices, 6 fail on 6 vertices (two of them trees), 16 on 7, 61 on 8 and 231 on 9. All have diameter at least 4, and all fail at a middle value of $k$.
 

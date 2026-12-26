@@ -1,6 +1,6 @@
 # Brouwer-type bounds for distance Laplacians
 
-## Conjecture
+## Statement
 
 From A. Alhevaz, M. Baghipur, H. A. Ganie and S. Pirzada, *Brouwer type conjecture for the eigenvalues of distance
 signless Laplacian matrix of a graph*, Linear Multilinear Algebra 69 (2021) 2423–2440,
@@ -32,7 +32,7 @@ A path on five vertices with one extra leaf at its second-to-last vertex: a tree
 
 So $`M_3`$ exceeds the bound by 1.52. The bound holds at every other $`k`$ for this tree.
 
-## How many
+## Further examples
 
 Among all connected graphs that are not paths:
 
@@ -43,15 +43,15 @@ Among all connected graphs that are not paths:
 Two of the six on 6 vertices are trees. Every failure has diameter at least 4 and fails at a middle value of $`k`$,
 never at $`k = n-1`$ or $`k = n`$, the cases the paper proves.
 
-## The distance Laplacian version
+## Remarks
 
-The same papers state the analogue for the distance Laplacian $`\mathrm{diag}(\mathrm{Tr}) - D`$, due to Zhou, Wang and
-Chai (Comput. Appl. Math. 2025): $`U_r(G) \le W(G) + \binom{r+2}{3}`$. As quoted there, it already fails for the path
+The same papers state an analogue for the distance Laplacian $`\mathrm{diag}(\mathrm{Tr}) - D`$, due to Zhou, Wang
+and Chai (Comput. Appl. Math. 2025): $`U_r(G) \le W(G) + \binom{r+2}{3}`$. As quoted, it already fails for the path
 $`P_4`$ at $`r = 2`$: the spectrum is $`0, 6, 7 \pm \sqrt5`$, so $`U_2 = 13 + \sqrt5 \approx 15.24`$, above
-$`W + \binom{4}{3} = 14`$. We have not been able to read the 2025 paper, which may state conditions that exclude such
-graphs, so we do not count this part as a result.
+$`W + \binom{4}{3} = 14`$. We have not been able to read the 2025 paper, which may exclude such graphs, so this part
+is not counted as a result.
 
-## Checks
+## How to check
 
 The failures are proved, not estimated: the script computes integer characteristic polynomials exactly and isolates
 every root in a rational interval. The counts come from a search of all connected graphs on up to 9 vertices.

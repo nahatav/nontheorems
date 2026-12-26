@@ -1,14 +1,23 @@
 # Strong Target Conjecture for graph pebbling (arXiv 2112.09753; Conj. 10 of arXiv 2504.10460): no counterexample so far
 
-**Statement.** For a connected graph G and a demand D (D(v) pebbles wanted at v), with t = |D| and s = number of vertices with D(v) > 0:
+## Statement
+
+For a connected graph G and a demand D (D(v) pebbles wanted at v), with t = |D| and s = number of vertices with D(v) > 0:
 pi(G,D) <= pi_t(G) - (s - 1), where pi_t(G) = max over v of pi(G, t pebbles on v). The weak form drops the (s - 1).
 A move removes 2 pebbles from a vertex and adds 1 to a neighbour; pi(G,D) is the least k such that every configuration of k pebbles can reach D.
 
-**Status, checked 24 December 2026.** Open. Known for trees, powers of paths, complete multipartite graphs and some diameter-2 classes.
+## What is known
+
+### Status, checked 24 December 2026
+
+Open. Known for trees, powers of paths, complete multipartite graphs and some diameter-2 classes.
 1337isnot1337/solved-conjectures issue 311 is working on proofs (last update 23 December). No counterexample and no systematic search found in
 GitHub issues, GitHub code, Zenodo, arXiv or the web.
 
-## Exact search
+## What we checked
+
+### Exact search
+
 `src/pebbling/target.cpp`: all minimal configurations that reach D (moves run backwards), then the largest configuration above none of them (branch and bound).
 
 | Connected graphs | t | Demands with s >= 2 | Skipped | Failures, strong / weak |

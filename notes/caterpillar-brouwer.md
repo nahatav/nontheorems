@@ -1,6 +1,6 @@
 # A Brouwer-type inequality for uniform caterpillars
 
-## Theorem
+## Statement
 
 From A. S. Alali, K. Rani, S. A. Mir and J. Nisar, *On a spectral concentration in Brouwer-type conjecture for a uniform
 caterpillar graphs*, AIMS Mathematics 11(5) (2026) 15199–15214,
@@ -34,7 +34,7 @@ leaf, so it is a uniform caterpillar with $`\ell = 1`$, and the longest path (le
 
 So $`U_6`$ exceeds the bound by 8.73, and the theorem fails for the very first graph it covers.
 
-## How far it goes
+## Further examples
 
 With one leaf per spine vertex, the failures continue up to a spine of 9 vertices and then stop:
 
@@ -52,14 +52,14 @@ six with $`\ell = 1`$ to 4, a spine of up to 15 vertices and up to 4 leaves at e
 longer spine. If $`\ell = 0`$ is allowed, the caterpillar is a path, and every path on 7 to 25 vertices fails, by a
 margin that grows with $`n`$.
 
-## Why it fails
+## Remarks
 
 The last step of the proof says "for sufficiently large n", so the argument only covers large caterpillars, while
 the statement covers every diameter from six. The failures stop where $`n`$ grows (a spine of 10 or more vertices, or
 two or more leaves per spine vertex), which fits that reading. A version that asks for $`n`$ large enough, or for
 $`\ell \ge 2`$, may well be true: we found no failure there.
 
-## Checks
+## How to check
 
 The failures are proved, not estimated: the script computes each integer characteristic polynomial exactly, isolates
 every root in a rational interval, and compares the certified lower bound for $`U_r`$ with the bound.

@@ -1,11 +1,17 @@
 # Upper bounds on the Laplacian spectral radius from local degrees: Bounds 44 and 46
 
-**Source.** V. Brankov, P. Hansen and D. Stevanović, *Automated conjectures on upper bounds for the largest Laplacian
+## Statement
+
+### Source
+
+V. Brankov, P. Hansen and D. Stevanović, *Automated conjectures on upper bounds for the largest Laplacian
 eigenvalue of graphs*, Linear Algebra Appl. 414 (2006), generated 68 candidate bounds of the form
 μ(G) ≤ max f(d, m) over vertices or over edges, where μ is the largest Laplacian eigenvalue, d a degree and m the
 average degree of the neighbours. Numbering as in [arXiv 2403.18429](https://arxiv.org/abs/2403.18429), Appendix B.
 
-**Status** (web search, 25 December 2026):
+## What is known
+
+### Status (web search, 25 December 2026)
 
 | Bounds | Status | By |
 |---|---|---|
@@ -20,7 +26,7 @@ The two open bounds, with d_i, m_i the data at one end of an edge and d_j, m_j a
 - Bound 44: μ ≤ max over edges of 2 + √(2((d_i − 1)² + (d_j − 1)² + m_i m_j − d_i d_j)).
 - Bound 46: μ ≤ max over edges of 2 + √(2(d_i² + d_j²) − 16 d_i d_j/(m_i + m_j) + 4).
 
-**Searches.**
+## What we checked
 
 1. *Every connected graph* (`src/laplacian/bhs.c`, all 68 bounds, exact eigenvalues; the eigenvalue is skipped when every
    bound is at least max(d_u + d_v), which is an upper bound for μ). These runs also test the 22 proofs of 2606.14550,
@@ -61,6 +67,8 @@ tight by construction (or, for the triangle, stay at least 0.7% below). The larg
    Colab, about 4 × 10⁸ evaluations per bound, reach equality at 14, 18, 20 and 24 vertices (and 30 for Bound 46) and never
    exceed it; at 30 and 40 vertices the best found stays below the bound.
 
-**A note on Bound 48.** As printed in the 2024 appendix, Bound 48 already fails for the path P₃: μ(P₃) = 3, while the
+### A note on Bound 48
+
+As printed in the 2024 appendix, Bound 48 already fails for the path P₃: μ(P₃) = 3, while the
 bound is 10/(2 + √2) ≈ 2.93. So the appendix may differ from the 2006 original there. It is refuted either way.
 Unreviewed.

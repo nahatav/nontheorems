@@ -1,17 +1,21 @@
 # Homogeneous colourings of cubic graphs (Lužar and Soták)
 
-**Statements.** A *k-homogeneous colouring* is a proper vertex colouring in which exactly k colours appear in the
+## Statement
+
+A *k-homogeneous colouring* is a proper vertex colouring in which exactly k colours appear in the
 open neighbourhood of every vertex. Some cubic graphs have no 2-homogeneous colouring, and every bipartite cubic graph
 has one with at most 4 colours (Hao, Liu and Romaniello, [arXiv 2611.16649](https://arxiv.org/abs/2611.16649)).
 B. Lužar and R. Soták ask, as Problems 5.1 and 5.2 of the 33rd Workshop on Cycles and Colourings
 ([arXiv 2511.02892](https://arxiv.org/abs/2511.02892), both open in google-deepmind/formal-conjectures):
-- **5.1** If a cubic graph has a 2-homogeneous colouring, does it have one with at most 4 colours?
-- **5.2** Are there only finitely many connected bridgeless cubic graphs without a 2-homogeneous colouring?
+- 5.1 If a cubic graph has a 2-homogeneous colouring, does it have one with at most 4 colours?
+- 5.2 Are there only finitely many connected bridgeless cubic graphs without a 2-homogeneous colouring?
 
 A cubic graph needing 5 or more colours would answer 5.1 in the negative. Problem 5.2 cannot be settled by a finite
 search, but the list of exceptions by order shows whether they thin out.
 
-**Check here.** `src/colouring/homcol.c` finds the least number of colours by backtracking (colours introduced in order,
+## What we checked
+
+`src/colouring/homcol.c` finds the least number of colours by backtracking (colours introduced in order,
 each neighbourhood checked as it fills), or proves that no 2-homogeneous colouring exists. Connected cubic graphs come
 from nauty's `geng -d3 -D3`; the counts match OEIS A002851. Controls: K₄ has none (its neighbourhoods are triangles);
 K₃,₃ needs exactly 4 colours.
@@ -31,7 +35,9 @@ K₃,₃ needs exactly 4 colours.
 
 No cubic graph to 20 vertices needs 5 colours, so Problem 5.1 holds that far.
 
-**Bridgeless exceptions (Problem 5.2).** The connected bridgeless cubic graphs without a 2-homogeneous colouring found
+### Bridgeless exceptions (Problem 5.2)
+
+The connected bridgeless cubic graphs without a 2-homogeneous colouring found
 so far, each confirmed by `verify/check_homogeneous_cubic.py` (a separate Python search, most-constrained vertex first,
 with brute force over all 4-colourings up to 10 vertices):
 
@@ -47,7 +53,9 @@ with brute force over all 4-colourings up to 10 vertices):
 
 None at 18 or 20 vertices, then at least one at 22. The rest of 22 is running.
 
-**Where the 2-edge-cut exceptions come from.** Let H be the triangular prism with one triangle edge deleted, attached by
+### Where the 2-edge-cut exceptions come from
+
+Let H be the triangular prism with one triangle edge deleted, attached by
 the two ends of the deleted edge. In every valid colouring of H, its two outside neighbours get *different* colours
 (the boundary patterns are computed exactly by `verify/homogeneous_gadget.py`). The 10-, 16- and 22-vertex exceptions
 with a 2-edge cut are exactly K₄ with one, two or all three edges of one triangle replaced by H (checked with nauty

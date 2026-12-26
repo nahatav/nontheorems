@@ -1,6 +1,10 @@
 # Nordhaus–Gaddum bound for normalized algebraic connectivity (small n)
 
-**Source.** Faught, Kempton and Knudson, Appl. Math. Comput. 480 (2024) 128920, Conjecture 1, as quoted in arXiv 2612.39064v1
+## Statement
+
+### Source
+
+Faught, Kempton and Knudson, Appl. Math. Comput. 480 (2024) 128920, Conjecture 1, as quoted in arXiv 2612.39064v1
 (23 December 2026), which proves it for n ≥ 488. Found by `nontheorems scan`.
 
 > Every graph G of order n ≥ 5 has max{λ₂(G), λ₂(Ḡ)} ≥ 2/(n−1).
@@ -8,14 +12,22 @@
 λ₂ is the second smallest eigenvalue of the normalized Laplacian D^{-1/2}LD^{-1/2}, with the D^{-1/2} entry of an isolated
 vertex set to 0 (so a disconnected graph has λ₂ = 0).
 
-**Readings.** One. The open range is 5 ≤ n ≤ 487.
+### Readings
 
-**Published evidence.** Proved for n ≥ 488, with equality exactly for K₁ ∪ K_{s,s} and K₁ ∨ 2K_s (n = 2s+1). Lower bounds 1/(n−1) for all n.
+One. The open range is 5 ≤ n ≤ 487.
+
+## What is known
+
+### Published evidence
+
+Proved for n ≥ 488, with equality exactly for K₁ ∪ K_{s,s} and K₁ ∨ 2K_s (n = 2s+1). Lower bounds 1/(n−1) for all n.
 We found no report of a computation for small n.
 
-**Prior work.** 25 December 2026: the source paper only.
+### Prior work
 
-## Searches
+25 December 2026: the source paper only.
+
+## What we checked
 
 | Range | Tool | Result |
 |---|---|---|
@@ -24,7 +36,7 @@ We found no report of a computation for small n.
 | all graphs within two edge flips of K₁ ∪ K_{a,b} and K₁ ∨ (K_a ∪ K_b), n ≤ 13; one flip, n ≤ 13 | `src/spectral/ng_local.py` | holds; the seeds are the minima |
 | annealing over graphs, n = 11, 13 | `graphcheck --optimise` | holds (best margins −0.09, −0.12: annealing from random graphs does not reach the extremal graphs) |
 
-## Outcome
+## Result
 
 Open; holds for n ≤ 10 exhaustively. The exhaustive minima equal the proved extremal family, which suggests the conjecture
 is true for small n as well.

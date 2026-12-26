@@ -1,6 +1,6 @@
 # Unimodal intervals in the poset of graphs
 
-## Conjecture
+## Statement
 
 From J. P. Smith, *The poset of graphs ordered by induced containment*, J. Combin. Theory Ser. A (2019),
 [arXiv 1806.01821](https://arxiv.org/abs/1806.01821), Conjecture 5.2. Order unlabelled graphs by induced containment.
@@ -28,7 +28,7 @@ have 8 vertices.
 
 <img src="figures/smith-poset-subgraphs.png" width="340" alt="The connected induced subgraphs by size">
 
-## Checks
+## How to check
 
 The counts are computed by two separate programs and proved in Lean 4
 ([GraphPoset.lean](../lean/Nontheorems/GraphPoset.lean)).

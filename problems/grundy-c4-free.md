@@ -1,10 +1,16 @@
 # Greedy colouring of graphs without induced C4 (Zaker, arXiv 1605.04267, Conjecture 1)
 
-**Conjecture.** If G has no induced C4, its Grundy (first-fit) number is at least min degree + 1.
+## Statement
 
-**Already refuted by others**, for every sufficiently large degree r: arXiv 2612.32930 (20 December 2026), random subgraphs of biaffine planes, order below 512 r^2.
+If G has no induced C4, its Grundy (first-fit) number is at least min degree + 1.
+
+## What is known
+
+### Already refuted by others
+
+, for every sufficiently large degree r: arXiv 2612.32930 (20 December 2026), random subgraphs of biaffine planes, order below 512 r^2.
 That paper gives no explicit graph and no explicit r. The conjecture is known for minimum degree at most 4, and at degree 5 for girth at least 8 (as reported there).
-**Question looked at here: is there an explicit small counterexample? None found.**
+Question looked at here: is there an explicit small counterexample? None found.
 
 | Search | Range | Result |
 |---|---|---|

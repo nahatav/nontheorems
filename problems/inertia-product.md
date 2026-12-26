@@ -1,12 +1,17 @@
 # n>=0(G) * n>=0(co-G) >= n (arXiv 2505.07305, Conjecture 4.3): no counterexample; true for n <= 18 and, it seems, for all large n
 
+## Statement
+
 n>=0(G) = number of non-negative adjacency eigenvalues, with multiplicity; co-G = complement; n = order.
 
-**Statement** (Tang, Zhang, Elphick, 2025). For every connected G of order n: n>=0(G) * n>=0(co-G) >= n. The product is symmetric in G and co-G and one of them is connected, so
+(Tang, Zhang, Elphick, 2025). For every connected G of order n: n>=0(G) * n>=0(co-G) >= n. The product is symmetric in G and co-G and one of them is connected, so
 connectivity is no restriction. The authors checked all graphs to 9 vertices and named graphs to 100 vertices.
-**Status, checked 24 December 2026.** Open: no proof, counterexample or search found (GitHub code and issues, arXiv, web).
+Status, checked 24 December 2026. Open: no proof, counterexample or search found (GitHub code and issues, arXiv, web).
 
-## Complete enumeration
+## What we checked
+
+### Complete enumeration
+
 C(a,b) = graphs with n>=0(G) <= a and n>=0(co-G) <= b. Deleting a vertex cannot raise either count, so C(a,b) is generated completely by adding one vertex at a time
 (`src/inertia/klass.cpp`). The conjecture says that C(a,b) has no graph of order above ab.
 
@@ -23,7 +28,8 @@ Checks: independent count over all graphs of order 7 and 8 agrees (50, 23, 35, 3
 (`verify/check_inertia_product.py`); in the generator, non-zero values stay above 0.02 and rounding noise below 1e-11.
 A first version misjudged zero eigenvalues (it let some graphs in wrongly); the exact recheck caught it, and the table is from the corrected program.
 
-## Why it should hold for all large n (not reviewed by anyone else)
+### Why it should hold for all large n (not reviewed by anyone else)
+
 Let a = n>=0(G) <= b = n>=0(co-G) (swap G and co-G if needed) and suppose ab <= n-1; a >= 2. Since A(co-G) = J - I - A(G) with J positive semidefinite, at most b eigenvalues of G are <= -1; say s.
 The other N = n - a - s lie in (-1,0). Remove the factors x and x+1 from the characteristic polynomial; the rest is an integer polynomial q with |q(0)q(-1)| >= 1, so the product of |x(x+1)|
 over the eigenvalues other than 0 and -1 is at least 1. Each eigenvalue in (-1,0) gives a factor at most 1/4, so
@@ -40,6 +46,7 @@ is at least 5 and n is large enough.** For a = 2, 3, 4 a sharper estimate is nee
 of the negative ones). `src/inertia/product_bound.py` maximises the bound numerically: contradiction for every tested n above about 280 (a = 2), 680 (a = 3), 290 (a = 4), 165 (a = 5), 155 (a = 6), 130 (a = 8, 10),
 and for every tested n when a >= 14. This is a numerical optimisation on a grid of n, not yet a proof for a = 2, 3, 4.
 
-## What is missing for a full proof
+### What is missing for a full proof
+
 1. Interval-verified version of the optimisation for a = 2, 3, 4 and explicit constants for a >= 5.
 2. The middle range, roughly 16 <= n <= 680. Better auxiliary polynomials than x(x+1), such as x^2+3x+1, should shrink it a lot.

@@ -1,6 +1,8 @@
 # Oriented diameter of Hamiltonian graphs with given minimum degree (arXiv 2612.40225, Section 6)
 
-**Statement.** "For every simple Hamiltonian graph G of order n and minimum degree δ, od(G) ≤ ⌊3n/(δ+1)⌋", where od(G)
+## Statement
+
+"For every simple Hamiltonian graph G of order n and minimum degree δ, od(G) ≤ ⌊3n/(δ+1)⌋", where od(G)
 is the least diameter of a strong orientation. Stated as a conjecture in Section 6 of arXiv 2612.40225 (December 2026).
 The paper proves the cubic case (od ≤ ⌊3n/4⌋ for bridgeless cubic graphs, sharp for every even n) and the Hamiltonian
 subcubic case (od ≤ ⌊(3n+h)/4⌋, h the number of degree-2 vertices). Its sharpness family, a cyclic chain of k copies of
@@ -9,7 +11,8 @@ K_{δ+1} minus an edge, has od = 3k − 1 against the bound 3k. The general boun
 
 Prior-work search (25 December 2026; arXiv, web): no computation of small cases found.
 
-## Search
+## What we checked
+
 `src/orientdiam/heur.c` reads every connected graph with δ ≥ 3 (nauty `geng -c -d3`) and looks for a strong orientation of
 diameter at most B = ⌊3n/(δ+1)⌋, by local search from a DFS orientation. A graph it cannot settle, and that has no bridge
 (a Hamiltonian graph has none), goes to `src/orientdiam/exact.py`: a SAT encoding of "distance at most D between every

@@ -1,6 +1,6 @@
 # Intersecting integer partitions
 
-## Conjecture
+## Statement
 
 From P. Borg, *Intersecting integer partitions*, [arXiv 1304.6563](https://arxiv.org/abs/1304.6563). Two partitions of
 $`n`$ intersect if they have a part in common. Among all partitions of $`n`$, and among the partitions of $`n`$ into
@@ -10,7 +10,7 @@ $`(n, k) = (8, 3)`$.
 The conjecture was refuted by Y. Person and T. Schweser ([arXiv 2610.01747](https://arxiv.org/abs/2610.01747)), with examples
 at $`(n, k) = (31, 8)`$ and at $`n = 57`$. What is new here is the smallest cases.
 
-## Counterexamples
+## Counterexample
 
 <img src="figures/intersecting-partitions.png" width="560" alt="The 30 partitions of 29 into 8 parts that contain 2, 3 and 4 but no 1">
 
@@ -25,7 +25,7 @@ and 4. Any two of them share a part.
 These are the smallest cases. Apart from $`(8, 3)`$, the conjecture holds for every $`(n, k)`$ with $`n \le 28`$, and for every
 $`n \le 56`$ without a fixed number of parts.
 
-## Checks
+## How to check
 
 Smaller cases are ruled out by matching each partition without a 1 to a disjoint partition with a 1, which bounds any
 intersecting family by the star. The few remaining cases are solved exactly.
