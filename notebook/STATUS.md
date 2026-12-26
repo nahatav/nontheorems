@@ -95,8 +95,7 @@ Extra machine (an 8-core Colab runtime, through `nontheorems/worker.py`):
 
 ## Queued next
 WSL queue: `~/hunt/out/runq.sh` starts the next line of `jobs.txt` whenever fewer than 8 searches run (started lines go to `jobs.started`; each writes its own `.txt`).
-- Mojallal's eigenvalue-sum bound and the pineapple (arXiv 2609.06442), all connected graphs with 10 and 11 vertices (`lek10`, `lek11_*`, [notes](../problems/mojallal-laplacian-energy.md)).
-- λ₂(D) ≤ n/2 − 2 (arXiv 1805.09661, Problem 4): annealing at 13 to 30 vertices (`d2a_*`), then all graphs with 10 and 11 vertices (`d2b10`, `d2b11_*`); signless Laplacian Brouwer bound (arXiv 2609.31355), 10 and 11 vertices (`qb10`, `qb11_*`) ([notes](../problems/spectral-sum-bounds.md)).
+- Signless Laplacian Brouwer bound (arXiv 2609.31355), 10 and 11 vertices (`qb10`, `qb11_*`) ([notes](../problems/spectral-sum-bounds.md)).
 - Overfull conjecture, all graphs with 11 vertices (`of11_*`, [notes](../problems/overfull.md)).
 - The remaining perfect-basis cases of order 256, and order 562, last.
 
