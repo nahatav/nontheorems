@@ -103,10 +103,11 @@ claims checked only to small bounds. Pushing famous conjectures one vertex furth
 
 ## Running now
 Local queue (8 threads):
-- Perfect-basis cases of order 256 (`pb 4 9 ...`), then the queue below.
+- Perfect-basis cases of order 256 (`pb 4 9 ...`, the last 8 running), then Lew's conjectures: Conjecture 1.5 on every
+  complex with 6 vertices, Conjecture 7.1 and its signless version on every graph with 9 vertices, and 7.1 on every
+  cograph to 16 vertices ([notes](../problems/lew-brouwer-complexes.md)).
 
 Extra machine (an 8-core Colab runtime, through `nontheorems/worker.py`):
-- Lew's conjectures (arXiv 2508.04209): Conjecture 1.5 on every complex with 6 vertices, Conjecture 7.1 and the signless version on every graph with 9 and 10 vertices ([notes](../problems/lew-brouwer-complexes.md)).
 - D-colouring conjecture (arXiv 2606.06831), connected graphs on 11 vertices, all 8 parts rerun with the fixed program ([notes](../problems/d-colouring-diamonds.md)).
 - Total colouring conjecture, 11 vertices with maximum degree at most 8 (`tc11_*`; 4 of 8 parts done, no counterexample).
 - Erdős–Nešetřil strong edge colouring at maximum degree 4, 14 vertices with 21–28 edges (`sec14_*`).
@@ -118,7 +119,8 @@ Extra machine (an 8-core Colab runtime, through `nontheorems/worker.py`):
 
 ## Queued next
 WSL queue: `~/hunt/out/runq.sh` starts the next line of `jobs.txt` whenever fewer than 8 searches run (started lines go to `jobs.started`; each writes its own `.txt`).
-- The remaining perfect-basis cases of order 256, and order 562, last.
+- Parked: the 8 remaining perfect-basis cases of order 256 and the one of order 562 (`~/hunt/out/jobs.parked`). All 4
+  finished order-256 cases hit the 3-hour limit undecided, so these need a faster method, not more time.
 
 ## Finished 26 December
 - Overfull conjecture, every connected graph on 11 vertices (1,006,695,041 with Δ > n/3): holds ([notes](../problems/overfull.md)).

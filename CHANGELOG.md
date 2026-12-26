@@ -1,6 +1,9 @@
 # Changelog
 
 ## Unreleased
+- Caterpillar and Jia-Song pages rewritten as short papers (abstract, numbered sections, Proposition 1 with an exact
+  proof, verification in an appendix, acknowledgements). Local queue: order-256 perfect-basis cases parked (all
+  earlier ones timed out); Lew's searches moved from Colab to the local queue.
 - All nine reader pages now share the caterpillar layout: the result in the opening lines, a captioned figure, a
   numbered claim with its values on one displayed line, centred tables, a short tested check script, and references.
   The 425e page now says its K_{m,m,m} family fails for m >= 5. Template and AGENTS.md rule 8 updated.
