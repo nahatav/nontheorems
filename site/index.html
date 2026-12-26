@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nontheorems: Searching for counterexamples to conjectures with AI</title>
+<meta name="description" content="An open framework for finding counterexamples to published conjectures. Results are computer-checked and awaiting review by specialists.">
+<style>
+  :root {
+    --ink: #202124; --grey: #5f6368; --rule: #dadce0; --zone: #f8f9fa; --blue: #1a73e8; --blue-ink: #174ea6;
+    --red: #d93025; --sans: 'Google Sans', 'Product Sans', Roboto, -apple-system, 'Segoe UI', Arial, sans-serif;
+    --text: 'Google Sans Text', Roboto, -apple-system, 'Segoe UI', Arial, sans-serif;
+    --mono: 'Roboto Mono', ui-monospace, Consolas, monospace;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; color: var(--ink); background: #fff; font: 16px/1.65 var(--text); -webkit-font-smoothing: antialiased; }
+  a { color: var(--blue); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 28px; }
+  .narrow > p, .narrow > pre, div.narrow { max-width: 760px; }
+  .wrap.narrow { max-width: 1040px; }
+
+  header.top { position: sticky; top: 0; z-index: 10; background: rgba(255,255,255,.94); backdrop-filter: blur(6px); border-bottom: 1px solid var(--rule); }
+  header.top .wrap { display: flex; align-items: center; justify-content: space-between; height: 60px; }
+  .brand { font: 500 18px var(--sans); color: var(--ink); letter-spacing: -.2px; }
+  nav a { font: 500 14px var(--sans); color: var(--grey); margin-left: 26px; }
+  nav a:hover { color: var(--ink); text-decoration: none; }
+
+  .hero { text-align: center; padding: 88px 0 40px; }
+  .eyebrow { font: 500 13px var(--sans); letter-spacing: 1.4px; text-transform: uppercase; color: var(--blue); margin: 0 0 18px; }
+  h1 { font: 400 64px/1.08 var(--sans); letter-spacing: -1.6px; margin: 0; }
+  .sub { font: 400 24px/1.4 var(--sans); color: var(--grey); margin: 18px auto 0; max-width: 720px; }
+  .byline { font: 400 16px var(--sans); color: var(--grey); margin-top: 26px; }
+  .pills { margin-top: 32px; display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+  .pill { font: 500 15px var(--sans); padding: 10px 22px; border-radius: 999px; border: 1px solid var(--rule); color: var(--blue); background: #fff; }
+  .pill.primary { background: var(--blue); border-color: var(--blue); color: #fff; }
+  .pill:hover { text-decoration: none; background: #f1f6fe; }
+  .pill.primary:hover { background: var(--blue-ink); }
+
+  section { padding: 64px 0; }
+  section.zone { background: var(--zone); }
+  h2 { font: 400 36px/1.2 var(--sans); letter-spacing: -.5px; margin: 0 0 22px; }
+  h3 { font: 500 19px/1.35 var(--sans); margin: 0 0 8px; }
+  p { margin: 0 0 16px; }
+  .lead { font-size: 19px; line-height: 1.6; color: var(--ink); }
+  .muted { color: var(--grey); }
+  figure { margin: 36px 0 0; }
+  figure img { width: 100%; display: block; }
+  figcaption { font-size: 14px; color: var(--grey); margin-top: 14px; text-align: center; }
+
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); margin-top: 8px; }
+  .stat { padding: 28px 18px; text-align: center; }
+  .stat + .stat { border-left: 1px solid var(--rule); }
+  .stat b { display: block; font: 400 44px/1.1 var(--sans); letter-spacing: -1px; color: var(--ink); }
+  .stat span { font-size: 14px; color: var(--grey); }
+
+  .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px 32px; margin-top: 40px; }
+  .step .n { font: 500 13px var(--sans); color: var(--blue); letter-spacing: 1px; text-transform: uppercase; }
+  .step p { color: var(--grey); font-size: 15px; margin: 0; }
+
+  .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 36px; }
+  .card { background: #fff; border: 1px solid var(--rule); border-radius: 16px; overflow: hidden; display: flex; flex-direction: column; transition: box-shadow .15s; }
+  .card:hover { box-shadow: 0 1px 3px rgba(60,64,67,.15), 0 4px 12px rgba(60,64,67,.12); }
+  .card .img { height: 168px; display: flex; align-items: center; justify-content: center; background: #fff; border-bottom: 1px solid var(--rule); padding: 14px; }
+  .card .img img { max-width: 100%; max-height: 140px; }
+  .card .body { padding: 18px 20px 20px; display: flex; flex-direction: column; flex: 1; }
+  .card .src { font: 500 12px var(--sans); color: var(--grey); letter-spacing: .4px; text-transform: uppercase; margin-bottom: 6px; }
+  .card p { font-size: 15px; color: var(--grey); margin: 0 0 14px; }
+  .card .go { margin-top: auto; font: 500 14px var(--sans); }
+
+  .checks { display: grid; grid-template-columns: repeat(2, 1fr); gap: 28px 40px; margin-top: 30px; }
+  .checks div { border-top: 2px solid var(--blue); padding-top: 14px; }
+  .checks p { color: var(--grey); font-size: 15px; margin: 0; }
+
+  pre { background: var(--zone); border: 1px solid var(--rule); border-radius: 12px; padding: 18px 20px; overflow-x: auto; font: 13.5px/1.6 var(--mono); color: var(--ink); margin: 0 0 16px; }
+  code { font-family: var(--mono); font-size: .92em; }
+  .note { border-left: 3px solid var(--rule); padding: 2px 0 2px 18px; color: var(--grey); }
+
+  footer { border-top: 1px solid var(--rule); padding: 32px 0 48px; font-size: 14px; color: var(--grey); }
+  footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+
+  @media (max-width: 860px) {
+    h1 { font-size: 44px; } .sub { font-size: 20px; }
+    .stats { grid-template-columns: repeat(2, 1fr); } .stat:nth-child(3) { border-left: 0; } .stat:nth-child(n+3) { border-top: 1px solid var(--rule); }
+    .steps, .cards { grid-template-columns: 1fr 1fr; } .checks { grid-template-columns: 1fr; }
+    nav { display: none; }
+  }
+  @media (max-width: 560px) { .steps, .cards { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+
+<header class="top"><div class="wrap">
+  <a class="brand" href="#">Nontheorems</a>
+  <nav><a href="#overview">Overview</a><a href="#approach">Approach</a><a href="#results">Results</a><a href="#verification">Verification</a><a href="#cite">Cite</a><a href="https://github.com/nahatav/nontheorems">GitHub</a></nav>
+</div></header>
+
+<div class="hero"><div class="wrap">
+  <p class="eyebrow">Open research project</p>
+  <h1>Nontheorems</h1>
+  <p class="sub">Searching for counterexamples to conjectures with AI</p>
+  <p class="byline">Valmik Nahata</p>
+  <div class="pills">
+    <a class="pill primary" href="https://github.com/nahatav/nontheorems/tree/main/notes">Read the notes</a>
+    <a class="pill" href="https://github.com/nahatav/nontheorems">Code</a>
+    <a class="pill" href="https://github.com/nahatav/nontheorems/blob/main/RESULTS.md">All results</a>
+    <a class="pill" href="https://github.com/nahatav/nontheorems/blob/main/docs/REGISTRY.md">Registry</a>
+  </div>
+</div></div>
+
+<section id="overview" style="padding-top: 24px;"><div class="wrap narrow">
+  <p class="lead">Many published conjectures have only been checked on small cases. Nontheorems is an open framework
+  for finding counterexamples to them. An AI model reads a conjecture, attempts a proof, and turns the step where the
+  proof breaks into an exact computer search. Every candidate is then rebuilt by a separate program in exact
+  arithmetic, and the literature is searched again before anything is reported.</p>
+  <p class="muted">The counterexamples reported here have been verified by computer and are awaiting review by
+  specialists in each area. A misread statement would defeat every computer check, so each result is written up as a
+  short note for the authors of the original conjecture, with the statement as published and a proof that can be
+  checked by hand wherever the result allows one.</p>
+</div>
+<div class="wrap">
+  <div class="stats">
+    <div class="stat"><b>25,875</b><span>arXiv abstracts read</span></div>
+    <div class="stat"><b>97</b><span>conjectures in the registry</span></div>
+    <div class="stat"><b>9</b><span>results with no earlier source found</span></div>
+    <div class="stat"><b>26</b><span>failures found by others first, credited</span></div>
+  </div>
+</div></section>
+
+<section id="approach" class="zone"><div class="wrap">
+  <h2>Approach</h2>
+  <div class="narrow"><p class="muted">The method is written as playbooks that a person or an AI agent can follow. The
+  stages run together: a failed search shows which properties always hold in small cases, and the proof is tried
+  again with them.</p></div>
+  <figure>
+    <img src="https://raw.githubusercontent.com/nahatav/nontheorems/main/figures/framework-v2-light.png" alt="The framework: collect, prove, estimate, search, verify, record">
+    <figcaption>Figure 1. The framework. Each dot is ten arXiv abstracts; 2,861 state a conjecture and 1,884 of those are not on public lists.</figcaption>
+  </figure>
+  <div class="steps">
+    <div class="step"><div class="n">Collect</div><h3>Find finite claims</h3><p>Conjectures from arXiv full texts, new OEIS entries and problem lists, including finite claims stated in passing.</p></div>
+    <div class="step"><div class="n">Triage</div><h3>Prior work first</h3><p>Papers, code and other refutation projects are searched before any computing. A target is kept only if one finite object could refute it.</p></div>
+    <div class="step"><div class="n">Prove</div><h3>Find the weak step</h3><p>A proof is written out until a step cannot be justified, and the objects that would break that step describe a counterexample.</p></div>
+    <div class="step"><div class="n">Estimate</div><h3>Decide how far to go</h3><p>Each case is treated as a trial with a small chance of failure, which says how far to search or when to stop and prove instead.</p></div>
+    <div class="step"><div class="n">Search</div><h3>Exact search</h3><p>Exhaustive generation with nauty, SAT, integer programming, exact solvers, algebraic families and guided descent.</p></div>
+    <div class="step"><div class="n">Verify and record</div><h3>Two programs must agree</h3><p>Separate code in exact arithmetic, Lean where possible, a minimality proof for "smallest", and a dated record of every outcome.</p></div>
+  </div>
+</div></section>
+
+<section id="results"><div class="wrap">
+  <h2>Results</h2>
+  <div class="narrow"><p class="muted">Nine results for which our dated searches found no earlier source. Each card
+  links to a short note with the statement, the counterexample, a proof and a script that rechecks it in seconds.</p></div>
+  <div class="cards">
+    <a class="card" href="https://github.com/nahatav/nontheorems/blob/main/notes/wowii-425e.md"><div class="img"><img src="https://raw.githubusercontent.com/nahatav/nontheorems/main/notes/figures/wowii-425e.png" alt=""></div><div class="body"><div class="src">Graffiti.pc, Written on the Wall II</div><h3>Independent domination, conjecture 425e</h3><p>A 12-vertex graph needs 5 vertices where the bound allows 4. It is the smallest counterexample, and the excess is unbounded.</p><span class="go">Read the note →</span></div></a>
+    <a class="card" href="https://github.com/nahatav/nontheorems/blob/main/notes/jia-song.md"><div class="img"><img src="https://raw.githubusercontent.com/nahatav/nontheorems/main/notes/figures/jia-song-bowtie.png" alt=""></div><div class="body"><div class="src">Jia and Song, J. Inequal. Appl. 2018</div><h3>Remoteness and distance eigenvalues</h3><p>The bowtie gives 4 − √41/2 ≈ 0.7984 against a bound of 13/4 − √6 ≈ 0.8005, and a family misses by an amount tending to 1/6.</p><span class="go">Read the note →</span></div></a>
+    <a class="card" href="https://github.com/nahatav/nontheorems/blob/main/notes/caterpillar-brouwer.md"><div class="img"><img src="https://raw.githubusercontent.com/nahatav/nontheorems/main/notes/figures/caterpillar-comb.png" alt=""></div><div class="body"><div class="src">Alali, Rani, Mir and Nisar, AIMS Math. 2026</div><h3>A published theorem on caterpillars</h3><p>The ten-vertex comb has U<sub>6</sub> &gt; 187, while Theorem 3.2 allows 181. Every comb with a spine of five to nine vertices fails.</p><span class="go">Read the note →</span></div></a>
+    <a class="card" href="https://github.com/nahatav/nontheorems/blob/main/notes/distance-brouwer.md"><div class="img"><img src="https://raw.githubusercontent.com/nahatav/nontheorems/main/notes/figures/distance-brouwer-tree.png" alt=""></div><div class="body"><div class="src">Alhevaz, Baghipur, Ganie and Pirzada, 2021</div><h3>Distance signless Laplacian sums</h3><p>A six-vertex tree has M<sub>3</sub> &gt; 42.5 against a bound of 42. There are 314 counterexamples on 6 to 9 vertices.</p><span class="go">Read the note →</span></div></a>
+    <a class="card" href="https://github.com/nahatav/nontheorems/blob/main/notes/smith-poset.md"><div class="img"><img src="https://raw.githubusercontent.com/nahatav/nontheorems/main/notes/figures/smith-poset.png" alt=""></div><div class="body"><div class="src">Smith, J. Combin. Theory Ser. A 2019</div><h3>Unimodal intervals of connected graphs</h3><p>Below a seven-vertex graph the rank sequence is 1, 1, 1, 3, 2, 3, 1. No smaller connected graph fails.</p><span class="go">Read the note →</span></div></a>
+    <a class="card" href="https://github.com/nahatav/nontheorems/blob/main/notes/wocjan-elphick.md"><div class="img"><img src="https://raw.githubusercontent.com/nahatav/nontheorems/main/notes/figures/wocjan-elphick.png" alt=""></div><div class="body"><div class="src">Wocjan and Elphick, arXiv 2017</div><h3>Eigenvalues between −1 and 0</h3><p>A 12-vertex graph has 6 eigenvalues in (−1, 0) against 5.5, and breaks the companion bound too. It is the smallest; the authors' had 31 vertices.</p><span class="go">Read the note →</span></div></a>
+    <a class="card" href="https://github.com/nahatav/nontheorems/blob/main/notes/intersecting-partitions.md"><div class="img"><img src="https://raw.githubusercontent.com/nahatav/nontheorems/main/notes/figures/intersecting-partitions.png" alt=""></div><div class="body"><div class="src">Borg, Australas. J. Combin. 2016</div><h3>Intersecting partitions</h3><p>Already refuted by Person and Schweser. We find the smallest cases: (29, 8), with 439 against 436, and 57 with any number of parts.</p><span class="go">Read the note →</span></div></a>
+    <a class="card" href="https://github.com/nahatav/nontheorems/blob/main/notes/oeis-a403966.md"><div class="img"><img src="https://raw.githubusercontent.com/nahatav/nontheorems/main/notes/figures/oeis-a403966.png" alt=""></div><div class="body"><div class="src">OEIS A403966, 2026</div><h3>A squarefree sequence</h3><p>1709² divides a(1589), a number with 4,469 digits, so the conjecture that the terms are squarefree fails.</p><span class="go">Read the note →</span></div></a>
+    <a class="card" href="https://github.com/nahatav/nontheorems/blob/main/notes/autographforge.md"><div class="img"><img src="https://raw.githubusercontent.com/nahatav/nontheorems/main/notes/figures/autographforge.png" alt=""></div><div class="body"><div class="src">AutoGraphForge, arXiv 2026</div><h3>Machine-generated inequalities</h3><p>158 statements that held on 348,207 test graphs are false, many for the same few reasons.</p><span class="go">Read the note →</span></div></a>
+  </div>
+  <p class="muted" style="margin-top: 32px;">Conjectures that survived are kept with the range searched, among them
+  Brouwer's conjecture, Seymour's second neighbourhood conjecture, the 1-2 conjecture and the DeLaViña–Waller
+  conjecture. <a href="https://github.com/nahatav/nontheorems/blob/main/RESULTS.md#also-in-this-repository">See what else was found and searched</a>.</p>
+</div></section>
+
+<section id="verification" class="zone"><div class="wrap">
+  <h2>How results are checked</h2>
+  <div class="narrow"><p class="muted">A candidate counts only after separate code confirms it. Every check can be run
+  from a fresh clone.</p></div>
+  <div class="checks">
+    <div><h3>Two independent programs</h3><p>The program that finds a counterexample and the program that confirms it share no code, and the confirmation uses exact arithmetic.</p></div>
+    <div><h3>Proofs a reader can check</h3><p>Each note gives a proof: factored characteristic polynomials and sign changes, case analysis, or an exact computation described step by step.</p></div>
+    <div><h3>Lean certificates</h3><p>Two results, independent domination and unimodal intervals, are also proved by the Lean kernel.</p></div>
+    <div><h3>Honest records</h3><p>Every target ends as refuted, proved, open with its checked range, or already known with the earlier source credited.</p></div>
+  </div>
+  <div class="narrow" style="margin-top: 36px;">
+<pre>git clone https://github.com/nahatav/nontheorems && cd nontheorems
+pip install -r requirements.txt
+python -m nontheorems verify --ci      # every fast check, about a minute</pre>
+  </div>
+</div></section>
+
+<section><div class="wrap narrow">
+  <h2>Status</h2>
+  <p class="note">Nothing here has been peer reviewed. "No earlier source" means that our searches of arXiv, Zenodo,
+  GitHub and the web, dated in each registry entry, found none; they can miss things. The framework finds and checks
+  candidates; it does not replace expert review. It does not depend on a particular AI model.</p>
+</div></section>
+
+<section id="cite" class="zone"><div class="wrap narrow">
+  <h2>Citation</h2>
+  <p class="muted">If you use the framework or its results, please cite the repository, and cite the original source
+  of each conjecture.</p>
+<pre>@software{nahata2026nontheorems,
+  title  = {Nontheorems: Searching for Counterexamples to Conjectures with AI},
+  author = {Nahata, Valmik},
+  year   = {2026},
+  url    = {https://github.com/nahatav/nontheorems},
+  note   = {Version 0.2.0}
+}</pre>
+</div></section>
+
+<footer><div class="wrap">
+  <span>Nontheorems · code under Apache-2.0; text, figures and data under CC BY 4.0</span>
+  <span><a href="https://github.com/nahatav/nontheorems">github.com/nahatav/nontheorems</a></span>
+</div></footer>
+
+</body>
+</html>

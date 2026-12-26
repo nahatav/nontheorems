@@ -1,6 +1,12 @@
 # Changelog
 
 ## Unreleased
+- All nine notes rewritten as short papers: a title naming the counterexample, an abstract with the numbers, the
+  conjecture as a numbered display, Proposition 1 with a proof (by hand for eight of the nine), verification in an
+  appendix, acknowledgements, and references in AMS style from the publishers' records. The validator now enforces
+  this layout. Consolidation: loose search code grouped into folders, every search and check linked from its page,
+  RESULTS.md in the front page's order, contributor docs moved to .github/ and the verify guide to docs/. A project
+  page in site/index.html.
 - Caterpillar and Jia-Song pages rewritten as short papers (abstract, numbered sections, Proposition 1 with an exact
   proof, verification in an appendix, acknowledgements). Local queue: order-256 perfect-basis cases parked (all
   earlier ones timed out); Lew's searches moved from Colab to the local queue.
