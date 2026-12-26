@@ -1,6 +1,9 @@
 # Changelog
 
 ## Unreleased
+- All nine reader pages now share the caterpillar layout: the result in the opening lines, a captioned figure, a
+  numbered claim with its values on one displayed line, centred tables, a short tested check script, and references.
+  The 425e page now says its K_{m,m,m} family fails for m >= 5. Template and AGENTS.md rule 8 updated.
 - Lew's Conjecture 7.1 holds on every cograph to 13 vertices (exact integer spectra), the class that contains
   all its equality cases on 8 vertices.
 - New target: Lew's extensions of Brouwer's conjecture (arXiv 2508.04209), Conjecture 1.5 for simplicial complexes and
