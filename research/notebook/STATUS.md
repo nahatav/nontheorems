@@ -103,7 +103,7 @@ claims checked only to small bounds. Pushing famous conjectures one vertex furth
 
 ## Running now
 Local (at most 8 threads):
-- Universal decomposability of near-regular tournaments, order 12 with every length multiset (29 of 128 parts done)
+- Universal decomposability of near-regular tournaments, order 12 with every length multiset (30 of 128 parts done)
   ([notes](../../problems/december-2026.md)).
 - Dahlberg–She–van Willigenburg conjecture, trees of maximum degree 4 with 24 vertices, parts 2, 3, 6, 7 of 8
   ([notes](../../problems/dsw-trees-e-positivity.md)).

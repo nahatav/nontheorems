@@ -122,7 +122,7 @@ At order 12 there are 19,434,757 near-regular tournaments (`gentourng -d5 -D6`) 
 | Run | Tournaments | Length multisets | Checks | Result |
 |---|---|---|---|---|
 | order 12, five shortest lengths summing to at most 25, and the nearly equal ones | all 19,434,757 | 1,183 | 22,991,317,531 | all decomposable |
-| order 12, every multiset | 4,537,640 so far (29 of 128 parts) | 19,858 | 90,108,455,120 | all decomposable; running |
+| order 12, every multiset | 4,716,519 so far (30 of 128 parts) | 19,858 | 93,660,634,302 | all decomposable; running |
 | order 14, random walks from a circulant (`src/dec2026/tourn_sample.c`) | 900,000 samples | 493 | | all decomposable |
 | order 14, samples with a near-Hall obstruction built in (`src/dec2026/tourn_constrained.c`) | 8,685,000 samples (1,737 batches of 5,000; stopped) | 1,336 | | all decomposable |
 
