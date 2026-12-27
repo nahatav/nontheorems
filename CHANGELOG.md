@@ -1,6 +1,9 @@
 # Changelog
 
 ## Unreleased
+- Cazenave's C21s (energy at least n - 1 + minimum degree for non-singular graphs): K_n minus every graph with at most
+  8 edges up to 40 vertices, complements of unions of small graphs, and annealing (`src/spectral/c21s_structured.py`).
+  Only K_n reaches equality.
 - Liu, Sun and Das, Conjecture 5.1: even orders 12 to 20 by joins of cliques, every one- and two-edge change of the
   conjectured graph, and annealing (`src/spectral/ng_sum_structured.py`). Nothing below the conjectured value.
 - Oriented diameter of Hamiltonian graphs (arXiv 2612.40225): exact values for chains of near-cliques to 26 vertices and

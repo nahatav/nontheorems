@@ -544,9 +544,9 @@
   statement: "E >= 2(n - alpha); LE >= 2(n - alpha); E >= n - 1 + delta for non-singular A; R >= rad + sqrt(2) - 3/2."
   objects: graphs
   status: open
-  checked: "all connected graphs to n = 11 (1,006,700,565 at n = 11), floating point with tolerance 1e-7"
+  checked: "all connected graphs to n = 11 (1,006,700,565 at n = 11), floating point with tolerance 1e-7; C21s also on K_n minus every graph with at most 8 edges (n <= 40), complements of unions of small graphs, and annealing"
   notes: problems/arxiv-2611.03879-survivors.md
-  code: [src/spectral/caz_survivors.cpp]
+  code: [src/spectral/caz_survivors.cpp, src/spectral/c21s_structured.py]
   prior_work: {date: 2026-12-25, searched: [arXiv, GitHub code], found: "report itself checks n <= 9 (C21s n <= 11)"}
 - id: arxiv-2603.27434-c6.4
   title: Median eigenvalues under an average-degree bound

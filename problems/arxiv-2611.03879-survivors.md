@@ -79,6 +79,23 @@ that lowers LE faster than 2(n − α). `src/spectral/n2b_perturb.py` tried ever
 raises the slack to between 1.2 and 3.4. The one exception is deleting a perfect matching from K₄, which gives
 C₄ = K₂,₂, itself an equality graph. So the equality graphs are isolated: no other graph comes within about 2 of them.
 
+### Study of C21s (E ≥ n − 1 + δ for non-singular A), 27 December 2026
+
+`src/spectral/c21s_structured.py`, floating point. Equality holds at K_n, where E = 2(n − 1) and δ = n − 1, so a
+counterexample has to be dense, with energy close to twice its order. Two vertices with the same neighbours make the
+matrix singular, which rules out most graphs near K_n.
+
+- *K_n minus a small graph.* G = K_n minus H, for every graph H with 1 to 8 edges and no isolated vertex (787 graphs), and
+  every n up to 40: 9,788 non-singular graphs (15,883 others are singular). The smallest slack is 0.47, at n = 4 and 5,
+  and it grows with n: about 2.0 at n = 10, 2.3 at 15, 2.4 at 20 and 2.6 at 40 (K_n minus a path on three vertices).
+- *Complements of unions of small graphs.* G is the complement of a disjoint union of copies of 1 to 4 connected graphs on
+  at most 5 vertices, up to 40 vertices: 3,586 non-singular connected graphs from 30,000 samples. Only K_n has slack 0;
+  the next is 0.47.
+- *Annealing* over all graphs of order 12, 14, 16 and 20 (9 runs of 20,000 steps each): the runs settle on sparse trees
+  with slack 2.0 to 3.8 and never come near K_n.
+
+So K_n looks like the only equality graph, and the slack of everything else stays above about 0.47. No counterexample.
+
 ## Result
 
 No counterexample anywhere we can reach: every graph to 11 vertices, and three infinite families (one by
