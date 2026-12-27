@@ -72,7 +72,7 @@
   found: Every tree to 24 vertices. The published check stopped at 12.
 - kind: Range checked
   name: Locally irregular colourings of snarks
-  page: problems/december-2026.md
+  page: "problems/december-2026.md#locally-irregular-2-colourings-of-snarks-botler-and-lomenha-arxiv-261237965-conjecture-2-no-counterexample-so-far"
   source: Botler and Lomenha, 2026
   found: Every snark of girth at least 4 to 24 vertices. The published check stopped at 20.
 - kind: Range checked
@@ -87,6 +87,6 @@
   found: Holds in every case checked, including k = 6 of Conjecture 7.1 and k = 8 of 7.2, which the authors did not check.
 - kind: Range checked
   name: r-dynamic colourings of planar graphs
-  page: problems/december-2026.md
+  page: "problems/december-2026.md#dynamic-colourings-of-planar-graphs-arxiv-261215099-conjecture-1"
   source: Song, Fan, Chen, Sun and Lai, 2014
   found: Every connected planar graph to 11 vertices, at every r.

@@ -20,7 +20,7 @@ single edges) has δ = √(3n+1) − 2 and misses order 3t − 1.
   not covered by either is n = 25 (δ ≥ 9, Yin–Wu need 10), so exhaustive search is out of reach and only constructions can work.
 - Ring constructions cannot do it. With t blobs on a cycle, a 2-connected subgraph meeting two blobs meets all of them, using
   at least 2 vertices in a blob whose entry and exit are adjacent and 3 otherwise. Below that total, every order up to the
-  largest blob is present, and above it every order is present. A gap needs largest blob s ≤ 3t − 2, and δ ≤ s − 1, so
+  largest blob is present, and above it every order is present. A missing order needs largest blob s ≤ 3t − 2, and δ ≤ s − 1, so
   δ² ≤ (3t − 3)² < 3t(3t − 2) ≤ 3n for every t. Uneven blob sizes only lower δ; hubs attached to many blobs either supply
   order s + 1 or have degree at most the number of blobs.
 - What would be needed: a skeleton in which every 2-connected subgraph that leaves one dense part is forced through many

@@ -3,7 +3,7 @@
 ## Counterexamples
 | Problem | Result | Novelty | Evidence |
 |---|---|---|---|
-| WOWII 425e | FALSE: smallest counterexample has 12 vertices (computer-assisted), and an infinite family with unbounded gap | no earlier refutation found | [note and proof](../../problems/wowii-425e.md), `verify/check_425e.py` |
+| WOWII 425e | FALSE: smallest counterexample has 12 vertices (computer-assisted), and an infinite family on which the excess is unbounded | no earlier refutation found | [note and proof](../../problems/wowii-425e.md), `verify/check_425e.py` |
 | Eigenvalues in (-1,0) and n-(G)+n-(co-G), arXiv 1709.04009 | Conjectures already withdrawn by their authors (counterexample on 31 vertices). NEW here: smallest counterexample has 12 vertices, and no constant below the trivial one can work | no earlier source found for either statement; proof not reviewed | [note and proof](../../problems/inertia-interval.md), `verify/check_inertia_small.py`, `verify/check_planes.py` |
 | Borg's star conjectures for partitions (arXiv 1304.6563) | Already refuted by arXiv 2610.01747. NEW here: first failures are (29,8) for fixed length, apart from (8,3), and n = 57 for any length | no earlier statement found | [notes](../../problems/intersecting-partitions.md), `verify/check_partition_minimality.py` |
 | WOWII 154, 267, 281, 287, 308, 399b, 401b, 422c, 425d | FALSE, found again here by hand | already published by others | [table](../../problems/wowii-rediscovered.md), `verify/wow2_independent.py` (all but 154 and 401b), [154](../../problems/wowii-leftovers.md) with `verify/check_154.py` |
@@ -78,7 +78,7 @@ claims checked only to small bounds. Pushing famous conjectures one vertex furth
 - F. Study before searching. Every target gets a written study in its `problems/` page first: the evidence behind it
   (what was checked and how far), the proofs of special cases and where their method stops, the equality and
   near-equality graphs, and what a counterexample would have to look like. That leads to whole families ruled out by
-  proof, and to searches aimed at the remaining gap: perturbations of equality cases, asymptotics of competing
+  proof, and to searches aimed at the cases still open: perturbations of equality cases, asymptotics of competing
   families, and structured constructions. Worked example: N2b in `problems/arxiv-2611.03879-survivors.md`.
 - E. Named conjectures only where a structure gives a real chance (gadgets, products, Cayley and strongly regular
   graphs, as with the homogeneous colouring exceptions); no more blanket one-vertex extensions after the runs in flight.

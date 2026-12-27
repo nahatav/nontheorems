@@ -35,7 +35,7 @@ def validate(entries, root=ROOT):
             errors.append(f"{i}: duplicate id")
         seen.add(i)
         for p in [e.get("notes")] + list(e.get("code", [])) + [s["run"][0] for s in e.get("verify", [])]:
-            if p and not (root / p).exists():
+            if p and not (root / p.split("#")[0]).exists():
                 errors.append(f"{i}: missing file {p}")
         for s in e.get("verify", []):
             if "expect" in s:

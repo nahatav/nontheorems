@@ -46,8 +46,9 @@ def cops_win(G, k, attack):
         C = norm(C)
         if all((C, r, 0) in win for r in V if r not in C): return True
     return False
-k, attack = int(sys.argv[1]), int(sys.argv[2])
-for line in sys.stdin:
-    line = line.strip()
-    if not line: continue
-    G = nx.from_graph6_bytes(line.encode()); print(line, cops_win(G, k, attack), flush=True)
+if __name__ == "__main__":
+    k, attack = int(sys.argv[1]), int(sys.argv[2])
+    for line in sys.stdin:
+        line = line.strip()
+        if not line: continue
+        G = nx.from_graph6_bytes(line.encode()); print(line, cops_win(G, k, attack), flush=True)

@@ -16,7 +16,7 @@ def findings(path=FINDINGS):
         missing = {"kind", "name", "page", "source", "found"} - set(r)
         if missing:
             raise SystemExit(f"{path.name}: row {r.get('name', '?')} lacks {', '.join(sorted(missing))}")
-        if not (ROOT / r["page"]).exists():
+        if not (ROOT / r["page"].split("#")[0]).exists():
             raise SystemExit(f"{path.name}: {r['page']} does not exist")
     return rows
 
