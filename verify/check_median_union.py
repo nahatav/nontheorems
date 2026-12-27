@@ -31,4 +31,30 @@ for a in range(1, 30):
     for b in range(a, (5 * a - 1) // 4 + 1):
         assert check(a, b)[0], (a, b)
     assert not check(a, a - 1)[0] and not check(a, -(-5 * a // 4))[0]
+# Second check, independent of networkx and sympy: build both graphs by hand (the Petersen graph as the Kneser graph
+# K(5,2), the rook's graph as cells sharing exactly one coordinate) and get each eigenvalue's multiplicity as the
+# nullity of A - tI over the rationals. The multiplicities add up to n, so this is the whole spectrum.
+from fractions import Fraction
+from itertools import combinations as comb
+V = [("P", frozenset(s)) for s in comb(range(5), 2)] + [("R", (i, j)) for i in range(4) for j in range(4)]
+def adj(a, b):
+    if a[0] != b[0] or a == b: return 0
+    if a[0] == "P": return int(not (a[1] & b[1]))
+    return int((a[1][0] == b[1][0]) != (a[1][1] == b[1][1]))
+A = [[adj(a, b) for b in V] for a in V]; n = len(V); m = sum(map(sum, A)) // 2
+def rank(M):
+    M = [[Fraction(v) for v in r] for r in M]; rk = 0
+    for c in range(len(M[0])):
+        piv = next((r for r in range(rk, len(M)) if M[r][c] != 0), None)
+        if piv is None: continue
+        M[rk], M[piv] = M[piv], M[rk]
+        for r in range(len(M)):
+            if r != rk and M[r][c] != 0:
+                f = M[r][c] / M[rk][c]; M[r] = [u - f * w for u, w in zip(M[r], M[rk])]
+        rk += 1
+    return rk
+mult = {t: n - rank([[A[i][j] - (t if i == j else 0) for j in range(n)] for i in range(n)]) for t in (6, 3, 2, 1, -2)}
+assert (n, m) == (26, 63) and mult == {6: 1, 3: 1, 2: 6, 1: 5, -2: 13} and sum(mult.values()) == n
+ev = sorted((t for t, k in mult.items() for _ in range(k)), reverse=True)
+assert ev[13 - 1] == 1 and ev[14 - 1] == -2 and 4 > sp.Rational(2 * m, n) - 1
 print("OK: Petersen + K4xK4 has average degree 63/13 and median eigenvalue -2, beyond sqrt(50/13); a copies + b copies fail exactly when a <= b < 5a/4")

@@ -21,7 +21,7 @@ and $`\lambda_\ell`$, where $`h = \lfloor (n+1)/2 \rfloor`$ and $`\ell = \lceil 
 are $`\lambda_{n/2}`$ and $`\lambda_{n/2+1}`$. The average degree of $`G`$ is $`2|E(G)|/n`$.
 
 Mohar [2] proved that the median eigenvalues of a graph of maximum degree $`d`$ are at most $`\sqrt d`$ in absolute
-value, and asked whether $`\sqrt d`$ can be replaced by $`\sqrt{d-1}`$. Acharya, Jiang and Zhang [1] proved this for the
+value, and conjectured that $`\sqrt d`$ can be replaced by $`\sqrt{d-1}`$. Acharya, Jiang and Zhang [1] proved this for the
 upper median for every $`d \ge 3`$, and for the lower median in several cases, among them every $`d`$ for which $`d - 1`$
 is a perfect square, where their Theorem 1.3 already allows average degree. They then stated [1, Conjecture 6.4]: for
 every real $`d \ge 2`$, if $`G`$ has average degree at most $`d`$, then
@@ -89,8 +89,8 @@ average degree at most 5. The incidence graph of the projective plane of order 4
 $`G`$ attains it with average degree only $`63/13`$. So the conclusion of the theorem does not carry over to average
 degrees just below 5: there the bound $`-\sqrt{d-1}`$ is above $`-2`$, and $`G`$ goes below it.
 
-The counterexample is disconnected. Joining the two components by one or two edges moves the lower median above
-$`-1.6`$, and we have no connected counterexample. If (1) is meant for connected graphs only, it remains open. None of
+The counterexample is disconnected. Joining the two components by any one of the 160 possible edges moves the lower
+median to about $`-1.597`$, the two-edge joins we tried do no better, and we have no connected counterexample. If (1) is meant for connected graphs only, it remains open. None of
 the unions we tested violates the upper half of (1), which is consistent with the theorem of [1] for maximum degree.
 
 ## Appendix A. Verification

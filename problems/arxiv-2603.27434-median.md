@@ -63,7 +63,7 @@ a ≤ b < 5a/4: the first inequality puts half the eigenvalues at −2, the seco
 unions of connected graphs with at most 20 vertices in our library, 26 vertices is the fewest we found.
 
 Neither component fails alone: the Petersen graph has 4 of 10 eigenvalues at −2 and average degree 3, the rook's graph
-9 of 16 and average degree 6. Joining the two components by one or two edges moves the lower median above −1.6, so we
-have no connected counterexample.
+9 of 16 and average degree 6. Joining the two components by any one of the 160 possible edges moves the lower median to
+about −1.597, the two-edge joins we tried do no better, and we have no connected counterexample.
 
 Exact check: `verify/check_median_union.py` (sympy), which also checks the family. Unreviewed.
