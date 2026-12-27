@@ -1,6 +1,9 @@
 # Changelog
 
 ## Unreleased
+- Mean subtree order (arXiv 1911.05794, Conjecture 1.2): K_n minus a perfect matching, the closest graph at small n,
+  and ten other near-complete families checked to 16 vertices (`src/subtree/near_complete.py`). Some edge always
+  raises the mean; the best gain shrinks smoothly (0.0034 at 16 vertices). No counterexample.
 - Correction: Aouchiche–Hansen Conjecture 5.3(b) fails at n = 4, where the star K1,3 has second largest distance
   Laplacian eigenvalue 7 and the path 6. The note and the problem page said the inequality holds from n = 4; the search
   output had shown the star, and we misread it. It holds from 5 to 11 vertices. `verify/check_ah_dl2.py` checks n = 4.

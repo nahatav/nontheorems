@@ -50,7 +50,7 @@ dropped: 2 · open: 85 · proved: 4 · refuted: 22
 | [WOWII 133](../problems/wowii.md) | WOWII 133 | all connected C4-free graphs, 4 to 15 vertices | - |
 | [Ehrhart roots of hypersimplices](../problems/arxiv-scan.md) | arXiv 1304.7587 | all n <= 66, exact | - |
 | [Averaged matching polynomial real-rooted](../problems/arxiv-scan.md) | arXiv 2612.29742 | all connected graphs, 4 to 9 vertices | - |
-| [Adding an edge raises the mean subtree order](../problems/arxiv-scan.md) | arXiv 1911.05794 | all connected graphs, 4 to 9 vertices | - |
+| [Adding an edge raises the mean subtree order](../problems/arxiv-scan.md) | arXiv 1911.05794 | all connected graphs, 4 to 9 vertices; K_n minus a sparse graph (11 families) to 16 vertices | - |
 | [Small counterexample to Zaker's greedy colouring conjecture](../problems/grundy-c4-free.md) | Zaker | 154 million clique blow-ups, plane graphs, cages | - |
 | [Semicharacters divisible by the group order](../problems/semicharacters.md) | arXiv 1112.6125 | about 13,000 random p-groups and 43,000 glued cases; proved for class at most 2 | - |
 | [Even perfect numbers as sums of three cubes](../problems/arxiv-scan.md) | arXiv 1504.07322 | exponents 3 to 31 | - |
