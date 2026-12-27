@@ -7,19 +7,20 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://nahatav.github.io/nontheorems/">
 <meta property="og:title" content="Nontheorems: Searching for Counterexamples to Conjectures with AI">
-<meta property="og:description" content="An open source search for counterexamples to published conjectures.">
+<meta property="og:description" content="Counterexamples to published conjectures, found with AI models and exact computer search, each confirmed by separately written code.">
 <meta property="og:image" content="https://nahatav.github.io/nontheorems/preview.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Nine counterexamples drawn as graphs and dots">
+<meta property="og:image:alt" content="The Nontheorems mark beside the nine counterexamples, drawn as graphs and dots">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Nontheorems: Searching for Counterexamples to Conjectures with AI">
-<meta name="twitter:description" content="An open source search for counterexamples to published conjectures.">
+<meta name="twitter:description" content="Counterexamples to published conjectures, found with AI models and exact computer search, each confirmed by separately written code.">
 <meta name="twitter:image" content="https://nahatav.github.io/nontheorems/preview.png">
-<meta name="twitter:image:alt" content="Nine counterexamples drawn as graphs and dots">
+<meta name="twitter:image:alt" content="The Nontheorems mark beside the nine counterexamples, drawn as graphs and dots">
 <link rel="canonical" href="https://nahatav.github.io/nontheorems/">
-<meta name="description" content="Nontheorems is an open source framework for finding counterexamples to published conjectures with AI. Results so far, how it works, and how to contribute.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M4 7L16 16 28 7V25L16 16 4 25Z' fill='none' stroke='%23121317' stroke-width='2'/%3E%3Cg fill='%23121317'%3E%3Ccircle cx='4' cy='7' r='4'/%3E%3Ccircle cx='4' cy='25' r='4'/%3E%3Ccircle cx='28' cy='7' r='4'/%3E%3Ccircle cx='28' cy='25' r='4'/%3E%3C/g%3E%3Ccircle cx='16' cy='16' r='4' fill='%231a73e8'/%3E%3C/svg%3E">
+<meta name="description" content="Counterexamples to published conjectures, found with AI models and exact computer search, each confirmed by separately written code.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wght@6..144,400..600&family=Google+Sans+Code:wght@400&display=swap">
@@ -96,80 +97,87 @@ footer{margin-top:64px;padding-top:20px}
   .code{font-size:12.5px;padding:14px}#bibtex .code{white-space:pre-wrap}
 }
 @media(hover:none){.name a,.bars a{display:inline-block;padding-block:4px}}
+
+/* results tabs */
+.bar-row{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:10px}.bar-row h2{margin:0}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font:inherit;font-size:13.5px;height:30px;padding:0 12px;border-radius:99px;border:1px solid #dadce0;background:#fff;color:var(--text);cursor:pointer}
+.chip:hover{background:#f6f9fe}.chip b{font-weight:500;color:var(--soft);margin-left:3px}
+.chip.on{background:#e8f0fe;border-color:#d2e3fc;color:#174ea6}.chip.on b{color:#174ea6}
+#results figure{margin-top:18px}
+.glyph{display:flex;align-items:center;justify-content:center;width:92px;height:60px;border-radius:10px;background:var(--panel);font-size:26px;color:#5f6368}
+.name .pill{display:table;margin-top:5px;padding:2px 9px;border-radius:99px;background:var(--panel);font-size:12.5px;color:var(--soft);white-space:nowrap}
+.what{line-height:1.45}.what .val{white-space:nowrap;margin-left:4px}
+tr[hidden]{display:none}
+main{padding-bottom:72px}
+@media(max-width:720px){
+  .bar-row{display:block}.bar-row h2{margin-bottom:10px}
+  .chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:-18px;padding-inline:18px}
+  .chips::-webkit-scrollbar{display:none}.chip{flex:none}
+  .glyph{width:76px;height:50px;font-size:22px}
+}
 </style>
 </head>
 <body>
 <main>
 <div class="top">
   <h1>Nontheorems: Searching for Counterexamples to Conjectures with AI</h1>
-  <p class="lead">Nontheorems is an ongoing open source search for counterexamples to published conjectures, many of which have only been checked on small cases. An AI model attempts a proof, and the step where the proof breaks becomes an exact computer search. We have tracked 110 conjectures so far and found 9 candidate counterexamples; most are still open, and there are many more to read.</p>
-  <nav class="links"><a href="https://github.com/nahatav/nontheorems"><svg class="btn-svg" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg>Code</a><a href="https://github.com/nahatav/nontheorems/tree/main/notes"><svg class="btn-svg" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M2 1.75C2 .784 2.784 0 3.75 0h6.586c.464 0 .909.184 1.237.513l2.914 2.914c.329.328.513.773.513 1.237v9.586A1.75 1.75 0 0 1 13.25 16h-9.5A1.75 1.75 0 0 1 2 14.25Zm1.75-.25a.25.25 0 0 0-.25.25v12.5c0 .138.112.25.25.25h9.5a.25.25 0 0 0 .25-.25V6h-2.75A1.75 1.75 0 0 1 9 4.25V1.5Zm6.75.062V4.25c0 .138.112.25.25.25h2.688l-.011-.013-2.914-2.914-.013-.011Z"/></svg>Papers</a><a href="https://github.com/nahatav/nontheorems/blob/main/docs/REGISTRY.md"><svg class="btn-svg" viewBox="0 0 16 16" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" d="M2 3.5h.01M5.5 3.5H14M2 8h.01M5.5 8H14M2 12.5h.01M5.5 12.5H14"/></svg>Conjectures</a><a href="https://github.com/nahatav/nontheorems/blob/main/.github/CONTRIBUTING.md"><svg class="btn-svg" viewBox="0 0 16 16" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M8 2.5v11M2.5 8h11"/></svg>Contribute</a></nav>
+  <p class="lead">Many conjectures in the literature have been verified only for small cases. We test them further. An AI model attempts a proof of each one, and the step where the proof fails determines which objects an exact computer search enumerates. Any counterexample found is confirmed by a second, independently written program. The results have not been peer reviewed yet, so we welcome both checks of our work and new conjectures to try.</p>
+  <nav class="links"><a href="https://github.com/nahatav/nontheorems"><svg class="btn-svg" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg>Code</a><a href="https://github.com/nahatav/nontheorems/tree/main/notes"><svg class="btn-svg" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M2 1.75C2 .784 2.784 0 3.75 0h6.586c.464 0 .909.184 1.237.513l2.914 2.914c.329.328.513.773.513 1.237v9.586A1.75 1.75 0 0 1 13.25 16h-9.5A1.75 1.75 0 0 1 2 14.25Zm1.75-.25a.25.25 0 0 0-.25.25v12.5c0 .138.112.25.25.25h9.5a.25.25 0 0 0 .25-.25V6h-2.75A1.75 1.75 0 0 1 9 4.25V1.5Zm6.75.062V4.25c0 .138.112.25.25.25h2.688l-.011-.013-2.914-2.914-.013-.011Z"/></svg>Notes</a><a href="https://github.com/nahatav/nontheorems/blob/main/docs/REGISTRY.md"><svg class="btn-svg" viewBox="0 0 16 16" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" d="M2 3.5h.01M5.5 3.5H14M2 8h.01M5.5 8H14M2 12.5h.01M5.5 12.5H14"/></svg>Conjectures</a><a href="https://github.com/nahatav/nontheorems/blob/main/.github/CONTRIBUTING.md"><svg class="btn-svg" viewBox="0 0 16 16" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M8 2.5v11M2.5 8h11"/></svg>Contribute</a></nav>
 </div>
 
 <section id="about">
   <figure>
     <img class="fw-img" src="framework.png" width="1004" height="542" alt="How it works: conjectures are collected; proof, estimate and search steer each other; a candidate is verified by a separate program and recorded.">
-    <figcaption>How a conjecture moves through the project. <a href="#counterexamples">Refuted</a> and <a href="#open">still open</a> lead to the lists below.</figcaption>
+    <figcaption>How a conjecture moves through the project, from collection to a confirmed result. The <a href="https://github.com/nahatav/nontheorems#methods">methods</a> describe each step.</figcaption>
   </figure>
 </section>
 
-<section id="counterexamples">
-  <h2>Counterexamples so far</h2>
-  <p>Each of these breaks a published statement. Most are the first counterexamples we know of, and the rest are smaller than the ones already known. All are verified by computer and awaiting review by specialists.</p>
+<section id="results">
+  <div class="bar-row"><h2>Results</h2><div class="chips"><!-- results-tabs:start -->
+<button class="chip on" data-k="Counterexamples" aria-pressed="true">Counterexamples <b>9</b></button><button class="chip" data-k="Smaller examples" aria-pressed="false">Smaller examples <b>4</b></button><button class="chip" data-k="Equality cases" aria-pressed="false">Equality cases <b>3</b></button><button class="chip" data-k="Proofs" aria-pressed="false">Proofs <b>4</b></button><button class="chip" data-k="Checked further" aria-pressed="false">Checked further <b>6</b></button>
+<!-- results-tabs:end --></div></div>
   <figure>
     <table>
-      <thead><tr><th class="pic">Counterexample</th><th>Statement</th><th>Stated by</th><th>What breaks it</th></tr></thead>
+      <thead><tr><th class="pic">Result</th><th>Statement</th><th>Stated by</th><th>What we found</th></tr></thead>
       <tbody>
-        <tr><td class="pic"><svg viewBox="0 0 150 110" data-g="bowtie" aria-hidden="true"></svg></td><td class="name"><a href="https://github.com/nahatav/nontheorems/blob/main/notes/jia-song.md">Remoteness and distance eigenvalues</a></td><td class="src">Jia and Song, 2018</td><td class="val">\(\rho + \partial_2 \approx 0.7984 < 0.8005\)</td></tr>
-        <tr><td class="pic"><svg viewBox="0 0 150 110" data-g="tree" aria-hidden="true"></svg></td><td class="name"><a href="https://github.com/nahatav/nontheorems/blob/main/notes/distance-brouwer.md">Distance signless Laplacian sums</a></td><td class="src">Alhevaz, Baghipur, Ganie and Pirzada, 2021</td><td class="val">\(M_3(T) > 42.5 > 42\)</td></tr>
-        <tr><td class="pic"><svg viewBox="0 0 150 110" data-g="comb" aria-hidden="true"></svg></td><td class="name"><a href="https://github.com/nahatav/nontheorems/blob/main/notes/caterpillar-brouwer.md">Distance Laplacian sums</a></td><td class="src">Alali, Rani, Mir and Nisar, 2026</td><td class="val">\(U_6(C) > 187 > 181\)</td></tr>
-        <tr><td class="pic"><svg viewBox="0 0 150 110" data-g="smith" aria-hidden="true"></svg></td><td class="name"><a href="https://github.com/nahatav/nontheorems/blob/main/notes/smith-poset.md">Unimodal intervals of graphs</a></td><td class="src">Smith, 2019</td><td class="val">\(1,\ 1,\ 1,\ 3,\ 2,\ 3,\ 1\)</td></tr>
-        <tr><td class="pic"><svg viewBox="0 0 150 110" data-g="wowii" aria-hidden="true"></svg></td><td class="name"><a href="https://github.com/nahatav/nontheorems/blob/main/notes/wowii-425e.md">Independent domination</a></td><td class="src">Graffiti.pc, conjecture 425e</td><td class="val">\(i(G) = 5 > 4\)</td></tr>
-        <tr><td class="pic"><svg viewBox="0 0 150 110" data-g="agf" aria-hidden="true"></svg></td><td class="name"><a href="https://github.com/nahatav/nontheorems/blob/main/notes/autographforge.md">Connected zero forcing</a></td><td class="src">AutoGraphForge, 2026</td><td class="val">\(Z_c(G) = 9 > 8\)</td></tr>
-        <tr><td class="pic"><svg viewBox="0 0 150 110" data-g="wocjan" aria-hidden="true"></svg></td><td class="name"><a href="https://github.com/nahatav/nontheorems/blob/main/notes/wocjan-elphick.md">Eigenvalues between −1 and 0</a></td><td class="src">Wocjan and Elphick, 2017</td><td class="val">\(m(G) = 6 > 5.5\)</td></tr>
-        <tr><td class="pic"><svg viewBox="0 0 150 110" data-g="parts" aria-hidden="true"></svg></td><td class="name"><a href="https://github.com/nahatav/nontheorems/blob/main/notes/intersecting-partitions.md">Intersecting partitions</a></td><td class="src">Borg, 2016</td><td class="val">\(\lvert \mathcal{A}\rvert = 439 > 436\)</td></tr>
-        <tr><td class="pic"><svg viewBox="0 0 150 110" data-g="terms" aria-hidden="true"></svg></td><td class="name"><a href="https://github.com/nahatav/nontheorems/blob/main/notes/oeis-a403966.md">A squarefree sequence</a></td><td class="src">OEIS A403966, 2026</td><td class="val">\(1709^2 \mid a(1589)\)</td></tr>
-        <tr class="slot"><td class="pic"><svg viewBox="0 0 150 110" aria-hidden="true"><path d="M75 12L118 43"/><path d="M118 43L102 95"/><path d="M102 95L48 95"/><path d="M48 95L32 43"/><path d="M32 43L75 12"/><circle cx="75" cy="12" r="5"/><circle cx="118" cy="43" r="5"/><circle cx="102" cy="95" r="5"/><circle cx="48" cy="95" r="5"/><circle cx="32" cy="43" r="5"/><path class="plus" d="M75 46v22M64 57h22"/></svg></td><td class="name"><a href="https://github.com/nahatav/nontheorems/blob/main/.github/CONTRIBUTING.md">Find the next one</a></td><td class="src" colspan="2">Suggest a conjecture or test one yourself</td></tr>
+        <tr data-k="Counterexamples"><td class="pic"><svg viewBox="0 0 150 110" data-g="bowtie" aria-hidden="true"></svg></td><td class="name"><a href="https://github.com/nahatav/nontheorems/blob/main/notes/jia-song.md">Remoteness and distance eigenvalues</a></td><td class="src">Jia and Song, 2018</td><td class="what">Fails from 5 vertices (two triangles sharing a vertex) and for an infinite family; the stated equality case does not fit the bound. <span class="val">\(\rho + \partial_2 \approx 0.7984 < 0.8005\)</span></td></tr>
+        <tr data-k="Counterexamples"><td class="pic"><svg viewBox="0 0 150 110" data-g="tree" aria-hidden="true"></svg></td><td class="name"><a href="https://github.com/nahatav/nontheorems/blob/main/notes/distance-brouwer.md">Distance signless Laplacian sums</a></td><td class="src">Alhevaz, Baghipur, Ganie and Pirzada, 2021</td><td class="what">Fails from 6 vertices, for trees too: six graphs at 6 vertices, 231 at 9. <span class="val">\(M_3(T) > 42.5 > 42\)</span></td></tr>
+        <tr data-k="Counterexamples"><td class="pic"><svg viewBox="0 0 150 110" data-g="comb" aria-hidden="true"></svg></td><td class="name"><a href="https://github.com/nahatav/nontheorems/blob/main/notes/caterpillar-brouwer.md">Distance Laplacian sums</a></td><td class="src">Alali, Rani, Mir and Nisar, 2026</td><td class="what">A published theorem that fails: the 10-vertex comb has diameter 6 and breaks the bound, as do longer combs up to diameter 10. <span class="val">\(U_6(C) > 187 > 181\)</span></td></tr>
+        <tr data-k="Counterexamples"><td class="pic"><svg viewBox="0 0 150 110" data-g="smith" aria-hidden="true"></svg></td><td class="name"><a href="https://github.com/nahatav/nontheorems/blob/main/notes/smith-poset.md">Unimodal intervals of graphs</a></td><td class="src">Smith, 2019</td><td class="what">Counterexample for connected graphs at 7 vertices; for all graphs, the smallest has 8. <span class="val">\(1,\ 1,\ 1,\ 3,\ 2,\ 3,\ 1\)</span></td></tr>
+        <tr data-k="Counterexamples"><td class="pic"><svg viewBox="0 0 150 110" data-g="wowii" aria-hidden="true"></svg></td><td class="name"><a href="https://github.com/nahatav/nontheorems/blob/main/notes/wowii-425e.md">Independent domination</a></td><td class="src">Graffiti.pc, conjecture 425e</td><td class="what">Counterexample with 12 vertices, the smallest possible; the bound can fail by any amount. <span class="val">\(i(G) = 5 > 4\)</span></td></tr>
+        <tr data-k="Counterexamples"><td class="pic"><svg viewBox="0 0 150 110" data-g="agf" aria-hidden="true"></svg></td><td class="name"><a href="https://github.com/nahatav/nontheorems/blob/main/notes/autographforge.md">Connected zero forcing</a></td><td class="src">AutoGraphForge, 2026</td><td class="what">158 fail, many for the same few reasons. <span class="val">\(Z_c(G) = 9 > 8\)</span></td></tr>
+        <tr data-k="Counterexamples"><td class="pic"><svg viewBox="0 0 150 110" data-g="wocjan" aria-hidden="true"></svg></td><td class="name"><a href="https://github.com/nahatav/nontheorems/blob/main/notes/wocjan-elphick.md">Eigenvalues between −1 and 0</a></td><td class="src">Wocjan and Elphick, 2017</td><td class="what">Smaller counterexample, with 12 vertices, the smallest possible (the authors&#x27; had 31). <span class="val">\(m(G) = 6 > 5.5\)</span></td></tr>
+        <tr data-k="Counterexamples"><td class="pic"><svg viewBox="0 0 150 110" data-g="parts" aria-hidden="true"></svg></td><td class="name"><a href="https://github.com/nahatav/nontheorems/blob/main/notes/intersecting-partitions.md">Intersecting partitions</a></td><td class="src">Borg, 2016</td><td class="what">Smallest failure at 57, or at 29 with the number of parts fixed, apart from one known exception. <span class="val">\(\lvert \mathcal{A}\rvert = 439 > 436\)</span></td></tr>
+        <tr data-k="Counterexamples"><td class="pic"><svg viewBox="0 0 150 110" data-g="terms" aria-hidden="true"></svg></td><td class="name"><a href="https://github.com/nahatav/nontheorems/blob/main/notes/oeis-a403966.md">A squarefree sequence</a></td><td class="src">OEIS A403966, 2026</td><td class="what">1709² divides term 1589, so the term is not squarefree. <span class="val">\(1709^2 \mid a(1589)\)</span></td></tr>
+        <!-- findings-table:start -->
+        <tr data-k="Smaller examples"><td class="pic"><span class="glyph">&lt;</span></td><td class="name"><a href="https://github.com/nahatav/nontheorems/blob/main/problems/december-2026.md">Cops and attacking robbers</a><span class="pill">Smaller example</span></td><td class="src">Brendle, Lacaze-Masmonteil and Ueckerdt, 2026</td><td class="what">A 13-vertex graph whose attacking cop number exceeds its cop number by 2, one vertex fewer than the published example. A graph needing 4 attacking cops first appears at 12 vertices.</td></tr>
+        <tr data-k="Smaller examples"><td class="pic"><span class="glyph">&lt;</span></td><td class="name"><a href="https://github.com/nahatav/nontheorems/blob/main/problems/laplacian-radius-bounds.md">Laplacian spectral radius bounds</a><span class="pill">Smallest counterexamples</span></td><td class="src">Brankov, Hansen and Stevanović, 2006</td><td class="what">21 bounds already refuted with 12 or more vertices first fail at 10, the smallest possible.</td></tr>
+        <tr data-k="Smaller examples"><td class="pic"><span class="glyph">&lt;</span></td><td class="name"><a href="https://github.com/nahatav/nontheorems/blob/main/problems/arxiv-2607.16382-zombie.md">Zombie damage, Conjecture 22</a><span class="pill">Smallest counterexamples</span></td><td class="src">Davila, 2026</td><td class="what">Refuted by others first. The smallest counterexamples have 9 vertices; there are 151 of them.</td></tr>
+        <tr data-k="Smaller examples"><td class="pic"><span class="glyph">&lt;</span></td><td class="name"><a href="https://github.com/nahatav/nontheorems/blob/main/problems/oeis-conjectures.md">Orders of simple groups are Zumkeller</a><span class="pill">More counterexamples</span></td><td class="src">OEIS A001034</td><td class="what">Refuted by others at a(175). Among the first 10,000 terms, 148 more fail.</td></tr>
+        <tr data-k="Equality cases"><td class="pic"><span class="glyph">=</span></td><td class="name"><a href="https://github.com/nahatav/nontheorems/blob/main/problems/agx-ecc-remoteness.md">Eccentricity minus remoteness</a><span class="pill">Wrong equality case</span></td><td class="src">Aouchiche and Hansen, 2011</td><td class="what">The bound holds, but for odd n the extremal graph is the path, not the cycle.</td></tr>
+        <tr data-k="Equality cases"><td class="pic"><span class="glyph">=</span></td><td class="name"><a href="https://github.com/nahatav/nontheorems/blob/main/problems/aouchiche-hansen-distance-laplacian.md">Distance Laplacian eigenvalues, Conjecture 5.3</a><span class="pill">Wrong equality case</span></td><td class="src">Aouchiche and Hansen, 2013</td><td class="what">At 5 vertices a spider ties the path, which was claimed to be the only maximiser.</td></tr>
+        <tr data-k="Equality cases"><td class="pic"><span class="glyph">=</span></td><td class="name"><a href="https://github.com/nahatav/nontheorems/blob/main/problems/lin-das-wu-remoteness.md">Remoteness and the least distance eigenvalue</a><span class="pill">Wrong equality case</span></td><td class="src">Lin, Das and Wu, 2016</td><td class="what">The bound holds, but the star also attains it; the complete graph was said to be the only case.</td></tr>
+        <tr data-k="Proofs"><td class="pic"><span class="glyph">&#8718;</span></td><td class="name"><a href="https://github.com/nahatav/nontheorems/blob/main/problems/wowii-leftovers-2.md">Graffiti.pc conjectures</a><span class="pill">Proof</span></td><td class="src">Written on the Wall II</td><td class="what">Proofs of 318, 343, 397c, 412b, 412d, 418b and 436c; 343 with computer help.</td></tr>
+        <tr data-k="Proofs"><td class="pic"><span class="glyph">&#8718;</span></td><td class="name"><a href="https://github.com/nahatav/nontheorems/blob/main/problems/oeis-conjectures.md">Three OEIS conjectures</a><span class="pill">Proof</span></td><td class="src">OEIS A072041, A394407, A256386</td><td class="what">A proof of each.</td></tr>
+        <tr data-k="Proofs"><td class="pic"><span class="glyph">&#8718;</span></td><td class="name"><a href="https://github.com/nahatav/nontheorems/blob/main/problems/semicharacters.md">Semicharacters of finite groups</a><span class="pill">Proof</span></td><td class="src">Alon, 2011</td><td class="what">The order of the group divides the number of semicharacters for every group of nilpotency class at most 2.</td></tr>
+        <tr data-k="Proofs"><td class="pic"><span class="glyph">&#8718;</span></td><td class="name"><a href="https://github.com/nahatav/nontheorems/blob/main/problems/arxiv-2612.35186-rgood.md">r-good primes for coloured partitions</a><span class="pill">Proof</span></td><td class="src">arXiv 2612.35186, 2026</td><td class="what">Every prime from 61 to 397 is r-good for r = 2 to 5, each with a certificate. The authors&#x27; list stops at 59.</td></tr>
+        <tr data-k="Checked further"><td class="pic"><span class="glyph">&#8230;</span></td><td class="name"><a href="https://github.com/nahatav/nontheorems/blob/main/problems/dupuis-wagon.md">Hamilton paths in vertex-transitive graphs</a><span class="pill">Range checked</span></td><td class="src">Dupuis and Wagon, 2015</td><td class="what">No counterexample among 1,409 graphs up to 306 vertices. The published check stopped at 31.</td></tr>
+        <tr data-k="Checked further"><td class="pic"><span class="glyph">&#8230;</span></td><td class="name"><a href="https://github.com/nahatav/nontheorems/blob/main/problems/dsw-trees-e-positivity.md">Trees with a vertex of degree 4 are not e-positive</a><span class="pill">Range checked</span></td><td class="src">Dahlberg, She and van Willigenburg, 2020</td><td class="what">Every tree to 23 vertices. The published check stopped at 12.</td></tr>
+        <tr data-k="Checked further"><td class="pic"><span class="glyph">&#8230;</span></td><td class="name"><a href="https://github.com/nahatav/nontheorems/blob/main/problems/december-2026.md">Locally irregular colourings of snarks</a><span class="pill">Range checked</span></td><td class="src">Botler and Lomenha, 2026</td><td class="what">Every snark of girth at least 4 to 24 vertices. The published check stopped at 20.</td></tr>
+        <tr data-k="Checked further"><td class="pic"><span class="glyph">&#8230;</span></td><td class="name"><a href="https://github.com/nahatav/nontheorems/blob/main/problems/arxiv-2612.14686-c6.12.md">Divisor sums c(2^n) mod 4</a><span class="pill">Range checked</span></td><td class="src">Sarmah and Kalita, 2026</td><td class="what">Holds for every n from 2 to 52. The published check stopped at 30.</td></tr>
+        <tr data-k="Checked further"><td class="pic"><span class="glyph">&#8230;</span></td><td class="name"><a href="https://github.com/nahatav/nontheorems/blob/main/problems/arxiv-2612.27900-overpartitions.md">Restricted overpartition congruences</a><span class="pill">Range checked</span></td><td class="src">Alanazi and Saikia, 2026</td><td class="what">Holds in every case checked, including k = 6 of Conjecture 7.1 and k = 8 of 7.2, which the authors did not check.</td></tr>
+        <tr data-k="Checked further"><td class="pic"><span class="glyph">&#8230;</span></td><td class="name"><a href="https://github.com/nahatav/nontheorems/blob/main/problems/december-2026.md">r-dynamic colourings of planar graphs</a><span class="pill">Range checked</span></td><td class="src">Song, Fan, Chen, Sun and Lai, 2014</td><td class="what">Every connected planar graph to 11 vertices, at every r.</td></tr>
+<!-- findings-table:end -->
+        <tr class="slot" data-k="any"><td class="pic"><svg viewBox="0 0 150 110" aria-hidden="true"><path d="M75 12L118 43"/><path d="M118 43L102 95"/><path d="M102 95L48 95"/><path d="M48 95L32 43"/><path d="M32 43L75 12"/><circle cx="75" cy="12" r="5"/><circle cx="118" cy="43" r="5"/><circle cx="102" cy="95" r="5"/><circle cx="48" cy="95" r="5"/><circle cx="32" cy="43" r="5"/><path class="plus" d="M75 46v22M64 57h22"/></svg></td><td class="name"><a href="https://github.com/nahatav/nontheorems/blob/main/.github/CONTRIBUTING.md">Find the next one</a></td><td class="src" colspan="2">Suggest a conjecture or test one yourself</td></tr>
       </tbody>
     </table>
-    <figcaption>The names link to the exact statements, definitions and proofs.</figcaption>
-  </figure>
-</section>
-
-<section id="findings">
-  <h2>Other findings</h2>
-  <p>Not every search ends in a counterexample. These are smaller and further counterexamples to statements others had already refuted, corrected equality cases, proofs, and checks taken well past the published range. As far as we know, each is new. Like the counterexamples, they are verified by computer and awaiting review by specialists.</p>
-  <figure>
-    <table class="plain">
-      <thead><tr><th>Statement</th><th>Stated by</th><th>What we found</th><th>Kind</th></tr></thead>
-      <tbody><!-- findings-table:start -->
-        <tr><td class="name"><a href="https://github.com/nahatav/nontheorems/blob/main/problems/december-2026.md">Cops and attacking robbers</a></td><td class="src">Brendle, Lacaze-Masmonteil and Ueckerdt, 2026</td><td>A 13-vertex graph whose attacking cop number exceeds its cop number by 2, one vertex fewer than the published example. A graph needing 4 attacking cops first appears at 12 vertices.</td><td class="src">Smaller example</td></tr>
-        <tr><td class="name"><a href="https://github.com/nahatav/nontheorems/blob/main/problems/laplacian-radius-bounds.md">Laplacian spectral radius bounds</a></td><td class="src">Brankov, Hansen and Stevanović, 2006</td><td>21 bounds already refuted with 12 or more vertices first fail at 10, the smallest possible.</td><td class="src">Smallest counterexamples</td></tr>
-        <tr><td class="name"><a href="https://github.com/nahatav/nontheorems/blob/main/problems/arxiv-2607.16382-zombie.md">Zombie damage, Conjecture 22</a></td><td class="src">Davila, 2026</td><td>Refuted by others first. The smallest counterexamples have 9 vertices; there are 151 of them.</td><td class="src">Smallest counterexamples</td></tr>
-        <tr><td class="name"><a href="https://github.com/nahatav/nontheorems/blob/main/problems/oeis-conjectures.md">Orders of simple groups are Zumkeller</a></td><td class="src">OEIS A001034</td><td>Refuted by others at a(175). Among the first 10,000 terms, 148 more fail.</td><td class="src">More counterexamples</td></tr>
-        <tr><td class="name"><a href="https://github.com/nahatav/nontheorems/blob/main/problems/agx-ecc-remoteness.md">Eccentricity minus remoteness</a></td><td class="src">Aouchiche and Hansen, 2011</td><td>The bound holds, but for odd n the extremal graph is the path, not the cycle.</td><td class="src">Wrong equality case</td></tr>
-        <tr><td class="name"><a href="https://github.com/nahatav/nontheorems/blob/main/problems/aouchiche-hansen-distance-laplacian.md">Distance Laplacian eigenvalues, Conjecture 5.3</a></td><td class="src">Aouchiche and Hansen, 2013</td><td>At 5 vertices a spider ties the path, which was claimed to be the only maximiser.</td><td class="src">Wrong equality case</td></tr>
-        <tr><td class="name"><a href="https://github.com/nahatav/nontheorems/blob/main/problems/lin-das-wu-remoteness.md">Remoteness and the least distance eigenvalue</a></td><td class="src">Lin, Das and Wu, 2016</td><td>The bound holds, but the star also attains it; the complete graph was said to be the only case.</td><td class="src">Wrong equality case</td></tr>
-        <tr><td class="name"><a href="https://github.com/nahatav/nontheorems/blob/main/problems/wowii-leftovers-2.md">Graffiti.pc conjectures</a></td><td class="src">Written on the Wall II</td><td>Proofs of 318, 343, 397c, 412b, 412d, 418b and 436c; 343 with computer help.</td><td class="src">Proof</td></tr>
-        <tr><td class="name"><a href="https://github.com/nahatav/nontheorems/blob/main/problems/oeis-conjectures.md">Three OEIS conjectures</a></td><td class="src">OEIS A072041, A394407, A256386</td><td>A proof of each.</td><td class="src">Proof</td></tr>
-        <tr><td class="name"><a href="https://github.com/nahatav/nontheorems/blob/main/problems/semicharacters.md">Semicharacters of finite groups</a></td><td class="src">Alon, 2011</td><td>The order of the group divides the number of semicharacters for every group of nilpotency class at most 2.</td><td class="src">Proof</td></tr>
-        <tr><td class="name"><a href="https://github.com/nahatav/nontheorems/blob/main/problems/arxiv-2612.35186-rgood.md">r-good primes for coloured partitions</a></td><td class="src">arXiv 2612.35186, 2026</td><td>Every prime from 61 to 397 is r-good for r = 2 to 5, each with a certificate. The authors&#x27; list stops at 59.</td><td class="src">Proof</td></tr>
-        <tr><td class="name"><a href="https://github.com/nahatav/nontheorems/blob/main/problems/dupuis-wagon.md">Hamilton paths in vertex-transitive graphs</a></td><td class="src">Dupuis and Wagon, 2015</td><td>No counterexample among 1,409 graphs up to 306 vertices. The published check stopped at 31.</td><td class="src">Range checked</td></tr>
-        <tr><td class="name"><a href="https://github.com/nahatav/nontheorems/blob/main/problems/dsw-trees-e-positivity.md">Trees with a vertex of degree 4 are not e-positive</a></td><td class="src">Dahlberg, She and van Willigenburg, 2020</td><td>Every tree to 23 vertices. The published check stopped at 12.</td><td class="src">Range checked</td></tr>
-        <tr><td class="name"><a href="https://github.com/nahatav/nontheorems/blob/main/problems/december-2026.md">Locally irregular colourings of snarks</a></td><td class="src">Botler and Lomenha, 2026</td><td>Every snark of girth at least 4 to 24 vertices. The published check stopped at 20.</td><td class="src">Range checked</td></tr>
-        <tr><td class="name"><a href="https://github.com/nahatav/nontheorems/blob/main/problems/arxiv-2612.14686-c6.12.md">Divisor sums c(2^n) mod 4</a></td><td class="src">Sarmah and Kalita, 2026</td><td>Holds for every n from 2 to 52. The published check stopped at 30.</td><td class="src">Range checked</td></tr>
-        <tr><td class="name"><a href="https://github.com/nahatav/nontheorems/blob/main/problems/arxiv-2612.27900-overpartitions.md">Restricted overpartition congruences</a></td><td class="src">Alanazi and Saikia, 2026</td><td>Holds in every case checked, including k = 6 of Conjecture 7.1 and k = 8 of 7.2, which the authors did not check.</td><td class="src">Range checked</td></tr>
-        <tr><td class="name"><a href="https://github.com/nahatav/nontheorems/blob/main/problems/december-2026.md">r-dynamic colourings of planar graphs</a></td><td class="src">Song, Fan, Chen, Sun and Lai, 2014</td><td>Every connected planar graph to 11 vertices, at every r.</td><td class="src">Range checked</td></tr>
-       
-<!-- findings-table:end --></tbody>
-    </table>
-    <figcaption>The same list, with more detail, is in <a href="https://github.com/nahatav/nontheorems/blob/main/RESULTS.md#other-findings">RESULTS.md</a>.</figcaption>
+    <figcaption>Each result is confirmed by <a href="https://github.com/nahatav/nontheorems/blob/main/docs/verify.md">separately written code</a> but not yet peer reviewed. Names link to the statements, definitions and proofs, and <a href="https://github.com/nahatav/nontheorems/blob/main/RESULTS.md">RESULTS.md</a> has the full list.</figcaption>
   </figure>
 </section>
 
 <section id="open">
   <h2>Still open</h2>
-  <p>None of these has a counterexample up to the size shown. The dotted part is still to be searched, and new conjectures join the list as we read more papers.</p>
   <figure>
     <ul class="bars">
       <li><a href="https://github.com/nahatav/nontheorems/blob/main/problems/erdos-149.md">Erdős Problem 149, maximum degree 4</a><div class="bar"><i style="width:76.0%"></i>13 vertices</div></li>
@@ -181,17 +189,19 @@ footer{margin-top:64px;padding-top:20px}
       <li><a href="https://github.com/nahatav/nontheorems/blob/main/problems/sullivan-second-neighbourhood.md">Sullivan’s second neighbourhood conjecture</a><div class="bar"><i style="width:46.8%"></i>8 vertices</div></li>
       <li class="more"><a href="https://github.com/nahatav/nontheorems/blob/main/docs/REGISTRY.md">and 77 more open conjectures</a><div class="bar"></div></li>
     </ul>
-    <figcaption>The <a href="https://github.com/nahatav/nontheorems/blob/main/docs/REGISTRY.md">registry</a> lists every conjecture we track.</figcaption>
+    <figcaption>No counterexample has been found up to the size shown. The dotted part is still to be searched, and the <a href="https://github.com/nahatav/nontheorems/blob/main/docs/REGISTRY.md">registry</a> lists every conjecture we track.</figcaption>
   </figure>
 </section>
 
 <section id="join">
   <h2>Join the search</h2>
-  <p><a href="https://github.com/nahatav/nontheorems/blob/main/.github/CONTRIBUTING.md">Suggest a conjecture</a> that one finite object could refute, take an open one further with the <a href="https://github.com/nahatav/nontheorems/tree/main/docs/playbooks">playbooks</a>, or <a href="https://github.com/nahatav/nontheorems/tree/main/notes">review a proof</a>. To recheck the counterexamples yourself:</p>
+  <figure>
 <pre class="code">git clone https://github.com/nahatav/nontheorems
 cd nontheorems
 pip install -r requirements.txt
 python -m nontheorems verify --ci</pre>
+    <figcaption>These commands rerun every check. To help, <a href="https://github.com/nahatav/nontheorems/blob/main/.github/CONTRIBUTING.md">suggest a conjecture</a> that one finite object could refute, take an open one further with the <a href="https://github.com/nahatav/nontheorems/tree/main/docs/playbooks">playbooks</a>, or <a href="https://github.com/nahatav/nontheorems/tree/main/notes">review a proof</a>.</figcaption>
+  </figure>
 </section>
 
 <section id="bibtex">
@@ -203,8 +213,6 @@ python -m nontheorems verify --ci</pre>
   url    = {https://github.com/nahatav/nontheorems}
 }</pre>
 </section>
-
-<footer>Valmik Nahata, University of California San Diego. Code under Apache-2.0. Text, figures and data under CC BY 4.0.</footer>
 </main>
 
 <script src="data.js"></script>
@@ -225,5 +233,13 @@ document.querySelectorAll('svg[data-g]').forEach(svg => {
 </script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}]})"></script>
+<script>
+const pick = b => {
+  document.querySelectorAll('.chip').forEach(c => { c.classList.toggle('on', c === b); c.setAttribute('aria-pressed', c === b); });
+  document.querySelectorAll('#results tbody tr').forEach(r => r.hidden = r.dataset.k !== 'any' && r.dataset.k !== b.dataset.k);
+};
+document.querySelectorAll('.chip').forEach(b => b.addEventListener('click', () => pick(b)));
+pick(document.querySelector('.chip.on'));
+</script>
 </body>
 </html>

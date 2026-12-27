@@ -26,11 +26,30 @@ def findings_table(rows):
     out += [f"| [**{r['name']}**]({r['page']}) | {r['source']} | {r['found']} | {r['kind']} |" for r in rows]
     return "\n".join(out)
 
+# the page's result tabs: each finding kind belongs to one tab, shown with a symbol in the picture column
+TABS = {"Smaller example": "Smaller examples", "Smallest counterexamples": "Smaller examples",
+        "More counterexamples": "Smaller examples", "Wrong equality case": "Equality cases",
+        "Proof": "Proofs", "Range checked": "Checked further"}
+GLYPH = {"Smaller examples": "&lt;", "Equality cases": "=", "Proofs": "&#8718;", "Checked further": "&#8230;"}
+TSTART, TEND = "<!-- results-tabs:start -->", "<!-- results-tabs:end -->"
+
 def findings_html(rows):
     e = html.escape
-    return "\n".join(f'        <tr><td class="name"><a href="{SITE_BASE}{r["page"]}">{e(r["name"])}</a></td>'
-                     f'<td class="src">{e(r["source"])}</td><td>{e(r["found"])}</td><td class="src">{e(r["kind"])}</td></tr>'
+    for r in rows:
+        if r["kind"] not in TABS:
+            raise SystemExit(f"findings.yaml: kind {r['kind']!r} has no tab on the project page")
+    return "\n".join(f'        <tr data-k="{TABS[r["kind"]]}"><td class="pic"><span class="glyph">{GLYPH[TABS[r["kind"]]]}</span></td>'
+                     f'<td class="name"><a href="{SITE_BASE}{r["page"]}">{e(r["name"])}</a><span class="pill">{e(r["kind"])}</span></td>'
+                     f'<td class="src">{e(r["source"])}</td><td class="what">{e(r["found"])}</td></tr>'
                      for r in rows)
+
+def tabs_html(rows, site_text):
+    """One button per tab with its count; Counterexamples is first and selected."""
+    counts = {"Counterexamples": site_text.count('<tr data-k="Counterexamples">')}
+    for r in rows:
+        counts[TABS[r["kind"]]] = counts.get(TABS[r["kind"]], 0) + 1
+    return "".join(f'<button class="chip{" on" if k == "Counterexamples" else ""}" data-k="{k}" '
+                   f'aria-pressed="{str(k == "Counterexamples").lower()}">{k} <b>{n}</b></button>' for k, n in counts.items())
 
 def _replace(text, start, end, body, name):
     if start not in text or end not in text:
@@ -47,7 +66,8 @@ def views(entries):
     res = ROOT / "RESULTS.md"
     out[res] = _replace(res.read_text(encoding="utf8"), FSTART, FEND, findings_table(rows), res.name)
     site = ROOT / "site" / "index.html"
-    out[site] = _replace(site.read_text(encoding="utf8"), FSTART, FEND, findings_html(rows) + "\n       ", site.name)
+    t = _replace(site.read_text(encoding="utf8"), FSTART, FEND, findings_html(rows), site.name)
+    out[site] = _replace(t, TSTART, TEND, tabs_html(rows, t), site.name)
     return out
 
 def results_table(entries):
