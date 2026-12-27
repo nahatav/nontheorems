@@ -103,11 +103,12 @@ claims checked only to small bounds. Pushing famous conjectures one vertex furth
 
 ## Running now
 Local (at most 8 threads):
-- Universal decomposability of near-regular tournaments, order 12 with every length multiset (33 of 128 parts done)
+- Universal decomposability of near-regular tournaments, order 12 with every length multiset (35 of 128 parts done)
   ([notes](../../problems/december-2026.md)).
 - Dahlberg–She–van Willigenburg conjecture, trees of maximum degree 4 with 24 vertices, parts 2, 3, 6, 7 of 8
   ([notes](../../problems/dsw-trees-e-positivity.md)).
 - Wenger graph W₂(4): SAT search for cycles of 124 and 126 vertices ([notes](../../problems/arxiv-2612.38329-wenger.md)).
+- Tang–Wang Lorentzian-matrix search for s = 3 and 4 ([notes](../../problems/december-2026.md)).
 
 Extra machine (an 8-core Colab runtime, through `nontheorems/worker.py`): back on 26 December after a stop at 15:30 UTC.
 The jobs it was running then are recorded as far as they got (DSvW at 24 vertices, parts 0, 1, 4, 5 of 8; tournaments,
@@ -119,9 +120,9 @@ Queued on it after those: the Brankov–Hansen–Stevanović bounds on all conne
 ([notes](../../problems/laplacian-radius-bounds.md)).
 
 ## Queued next
-Local: a launcher starts the next queued search whenever the 1-minute load falls below 7.5. Next are the 22-vertex
-snark recount (running), the Tang–Wang Lorentzian-matrix search for s = 2 to 5
-([notes](../../problems/december-2026.md)), and the 29 remaining local tournament parts of order 12. The older WSL queue
+Local: a launcher starts the next queued search whenever the 1-minute load falls below 7.5. Next are the
+Tang–Wang Lorentzian-matrix search for s = 5 ([notes](../../problems/december-2026.md)) and the remaining local tournament
+parts of order 12. The older WSL queue
 (`~/hunt/out/runq.sh`, `jobs.txt`) has started all of its 196 jobs.
 - Parked: the 8 remaining perfect-basis cases of order 256 and the one of order 562 (`~/hunt/out/jobs.parked`). All 12
   finished order-256 cases hit the 3-hour limit undecided, so these need a faster method, not more time.

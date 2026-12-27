@@ -122,7 +122,7 @@ At order 12 there are 19,434,757 near-regular tournaments (`gentourng -d5 -D6`) 
 | Run | Tournaments | Length multisets | Checks | Result |
 |---|---|---|---|---|
 | order 12, five shortest lengths summing to at most 25, and the nearly equal ones | all 19,434,757 | 1,183 | 22,991,317,531 | all decomposable |
-| order 12, every multiset | 5,199,691 so far (33 of 128 parts) | 19,858 | 103,255,463,878 | all decomposable; running |
+| order 12, every multiset | 5,528,166 so far (35 of 128 parts) | 19,858 | 109,778,320,428 | all decomposable; running |
 | order 14, random walks from a circulant (`src/dec2026/tourn_sample.c`) | 900,000 samples | 493 | | all decomposable |
 | order 14, samples with a near-Hall obstruction built in (`src/dec2026/tourn_constrained.c`) | 8,685,000 samples (1,737 batches of 5,000; stopped) | 1,336 | | all decomposable |
 
@@ -235,7 +235,8 @@ control, s = 1 reaches R = 1.99999999729, just below the known value 2.
 |---|---|---|---|---|
 | 1 | 3 | 6 restarts (control) | 1.99999999729 | 2 |
 | 2 | 5 | 400 restarts | 3.66726211606 | 4 |
-| 3 to 5 | 7 to 11 | 400 restarts each, running | | |
+| 3, 4 | 7, 9 | 400 restarts each, running | | |
+| 5 | 11 | 400 restarts, queued | | |
 
 ## Skipped
 

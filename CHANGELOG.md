@@ -1,8 +1,11 @@
 # Changelog
 
 ## Unreleased
+- Progress, all without a counterexample: Erdős Problem 149 at 14 vertices, 6 of 8 parts (481,927,985 graphs); near-regular
+  tournaments of order 12, 35 of 128 parts; the Lorentzian search for s = 2 tops out at R = 3.667 against the bound 4;
+  the 1,448 snarks on 22 vertices recounted through nauty's own filters.
 - New target: Tang and Wang's Conjecture 1.6 on bounded ratios of Lorentzian matrices (arXiv 2612.38194), through
-  their equivalent form C(u_s) = 2^s. `src/lorentzian/search.py` reaches 2 from below for s = 1; runs for s = 2 to 5 queued.
+  their equivalent form C(u_s) = 2^s. `src/lorentzian/search.py` reaches 2 from below for s = 1.
 - Results standardized. The non-counterexample findings live in `registry/findings.yaml`, and `python -m nontheorems
   tables` writes them into README.md, RESULTS.md and the project page, so the three cannot drift apart. RESULTS.md has
   one structure: Counterexamples, Other findings, Refuted first by others, Searched without success, Claimed proofs
