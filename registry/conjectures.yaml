@@ -597,9 +597,9 @@
   statement: "Every simple Hamiltonian graph of order n and minimum degree delta has oriented diameter at most floor(3n/(delta+1))."
   objects: graphs
   status: open
-  checked: "all connected graphs with minimum degree at least 3 to n = 11 (577,076,528 at n = 11); 4-regular to n = 15, 5-regular to n = 14"
+  checked: "all connected graphs with minimum degree at least 3 to n = 11 (577,076,528 at n = 11); 4-regular to n = 15, 5-regular to n = 14; chains of near-cliques to n = 26 and 5,451 edge switches of the tight ones"
   notes: problems/arxiv-2612.40225-oriented-diameter.md
-  code: [src/orientdiam/heur.c, src/orientdiam/exact.py, src/orient/odiam.py]
+  code: [src/orientdiam/heur.c, src/orientdiam/exact.py, src/orient/odiam.py, src/orientdiam/families.py]
   prior_work: {date: 2026-12-25, searched: [arXiv, web], found: "cubic and subcubic cases proved in the paper; no small-order computation found"}
 
 - id: arxiv-2211.13675-perfect-bases

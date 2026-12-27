@@ -39,3 +39,24 @@ An earlier, independent program, `src/orient/odiam.py`, tests only Hamiltonian g
 check (an orientation with every directed distance at most B), optionally after a local-search prefilter. It covers every
 connected graph with δ ≥ 3 to 9 vertices (84,242 at n = 9) and the 1,249,972 with δ ≥ 4 at 10 vertices, with and without
 the prefilter, and agrees. Its own controls: od(K₄) = 3, od(K₅) = 2, od(C₆) = 5, od(Petersen) = 6, od(K₃,₃) = 3.
+
+### Larger structured graphs
+
+`src/orientdiam/families.py` computes the exact oriented diameter (the same SAT encoding, every answer rechecked by BFS)
+of two chain families up to 26 vertices, with minimum degree d = 3, 4, 5. Cyclic chains are the paper's tight family:
+k copies of K_{d+1} minus an edge, joined in a ring. Linear chains put k blocks of d+1 vertices in a row, joined by two
+edges between neighbours, so a Hamilton cycle runs out along one side and back along the other. All are d-regular and
+Hamiltonian.
+
+| family | d = 3 | d = 4 | d = 5 |
+|---|---|---|---|
+| cyclic, od against B | 9/9, 12/12, 15/15 (k = 3, 4, 5) | 8/9, 11/12 (k = 3, 4) | 8/9, 11/12 (k = 3, 4) |
+| linear, od against B | 6/6, 7/9, 9/12, 11/15, 13/18 (k = 2 to 6) | 5/6, 7/9, 9/12, 11/15 (k = 2 to 5) | 5/6, 7/9, 9/12 (k = 2 to 4) |
+
+For d = 3 the cyclic chain meets the bound exactly, as the paper's cubic theorem allows; for d = 4 and 5 it falls one
+short, as the paper says. Linear chains fall further short as k grows, about 2 per block against 3.
+
+The tight graphs were then perturbed: every degree-preserving 2-switch (replace edges ab, cd by ac, bd) of the cyclic
+chains with d = 4 (k = 3, 4) and d = 5 (k = 3, 4), 5,451 graphs in all. Every switch that pushes the oriented diameter
+above B disconnects the graph (18 of them), and no switch reaches B. No counterexample.
+

@@ -1,6 +1,8 @@
 # Changelog
 
 ## Unreleased
+- Oriented diameter of Hamiltonian graphs (arXiv 2612.40225): exact values for chains of near-cliques to 26 vertices and
+  for every degree-preserving edge switch of the tight ones (`src/orientdiam/families.py`). No counterexample.
 - Barrett, Evans, Hall and Kempton, Conjecture 1: twin blow-ups of every 4- to 7-vertex template, up to 200 vertices,
   with random and locally optimised class sizes (`src/laplacian/bekh_blowup.py`). No violation.
 - The median-eigenvalue verify script has a second exact check that builds both graphs by hand and uses no graph library.
