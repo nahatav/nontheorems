@@ -101,6 +101,7 @@ has been reviewed. The table is generated from `registry/findings.yaml`.
 | Statement | Source | What we found | Kind |
 |:--|:--|:--|:--|
 | [**Cops and attacking robbers**](problems/december-2026.md) | Brendle, Lacaze-Masmonteil and Ueckerdt, 2026 | A 13-vertex graph whose attacking cop number exceeds its cop number by 2, one vertex fewer than the published example. A graph needing 4 attacking cops first appears at 12 vertices. | Smaller example |
+| [**Cubic graphs without connected 9-partitions**](problems/december-2026.md) | Barát, Blázsik, Máčajová and Mazák, 2026 | A cubic 2-edge-connected graph on 30 vertices whose 45 edges cannot be split into five connected 9-edge pieces, a ring of three of the authors' own blocks. Their construction for 9 has at least 198 vertices. | Smaller example |
 | [**Laplacian spectral radius bounds**](problems/laplacian-radius-bounds.md) | Brankov, Hansen and Stevanović, 2006 | 21 bounds already refuted with 12 or more vertices first fail at 10, the smallest possible. | Smallest counterexamples |
 | [**Zombie damage, Conjecture 22**](problems/arxiv-2607.16382-zombie.md) | Davila, 2026 | Refuted by others first. The smallest counterexamples have 9 vertices; there are 151 of them. | Smallest counterexamples |
 | [**Orders of simple groups are Zumkeller**](problems/oeis-conjectures.md) | OEIS A001034 | Refuted by others at a(175). Among the first 10,000 terms, 148 more fail. | More counterexamples |

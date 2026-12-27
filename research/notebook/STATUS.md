@@ -109,15 +109,18 @@ Local (at most 8 threads):
   ([notes](../../problems/dsw-trees-e-positivity.md)).
 - Wenger graph W₂(4): SAT search for cycles of 124 and 126 vertices ([notes](../../problems/arxiv-2612.38329-wenger.md)).
 - Tang–Wang Lorentzian-matrix search for s = 3 and 4 ([notes](../../problems/december-2026.md)).
+- Connected s-partitions, all 2-edge-connected cubic graphs on 20 and 22 vertices, queued next on the launcher
+  ([notes](../../problems/december-2026.md)).
 
 Extra machine (an 8-core Colab runtime, through `nontheorems/worker.py`): back on 26 December after a stop at 15:30 UTC.
 The jobs it was running then are recorded as far as they got (DSvW at 24 vertices, parts 0, 1, 4, 5 of 8; tournaments,
 15 parts) and their unfinished parts run locally (above). It now runs:
 - Universal decomposability of near-regular tournaments, order 12, parts 48–95 of 128 ([notes](../../problems/december-2026.md)).
-- Erdős–Nešetřil strong edge colouring at maximum degree 4, 14 vertices with 21–28 edges (`sec14_*`; 6 of 8 parts done, no counterexample).
+- Multiplicative Merino–Welsh inequality, multigraphs on 8 vertices (`mw8_*`, 4 parts) ([notes](../../problems/december-2026.md)).
 
-Queued on it after those: the Brankov–Hansen–Stevanović bounds on all connected subquartic graphs with 12 vertices
-([notes](../../problems/laplacian-radius-bounds.md)).
+Queued on it after those: connected s-partitions of all 2-edge-connected cubic graphs on 24 vertices (`cub24_*`, 16
+parts), which would show whether the 30-vertex graph without a 9-partition is the smallest
+([notes](../../problems/december-2026.md)).
 
 ## Queued next
 Local: a launcher starts the next queued search whenever the 1-minute load falls below 7.5. Next are the
@@ -126,6 +129,13 @@ parts of order 12. The older WSL queue
 (`~/hunt/out/runq.sh`, `jobs.txt`) has started all of its 196 jobs.
 - Parked: the 8 remaining perfect-basis cases of order 256 and the one of order 562 (`~/hunt/out/jobs.parked`). All 12
   finished order-256 cases hit the 3-hour limit undecided, so these need a faster method, not more time.
+
+## Finished 27 December
+- Barát–Blázsik–Máčajová–Mazák (arXiv 2612.40746): the ring R₃(B) of three of their s = 4 blocks, a cubic 2-edge-connected graph on 30 vertices, has no connected 9-partition; their construction for s = 9 has at least 198 vertices. Confirmed by three programs ([notes](../../problems/december-2026.md)).
+- Jünger–Reinelt–Pulleyblank conjecture: every 3-edge-connected graph with 5 to 10 vertices (5,289,270) has an s-partition for every s ([notes](../../problems/december-2026.md)).
+- Multiplicative Merino–Welsh inequality for multigraphs, every multigraph to 7 vertices within the stated multiplicity limits (42,611,751): holds, least ratio 1 ([notes](../../problems/december-2026.md)).
+- Erdős–Nešetřil strong edge colouring at maximum degree 4: every connected graph on 14 vertices (646,541,804 with at least 21 edges) is 20-colourable ([notes](../../problems/erdos-149.md)).
+- Brankov–Hansen–Stevanović bounds on all connected subquartic graphs with 12 vertices: finished on Colab, not yet compared with the page ([notes](../../problems/laplacian-radius-bounds.md)).
 
 ## Finished 26 December
 - Song et al. conjecture on r-dynamic colourings of planar graphs: every connected planar graph to 11 vertices is within the bound for every r ([notes](../../problems/december-2026.md)).

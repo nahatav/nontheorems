@@ -5,6 +5,11 @@
   page: problems/december-2026.md
   source: Brendle, Lacaze-Masmonteil and Ueckerdt, 2026
   found: A 13-vertex graph whose attacking cop number exceeds its cop number by 2, one vertex fewer than the published example. A graph needing 4 attacking cops first appears at 12 vertices.
+- kind: Smaller example
+  name: Cubic graphs without connected 9-partitions
+  page: problems/december-2026.md
+  source: Barát, Blázsik, Máčajová and Mazák, 2026
+  found: A cubic 2-edge-connected graph on 30 vertices whose 45 edges cannot be split into five connected 9-edge pieces, a ring of three of the authors' own blocks. Their construction for 9 has at least 198 vertices.
 - kind: Smallest counterexamples
   name: Laplacian spectral radius bounds
   page: problems/laplacian-radius-bounds.md

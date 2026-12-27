@@ -238,6 +238,68 @@ control, s = 1 reaches R = 1.99999999729, just below the known value 2.
 | 3, 4 | 7, 9 | 400 restarts each, running | | |
 | 5 | 11 | 400 restarts, queued | | |
 
+## Cubic graphs without connected s-partitions: a 30-vertex graph with no 9-partition (Barát, Blázsik, Máčajová and Mazák, arXiv 2612.40746)
+
+An s-partition of a graph splits its edge set into the edge sets of connected subgraphs with s edges each, except that
+one part has the remaining |E| mod s edges when s does not divide |E|. Jünger, Reinelt and Pulleyblank conjectured in
+1985 that every 3-edge-connected graph has an s-partition for every s (Conjecture 1.1 of the paper, still open). Known:
+s = 2 for connected graphs with an even number of edges (Kotzig), s = 3 for 2-edge-connected graphs, s = 4 for
+3-edge-connected graphs, and every s for 4-edge-connected graphs. The paper shows that 2-edge-connectivity is not enough,
+even for simple cubic graphs: for every s ≥ 4 there is a cubic 2-edge-connected graph with s dividing the number of
+edges and no s-partition (Theorem 1.2). Its explicit examples are G₄ for s = 4 (40 vertices, 60 edges) and a graph with
+88 vertices for s = 6. For s = 5 and s ≥ 7 it uses rings R_s(B_t) of s blocks with s(14 + 8t) vertices, t chosen large
+enough; for s = 9 the least t its proof allows is t = 1, which gives 198 vertices. It makes no claim about smallest
+examples.
+
+`src/spartition/spart.c` decides s-partitions by building parts from the lowest unused edge, each connected edge set
+once, and remembering failed states. `src/spartition/brute.py` tries every set partition of the edges; the two agree on
+all 992 connected graphs with 4 to 7 vertices at every s. `src/spartition/xcover.py`, a third program, lists all
+connected s-edge subgraphs and solves the exact cover. Controls: spart finds no failure where a theorem rules one out
+(connected graphs to 8 vertices at s = 2, 2-edge-connected graphs to 8 vertices at s = 3, 3-edge-connected graphs to 9
+vertices at s = 4), and spart and xcover both find that the paper's G₄ has no 4-partition.
+
+| Graphs | s | Result |
+|---|---|---|
+| all 3-edge-connected graphs with 5 to 10 vertices (5,289,270) | every s from 5 to \|E\| − 1 (104,295,180 pairs) | every one has an s-partition |
+| all 2-edge-connected cubic graphs with 4 to 18 vertices (44,327) | every s from 4 to \|E\| − 1 | every one has an s-partition |
+| rings of up to 8 two-terminal gadgets with at most 42 vertices (452,724 that are 2-edge-connected; gadgets from cubic graphs on at most 10 vertices with one edge removed, and the paper's block) | every s ≥ 4 dividing \|E\| | 93 without an s-partition: s = 4 at 40 vertices, s = 9 at 30, 36 and 42 vertices |
+| all 2-edge-connected cubic graphs on 20, 22 and 24 vertices | every s ≥ 4 dividing \|E\| | running |
+
+The paper's block B is two copies of K₄ minus an edge, whose two vertices of degree 2 are joined in pairs to two new
+vertices u and v (10 vertices, 14 edges). The ring R₃(B) takes three copies of B and joins v of each to u of the next.
+It is simple, cubic and 2-edge-connected, with 30 vertices and 45 edges (graph6
+`]^??W]GP?????B?B_??????K??w?p??G_?????????@_??F????????????W???F???W_?_?P?`), and it has no 9-partition: none of its
+25,692 connected 9-edge subgraphs can be combined five at a time into a partition of the edges. Both spart and xcover
+find this, and `python verify/check_spartition.py <graph6> 3 9` checks it again from the description above. It does
+have 3- and 5-partitions. So a cubic 2-edge-connected graph without a 9-partition exists on 30 vertices, against 198 for
+the paper's construction. The four rings found at 30 vertices are this one graph up to isomorphism. For s = 9 the
+number of vertices must be a multiple of 6, and no such graph has at most 18 vertices; the search of 24 vertices would
+show whether 30 is the least. For s = 4 the rings give nothing below the paper's 40 vertices. No counterexample to
+Conjecture 1.1 was found.
+
+## Multiplicative Merino–Welsh inequality for multigraphs (Conde and Merino; arXiv 2612.39953): no counterexample
+
+For a connected loopless bridgeless multigraph G let A(G) = T_G(2, 0), the number of acyclic orientations,
+D(G) = T_G(0, 2), the number of totally cyclic orientations, and B(G) = T_G(1, 1), the number of spanning trees. Conde
+and Merino conjectured A(G)D(G) ≥ B(G)². For general matroids the inequality is false (Beke, Csáji, Csikvári and Pituk).
+arXiv 2612.39953 (da Fonseca and Goyal, 23 December) proves it for simple graphs and, with a factor (15/14) raised to the
+number of extra parallel edges, for multigraphs, and states that the multigraph case remains open. The digon has
+A = D = B = 2, so equality can hold. Issue 44 of 1337isnot1337/solved-conjectures works on a proof; we found no
+exhaustive search of small multigraphs.
+
+`src/merinowelsh/mw.c` computes A and D exactly from the random-cluster sum by a recurrence over vertex subsets, and B by
+the weighted matrix-tree determinant. `src/merinowelsh/brute.py` counts acyclic and strongly connected orientations and
+spanning trees directly; the two agree on 12 random multigraphs. For K₅, mw.c gives A = 120, B = 125 and D = 544, the
+number of strongly connected tournaments on 5 vertices.
+
+| Vertices | Multigraphs (bridgeless, over every connected simple graph) | Least A·D/B² |
+|---|---|---|
+| 2 to 6 | multiplicities at most 4, at most 6 extra edges: 579,184 | 1 |
+| 7 | multiplicities at most 4, at most 7 extra edges: 42,032,567 | 1 |
+| 8 | multiplicities at most 3, at most 4 extra edges | running |
+
+The least ratio is 1 at every size, attained by trees with every edge doubled, where A = D = B = 2^(n−1).
+
 ## Skipped
 
 - arXiv 2612.29742, Conj. 6.6 (averaged matching polynomials are real-rooted): a proof candidate has been public since 21 December (the-omega-institute/trureturing issue 46279).
