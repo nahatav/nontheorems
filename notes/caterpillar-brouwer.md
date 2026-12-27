@@ -96,6 +96,10 @@ caterpillars, while the statement covers every diameter from six. The counterexa
 (a spine of ten or more vertices, or two or more leaves per spine vertex), which fits that reading. A version of (1)
 for $`n`$ large enough, or for $`\ell \ge 2`$, may well be true; we found no counterexample there.
 
+The authors have confirmed the error (personal communication, 27 December 2026). They trace it to a result on
+distance Laplacian eigenvalues that the paper takes from Zhou, Wang and Chai [3], and they have submitted a
+corrigendum.
+
 ## Appendix A. Verification
 
 The script below needs only Python and numpy. It rebuilds the comb, computes all distances, and prints $`U_r(C)`$, the
@@ -140,3 +144,6 @@ independent exact code, and the proof above uses only arithmetic that can be che
    [doi:10.3934/math.2026625](https://doi.org/10.3934/math.2026625).
 2. M. Aouchiche and P. Hansen, *Two Laplacians for the distance matrix of a graph*, Linear Algebra Appl. **439**
    (2013), no. 1, 21–33, [doi:10.1016/j.laa.2013.02.030](https://doi.org/10.1016/j.laa.2013.02.030).
+3. Y. Zhou, L. Wang, and Y. Chai, *Brouwer type conjecture for the eigenvalues of distance Laplacian matrix of a
+   graph*, Comput. Appl. Math. **44** (2025), no. 3, Paper No. 138,
+   [doi:10.1007/s40314-025-03095-0](https://doi.org/10.1007/s40314-025-03095-0).

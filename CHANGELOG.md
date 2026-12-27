@@ -1,6 +1,9 @@
 # Changelog
 
 ## Unreleased
+- Author responses: Alali, Rani, Mir and Nisar confirmed the caterpillar counterexample and have submitted a
+  corrigendum, tracing the error to a result from Zhou, Wang and Chai (2025); Maji, Chahal and Patel plan to acknowledge
+  the r-good primes extension. Recorded in the notes, the problem pages, the registry and RESULTS.md.
 - Cazenave's C21s (energy at least n - 1 + minimum degree for non-singular graphs): K_n minus every graph with at most
   8 edges up to 40 vertices, complements of unions of small graphs, and annealing (`src/spectral/c21s_structured.py`).
   Only K_n reaches equality.

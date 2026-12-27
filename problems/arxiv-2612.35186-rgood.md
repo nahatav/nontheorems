@@ -18,4 +18,5 @@ series, up to 2·10^6 terms. It reproduces the authors' non-good pairs for m ≤
 
 For r = 2, 3, 4, 5, every prime from 61 to 397 is r-good: every residue appears among the
 first 2·10^6 terms. No exception found. Hitting every residue is a certificate, so each of these primes is
-proved r-good; the speculation can only fail at a prime above 397.
+proved r-good; the speculation can only fail at a prime above 397. The authors plan to acknowledge the extension in a
+revised version of their paper (27 December 2026).

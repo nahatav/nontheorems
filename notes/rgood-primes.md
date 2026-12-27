@@ -53,6 +53,9 @@ $`p_r(N) \equiv 0 \pmod m`$ on the whole progression. Proposition 1 means that a
 not 3-good, contrary to the suggestion in [1], is larger than 397. Primes above 397 and other values of $`r`$ were not
 checked.
 
+The authors plan to acknowledge this extension in a revised version of [1] (personal communication, 27 December
+2026).
+
 ## Appendix A. Verification
 
 The module [`figures/rgood_small.py`](figures/rgood_small.py) computes $`p_r(N) \bmod m`$ in plain Python and reports

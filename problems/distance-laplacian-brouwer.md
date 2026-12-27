@@ -95,6 +95,8 @@ diameter 6. It has W = 125, and U₆ exceeds W + C(8, 3) = 181 by more than 8.73
 fail, all with ℓ = 1 and a spine of 5 to 9 vertices; combs with 6 to 9 spine vertices fail by 10.11, 9.32, 5.45 and
 1.89. The proof ends with "for sufficiently large n", which the statement omits. Reader page:
 [notes/caterpillar-brouwer.md](../notes/caterpillar-brouwer.md).
+The authors confirmed the error on 27 December 2026 and have submitted a corrigendum. They trace it to a result on
+distance Laplacian eigenvalues taken from Zhou, Wang and Chai (2025).
 
 ### Distance signless Laplacian: false from 6 vertices
 
@@ -105,6 +107,7 @@ vertex: W = 32, and M₃ − W − C(5, 3) > 1.52. The six 6-vertex failures are
 
 ### Still to do
 
-Read Zhou, Wang and Chai's exact statement and hypotheses before presenting the first part as a result.
+Read Zhou, Wang and Chai's exact statement and hypotheses before presenting the first part as a result. This matters
+more now: the caterpillar authors trace their error to a result taken from that paper.
 
 Unreviewed.

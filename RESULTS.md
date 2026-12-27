@@ -39,6 +39,7 @@ Laplacian eigenvalues of a uniform caterpillar of diameter at least six, by $`W(
 vertices has $`U_6 > 187 > 181`$, with an exact proof from its characteristic polynomial. Of 489 uniform caterpillars
 checked, 16 fail, all with one leaf per spine vertex and a spine of 5 to 9 vertices, which fits the "sufficiently
 large $`n`$" at the end of the published proof. If $`\ell = 0`$ is allowed, every path on 7 to 25 vertices fails too.
+The authors have confirmed the error and submitted a corrigendum (December 2026).
 [Note](notes/caterpillar-brouwer.md) · [search record](problems/distance-laplacian-brouwer.md)
 
 ### 4. Brouwer-type bounds for the distance signless Laplacian
