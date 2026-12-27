@@ -26,7 +26,7 @@ So the open half-lengths for small q are (2q+1)q^{n−1} < k < q^{n+1}.
 | W₁(4), 32 vertices | 10–15 | same | all found |
 | W₁(5), 50 vertices | 12–24 | same | all found |
 | W₂(4), 128 vertices | 37–63 | same | 37–61 found; 62, 63 not found in 20 s each |
-| W₂(4), half-lengths 62, 63 | | `src/wenger/satcycle.py` (exact SAT, position encoding) | running |
+| W₂(4), half-lengths 62, 63 | | `src/wenger/satcycle.py` (exact SAT, position encoding) | ended after more than 11 hours without an answer |
 
 ## Result
 

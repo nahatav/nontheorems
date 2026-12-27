@@ -1,6 +1,11 @@
 # Changelog
 
 ## Unreleased
+- All searches stopped on 27 December for a pause, and recorded as far as they got: near-regular tournaments of order
+  12, 76 of 128 parts, all decomposable; Merino–Welsh multigraphs on 8 vertices, 3 of 4 parts, no violation; the
+  cubic graphs on 24 vertices, the Wenger SAT search and the Lorentzian searches for s = 3 and 4 ended without a
+  result. Brankov–Hansen–Stevanović bounds on every connected graph with 12 vertices and maximum degree at most 4:
+  bounds 44 and 46 hold, and 27 bounds fail there, five of them for the first time.
 - Dahlberg–She–van Willigenburg conjecture: every tree with 24 vertices is checked as well (13,224,666 with maximum
   degree 4); none with maximum degree 4 or more is e-positive.
 - Five new notes, written as short papers like the first nine: the 30-vertex cubic graph without a 9-partition, the

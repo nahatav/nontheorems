@@ -52,7 +52,7 @@ over all set partitions on every connected graph with at most 7 vertices. $`\bla
 
 For $`s = 9`$ to divide $`3n/2`$, the number of vertices $`n`$ must be a multiple of 6. Every 2-edge-connected cubic
 graph with at most 18 vertices has an $`s`$-partition for every $`s \ge 4`$, so no smaller example exists below 24
-vertices. The search of 24 vertices is in progress. The table lists what was searched.
+vertices. A search of 24 vertices was started and stopped before it finished, so 24 vertices remain open. The table lists what was searched.
 
 <p align="center"><sub>Table 1. Graphs searched, and those without an <i>s</i>-partition.</sub></p>
 
@@ -70,7 +70,7 @@ rings found at 30 vertices are all isomorphic to $`R_3(B)`$.
 
 By our reading of the proof of Theorem 1.2 in [1], the ring $`R_s(B_t)`$ has $`s(14 + 8t)`$ vertices and the least
 $`t`$ allowed for $`s = 9`$ is $`t = 1`$, which gives 198 vertices. The paper makes no claim about the smallest examples.
-If the search of 24 vertices finds nothing, then 30 is the least number of vertices of a cubic 2-edge-connected graph
+If a search of 24 vertices finds nothing, then 30 is the least number of vertices of a cubic 2-edge-connected graph
 without a 9-partition. No counterexample to the conjecture of [2] was found.
 
 ## Appendix A. Verification

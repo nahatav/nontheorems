@@ -122,7 +122,7 @@ At order 12 there are 19,434,757 near-regular tournaments (`gentourng -d5 -D6`) 
 | Run | Tournaments | Length multisets | Checks | Result |
 |---|---|---|---|---|
 | order 12, five shortest lengths summing to at most 25, and the nearly equal ones | all 19,434,757 | 1,183 | 22,991,317,531 | all decomposable |
-| order 12, every multiset | 5,528,166 so far (35 of 128 parts) | 19,858 | 109,778,320,428 | all decomposable; running |
+| order 12, every multiset | 11,610,096 (76 of 128 parts; stopped 27 December) | 19,858 | 230,553,286,368 | all decomposable |
 | order 14, random walks from a circulant (`src/dec2026/tourn_sample.c`) | 900,000 samples | 493 | | all decomposable |
 | order 14, samples with a near-Hall obstruction built in (`src/dec2026/tourn_constrained.c`) | 8,685,000 samples (1,737 batches of 5,000; stopped) | 1,336 | | all decomposable |
 
@@ -235,8 +235,8 @@ control, s = 1 reaches R = 1.99999999729, just below the known value 2.
 |---|---|---|---|---|
 | 1 | 3 | 6 restarts (control) | 1.99999999729 | 2 |
 | 2 | 5 | 400 restarts | 3.66726211606 | 4 |
-| 3, 4 | 7, 9 | 400 restarts each, running | | |
-| 5 | 11 | 400 restarts, queued | | |
+| 3, 4 | 7, 9 | 400 restarts each, stopped at the 3-hour limit with no result saved | | |
+| 5 | 11 | not run | | |
 
 ## Cubic graphs without connected s-partitions: a 30-vertex graph with no 9-partition (Barát, Blázsik, Máčajová and Mazák, arXiv 2612.40746)
 
@@ -263,7 +263,7 @@ vertices at s = 4), and spart and xcover both find that the paper's G₄ has no 
 | all 3-edge-connected graphs with 5 to 10 vertices (5,289,270) | every s from 5 to \|E\| − 1 (104,295,180 pairs) | every one has an s-partition |
 | all 2-edge-connected cubic graphs with 4 to 18 vertices (44,327) | every s from 4 to \|E\| − 1 | every one has an s-partition |
 | rings of up to 8 two-terminal gadgets with at most 42 vertices (452,724 that are 2-edge-connected; gadgets from cubic graphs on at most 10 vertices with one edge removed, and the paper's block) | every s ≥ 4 dividing \|E\| | 93 without an s-partition: s = 4 at 40 vertices, s = 9 at 30, 36 and 42 vertices |
-| all 2-edge-connected cubic graphs on 20, 22 and 24 vertices | every s ≥ 4 dividing \|E\| | running |
+| all 2-edge-connected cubic graphs on 24 vertices | every s ≥ 4 dividing \|E\| | not finished: 2 of 16 parts ran for 4.6 hours and were stopped with no result |
 
 The paper's block B is two copies of K₄ minus an edge, whose two vertices of degree 2 are joined in pairs to two new
 vertices u and v (10 vertices, 14 edges). The ring R₃(B) takes three copies of B and joins v of each to u of the next.
@@ -296,9 +296,10 @@ number of strongly connected tournaments on 5 vertices.
 |---|---|---|
 | 2 to 6 | multiplicities at most 4, at most 6 extra edges: 579,184 | 1 |
 | 7 | multiplicities at most 4, at most 7 extra edges: 42,032,567 | 1 |
-| 8 | multiplicities at most 3, at most 4 extra edges | running |
+| 8 | multiplicities at most 3, at most 4 extra edges: 28,052,769 in 3 of 4 parts (the fourth was not run) | 1.6875 |
 
-The least ratio is 1 at every size, attained by trees with every edge doubled, where A = D = B = 2^(n−1).
+The least ratio is 1 up to 7 vertices, attained by trees with every edge doubled, where A = D = B = 2^(n−1). At 8
+vertices those trees need 7 extra edges, more than the limit of 4, and the least ratio found is 1.6875.
 
 ## Skipped
 
