@@ -1,6 +1,9 @@
 # Changelog
 
 ## Unreleased
+- Barrett, Evans, Hall and Kempton, Conjecture 1: twin blow-ups of every 4- to 7-vertex template, up to 200 vertices,
+  with random and locally optimised class sizes (`src/laplacian/bekh_blowup.py`). No violation.
+- The median-eigenvalue verify script has a second exact check that builds both graphs by hand and uses no graph library.
 - A note for the median-eigenvalue counterexample, written like the others (`notes/median-eigenvalues.md`, figure from
   `notes/figures/draw_median.py`), and a row for it in the results tables and on the project page. The links from the
   results table and the certificates to sections of RESULTS.md now use GitHub's actual heading ids, and `validate`

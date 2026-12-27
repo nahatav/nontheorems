@@ -27,4 +27,18 @@ diameter 3 and complement diameter 3 for Conjecture 2, using λ₂(Gᶜ) = n −
 | 11 | 636,104,972 | 1,252 | 324,710,970 | 24,692 |
 
 No violation of either conjecture. Many graphs tie, since adding edges between pendant twins leaves λ₂ unchanged.
+
+### Larger graphs: twin blow-ups
+`src/laplacian/bekh_blowup.py` tests Conjecture 1 far beyond 11 vertices on one structured family. Take a connected
+template of diameter 3 or 4 on 4 to 7 vertices and replace each vertex by a clique or an independent set of any size,
+joining the classes of adjacent template vertices completely. The paper's tight families G(r, i, i) are of this kind.
+The Laplacian spectrum of such a graph is that of a small quotient matrix plus one known eigenvalue per class, so each
+graph costs one eigenvalue problem of order at most 7. The formula was checked against direct computation on 200
+explicit graphs.
+
+- Random sizes: 762,048 blow-ups of all 527 templates, with every choice of clique or independent class and up to 90
+  vertices. No violation; many exact ties.
+- Optimised sizes: from 16 starting points per template, a local search over class sizes up to 200 vertices tried to
+  push λ₂ − f_n(k) below zero. No violation. The closest graphs have 200 vertices, 199 of them far (k = 99.5), and stay
+  above the bound by 9.8 × 10⁻⁵, about 1% of f_n(k) ≈ 0.0099.
 Unreviewed.
