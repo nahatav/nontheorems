@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- The project page has a tab icon, a small graph in white on blue (`docs/figures/make_favicon.py`).
 - Every note, the notes index and the README end with a line asking readers to star the repository, and the project
   page has a Star link; `validate` checks that each note keeps the line. The author responses now also appear in the
   README results table and on the project page.
