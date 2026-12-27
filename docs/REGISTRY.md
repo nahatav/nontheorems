@@ -4,7 +4,7 @@ Generated from `registry/conjectures.yaml` by `python -m nontheorems tables`. Do
 
 Every entry is unreviewed. "Refuted" means a counterexample passed independent computer checks; "proved" means a proof was written here; neither has been examined by experts.
 
-dropped: 2 · open: 87 · proved: 4 · refuted: 20
+dropped: 2 · open: 86 · proved: 4 · refuted: 21
 
 ## Refuted
 
@@ -29,6 +29,7 @@ dropped: 2 · open: 87 · proved: 4 · refuted: 20
 | [Triangular grid acquisition](../problems/triangular-acquisition.md) | [arXiv 2612.32412, Conjecture 5.21](https://arxiv.org/abs/2612.32412) | already-known | Refuted by others on 23 December 2026; found again here at n = 23. | `verify/play_acq.py` |
 | [Claw-free graphs: zdmg <= 4 dmg (Davila)](../problems/arxiv-2607.16382-zombie.md) | [arXiv arXiv 2607.16382, Conjecture 22](https://arxiv.org/abs/2607.16382) | already-known | Refuted first by the-omega-institute/trureturing (16 Dec 2026, 15 vertices). Our addition: the smallest counterexamples have 9 vertices (151 graphs, dmg 2, zdmg 9); none on 8 or fewer. | `verify/check_zombie_damage.py` |
 | [Chordal graphs: dmg = zdmg <= floor(gamma_c/2) (Davila)](../problems/arxiv-2607.16382-zombie.md) | [arXiv arXiv 2607.16382, Conjecture 21](https://arxiv.org/abs/2607.16382) | already-known | Refuted by others (12-vertex chordal graph). Holds for all chordal graphs with n <= 9 in our search. | - |
+| [Median eigenvalues under an average-degree bound](../problems/arxiv-2603.27434-median.md) | [arXiv arXiv 2603.27434, Conjecture 6.4](https://arxiv.org/abs/2603.27434) | new | False for 63/13 <= d < 5: the disjoint union of the Petersen graph and the 4 x 4 rook's graph (26 vertices, average degree 63/13) has lower median eigenvalue -2, while sqrt(d-1) = sqrt(50/13) < 2. a Petersen graphs and b rook's graphs fail exactly when a <= b < 5a/4. No connected counterexample found. | `verify/check_median_union.py` |
 | [Orders of noncyclic simple groups are Zumkeller](../problems/oeis-conjectures.md) | [OEIS A001034](https://oeis.org/A001034) | already-known | Refuted in the entry by a(175) = 138297600 (only failure among the first 457 terms). Extended here: 149 failures among the 10,000 b-file terms, next a(458) = 7507189548 = |PSL(2,2467)|. | `verify/check_a001034_zumkeller.py` |
 
 ## Proved here (unreviewed)
@@ -73,7 +74,6 @@ dropped: 2 · open: 87 · proved: 4 · refuted: 20
 | [Cycle minimises the probabilistic mixed metric dimension](../problems/arxiv-2612.35538-pdim.md) | [arXiv arXiv 2612.35538, Conjecture 8.1](https://arxiv.org/abs/2612.35538) | all connected graphs, n = 4 to 10 (11,716,571 graphs at n = 10): the cycle is the unique minimiser | - |
 | [Restricted overpartitions modulo powers of 13 and 7](../problems/arxiv-2612.27900-overpartitions.md) | [arXiv arXiv 2612.27900, Conjectures 7.1 and 7.2](https://arxiv.org/abs/2612.27900) | 13-series to 2e7 terms and 7-series to 2.4e7 terms: 7.1 holds for k = 4 (n <= 174), k = 5 (n <= 12), k = 6 (n = 0); 7.2 for k = 4 (n <= 2497), k = 5 (n <= 355), k = 6 (n <= 49), k = 7 (n <= 6), k = 8 (n = 0) | - |
 | [Spectral conjectures that resisted an AI campaign (N2, N2b, C21s, CH)](../problems/arxiv-2611.03879-survivors.md) | [arXiv arXiv 2611.03879, Section 10](https://arxiv.org/abs/2611.03879) | all connected graphs to n = 11 (1,006,700,565 at n = 11), floating point with tolerance 1e-7 | - |
-| [Median eigenvalues under an average-degree bound](../problems/arxiv-2603.27434-median.md) | [arXiv arXiv 2603.27434, Conjecture 6.4](https://arxiv.org/abs/2603.27434) | all graphs to n = 9; every graph whose components have at most 8 vertices | - |
 | [Sullivan's second neighbourhood conjecture](../problems/sullivan-second-neighbourhood.md) | [arXiv Sullivan 2006; arXiv 2603.29626, Conjecture 6.1](https://arxiv.org/abs/2603.29626) | all oriented graphs to n = 8 (575,016,219 at n = 8) | - |
 | [Dupuis-Wagon conjecture: Hamiltonian vertex-transitive graphs are Hamilton-connected or Hamilton-laceable](../problems/dupuis-wagon.md) | [arXiv arXiv 2612.40234, Conjecture 1.1 (Li and Han); Dupuis and Wagon, Ars Math. Contemp. 9 (2015), Questions 4.1 and 4.3](https://arxiv.org/abs/2612.40234) | 1,409 vertex-transitive graphs to 306 vertices, 1,360 above the published bound of 31 (Archimedean solids, symmetric cubic graphs and their triangle replacements, vertex-transitive generalized Petersen graphs, coset graphs of PSL(2,q), PGL(2,q), A5, S5, A6, S6, cubic Cayley graphs of non-abelian groups, cyclic covers of small symmetric cubic graphs); failures only at the known exceptions | - |
 | [Oriented diameter of Hamiltonian graphs with given minimum degree](../problems/arxiv-2612.40225-oriented-diameter.md) | [arXiv arXiv 2612.40225, Section 6](https://arxiv.org/abs/2612.40225) | all connected graphs with minimum degree at least 3 to n = 11 (577,076,528 at n = 11); 4-regular to n = 15, 5-regular to n = 14 | - |

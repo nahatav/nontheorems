@@ -1,6 +1,14 @@
 # Changelog
 
 ## Unreleased
+- New counterexample: Conjecture 6.4 of Acharya, Jiang and Zhang (arXiv 2603.27434), median eigenvalues under an
+  average-degree bound, fails for 63/13 <= d < 5. The disjoint union of the Petersen graph and the 4 x 4 rook's graph
+  has 26 vertices, average degree 63/13 and lower median eigenvalue -2, beyond sqrt(50/13). Copies of the two graphs
+  give a family. `verify/check_median_union.py` (exact).
+- A library of 124,240 structured graphs up to 120 vertices (`src/structured/library.py`: the House of Graphs
+  collection to 18 vertices, families, products, coronas and derived graphs) and a screen of 24 open spectral and
+  distance conjectures on it (`src/structured/screen.py`). Monte Carlo estimates of pdim_m for
+  families up to 100 vertices (`src/pdim/pdim_mc.py`): the cycle stays the smallest.
 - All searches stopped on 27 December for a pause, and recorded as far as they got: near-regular tournaments of order
   12, 76 of 128 parts, all decomposable; Merino–Welsh multigraphs on 8 vertices, 3 of 4 parts, no violation; the
   cubic graphs on 24 vertices, the Wenger SAT search and the Lorentzian searches for s = 3 and 4 ended without a

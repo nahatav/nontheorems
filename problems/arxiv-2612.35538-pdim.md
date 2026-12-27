@@ -43,3 +43,14 @@ the maximisers for the standard notion (both have variance Σ_{i=1}^{n-2} ni/(n-
 (35.6870906 at n = 10), and the minimiser is unique. The edge and mixed notions have other maximisers: for the edge notion at
 n = 10 the maximum is 36.1215042, attained by exactly two graphs, neither of them K_n nor the star, and the mixed maximum
 125.6870906 is shared by many graphs. This supports the suggestion for the standard notion at n ≤ 10.
+
+### Larger graphs, Monte Carlo (27 December 2026)
+
+`src/pdim/pdim_mc.py` estimates pdim_m by sampling landmark placements (1,500 runs per graph) and compares each graph
+with a cycle of the same order, sampled the same way. Its exact value for C_10 agrees with the n = 10 search above. The
+candidates were the generalized Petersen graphs with up to 80 vertices, paths, ladders, Möbius ladders, the circulants
+C_n(1, 2), tadpoles, grids and tori, and the hypercubes Q_3 to Q_6, with 11 to 100 vertices. A second, independent
+sample of each cycle, run alongside them, differs from the first by −0.12 to +0.04, which is the noise level. Every
+candidate lies well above the cycle: the closest, the prisms GP(n, 1), lie 0.7 to 1.05 above it. The cycle's value
+grows slowly, from about 4.6 at 12 vertices to about 4.95 at 64. This gives no sign of a counterexample among these
+families.
