@@ -1,6 +1,9 @@
 # Changelog
 
 ## Unreleased
+- Correction: Aouchiche–Hansen Conjecture 5.3(b) fails at n = 4, where the star K1,3 has second largest distance
+  Laplacian eigenvalue 7 and the path 6. The note and the problem page said the inequality holds from n = 4; the search
+  output had shown the star, and we misread it. It holds from 5 to 11 vertices. `verify/check_ah_dl2.py` checks n = 4.
 - New counterexample: Conjecture 6.4 of Acharya, Jiang and Zhang (arXiv 2603.27434), median eigenvalues under an
   average-degree bound, fails for 63/13 <= d < 5. The disjoint union of the Petersen graph and the 4 x 4 rook's graph
   has 26 vertices, average degree 63/13 and lower median eigenvalue -2, beyond sqrt(50/13). Copies of the two graphs

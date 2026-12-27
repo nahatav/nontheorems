@@ -106,7 +106,7 @@ has been reviewed. The table is generated from `registry/findings.yaml`.
 | [**Zombie damage, Conjecture 22**](problems/arxiv-2607.16382-zombie.md) | Davila, 2026 | Refuted by others first. The smallest counterexamples have 9 vertices; there are 151 of them. | Smallest counterexamples |
 | [**Orders of simple groups are Zumkeller**](problems/oeis-conjectures.md) | OEIS A001034 | Refuted by others at a(175). Among the first 10,000 terms, 148 more fail. | More counterexamples |
 | [**Eccentricity minus remoteness**](notes/aouchiche-hansen.md) | Aouchiche and Hansen, 2011 | The bound holds, but for odd n the extremal graph is the path, not the cycle. | Wrong equality case |
-| [**Distance Laplacian eigenvalues, Conjecture 5.3**](notes/aouchiche-hansen.md) | Aouchiche and Hansen, 2013 | At 5 vertices a spider ties the path, which was claimed to be the only maximiser. | Wrong equality case |
+| [**Distance Laplacian eigenvalues, Conjecture 5.3**](notes/aouchiche-hansen.md) | Aouchiche and Hansen, 2013 | At 5 vertices a spider ties the path, which was claimed to be the only maximiser. At 4 vertices the star beats the path, so the bound itself fails there, perhaps a misprinted range. | Wrong equality case |
 | [**Remoteness and the least distance eigenvalue**](notes/lin-das-wu-star.md) | Lin, Das and Wu, 2016 | The bound holds, but the star also attains it; the complete graph was said to be the only case. | Wrong equality case |
 | [**Graffiti.pc conjectures**](problems/wowii-leftovers-2.md) | Written on the Wall II | Proofs of 318, 343, 397c, 412b, 412d, 418b and 436c; 343 with computer help. | Proof |
 | [**Three OEIS conjectures**](problems/oeis-conjectures.md) | OEIS A072041, A394407, A256386 | A proof of each. | Proof |

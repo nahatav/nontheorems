@@ -34,7 +34,7 @@
   name: Distance Laplacian eigenvalues, Conjecture 5.3
   page: notes/aouchiche-hansen.md
   source: Aouchiche and Hansen, 2013
-  found: At 5 vertices a spider ties the path, which was claimed to be the only maximiser.
+  found: At 5 vertices a spider ties the path, which was claimed to be the only maximiser. At 4 vertices the star beats the path, so the bound itself fails there, perhaps a misprinted range.
 - kind: Wrong equality case
   name: Remoteness and the least distance eigenvalue
   page: notes/lin-das-wu-star.md
