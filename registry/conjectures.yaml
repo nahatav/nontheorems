@@ -483,9 +483,9 @@
   statement: "For every s >= 1, K1 v (K_s u K_{s+1}) uniquely minimizes lambda2(G) + lambda2(complement G) over connected graphs of order 2s+2 (normalized Laplacian)."
   objects: graphs
   status: open
-  checked: "all connected graphs with n = 4, 6, 8, 10: the conjectured graph is the unique minimizer"
+  checked: "all connected graphs with n = 4, 6, 8, 10: the conjectured graph is the unique minimizer; n = 12 to 20: joins of cliques, all one- and two-edge changes, annealing (no lower value)"
   notes: problems/arxiv-2612.32121.md
-  code: [src/spectral/ng_sum.py]
+  code: [src/spectral/ng_sum.py, src/spectral/ng_sum_structured.py]
   prior_work: {date: 2026-12-25, searched: [arXiv, OEIS, GitHub code, GitHub issues], found: nothing}
 - id: arxiv-2612.32287
   title: "Slow coloring of Ferrers rook graphs (Mahoney-Rose IV, Conj. 3.10-3.12)"

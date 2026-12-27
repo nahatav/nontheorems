@@ -1,6 +1,8 @@
 # Changelog
 
 ## Unreleased
+- Liu, Sun and Das, Conjecture 5.1: even orders 12 to 20 by joins of cliques, every one- and two-edge change of the
+  conjectured graph, and annealing (`src/spectral/ng_sum_structured.py`). Nothing below the conjectured value.
 - Oriented diameter of Hamiltonian graphs (arXiv 2612.40225): exact values for chains of near-cliques to 26 vertices and
   for every degree-preserving edge switch of the tight ones (`src/orientdiam/families.py`). No counterexample.
 - Barrett, Evans, Hall and Kempton, Conjecture 1: twin blow-ups of every 4- to 7-vertex template, up to 200 vertices,

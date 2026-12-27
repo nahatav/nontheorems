@@ -28,3 +28,21 @@ notes) cites this paper.
 | 10 | 11,716,571 | 0.2271574323 | only the conjectured graph |
 
 These minima equal the even-order minima of max{λ₂(G), λ₂(Ḡ)} found in the FKK search, at the same graphs.
+
+### Larger even orders, 12 to 20
+
+`src/spectral/ng_sum_structured.py` (floating point). Three searches, none below the conjectured graph:
+
+| n | conjectured value | best join K_t ∨ (union of cliques) | best of the one- and two-edge changes | annealing, 12 runs of 40,000 steps |
+|---|---|---|---|---|
+| 12 | 0.1845722420 | 0.2000000000 | 0.1890655715 (2,211 graphs) | reaches the conjectured value, never below |
+| 14 | 0.1555365324 | 0.1666666667 | 0.1583570241 (4,186) | same |
+| 16 | 0.1344443562 | 0.1428571429 | 0.1363327719 (7,260) | same |
+| 18 | 0.1184159569 | 0.1247620122 | 0.1197430244 (11,781) | best 0.1184159569, at the complement of the conjectured graph |
+| 20 | 0.1058171575 | 0.1103611774 | 0.1067856446 (18,145) | not run |
+
+The joins cover every t and every partition of the other n − t vertices into at least two cliques. The edge changes are
+every connected graph one or two edge flips away from K₁ ∨ (K_s ∪ K_{s+1}); none ties with it, so it is a strict local
+minimum there. Annealing started half the runs from random graphs and half from perturbed copies of the conjectured
+graph; when it ends at the minimum value it is at the conjectured graph or its complement, which gives the same sum.
+
