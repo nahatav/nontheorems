@@ -1,6 +1,9 @@
 # Changelog
 
 ## Unreleased
+- Second distance eigenvalue (arXiv 1805.09661, Problem 4): the odd-order near misses are K_{a,a+1}, which has
+  diameter 2; graphs of diameter at least 3 near complete bipartite graphs stay below the bound
+  (`src/remoteness/d2_families.py`).
 - The project page has a tab icon, a small graph in white on blue (`docs/figures/make_favicon.py`).
 - Every note, the notes index and the README end with a line asking readers to star the repository, and the project
   page has a Star link; `validate` checks that each note keeps the line. The author responses now also appear in the
