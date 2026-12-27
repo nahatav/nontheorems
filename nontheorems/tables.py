@@ -62,7 +62,7 @@ def views(entries):
     rows, out = findings(), {}
     readme = ROOT / "README.md"
     t = _replace(readme.read_text(encoding="utf8"), START, END, results_table(entries), readme.name)
-    out[readme] = _replace(t, FSTART, FEND, findings_table(rows), readme.name)
+    out[readme] = _replace(t, FSTART, FEND, findings_table(rows), readme.name) if FSTART in t else t
     res = ROOT / "RESULTS.md"
     out[res] = _replace(res.read_text(encoding="utf8"), FSTART, FEND, findings_table(rows), res.name)
     site = ROOT / "site" / "index.html"
