@@ -24,3 +24,5 @@ Other findings, written the same way:
 15. [The star attains the bound of Theorem 3.2 of Lin, Das and Wu](lin-das-wu-star.md)
 
 The notes have not been peer reviewed.
+
+If they are useful to you, please ⭐ star [the nontheorems repository](https://github.com/nahatav/nontheorems) on GitHub. It helps the project reach more readers.

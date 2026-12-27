@@ -88,3 +88,7 @@ with independent code.
    [A000712](https://oeis.org/A000712).
 3. The OEIS Foundation, *The On-Line Encyclopedia of Integer Sequences*, sequence
    [A000716](https://oeis.org/A000716).
+
+<br>
+
+<p align="center">If this note is useful to you, please ⭐ star <a href="https://github.com/nahatav/nontheorems">the nontheorems repository</a> on GitHub. It helps the project reach more readers.</p>

@@ -116,3 +116,7 @@ independent exact code.
    (2026), [arXiv:2612.40746](https://arxiv.org/abs/2612.40746).
 2. M. Jünger, G. Reinelt and W. R. Pulleyblank, *On partitioning the edges of graphs into connected subgraphs*,
    J. Graph Theory **9** (1985), 539–549.
+
+<br>
+
+<p align="center">If this note is useful to you, please ⭐ star <a href="https://github.com/nahatav/nontheorems">the nontheorems repository</a> on GitHub. It helps the project reach more readers.</p>

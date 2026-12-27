@@ -76,3 +76,7 @@ independent exact code, and the proof above uses only arithmetic that can be che
 
 1. A. Author and B. Author, *Title in italics*, Abbrev. Journal **vol** (year), no. issue, pages,
    [doi:...](https://doi.org/...).
+
+<br>
+
+<p align="center">If this note is useful to you, please ⭐ star <a href="https://github.com/nahatav/nontheorems">the nontheorems repository</a> on GitHub. It helps the project reach more readers.</p>

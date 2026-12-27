@@ -59,7 +59,7 @@
   name: r-good primes for coloured partitions
   page: notes/rgood-primes.md
   source: arXiv 2612.35186, 2026
-  found: Every prime from 61 to 397 is r-good for r = 2 to 5, each with a certificate. The authors' list stops at 59.
+  found: Every prime from 61 to 397 is r-good for r = 2 to 5, each with a certificate. The authors' list stops at 59; they plan to acknowledge the extension in a revised version.
 - kind: Range checked
   name: Hamilton paths in vertex-transitive graphs
   page: problems/dupuis-wagon.md

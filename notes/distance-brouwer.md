@@ -118,3 +118,7 @@ independent exact code, and the proof above uses only arithmetic that can be che
 3. Y. Zhou, L. Wang, and Y. Chai, *Brouwer type conjecture for the eigenvalues of distance Laplacian matrix of a
    graph*, Comput. Appl. Math. **44** (2025), no. 3, Paper No. 138,
    [doi:10.1007/s40314-025-03095-0](https://doi.org/10.1007/s40314-025-03095-0).
+
+<br>
+
+<p align="center">If this note is useful to you, please ⭐ star <a href="https://github.com/nahatav/nontheorems">the nontheorems repository</a> on GitHub. It helps the project reach more readers.</p>

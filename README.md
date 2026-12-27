@@ -25,7 +25,7 @@ Nontheorems is an open framework for finding counterexamples to published conjec
 |:--|:--|:--|:--|
 | [**Independent domination**](notes/wowii-425e.md) | Written on the Wall II, no. 425e | Counterexample with 12 vertices, the smallest possible; the bound can fail by any amount. | Lean kernel; SAT for minimality |
 | [**Remoteness and distance eigenvalues**](notes/jia-song.md) | [Jia and Song 2018](https://doi.org/10.1186/s13660-018-1663-5), Conj. 3.8 | Fails from 5 vertices (two triangles sharing a vertex) and for an infinite family; the stated equality case does not fit the bound. | Exact arithmetic; exhaustive search to 10 vertices |
-| [**A theorem on caterpillar trees**](notes/caterpillar-brouwer.md) | [Alali, Rani, Mir and Nisar 2026](https://doi.org/10.3934/math.2026625), Thm. 3.2 | A published theorem that fails: the 10-vertex comb has diameter 6 and breaks the bound, as do longer combs up to diameter 10. | Exact root intervals; every uniform caterpillar to 15 spine vertices |
+| [**A theorem on caterpillar trees**](notes/caterpillar-brouwer.md) | [Alali, Rani, Mir and Nisar 2026](https://doi.org/10.3934/math.2026625), Thm. 3.2 | A published theorem that fails: the 10-vertex comb has diameter 6 and breaks the bound, as do longer combs up to diameter 10. The authors have confirmed the error and submitted a corrigendum. | Exact root intervals; every uniform caterpillar to 15 spine vertices |
 | [**Distance signless Laplacian sums**](notes/distance-brouwer.md) | [Alhevaz, Baghipur, Ganie and Pirzada 2021](https://doi.org/10.1080/03081087.2019.1679074) | Fails from 6 vertices, for trees too: six graphs at 6 vertices, 231 at 9. | Exact root intervals; exhaustive search to 9 vertices |
 | [**Unimodal intervals of graphs**](notes/smith-poset.md) | [arXiv 1806.01821](https://arxiv.org/abs/1806.01821), Conj. 5.2 | Counterexample for connected graphs at 7 vertices; for all graphs, the smallest has 8. | Lean kernel (connected case); nauty and a second program |
 | [**Eigenvalues between −1 and 0**](notes/wocjan-elphick.md) | [arXiv 1709.04009](https://arxiv.org/abs/1709.04009), withdrawn by its authors | Smaller counterexample, with 12 vertices, the smallest possible (the authors' had 31). | Exact rational inertia; factored characteristic polynomial |
@@ -62,6 +62,7 @@ python -m nontheorems verify --ci     # every fast check, a few minutes
 ## Citation
 
 If you use the framework or its results, please cite this repository, and cite the original source of each conjecture.
+If you find it useful, please ⭐ star the repository; it helps the project reach more readers.
 
 ```bibtex
 @software{nahata2026nontheorems,

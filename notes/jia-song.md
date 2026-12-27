@@ -111,3 +111,7 @@ independent exact code, and the proof above uses only arithmetic that can be che
    Appl. **2018** (2018), Paper No. 69, [doi:10.1186/s13660-018-1663-5](https://doi.org/10.1186/s13660-018-1663-5).
 2. M. Aouchiche and B. A. Rather, *Proximity and remoteness in graphs: a survey*, preprint (2023),
    [arXiv:2310.12777](https://arxiv.org/abs/2310.12777).
+
+<br>
+
+<p align="center">If this note is useful to you, please ⭐ star <a href="https://github.com/nahatav/nontheorems">the nontheorems repository</a> on GitHub. It helps the project reach more readers.</p>

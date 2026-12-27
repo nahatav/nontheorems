@@ -115,3 +115,7 @@ independent exact code, and the proof above uses only arithmetic that can be che
 2. V. Vatter, *An assortment of problems in permutation patterns: unimodality, equivalence, derangements, and
    sorting*, Discrete Math. Theor. Comput. Sci. **28** (2026), no. 1,
    [doi:10.46298/dmtcs.17543](https://doi.org/10.46298/dmtcs.17543).
+
+<br>
+
+<p align="center">If this note is useful to you, please ⭐ star <a href="https://github.com/nahatav/nontheorems">the nontheorems repository</a> on GitHub. It helps the project reach more readers.</p>

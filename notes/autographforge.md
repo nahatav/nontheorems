@@ -284,3 +284,7 @@ independent exact code, and the proof above uses only arithmetic that can be che
 
 1. J. Pastorek, *AutoGraphForge: towards automated graph theory discovery*, preprint (2026),
    [arXiv:2609.03478](https://arxiv.org/abs/2609.03478).
+
+<br>
+
+<p align="center">If this note is useful to you, please ⭐ star <a href="https://github.com/nahatav/nontheorems">the nontheorems repository</a> on GitHub. It helps the project reach more readers.</p>

@@ -119,3 +119,7 @@ independent code.
 
 1. F. Brendle, A. Lacaze-Masmonteil and T. Ueckerdt, *The game of Cops and Attacking Robbers: when the cops need
    backup*, preprint (2026), [arXiv:2612.35905](https://arxiv.org/abs/2612.35905).
+
+<br>
+
+<p align="center">If this note is useful to you, please ⭐ star <a href="https://github.com/nahatav/nontheorems">the nontheorems repository</a> on GitHub. It helps the project reach more readers.</p>

@@ -84,3 +84,7 @@ independent exact code, and the proof above uses only arithmetic that can be che
 1. H. Lin, K. C. Das and B. Wu, *Remoteness and distance eigenvalues of a graph*, Discrete Appl. Math. **215** (2016),
    [doi:10.1016/j.dam.2016.07.018](https://doi.org/10.1016/j.dam.2016.07.018); preprint
    [arXiv:1507.07083](https://arxiv.org/abs/1507.07083).
+
+<br>
+
+<p align="center">If this note is useful to you, please ⭐ star <a href="https://github.com/nahatav/nontheorems">the nontheorems repository</a> on GitHub. It helps the project reach more readers.</p>

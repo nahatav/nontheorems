@@ -139,3 +139,7 @@ independent exact code, and the proof above uses only arithmetic that can be che
    [arXiv:2603.27434](https://arxiv.org/abs/2603.27434).
 2. B. Mohar, *Median eigenvalues and the HOMO–LUMO index of graphs*, J. Combin. Theory Ser. B **112** (2015), 78–92,
    [doi:10.1016/j.jctb.2014.12.001](https://doi.org/10.1016/j.jctb.2014.12.001).
+
+<br>
+
+<p align="center">If this note is useful to you, please ⭐ star <a href="https://github.com/nahatav/nontheorems">the nontheorems repository</a> on GitHub. It helps the project reach more readers.</p>

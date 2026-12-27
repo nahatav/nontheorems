@@ -120,3 +120,7 @@ independent exact code, and the proof above uses only arithmetic that can be che
    [arXiv:1304.6563](https://arxiv.org/abs/1304.6563).
 2. Y. Person and T. Schweser, *Intersecting integer partitions: star bounds and counterexamples at every scale*,
    preprint (2026), [arXiv:2610.01747](https://arxiv.org/abs/2610.01747).
+
+<br>
+
+<p align="center">If this note is useful to you, please ⭐ star <a href="https://github.com/nahatav/nontheorems">the nontheorems repository</a> on GitHub. It helps the project reach more readers.</p>

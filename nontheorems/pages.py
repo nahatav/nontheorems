@@ -58,6 +58,7 @@ def check(root=ROOT):
                 errors.append(f"{rel}: want sections 1., 2., ..., then Appendix ..., Acknowledgements, References")
             if not text.startswith('<h1 align="center">'): errors.append(f"{rel}: want a centred <h1> title")
             if "*Abstract.*" not in text: errors.append(f"{rel}: no abstract")
+            if "please ⭐ star" not in text: errors.append(f"{rel}: no closing line asking readers to star the repository")
             if "<img" not in text: errors.append(f"{rel}: no figure")
             if "**Proposition 1.**" not in text and "**Theorem 1.**" not in text:
                 errors.append(f"{rel}: no numbered main result")

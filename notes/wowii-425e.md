@@ -113,3 +113,7 @@ independent exact code, and the proof above uses only arithmetic that can be che
 
 1. E. DeLaViña, *Written on the Wall II: conjectures of Graffiti.pc*, web document, University of Houston–Downtown,
    [cms.uhd.edu/faculty/delavinae/research/wowII](http://cms.uhd.edu/faculty/delavinae/research/wowII/), conjecture 425e.
+
+<br>
+
+<p align="center">If this note is useful to you, please ⭐ star <a href="https://github.com/nahatav/nontheorems">the nontheorems repository</a> on GitHub. It helps the project reach more readers.</p>

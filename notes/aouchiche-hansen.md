@@ -147,3 +147,7 @@ independent exact code, and the proofs above use only arithmetic that can be che
    (2013), 21–33.
 3. J. Sedlar, *Remoteness, proximity and few other distance invariants in graphs*, Filomat **27** (2013),
    [arXiv:1204.1184](https://arxiv.org/abs/1204.1184).
+
+<br>
+
+<p align="center">If this note is useful to you, please ⭐ star <a href="https://github.com/nahatav/nontheorems">the nontheorems repository</a> on GitHub. It helps the project reach more readers.</p>

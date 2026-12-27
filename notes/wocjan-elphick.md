@@ -123,3 +123,7 @@ independent exact code, and the proof above uses only arithmetic that can be che
 
 1. P. Wocjan and C. Elphick, *Conjectured bound for the distribution of eigenvalues of a graph*, preprint (2017),
    [arXiv:1709.04009](https://arxiv.org/abs/1709.04009), withdrawn by the authors in 2019.
+
+<br>
+
+<p align="center">If this note is useful to you, please ⭐ star <a href="https://github.com/nahatav/nontheorems">the nontheorems repository</a> on GitHub. It helps the project reach more readers.</p>
