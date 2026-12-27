@@ -1,6 +1,10 @@
 # Changelog
 
 ## Unreleased
+- A note for the median-eigenvalue counterexample, written like the others (`notes/median-eigenvalues.md`, figure from
+  `notes/figures/draw_median.py`), and a row for it in the results tables and on the project page. The links from the
+  results table and the certificates to sections of RESULTS.md now use GitHub's actual heading ids, and `validate`
+  checks them.
 - Mean subtree order (arXiv 1911.05794, Conjecture 1.2): K_n minus a perfect matching, the closest graph at small n,
   and ten other near-complete families checked to 16 vertices (`src/subtree/near_complete.py`). Some edge always
   raises the mean; the best gain shrinks smoothly (0.0034 at 16 vertices). No counterexample.

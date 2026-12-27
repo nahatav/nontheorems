@@ -20,5 +20,5 @@ python -m nontheorems verify distance-signless-laplacian-brouwer      # every st
 
 - `python verify/check_dl_brouwer.py` prints a line matching `OK: the distance signless Laplacian version fails for six 6-vertex graphs that are not paths`
 
-Proofs and discussion: [RESULTS.md](../../RESULTS.md#9-brouwer-type-bounds-for-distance-laplacians); working notes: [problems/distance-laplacian-brouwer.md](../../problems/distance-laplacian-brouwer.md).
+Proofs and discussion: [RESULTS.md](../../RESULTS.md#4-brouwer-type-bounds-for-the-distance-signless-laplacian); working notes: [problems/distance-laplacian-brouwer.md](../../problems/distance-laplacian-brouwer.md).
 Search code: [`src/remoteness/dlb.c`](../../src/remoteness/dlb.c).

@@ -32,6 +32,7 @@ Nontheorems is an open framework for finding counterexamples to published conjec
 | [**Intersecting partitions**](notes/intersecting-partitions.md) | [arXiv 1304.6563](https://arxiv.org/abs/1304.6563), [refuted by others](https://arxiv.org/abs/2610.01747) | Smallest failure at 57, or at 29 with the number of parts fixed, apart from one known exception. | Two separate exact programs |
 | [**A squarefree sequence**](notes/oeis-a403966.md) | [OEIS A403966](https://oeis.org/A403966) | 1709² divides term 1589, so the term is not squarefree. | Exact integer arithmetic, two methods |
 | [**Machine-generated inequalities**](notes/autographforge.md) | [arXiv 2609.03478](https://arxiv.org/abs/2609.03478) | 158 fail, many for the same few reasons. | Certified bounds; two exact solvers |
+| [**Median eigenvalues and average degree**](notes/median-eigenvalues.md) | [arXiv 2603.27434](https://arxiv.org/abs/2603.27434), Conj. 6.4 | Fails for the Petersen graph and the 4 x 4 rook's graph taken together: 26 vertices, average degree 63/13, lower median eigenvalue -2. Copies of the two give a family. No connected counterexample found. | Exact characteristic polynomials; hand proof from the two spectra |
 <!-- results-table:end -->
 
 Each result has a [note](notes/README.md) written as a short paper: the statement as published, the counterexample, a

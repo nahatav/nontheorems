@@ -91,6 +91,17 @@ AutoGraphForge published statements that had survived its own tests on 348,207 g
 overlap or fail for the same few reasons, so they amount to far fewer than 158 separate ideas.
 [Note](notes/autographforge.md) · [search record](problems/autographforge.md)
 
+### 10. Median eigenvalues and average degree
+
+Acharya, Jiang and Zhang (arXiv 2603.27434, Conjecture 6.4) conjectured that for every real $`d \ge 2`$ the median
+eigenvalues of a graph of average degree at most $`d`$ are at most $`\sqrt{d-1}`$ in absolute value. The disjoint
+union of the Petersen graph and the $`4 \times 4`$ rook's graph has 26 vertices, average degree $`63/13`$ and
+eigenvalue $`-2`$ with multiplicity 13, so its lower median is $`-2`$, beyond $`\sqrt{50/13} \approx 1.961`$. The
+conjecture fails for every $`d`$ with $`63/13 \le d < 5`$, and $`a`$ copies of the Petersen graph with $`b`$ copies
+of the rook's graph fail whenever $`a \le b < 5a/4`$. The example is disconnected, as is the paper's own example for
+$`d < 2`$; we found no connected counterexample.
+[Note](notes/median-eigenvalues.md) · [search record](problems/arxiv-2603.27434-median.md)
+
 ## Other findings
 
 Results that are not counterexamples: smaller and further counterexamples to statements others had already refuted,

@@ -21,4 +21,4 @@ python -m nontheorems verify arxiv-1304.6563      # every step below
 - `python verify/recheck_partitions_stars.py` prints a line matching `family larger: True`
 - `python verify/check_partition_family.py verify/results/partitions_29_8.json` prints a line matching `larger than star True`
 
-Proofs and discussion: [RESULTS.md](../../RESULTS.md#3-intersecting-integer-partitions); working notes: [problems/intersecting-partitions.md](../../problems/intersecting-partitions.md).
+Proofs and discussion: [RESULTS.md](../../RESULTS.md#7-intersecting-integer-partitions); working notes: [problems/intersecting-partitions.md](../../problems/intersecting-partitions.md).

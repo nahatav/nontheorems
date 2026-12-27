@@ -20,5 +20,5 @@ python -m nontheorems verify jia-song-remoteness      # every step below
 
 - `python verify/check_jia_song.py` prints a line matching `OK: the bowtie and both families are below the Jia–Song bound`
 
-Proofs and discussion: [RESULTS.md](../../RESULTS.md#7-remoteness-and-the-second-distance-eigenvalue); working notes: [problems/jia-song-remoteness.md](../../problems/jia-song-remoteness.md).
+Proofs and discussion: [RESULTS.md](../../RESULTS.md#2-remoteness-and-the-second-distance-eigenvalue); working notes: [problems/jia-song-remoteness.md](../../problems/jia-song-remoteness.md).
 Search code: [`src/remoteness/js.c`](../../src/remoteness/js.c).

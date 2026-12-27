@@ -27,7 +27,7 @@
   prior_work: {date: 2026-12-24, searched: [WOWII page, arXiv, web, GitHub code, GitHub issues, Zenodo, AI Village log]}
   headline:
     name: Independent domination
-    anchor: 1-independent-domination-wowii-425e
+    anchor: 1-independent-domination-written-on-the-wall-ii-425e
     page: notes/wowii-425e.md
     source: Written on the Wall II, no. 425e
     found: "Counterexample with 12 vertices, the smallest possible; the bound can fail by any amount."
@@ -50,7 +50,7 @@
   prior_work: {date: 2026-12-25, searched: [web, arXiv, survey arXiv 2310.12777]}
   headline:
     name: Remoteness and distance eigenvalues
-    anchor: 7-remoteness-and-the-second-distance-eigenvalue
+    anchor: 2-remoteness-and-the-second-distance-eigenvalue
     page: notes/jia-song.md
     source: "[Jia and Song 2018](https://doi.org/10.1186/s13660-018-1663-5), Conj. 3.8"
     found: "Fails from 5 vertices (two triangles sharing a vertex) and for an infinite family; the stated equality case does not fit the bound."
@@ -73,7 +73,7 @@
   prior_work: {date: 2026-12-25, searched: [web, arXiv, Mushtaq-Pirzada-Khan 2026, Huang 2026]}
   headline:
     name: A theorem on caterpillar trees
-    anchor: 8-a-brouwer-type-theorem-for-caterpillars
+    anchor: 3-a-brouwer-type-theorem-for-uniform-caterpillars
     page: notes/caterpillar-brouwer.md
     source: "[Alali, Rani, Mir and Nisar 2026](https://doi.org/10.3934/math.2026625), Thm. 3.2"
     found: "A published theorem that fails: the 10-vertex comb has diameter 6 and breaks the bound, as do longer combs up to diameter 10."
@@ -112,7 +112,7 @@
   prior_work: {date: 2026-12-25, searched: [web, arXiv, publisher abstract, Mushtaq-Pirzada-Khan 2026]}
   headline:
     name: Distance signless Laplacian sums
-    anchor: 9-brouwer-type-bounds-for-distance-laplacians
+    anchor: 4-brouwer-type-bounds-for-the-distance-signless-laplacian
     page: notes/distance-brouwer.md
     source: "[Alhevaz, Baghipur, Ganie and Pirzada 2021](https://doi.org/10.1080/03081087.2019.1679074)"
     found: "Fails from 6 vertices, for trees too: six graphs at 6 vertices, 231 at 9."
@@ -145,7 +145,7 @@
   prior_work: {date: 2026-12-24, searched: [arXiv, web, GitHub code, GitHub issues], found: "Stanton 1987 and arXiv 2602.16355 settle the general case, not the connected case."}
   headline:
     name: Unimodal intervals of graphs
-    anchor: 6-unimodal-intervals-in-the-poset-of-graphs
+    anchor: 5-unimodal-intervals-in-the-poset-of-graphs
     page: notes/smith-poset.md
     source: "[arXiv 1806.01821](https://arxiv.org/abs/1806.01821), Conj. 5.2"
     found: "Counterexample for connected graphs at 7 vertices; for all graphs, the smallest has 8."
@@ -170,7 +170,7 @@
   prior_work: {date: 2026-12-24, searched: [arXiv, web, GitHub code]}
   headline:
     name: Eigenvalues between −1 and 0
-    anchor: 2-eigenvalues-in-the-interval--1-0
+    anchor: 6-eigenvalues-in-the-interval-1-0
     page: notes/wocjan-elphick.md
     source: "[arXiv 1709.04009](https://arxiv.org/abs/1709.04009), withdrawn by its authors"
     found: "Smaller counterexample, with 12 vertices, the smallest possible (the authors' had 31)."
@@ -195,7 +195,7 @@
   prior_work: {date: 2026-12-24, searched: [arXiv, web, GitHub code]}
   headline:
     name: Intersecting partitions
-    anchor: 3-intersecting-integer-partitions
+    anchor: 7-intersecting-integer-partitions
     page: notes/intersecting-partitions.md
     source: "[arXiv 1304.6563](https://arxiv.org/abs/1304.6563), [refuted by others](https://arxiv.org/abs/2610.01747)"
     found: "Smallest failure at 57, or at 29 with the number of parts fixed, apart from one known exception."
@@ -220,7 +220,7 @@
   prior_work: {date: 2026-12-24, searched: [OEIS, web, GitHub code, GitHub issues]}
   headline:
     name: A squarefree sequence
-    anchor: 4-a-squarefreeness-claim-oeis-a403966
+    anchor: 8-a-squarefree-sequence-oeis-a403966
     page: notes/oeis-a403966.md
     source: "[OEIS A403966](https://oeis.org/A403966)"
     found: "1709² divides term 1589, so the term is not squarefree."
@@ -241,7 +241,7 @@
   prior_work: {date: 2026-12-24, searched: [arXiv, web, GitHub code]}
   headline:
     name: Machine-generated inequalities
-    anchor: 5-machine-generated-graph-inequalities
+    anchor: 9-machine-generated-graph-inequalities
     page: notes/autographforge.md
     source: "[arXiv 2609.03478](https://arxiv.org/abs/2609.03478)"
     found: "158 fail, many for the same few reasons."
@@ -564,6 +564,13 @@
       expect: "OK: Petersen \\+ K4xK4 has average degree 63/13"
       ci: true
   prior_work: {date: 2026-12-27, searched: [web, arXiv, GitHub code and issues], found: nothing}
+  headline:
+    name: Median eigenvalues and average degree
+    anchor: 10-median-eigenvalues-and-average-degree
+    page: notes/median-eigenvalues.md
+    source: "[arXiv 2603.27434](https://arxiv.org/abs/2603.27434), Conj. 6.4"
+    found: "Fails for the Petersen graph and the 4 x 4 rook's graph taken together: 26 vertices, average degree 63/13, lower median eigenvalue -2. Copies of the two give a family. No connected counterexample found."
+    checked: "Exact characteristic polynomials; hand proof from the two spectra"
 - id: sullivan-2006
   title: Sullivan's second neighbourhood conjecture
   source: {kind: arxiv, ref: "Sullivan 2006; arXiv 2603.29626, Conjecture 6.1", url: "https://arxiv.org/abs/2603.29626"}

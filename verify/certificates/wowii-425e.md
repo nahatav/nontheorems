@@ -23,5 +23,5 @@ python -m nontheorems verify wowii-425e      # every step below
 - `python verify/check_425e.py K_??ww[XJNNd Ko?BBHe]JrNd` prints a line matching `count reading 5>4 True`
 - `python verify/check_lean.py verify/lean/Nontheorems/Wowii425e.lean` prints a line matching `checked by the Lean kernel`
 
-Proofs and discussion: [RESULTS.md](../../RESULTS.md#1-independent-domination-wowii-425e); working notes: [problems/wowii-425e.md](../../problems/wowii-425e.md).
+Proofs and discussion: [RESULTS.md](../../RESULTS.md#1-independent-domination-written-on-the-wall-ii-425e); working notes: [problems/wowii-425e.md](../../problems/wowii-425e.md).
 Search code: [`src/wowii425e`](../../src/wowii425e).

@@ -43,6 +43,15 @@ def validate(entries, root=ROOT):
                     re.compile(s["expect"])
                 except re.error as x:
                     errors.append(f"{i}: bad expect pattern: {x}")
+    results = root / "RESULTS.md"
+    if results.exists():
+        # GitHub's heading ids: lower case, punctuation dropped, spaces to hyphens
+        ids = {re.sub(r"[^\w\- ]", "", ln.lstrip("#").strip().lower()).replace(" ", "-")
+               for ln in results.read_text(encoding="utf8").splitlines() if ln.startswith("#")}
+        for e in entries:
+            a = e.get("headline", {}).get("anchor")
+            if a and a not in ids:
+                errors.append(f"{e.get('id', '?')}: headline anchor {a} is not a heading of RESULTS.md")
     return errors
 
 def _basic_checks(entries):

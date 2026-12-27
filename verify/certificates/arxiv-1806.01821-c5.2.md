@@ -24,5 +24,5 @@ python -m nontheorems verify arxiv-1806.01821-c5.2      # every step below
 - `python verify/check_graph_poset.py G?zVf_` prints a line matching `all induced subgraph classes by order: \[1, 2, 3, 6, 5, 6, 2, 1\]`
 - `python verify/check_lean.py verify/lean/Nontheorems/GraphPoset.lean` prints a line matching `checked by the Lean kernel`
 
-Proofs and discussion: [RESULTS.md](../../RESULTS.md#6-unimodal-intervals-in-the-poset-of-graphs); working notes: [problems/graph-poset-unimodal.md](../../problems/graph-poset-unimodal.md).
+Proofs and discussion: [RESULTS.md](../../RESULTS.md#5-unimodal-intervals-in-the-poset-of-graphs); working notes: [problems/graph-poset-unimodal.md](../../problems/graph-poset-unimodal.md).
 Search code: [`src/graphposet/unimodal.cpp`](../../src/graphposet/unimodal.cpp).

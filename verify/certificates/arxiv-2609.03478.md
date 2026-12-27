@@ -20,4 +20,4 @@ python -m nontheorems verify arxiv-2609.03478      # every step below
 
 - `python verify/check_agf.py`
 
-Proofs and discussion: [RESULTS.md](../../RESULTS.md#5-machine-generated-graph-inequalities); working notes: [problems/autographforge.md](../../problems/autographforge.md).
+Proofs and discussion: [RESULTS.md](../../RESULTS.md#9-machine-generated-graph-inequalities); working notes: [problems/autographforge.md](../../problems/autographforge.md).

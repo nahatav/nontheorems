@@ -33,12 +33,17 @@ tree = nx.Graph([(0, 1), (1, 2), (2, 3), (3, 4), (3, 5)])
 comb = nx.Graph([(i, i + 1) for i in range(4)] + [(i, i + 5) for i in range(5)])
 smith = g6(b"FEhf?"); ring = {v: (math.sin(math.pi * k / 3), math.cos(math.pi * k / 3)) for k, v in enumerate([0, 3, 1, 5, 2, 4])}
 agf = g6(b"KJ?GY?B?[?o@")
+median = nx.disjoint_union(nx.petersen_graph(), nx.convert_node_labels_to_integers(
+    nx.cartesian_product(nx.complete_graph(4), nx.complete_graph(4))))   # Petersen graph and the 4 x 4 rook's graph
+mpos = {k: (1.4 * math.cos(math.radians(90 - 72 * k)), -1.4 * math.sin(math.radians(90 - 72 * k))) for k in range(5)}
+mpos.update({k + 5: (0.7 * math.cos(math.radians(90 - 72 * k)), -0.7 * math.sin(math.radians(90 - 72 * k))) for k in range(5)})
+mpos.update({10 + 4 * i + j: (2.4 + 0.95 * j, -1.42 + 0.95 * i) for i in range(4) for j in range(4)})
 NAMED = dict(
     bowtie=named(bowtie, {0: (0, 0), 1: (-1, .6), 2: (-1, -.6), 3: (1, .6), 4: (1, -.6)}),
     tree=named(tree, {0: (0, 0), 1: (1, 0), 2: (2, 0), 3: (3, 0), 4: (3.8, .7), 5: (3.8, -.7)}),
     comb=named(comb, {**{i: (i, 0) for i in range(5)}, **{i + 5: (i, -1) for i in range(5)}}),
     smith=named(smith, {**ring, 6: (0, 0)}),
-    wowii=named(g6(b"K_??ww[XJNNd")), wocjan=named(g6(b"KCOapYS^Txzr")), agf=named(agf, nx.kamada_kawai_layout(agf)))
+    wowii=named(g6(b"K_??ww[XJNNd")), wocjan=named(g6(b"KCOapYS^Txzr")), agf=named(agf, nx.kamada_kawai_layout(agf)), median=named(median, mpos))
 with open(os.path.join(ROOT, "site", "data.js"), "w", encoding="utf8", newline="\n") as f:
     f.write("// Written by docs/figures/make_site_data.py\nconst NAMED = " + json.dumps(NAMED, separators=(",", ":")) + ";\n")
 print(", ".join(NAMED))

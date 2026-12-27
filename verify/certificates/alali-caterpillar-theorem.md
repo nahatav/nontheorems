@@ -20,5 +20,5 @@ python -m nontheorems verify alali-caterpillar-theorem      # every step below
 
 - `python verify/check_dl_brouwer.py` prints a line matching `OK: the inequality fails for P4 and for uniform caterpillars of diameter 6 to 10`
 
-Proofs and discussion: [RESULTS.md](../../RESULTS.md#8-a-brouwer-type-theorem-for-caterpillars); working notes: [problems/distance-laplacian-brouwer.md](../../problems/distance-laplacian-brouwer.md).
+Proofs and discussion: [RESULTS.md](../../RESULTS.md#3-a-brouwer-type-theorem-for-uniform-caterpillars); working notes: [problems/distance-laplacian-brouwer.md](../../problems/distance-laplacian-brouwer.md).
 Search code: [`src/remoteness/dlb.c`](../../src/remoteness/dlb.c).
