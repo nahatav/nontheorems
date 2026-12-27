@@ -229,12 +229,13 @@ search. Prior work (26 December): GitHub code and issues for the paper number sh
 positive eigenvalue. R is unchanged by scaling P and by P → DPD, and the diagonal entries at +1 positions do not occur
 in R, so they are held near 0, where lowering them only lowers the eigenvalues. A matrix with R > 2^s is rounded to
 rationals and rechecked exactly (positive entries, inertia by exact elimination, R exactly) before it is reported. As a
-control, s = 1 reaches R = 1.99999999729, just below the known value 2; a short run for s = 2 reached 3.397 of 4.
+control, s = 1 reaches R = 1.99999999729, just below the known value 2.
 
 | s | order | runs | best R | 2^s |
 |---|---|---|---|---|
 | 1 | 3 | 6 restarts (control) | 1.99999999729 | 2 |
-| 2 to 5 | 5 to 11 | 400 restarts each, queued | | |
+| 2 | 5 | 400 restarts | 3.66726211606 | 4 |
+| 3 to 5 | 7 to 11 | 400 restarts each, running | | |
 
 ## Skipped
 
