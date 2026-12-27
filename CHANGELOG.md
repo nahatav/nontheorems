@@ -1,6 +1,10 @@
 # Changelog
 
 ## Unreleased
+- Five new notes, written as short papers like the first nine: the 30-vertex cubic graph without a 9-partition, the
+  13-vertex graph for Cops and Attacking Robbers, the r-good primes from 61 to 397, the two Aouchiche–Hansen equality
+  cases, and the star in Theorem 3.2 of Lin, Das and Wu. The other findings now link to them. Figures from
+  `notes/figures/draw_round2.py`. `src/spartition/spart.c` builds with `-DWIDE` for graphs with up to 127 edges.
 - A shorter README: the introduction, the results table, one command to check them, and a map of the folders. The
   methods and the command line moved to `docs/methods.md`, the other findings to RESULTS.md only. Short guides for
   `problems/`, `registry/` and `src/`.
