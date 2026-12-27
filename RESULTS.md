@@ -113,7 +113,7 @@ has been reviewed. The table is generated from `registry/findings.yaml`.
 | [**Semicharacters of finite groups**](problems/semicharacters.md) | Alon, 2011 | The order of the group divides the number of semicharacters for every group of nilpotency class at most 2. | Proof |
 | [**r-good primes for coloured partitions**](notes/rgood-primes.md) | arXiv 2612.35186, 2026 | Every prime from 61 to 397 is r-good for r = 2 to 5, each with a certificate. The authors' list stops at 59. | Proof |
 | [**Hamilton paths in vertex-transitive graphs**](problems/dupuis-wagon.md) | Dupuis and Wagon, 2015 | No counterexample among 1,409 graphs up to 306 vertices. The published check stopped at 31. | Range checked |
-| [**Trees with a vertex of degree 4 are not e-positive**](problems/dsw-trees-e-positivity.md) | Dahlberg, She and van Willigenburg, 2020 | Every tree to 23 vertices. The published check stopped at 12. | Range checked |
+| [**Trees with a vertex of degree 4 are not e-positive**](problems/dsw-trees-e-positivity.md) | Dahlberg, She and van Willigenburg, 2020 | Every tree to 24 vertices. The published check stopped at 12. | Range checked |
 | [**Locally irregular colourings of snarks**](problems/december-2026.md) | Botler and Lomenha, 2026 | Every snark of girth at least 4 to 24 vertices. The published check stopped at 20. | Range checked |
 | [**Divisor sums c(2^n) mod 4**](problems/arxiv-2612.14686-c6.12.md) | Sarmah and Kalita, 2026 | Holds for every n from 2 to 52. The published check stopped at 30. | Range checked |
 | [**Restricted overpartition congruences**](problems/arxiv-2612.27900-overpartitions.md) | Alanazi and Saikia, 2026 | Holds in every case checked, including k = 6 of Conjecture 7.1 and k = 8 of 7.2, which the authors did not check. | Range checked |
@@ -154,7 +154,7 @@ Named conjectures, with how far each was taken here.
 | [Erdős Problem 64](problems/erdos-64.md) (Erdős–Gyárfás) | annealing over cubic graphs, 50 to 120 vertices |
 | [Distance antimagic conjecture](problems/aim-problem-lists.md) | all graphs to 11 vertices |
 | [DeLaViña–Waller conjecture](problems/delavina-waller-wiener.md) | all graphs on 7, 9 and 11 vertices, 13 vertices with at most 20 edges, trees to 21; annealing at 13 to 17 |
-| [Dahlberg–She–van Willigenburg conjecture](problems/dsw-trees-e-positivity.md) (trees of maximum degree ≥ 4 are not e-positive) | all trees to 23 vertices |
+| [Dahlberg–She–van Willigenburg conjecture](problems/dsw-trees-e-positivity.md) (trees of maximum degree ≥ 4 are not e-positive) | all trees to 24 vertices |
 | [Dupuis–Wagon conjecture](problems/dupuis-wagon.md) (Hamilton paths in vertex-transitive graphs) | 1,409 vertex-transitive graphs to 306 vertices, past the published 31 |
 | [Botler–Lomenha conjecture](problems/december-2026.md) (locally irregular 2-colourings of snarks of girth ≥ 4) | all snarks to 24 vertices |
 | [Song et al. conjecture](problems/december-2026.md) (r-dynamic colourings of planar graphs) | all planar graphs to 11 vertices |

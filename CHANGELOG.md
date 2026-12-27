@@ -1,6 +1,8 @@
 # Changelog
 
 ## Unreleased
+- Dahlberg–She–van Willigenburg conjecture: every tree with 24 vertices is checked as well (13,224,666 with maximum
+  degree 4); none with maximum degree 4 or more is e-positive.
 - Five new notes, written as short papers like the first nine: the 30-vertex cubic graph without a 9-partition, the
   13-vertex graph for Cops and Attacking Robbers, the r-good primes from 61 to 397, the two Aouchiche–Hansen equality
   cases, and the star in Theorem 3.2 of Lin, Das and Wu. The other findings now link to them. Figures from
