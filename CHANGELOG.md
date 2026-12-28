@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- New introductions on the project page and in the README, and a shorter repository description.
 - Review statuses carry a coloured symbol: a clock for Pending, a green check for Confirmed, a blue check for
   Acknowledged.
 - A Review column in the README, RESULTS.md and project-page tables and on the certificate pages: Pending, or what
