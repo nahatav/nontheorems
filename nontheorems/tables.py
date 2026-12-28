@@ -33,13 +33,31 @@ TABS = {"Smaller example": "Smaller examples", "Smallest counterexamples": "Smal
 GLYPH = {"Smaller examples": "&lt;", "Equality cases": "=", "Proofs": "&#8718;", "Checked further": "&#8230;"}
 TSTART, TEND = "<!-- results-tabs:start -->", "<!-- results-tabs:end -->"
 
+# review status -> (symbol for Markdown, short label, CSS class). The status text is free, but must start with one of these.
+REVIEW = {"Pending": ("⏳", "Pending", "pend"), "Confirmed": ("✅", "Confirmed", "conf"), "Acknowledged": ("☑️", "Acknowledged", "ack")}
+# small inline icons for the project page, coloured by the CSS class
+REVIEW_SVG = {
+    "pend": '<svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.6"/>'
+            '<path d="M8 4.5V8l2.5 1.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>',
+    "conf": '<svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7.5" fill="currentColor"/>'
+            '<path d="M4.8 8.2l2.2 2.2 4.3-4.6" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    "ack": '<svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.6"/>'
+           '<path d="M5 8.2l2 2 4-4.3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>'}
+
+def _status(item):
+    r = item.get("review", "Pending")
+    for k, v in REVIEW.items():
+        if r.startswith(k): return r, v
+    raise SystemExit(f"review {r!r} must start with one of {', '.join(REVIEW)}")
+
 def review(item):
-    """Review status of a result: Pending until an author or referee has looked at it."""
-    return item.get("review", "Pending")
+    """Review status for the Markdown tables: a coloured symbol and the status, Pending until an author or referee has looked."""
+    r, (sym, _, _) = _status(item)
+    return f"{sym} {r}"
 
 def review_html(item):
-    r = review(item)
-    return f'<td class="rev{"" if r == "Pending" else " ok"}">{html.escape(r)}</td>'
+    r, (_, short, cls) = _status(item)
+    return f'<td class="rev {cls}" title="{html.escape(r)}">{REVIEW_SVG[cls]}{html.escape(short)}</td>'
 
 def findings_html(rows):
     e = html.escape

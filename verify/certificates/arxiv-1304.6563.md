@@ -10,7 +10,7 @@ Generated from `registry/conjectures.yaml` by `python -m nontheorems tables`. Do
 | **Novelty** | smallest-known |
 | **Checked by** | Two separate exact programs |
 | **Prior-work search** | 2026-12-24: arXiv, web, GitHub code. Nothing earlier found |
-| **Review** | Pending |
+| **Review** | ⏳ Pending |
 
 ## Check it
 

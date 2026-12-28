@@ -10,7 +10,7 @@ Generated from `registry/conjectures.yaml` by `python -m nontheorems tables`. Do
 | **Novelty** | new |
 | **Checked by** | Exact root intervals; every uniform caterpillar to 15 spine vertices |
 | **Prior-work search** | 2026-12-25: web, arXiv, Mushtaq-Pirzada-Khan 2026, Huang 2026. Nothing earlier found |
-| **Review** | Confirmed by the authors |
+| **Review** | ✅ Confirmed by the authors |
 
 ## Check it
 

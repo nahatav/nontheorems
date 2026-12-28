@@ -10,7 +10,7 @@ Generated from `registry/conjectures.yaml` by `python -m nontheorems tables`. Do
 | **Novelty** | new |
 | **Checked by** | Lean kernel; SAT for minimality |
 | **Prior-work search** | 2026-12-24: WOWII page, arXiv, web, GitHub code, GitHub issues, Zenodo, AI Village log. Nothing earlier found |
-| **Review** | Pending |
+| **Review** | ⏳ Pending |
 | **Objects** | `K_??ww[XJNNd`, `Ko?BBHe]JrNd` |
 
 ## Check it

@@ -10,7 +10,7 @@ Generated from `registry/conjectures.yaml` by `python -m nontheorems tables`. Do
 | **Novelty** | new |
 | **Checked by** | Lean kernel (connected case); nauty and a second program |
 | **Prior-work search** | 2026-12-24: arXiv, web, GitHub code, GitHub issues. Found: Stanton 1987 and arXiv 2602.16355 settle the general case, not the connected case. |
-| **Review** | Pending |
+| **Review** | ⏳ Pending |
 | **Objects** | `FEhf?`, `G?zVf_` |
 
 ## Check it

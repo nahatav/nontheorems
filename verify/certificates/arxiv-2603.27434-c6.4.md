@@ -10,7 +10,7 @@ Generated from `registry/conjectures.yaml` by `python -m nontheorems tables`. Do
 | **Novelty** | new |
 | **Checked by** | Exact characteristic polynomials; hand proof from the two spectra |
 | **Prior-work search** | 2026-12-27: web, arXiv, GitHub code and issues. Found: nothing |
-| **Review** | Pending |
+| **Review** | ⏳ Pending |
 
 ## Check it
 

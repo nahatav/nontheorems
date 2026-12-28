@@ -1,6 +1,8 @@
 # Changelog
 
 ## Unreleased
+- Review statuses carry a coloured symbol: a clock for Pending, a green check for Confirmed, a blue check for
+  Acknowledged.
 - A Review column in the README, RESULTS.md and project-page tables and on the certificate pages: Pending, or what
   an author has said (the caterpillar theorem is confirmed by its authors; the r-good extension is acknowledged). It
   comes from a `review` field on each headline entry and findings row. On the project page, What we found now shows
@@ -9,8 +11,7 @@
   diameter 2; graphs of diameter at least 3 near complete bipartite graphs stay below the bound
   (`src/remoteness/d2_families.py`).
 - The project page has a tab icon, a small graph in white on blue (`docs/figures/make_favicon.py`).
-- Every note, the notes index and the README end with a line asking readers to star the repository, and the project
-  page has a Star link; `validate` checks that each note keeps the line. The author responses now also appear in the
+- Every note, the notes index and the README end with a line asking readers to star the repository; `validate` checks that each note keeps the line. The author responses now also appear in the
   README results table and on the project page.
 - Author responses: Alali, Rani, Mir and Nisar confirmed the caterpillar counterexample and have submitted a
   corrigendum, tracing the error to a result from Zhou, Wang and Chai (2025); Maji, Chahal and Patel plan to acknowledge
