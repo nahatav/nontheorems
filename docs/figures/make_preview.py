@@ -1,4 +1,4 @@
-"""Draw the project page's link preview: the project's name beside the nine counterexamples, drawn from the same
+"""Draw the project page's link preview: the project's logo and title beside the nine counterexamples, drawn from the same
 data as the page.
 
 usage: python docs/figures/make_preview.py   (writes site/preview.png)"""
@@ -59,9 +59,10 @@ def preview():
     ax.set_ylim(0, H)
     ax.axis("off")
     ax.add_patch(plt.Rectangle((0, 0), W, H, fc="#fff"))
-    ax.text(70, 372, "Nontheorems", fontsize=54, color=INK, va="baseline", **font("semibold"))
-    ax.text(72, 312, "Counterexamples to published", fontsize=27, color=SOFT, va="baseline", **font("regular"))
-    ax.text(72, 272, "conjectures, found with AI", fontsize=27, color=SOFT, va="baseline", **font("regular"))
+    logo = plt.imread(str(ROOT / "docs" / "figures" / "logo.png"))
+    ax.imshow(logo, extent=(70, 180, 410, 520), zorder=3)
+    for k, line in enumerate(("An Open Search for", "Counterexamples", "with AI")):
+        ax.text(70, 330 - 58 * k, line, fontsize=36, color=INK, va="baseline", **font("semibold"))
     ax.text(72, 82, "nahatav.github.io/nontheorems", fontsize=18, color=BLUE, va="baseline", **font("regular"))
     px, py, pw, ph = 606, 50, 544, 530
     ax.add_patch(FancyBboxPatch((px, py), pw, ph, boxstyle="round,pad=0,rounding_size=22", fc=PANEL, ec="none"))

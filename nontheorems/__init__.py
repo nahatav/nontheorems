@@ -1,4 +1,4 @@
-"""Nontheorems: tools for finding counterexamples to published conjectures.
+"""Tools for finding counterexamples to published conjectures.
 
 The package has two halves:
   - project tools (registry, verify, tables, priorwork, new): keep a registry of conjectures honest and reproducible;

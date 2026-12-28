@@ -1,6 +1,9 @@
 # Changelog
 
 ## Unreleased
+- The project is now called "An Open Search for Counterexamples with AI", the paper's title, instead of Nontheorems:
+  on the project page, the README header, CITATION.cff and the link preview. The repository, its address and the
+  Python package keep the name `nontheorems`.
 - A new logo: the project page and the paper page use it as their tab icon and phone icon (`docs/figures/logo.png`,
   turned into the page icons by `docs/figures/make_favicon.py`).
 - Each counterexample that others found first now has its own picture on the project page (the graph, the cellular

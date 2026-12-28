@@ -1,4 +1,4 @@
-<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/figures/title-dark.png"><img src="docs/figures/title-light.png" alt="Nontheorems. Searching for counterexamples to conjectures with AI" width="100%"></picture></p>
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/figures/title-dark.png"><img src="docs/figures/title-light.png" alt="An Open Search for Counterexamples with AI" width="100%"></picture></p>
 
 <p align="center">
 <a href="#results"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/figures/button-results-dark.png"><img src="docs/figures/button-results-light.png" alt="Results" width="100"></picture></a>&nbsp;
@@ -10,7 +10,7 @@
 
 <br>
 
-Nontheorems is an open framework for testing published conjectures beyond the small cases where they were checked. An AI model reads a conjecture and attempts a proof. The step where the proof fails tells an exact computer search what to look for.
+This project is an open framework for testing published conjectures beyond the small cases where they were checked. An AI model reads a conjecture and attempts a proof. The step where the proof fails tells an exact computer search what to look for.
 
 The method and an overview of the results are described in the paper [An Open Search for Counterexamples with AI](https://nahatav.github.io/nontheorems/paper/).
 
