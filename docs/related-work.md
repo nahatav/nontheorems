@@ -49,6 +49,15 @@ Lean. Because several groups mine the same formal-conjectures entries, an OEIS o
 often settled elsewhere within days, so the prior-work search there includes these repositories and their pull
 requests. [the plan](../research/notebook/plan.md) describes how we position against them.
 
+Zenodo has become a second channel. A search on 28 December 2026 found refutations posted there that arXiv and
+Google Scholar do not index: four preprints on the distance Laplacian analog of Brouwer's conjecture (Zhang,
+Eriksson, Barlas and Besevic, 28 November to 8 December 2026), which between them refute three statements we had
+listed as new; AutoGraphForge refutations by several authors; a square divisor in OEIS A403966 found independently
+two days after ours (Kapre, 26 December); and a refutation of a spectral clique conjecture of Elphick, Linz and
+Wocjan (Hu, 13 December). Many say they were written with AI models. The citing works of a source paper, listed by
+OpenAlex, found the four Brouwer-type preprints when keyword searches had not, so the prior-work search now includes
+both.
+
 ## Where this framework differs
 
 - Targets. It looks for lightly tested conjectures across the literature (full texts, not just abstracts; sequence databases;

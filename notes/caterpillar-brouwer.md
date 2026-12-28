@@ -4,7 +4,8 @@
 eigenvalues of a uniform caterpillar by its Wiener index plus $`\binom{r+2}{3}`$. The comb on ten vertices violates
 this bound: its six largest eigenvalues sum to more than 187, while the bound is 181. The proof uses only the
 characteristic polynomial and a few sign changes. Every comb whose spine has five to nine vertices is also a
-counterexample.
+counterexample. Theorem 5.6 of the same paper, a linear bound on the largest eigenvalue, also fails, already for
+this comb. The comb was posted as a counterexample to Theorem 3.2 by Zhang [4] and Barlas [5] before this note.
 
 <p align="center">
   <img src="figures/caterpillar-comb.png" width="460" alt="The comb on 10 vertices: a spine of five vertices with one leaf at each">
@@ -100,6 +101,38 @@ The authors have confirmed the error (personal communication, 27 December 2026).
 distance Laplacian eigenvalues that the paper takes from Zhou, Wang and Chai [3], and they have submitted a
 corrigendum.
 
+The same comb had already been posted as a counterexample to Theorem 3.2 by Zhang [4] on 30 November 2026, and the
+combs with five to nine spine vertices by Barlas [5] on 2 December 2026, so the first refutation is theirs. We found
+these preprints on 28 December 2026, after this note was written. Both also show that the bound (1) fails for every
+path on at least four vertices.
+
+## 5. The largest eigenvalue
+
+Theorem 5.6 of [1] states that for a uniform caterpillar of order $`n`$ and diameter at least six there is a
+constant $`c < 2.2`$ with $`\lambda_1 \le cn`$, where $`\lambda_1`$ is the largest eigenvalue of $`L`$. We found no
+earlier report that this fails.
+
+**Proposition 2.** *Let* $`C_k`$ *be the comb with* $`k \ge 5`$ *spine vertices and* $`n = 2k`$ *vertices. Then*
+$`\lambda_1(C_k) \ge n^2/4 + n - 2`$*. In particular* $`\lambda_1(C) \ge 33 > 22 = 2.2n`$ *for the comb of Figure 1,
+and* $`\lambda_1(C_k)/n`$ *is unbounded.*
+
+*Proof.* For a unit vector $`e_v`$, the Rayleigh quotient gives $`\lambda_1 \ge e_v^{\mathsf T} L e_v =
+\mathrm{Tr}(v)`$. Let $`v`$ be the leaf at an end of the spine. It is at distance $`j + 1`$ from the $`j`$-th spine
+vertex and $`j + 2`$ from the leaf at the $`j`$-th spine vertex ($`j \ge 1`$), counting from its own end, so
+$`\mathrm{Tr}(v) = \sum_{j=0}^{k-1} (j+1) + \sum_{j=1}^{k-1} (j+2) = k^2 + 2k - 2 = n^2/4 + n - 2`$. For $`k = 5`$
+this is 33. $`lacksquare`$
+
+The same holds for every uniform caterpillar we tried, 666 trees with diameter at least six: $`\lambda_1/n`$ is always
+above 4. The paper's own Table 1 lists $`\lambda_1 = 66.37`$ for a caterpillar on 15 vertices, more than
+$`2.2 \cdot 15 = 33`$. The proof of Theorem 3.2 also uses the estimate $`\max_v \mathrm{Tr}(v) \le cn`$ with
+$`c < 2`$, which fails for the same reason.
+
+Theorem 5.8 of [1] states that $`\lambda_2/\lambda_1 	o 1`$. Our computations disagree but are not a proof: the ratio
+stays between 0.80 and 0.84 for combs with up to 320 vertices, for spines of six vertices with up to 50 leaves each,
+and for three leaves per spine vertex with up to 384 vertices. Finally, the last column of Table 1 of [1] appears to
+use $`(r+2)/3`$ in place of $`inom{r+2}{3}`$; for example the entry for $`r = 2`$ is $`320 + 4/3`$ rather than
+$`320 + 4`$.
+
 ## Appendix A. Verification
 
 The script below needs only Python and numpy. It rebuilds the comb, computes all distances, and prints $`U_r(C)`$, the
@@ -120,7 +153,7 @@ for r in (5, 6, 7):
 ```
 
 The repository's check computes each integer characteristic polynomial exactly and isolates every root in a rational
-interval, which certifies all the values above.
+interval, which certifies all the values above. It also checks Proposition 2 for combs with up to 40 spine vertices.
 
 ```
 git clone https://github.com/nahatav/nontheorems && cd nontheorems && pip install -r requirements.txt
@@ -147,6 +180,12 @@ independent exact code, and the proof above uses only arithmetic that can be che
 3. Y. Zhou, L. Wang, and Y. Chai, *Brouwer type conjecture for the eigenvalues of distance Laplacian matrix of a
    graph*, Comput. Appl. Math. **44** (2025), no. 3, Paper No. 138,
    [doi:10.1007/s40314-025-03095-0](https://doi.org/10.1007/s40314-025-03095-0).
+
+4. R. Zhang, *Disproof and asymptotic analysis of a distance Laplacian analog of Brouwer's conjecture*, preprint,
+   Zenodo, 30 November 2026, [doi:10.5281/zenodo.24684122](https://doi.org/10.5281/zenodo.24684122).
+5. D. Barlas, *Asymptotic thresholds for Brouwer-type inequalities of the distance Laplacian and distance signless
+   Laplacian*, preprint, Zenodo, 2 December 2026,
+   [doi:10.5281/zenodo.24743869](https://doi.org/10.5281/zenodo.24743869).
 
 <br>
 

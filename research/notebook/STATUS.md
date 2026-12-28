@@ -1,4 +1,7 @@
-# Status (25 Dec 2026)
+# Status (28 Dec 2026)
+
+The counterexample table below was written on 25 December and corrected on 28 December; the sections further down
+are dated. RESULTS.md and `registry/conjectures.yaml` are the current record and take precedence.
 
 ## Counterexamples
 | Problem | Result | Novelty | Evidence |
@@ -9,11 +12,11 @@
 | WOWII 154, 267, 281, 287, 308, 399b, 401b, 422c, 425d | FALSE, found again here by hand | already published by others | [table](../../problems/wowii-rediscovered.md), `verify/wow2_independent.py` (all but 154 and 401b), [154](../../problems/wowii-leftovers.md) with `verify/check_154.py` |
 | AutoGraphForge (arXiv 2609.03478), 158 machine-made statements | FALSE, each with a stored graph | no earlier refutation found, with the caveats listed in the notes; low significance | [notes and tables](../../problems/autographforge.md), `verify/check_agf.py`, `verify/check_agf2.py` |
 | Jia–Song 2018 Conj. 3.8, remoteness plus second distance eigenvalue | FALSE from 5 vertices (bowtie); infinite families; equality case inconsistent with the printed bound | no earlier refutation found; listed as open in a 2023 survey | [notes](../../problems/jia-song-remoteness.md), `src/remoteness/js.c`, `verify/check_jia_song.py` |
-| Alali, Rani, Mir, Nisar (AIMS Math. 2026) Theorem 3.2, Brouwer-type bound for uniform caterpillars | FALSE: the 10-vertex comb (diameter 6) and combs to diameter 10 | no earlier refutation found; a published theorem | [notes](../../problems/distance-laplacian-brouwer.md), `src/remoteness/dlb.c`, `verify/check_dl_brouwer.py` |
-| Alhevaz–Baghipur–Ganie–Pirzada 2021, distance signless Laplacian Brouwer-type conjecture | FALSE from 6 vertices (6 graphs, 2 of them trees; 231 at 9 vertices) | no earlier refutation found | [notes](../../problems/distance-laplacian-brouwer.md), `verify/check_dl_brouwer.py` |
-| Zhou–Wang–Chai 2025, distance Laplacian Brouwer-type conjecture, as quoted by three papers | FALSE as quoted (P4 already); original paper not read, so not counted | open question whether the original adds conditions | [notes](../../problems/distance-laplacian-brouwer.md) |
+| Alali, Rani, Mir, Nisar (AIMS Math. 2026) Theorem 3.2, Brouwer-type bound for uniform caterpillars | FALSE: the 10-vertex comb (diameter 6) and combs to diameter 10 | refuted first by Zhang (Zenodo, 30 Nov) and Barlas (2 Dec), found on 28 Dec; authors confirmed; Theorem 5.6 of the same paper also fails (new, 28 Dec) | [notes](../../problems/distance-laplacian-brouwer.md), `src/remoteness/dlb.c`, `verify/check_dl_brouwer.py` |
+| Alhevaz–Baghipur–Ganie–Pirzada 2021, distance signless Laplacian Brouwer-type conjecture | FALSE from 6 vertices (6 graphs, 2 of them trees; 231 at 9 vertices) | refuted first by Barlas (Zenodo, 2 Dec) and Besevic (8 Dec, the same tree), found on 28 Dec; the counts are new | [notes](../../problems/distance-laplacian-brouwer.md), `verify/check_dl_brouwer.py` |
+| Zhou–Wang–Chai 2025, distance Laplacian Brouwer-type conjecture, as quoted by three papers | FALSE as quoted (P4 already); original paper not read, so not counted | refuted first by Huang (arXiv, June 2026) and four Zenodo preprints (Nov-Dec 2026); counted as known | [notes](../../problems/distance-laplacian-brouwer.md) |
 | Aouchiche–Hansen: ecc − ρ bound; Conjecture 5.3 on ∂ᴸ₂; Lin–Das–Wu (DAM 2016) Theorem 3.2 | equality clauses wrong (path for odd n; a spider ties P5; the star meets Theorem 3.2); inequalities hold as far as checked, except 5.3 at n = 4, where the star beats the path | no earlier statement found; minor | [ecc − ρ](../../problems/agx-ecc-remoteness.md), [5.3](../../problems/aouchiche-hansen-distance-laplacian.md), [Lin–Das–Wu](../../problems/lin-das-wu-remoteness.md) |
-| OEIS A403966, "a(n) is squarefree for n >= 7" | FALSE: 1709^2 divides a(1589) | no earlier refutation found; conjecture two days old, low significance | [notes](../../problems/oeis-conjectures.md), `verify/check_a403966.py` |
+| OEIS A403966, "a(n) is squarefree for n >= 7" | FALSE: 1709^2 divides a(1589) | no earlier refutation; found again independently by Kapre (Zenodo, 26 Dec); conjecture two days old, low significance | [notes](../../problems/oeis-conjectures.md), `verify/check_a403966.py` |
 | arXiv 1806.01821 Conj. 5.2, unimodal intervals of graphs under induced containment | FALSE for connected graphs (7 vertices, smallest); all graphs fail from 8 vertices | connected case new; the general case follows from Stanton 1987 | [notes](../../problems/graph-poset-unimodal.md), `src/graphposet/unimodal.cpp`, `verify/check_graph_poset.py` |
 | OEIS A083020, 3^(3^n) + 2 squarefree | FALSE: 31^2 divides it for n = 18 (mod 60) | already published by others | [notes](../../problems/oeis-conjectures.md), `src/oeis/a083020.cpp` |
 | OEIS A001034, orders of noncyclic simple groups are Zumkeller | FALSE: a(175) = |PSp(4,7)|; 149 failures in the first 10,000 terms, next a(458) = |PSL(2,2467)| | a(175) is in the entry; the later failures are new here, low significance | [notes](../../problems/oeis-conjectures.md), `verify/check_a001034_zumkeller.py` |
@@ -118,6 +121,19 @@ the Colab runtime, and nothing is queued. What the stopped runs reached:
 - Parked: the 8 remaining perfect-basis cases of order 256 and the one of order 562 (`~/hunt/out/jobs.parked`). All 12
   finished order-256 cases hit the 3-hour limit undecided, so these need a faster method, not more time.
 
+## Finished 28 December
+- Prior work on Zenodo, found through the works citing Zhou, Wang and Chai (OpenAlex): Zhang, Eriksson, Barlas and
+  Besevic had refuted the three Brouwer-type statements for distance Laplacians before us. All three moved to known.
+- Alali, Rani, Mir and Nisar, Theorem 5.6 (λ₁ ≤ cn, c < 2.2): false, since λ₁ ≥ max Tr = n²/4 + n − 2 for combs.
+  Theorem 5.8 (λ₂/λ₁ → 1) disagrees with computation (ratio about 0.82 to 384 vertices); not proved. Lemmas 5.2–5.4
+  and Theorem 5.5 hold on 666 caterpillars. Table 1 uses (r+2)/3 for C(r+2,3)
+  ([notes](../../problems/distance-laplacian-brouwer.md)).
+- Works citing the sources of the other new results (OpenAlex): none earlier for Jia–Song, Smith, AutoGraphForge and
+  the median conjecture; the rest were rate-limited. Zenodo title searches for every result: one more overlap, the
+  Aouchiche–Hansen eccentricity–remoteness bound, proved by Yılmaz (30 Nov) with the path for odd n; moved to known.
+- Zhang's version 4 (Zenodo, 28 Dec) proves U_r(T) < W(T) + (1 + √2/2) C(r+2,3) for all trees, with largest excess
+  about 0.0327n³, consistent with our path computations.
+
 ## Finished 27 December
 - Barát–Blázsik–Máčajová–Mazák (arXiv 2612.40746): the ring R₃(B) of three of their s = 4 blocks, a cubic 2-edge-connected graph on 30 vertices, has no connected 9-partition; their construction for s = 9 has at least 198 vertices. Confirmed by three programs ([notes](../../problems/december-2026.md)).
 - Jünger–Reinelt–Pulleyblank conjecture: every 3-edge-connected graph with 5 to 10 vertices (5,289,270) has an s-partition for every s ([notes](../../problems/december-2026.md)).
@@ -204,4 +220,6 @@ the Colab runtime, and nothing is queued. What the stopped runs reached:
 - Fresh arXiv conjectures are crowded and are often settled in their own paper; older and less visible ones, and OEIS claims verified only to small bounds, pay off more.
 - Watch memory as well as disk: cap caches and stream large enumerations (an unbounded cache once pushed C: to 0.4 GB free).
 - A failure is only a candidate until a second, independent program confirms it.
+- Search Zenodo and the works citing the source paper (OpenAlex) before calling a result new. Three results thought
+  new on 25 December had been posted on Zenodo days or weeks earlier.
 - Keep personal paths, emails and other people's addresses out of every commit.

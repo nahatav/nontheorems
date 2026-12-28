@@ -20,7 +20,12 @@ with equality if and only if G is the cycle Cₙ.
 ### Status
 
 Proved for trees (Sedlar 2013). The 2023 survey [arXiv 2310.12777](https://arxiv.org/abs/2310.12777)
-records only the tree case, and a search on 25 December 2026 found no proof for general graphs. The companion
+records only the tree case, and a search on 25 December 2026 found no proof for general graphs. A Zenodo search on
+28 December found one: B. Yılmaz, *A proof of the Aouchiche–Hansen conjecture on average eccentricity and
+remoteness*, 30 November 2026, [doi:10.5281/zenodo.24682094](https://doi.org/10.5281/zenodo.24682094), checked in
+Lean. It proves the bound for all connected graphs, with equality only for Cₙ (n even) and Pₙ (n odd), and notes that
+the original AutoGraphiX formulation already had the path for odd n. So the odd-n equality case below was known
+first, and the conjecture is now a theorem. The companion
 Conjecture 3 (ρ − r) was proved for all graphs by Hua, Chen and Das (Discrete Appl. Math. 2015), and by Wu and Zhang.
 
 ## What we checked

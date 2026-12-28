@@ -16,7 +16,7 @@ Check: `verify/check_a403966.py` (integers and fractions only). It reproduces th
 - Range (`src/oeis/primbern.cpp`): every prime p <= 65,500 and every n < p. The only hits are 7^2 at n = 5 (the entry already excludes n < 7; n = 6 has the same value) and 1709^2 at n = 1589.
 - Not claimed: that 1589 is the smallest n. Squares of primes above 65,500 were not tested for smaller n.
 - Sister sequence **A403965** (Bernoulli(k, 0), "squarefree for n >= 1"): no counterexample in the same range. It should fail as well, but the expected number of hits grows only like log log p.
-- Novelty: no earlier refutation found (GitHub code search, web search, 24 December). Low significance: a two-day-old remark in an entry, and a failure that heuristics predict. Not reported to OEIS.
+- Novelty: no earlier refutation found (GitHub code search, web search, 24 December). Low significance: a two-day-old remark in an entry, and a failure that heuristics predict. An edit was submitted to the OEIS on 25 December; on 28 December the entry still states the conjecture. S. Kapre found the same witness independently and posted it on Zenodo on 26 December ([doi:10.5281/zenodo.25661839](https://doi.org/10.5281/zenodo.25661839)).
 
 ## Found again here, others were first
 

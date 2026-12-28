@@ -32,12 +32,6 @@
   found: Refuted by others at a(175). Among the first 10,000 terms, 148 more fail.
   val: '148 more failures below \(a(10^4)\)'
 - kind: Wrong equality case
-  name: Eccentricity minus remoteness
-  page: notes/aouchiche-hansen.md
-  source: Aouchiche and Hansen, 2011
-  found: The bound holds, but for odd n the extremal graph is the path, not the cycle.
-  val: 'odd \(n\): extremal graph \(P_n\), not \(C_n\)'
-- kind: Wrong equality case
   name: Distance Laplacian eigenvalues, Conjecture 5.3
   page: notes/aouchiche-hansen.md
   source: Aouchiche and Hansen, 2013

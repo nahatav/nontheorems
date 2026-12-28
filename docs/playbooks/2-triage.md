@@ -11,6 +11,9 @@ Keep a conjecture only if all three hold. Write the reason either way; a dropped
    `python -m nontheorems priorwork "<distinctive phrase or formula>"`, then the manual checklist it prints.
    Search again with different wording: names of the objects, the authors, the sequence number, a formula.
    Search GitHub code and issues, not only papers: several groups publish refutations only in repositories.
+   Search Zenodo too, and list the works that cite the source paper (OpenAlex,
+   `https://api.openalex.org/works?filter=cites:<work id>`): many refutations now appear first as Zenodo preprints,
+   which arXiv and Google Scholar searches miss.
    [Related work](../related-work.md) lists the projects to check, including the OEIS Open benchmark for OEIS conjectures
    and the public lists of AI-assisted results. Do this first; it takes minutes and has saved days.
 

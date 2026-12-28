@@ -7,7 +7,8 @@ attained by the path, while the cycle falls short of it by $`(n-1)/(4n)`$, and t
 $`S(1, 1, 2)`$ ties the path, both with second largest distance Laplacian eigenvalue 10. At $`n = 4`$, the smallest
 order the second conjecture covers, the star $`K_{1,3}`$ exceeds the path, 7 against 6, so there the inequality itself
 fails. The proofs are short exact computations. Inequality (1) holds on every connected graph with at most 11 vertices,
-and inequality (2) on every connected graph with 5 to 11 vertices.
+and inequality (2) on every connected graph with 5 to 11 vertices. Yılmaz [4] had already proved
+(1) for all connected graphs, with the path as the extremal graph for odd $`n`$.
 
 <p align="center">
   <img src="figures/aouchiche-hansen.png" width="340" alt="The path on five vertices above the spider S(1,1,2)">
@@ -100,6 +101,12 @@ affects only the uniqueness part of Conjecture 5.3(b), at one value of $`n`$. Pr
 inequality, but only at $`n = 4`$. We quote the range $`n \ge 4`$ from the preprint [2] and could not read the journal
 version; the range may be a misprint for $`n \ge 5`$.
 
+Yılmaz [4] proved (1) for every connected graph on 30 November 2026, with a proof checked in Lean, and showed that
+equality holds only for the cycle when $`n`$ is even and only for the path when $`n`$ is odd. He notes that this agrees
+with the original AutoGraphiX formulation, and that later restatements, such as [3], name the cycle for every $`n`$.
+So Proposition 1 was known before this note; we found his preprint on 28 December 2026. The observations on (2) are,
+as far as we know, new.
+
 ## Appendix A. Verification
 
 The script below needs Python with numpy, networkx and sympy. For odd $`n`$ from 5 to 11 it prints the right-hand side
@@ -147,6 +154,8 @@ independent exact code, and the proofs above use only arithmetic that can be che
    (2013), 21–33.
 3. J. Sedlar, *Remoteness, proximity and few other distance invariants in graphs*, Filomat **27** (2013),
    [arXiv:1204.1184](https://arxiv.org/abs/1204.1184).
+4. B. Yılmaz, *A proof of the Aouchiche–Hansen conjecture on average eccentricity and remoteness*, preprint, Zenodo,
+   30 November 2026, [doi:10.5281/zenodo.24682094](https://doi.org/10.5281/zenodo.24682094).
 
 <br>
 

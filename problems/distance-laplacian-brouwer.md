@@ -9,8 +9,9 @@ diag(Tr) − D or the distance signless Laplacian diag(Tr) + D, by W(G) + C(r + 
 
 Y.-W. Zhou, L.-G. Wang and Y.-R. Chai, *Brouwer type conjecture for the eigenvalues of distance Laplacian matrix of a
 graph*, Comput. Appl. Math. 44 (2025), paper 138,
-[doi:10.1007/s40314-025-03095-0](https://doi.org/10.1007/s40314-025-03095-0). We have not read this paper (the
-publisher's site was down on 25 December 2026). Three later papers quote it:
+[doi:10.1007/s40314-025-03095-0](https://doi.org/10.1007/s40314-025-03095-0). We have not read this paper: it is
+closed access, and the publisher's site was down on 25 and 28 December 2026. Three later papers quote it as a
+conjecture, and Zhang (below) calls it a question:
 
 - U. Mushtaq, S. Pirzada and S. Khan, Rev. Un. Mat. Argentina 69 (2026) 193–202,
   [doi:10.33044/revuma.5147](https://doi.org/10.33044/revuma.5147). The abstract says "Zhou et al. conjectured that,
@@ -43,8 +44,29 @@ diag(Tr) + D.
 - Huang notes the exceptions K₁,₃ (r = 2) and K₁,₄ (r = 3) to the distance Laplacian bound, and proves it for diameter-2
   graphs apart from these, for diameter ≤ D once n ≥ ⌈4(D + 1)³/9⌉, and for Δ = n − k once n ≥ N(k).
 - Alhevaz et al. prove the signless version for diameter 1 and 2 and for k = n − 1, n.
-- Prior work, searched 25 December 2026 (web, arXiv, the papers above): no mention of paths, combs or trees of larger
-  diameter failing.
+- Four preprints on Zenodo, found on 28 December 2026 through the works that cite Zhou, Wang and Chai (OpenAlex),
+  refute the distance Laplacian bound before we did, and two of them refute the other two statements as well. Our
+  search on 25 December covered arXiv and the web but not Zenodo, and missed them.
+  - R. Zhang, *Disproof and asymptotic analysis of a distance Laplacian analog of Brouwer's conjecture*, 28 November
+    2026, revised 30 November, [doi:10.5281/zenodo.24684122](https://doi.org/10.5281/zenodo.24684122): every path
+    Pₙ with n ≥ 4 fails at r = n − 2, the excess grows like n³, and the 10-vertex comb refutes Theorem 3.2 of Alali et
+    al. (Proposition 2.5). Version 4 (28 December 2026,
+    [doi:10.5281/zenodo.25692476](https://doi.org/10.5281/zenodo.25692476)) proves the sharp bound
+    U_r(T) < W(T) + (1 + √2/2) C(r + 2, 3) for every tree T, and that the largest excess over trees is asymptotically
+    (3√3 − 5)n³/6 ≈ 0.0327n³. This fits our paths, whose largest excess grows like about 0.033n³.
+  - L. Eriksson, 1 December 2026, [doi:10.5281/zenodo.24731162](https://doi.org/10.5281/zenodo.24731162): paths,
+    brooms and spiders.
+  - D. Barlas, *Asymptotic thresholds for Brouwer-type inequalities of the distance Laplacian and distance signless
+    Laplacian*, 2 December 2026, [doi:10.5281/zenodo.24743869](https://doi.org/10.5281/zenodo.24743869): both
+    matrices; caterpillars that violate the signless version; Remark 6.2 refutes Theorem 3.2 of Alali et al. with
+    the combs on 10 to 18 vertices.
+  - I. Besevic, *Infinite-family refutation and cubic divergence for the distance Laplacian analog of Brouwer's
+    conjecture*, 8 December 2026, [doi:10.5281/zenodo.24984394](https://doi.org/10.5281/zenodo.24984394): paths,
+    brooms, lollipops and the double star DS(2, 2); also the signless version, with the 6-vertex broom B₆, which is
+    the tree `E?qo` below.
+- So all three failures below were found first by others, and the credit is theirs. What is new here: the counts by
+  order and diameter, that no graph on 5 or fewer vertices fails the signless version, and the failure of Theorem 5.6
+  of Alali et al. (below), which none of these preprints mention.
 
 ## What we checked
 
@@ -85,8 +107,8 @@ The smallest failure is the path P₄: its spectrum is 0, 6, 7 ± √5, so U₂ 
 n ≥ 4 fails at r = n − 2. None of this contradicts Huang's or Mushtaq et al.'s theorems, which need n large compared
 with the diameter: Huang's Δ = n − 2 theorem (n ≥ 10) holds for every connected graph on 10 vertices with Δ = 8, and
 from n = 6 on all failures have diameter at least 3, as his diameter-2 theorem requires. Because failures are so
-plentiful, the original paper may restrict the graphs or pose a "determine which graphs" problem. Until we read it,
-this part refutes only the statement as others quote it.
+plentiful, the original paper may restrict the graphs or pose a "determine which graphs" problem. Huang (June 2026)
+and the four preprints above found these failures first.
 
 ### Uniform caterpillars: the theorem is false
 
@@ -96,18 +118,40 @@ fail, all with ℓ = 1 and a spine of 5 to 9 vertices; combs with 6 to 9 spine v
 1.89. The proof ends with "for sufficiently large n", which the statement omits. Reader page:
 [notes/caterpillar-brouwer.md](../notes/caterpillar-brouwer.md).
 The authors confirmed the error on 27 December 2026 and have submitted a corrigendum. They trace it to a result on
-distance Laplacian eigenvalues taken from Zhou, Wang and Chai (2025).
+distance Laplacian eigenvalues taken from Zhou, Wang and Chai (2025). Zhang (30 November) and Barlas (2 December)
+had already posted the same combs.
+
+### Uniform caterpillars: Theorems 5.6 and 5.8
+
+Theorem 5.6 of the same paper states that a uniform caterpillar of order n and diameter at least six has
+λ₁ ≤ cn for some c < 2.2, where λ₁ is the largest distance Laplacian eigenvalue. This is false. The Rayleigh quotient
+of a unit vector e_v gives λ₁ ≥ Tr(v). For the comb with k spine vertices (n = 2k), the leaf at an end of the spine
+has Tr = k² + 2k − 2 = n²/4 + n − 2, so λ₁ ≥ 33 > 22 for the 10-vertex comb and λ₁/n is unbounded. All 666 uniform
+caterpillars we computed (spines of 3 to 30 vertices, ℓ = 1 to 5, diameter at least 6) have λ₁/n > 4.15. The paper's
+own Table 1 gives λ₁ = 66.37 for a caterpillar on 15 vertices, above 2.2 · 15 = 33. The proof of Theorem 3.2 also
+uses max Tr(v) ≤ cn with c < 2, which fails in the same way. `verify/check_dl_brouwer.py` checks the transmission
+formula for combs with 5 to 40 spine vertices and λ₁ ≥ Tr_max for those up to 40 vertices.
+
+Theorem 5.8 states λ₁ − λ₂ = O(λ₁/n²), so λ₂/λ₁ → 1. Numerically the ratio does not approach 1: it is 0.828, 0.831,
+0.829, 0.826, 0.823 and 0.822 for combs on 10, 20, 40, 80, 160 and 320 vertices, 0.809 for a spine of six vertices
+with 50 leaves each, and 0.820 with three leaves per spine vertex on 384 vertices. This is evidence, not a proof.
+
+Lemmas 5.2 to 5.4 and Theorem 5.5 held on all 666 caterpillars. In Table 1 of the paper the eigenvalue sums are
+correct (we recomputed them for ℓ = 2 with spines of 5 and 6 vertices, W = 320 and 519), but the last column adds
+(r + 2)/3 instead of C(r + 2, 3): for r = 2 it shows 321.33 = 320 + 4/3, not 324. None of the four preprints above
+discusses these parts of the paper; we found nothing earlier.
 
 ### Distance signless Laplacian: false from 6 vertices
 
 All failures have diameter at least 4 and fail at a middle k, never at k = n − 1 or n, as the paper's theorems require.
 The largest excess on 6 vertices is the tree `E?qo`, a path on 5 vertices with a leaf added at the second-to-last
-vertex: W = 32, and M₃ − W − C(5, 3) > 1.52. The six 6-vertex failures are proved exactly. Reader page:
+vertex: W = 32, and M₃ − W − C(5, 3) > 1.52. The six 6-vertex failures are proved exactly. Besevic (8 December
+2026) gives the same tree, and Barlas (2 December) gives larger caterpillars. Reader page:
 [notes/distance-brouwer.md](../notes/distance-brouwer.md).
 
 ### Still to do
 
-Read Zhou, Wang and Chai's exact statement and hypotheses before presenting the first part as a result. This matters
-more now: the caterpillar authors trace their error to a result taken from that paper.
+Read Zhou, Wang and Chai's exact statement if the paper becomes available; it no longer changes what is counted here,
+since the failures were published first by others. A proof, or a counterexample, for Theorem 5.8.
 
 Unreviewed.

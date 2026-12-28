@@ -1,6 +1,18 @@
 # Changelog
 
 ## Unreleased
+- Prior work found on Zenodo (28 December): the caterpillar theorem (Alali, Rani, Mir and Nisar, Theorem 3.2), the
+  distance signless Laplacian conjecture (Alhevaz, Baghipur, Ganie and Pirzada) and the distance Laplacian analog of
+  Zhou, Wang and Chai had all been refuted in Zenodo preprints by Zhang, Eriksson, Barlas and Besevic, posted 28
+  November to 8 December 2026. The three are now listed as refuted first by others, with credit in the notes, the
+  problem page, the registry, RESULTS.md, the README and the project page. The triage playbook now searches Zenodo
+  and the works citing each source paper.
+- New: Theorem 5.6 of the same caterpillar paper, a bound λ₁ ≤ cn with c < 2.2, is false. The 10-vertex comb has
+  λ₁ ≥ 33 > 22, and combs on n vertices have λ₁ ≥ n²/4 + n − 2 (`verify/check_dl_brouwer.py`, section 5 of
+  `notes/caterpillar-brouwer.md`, RESULTS.md section 11). Theorem 5.8 (λ₂/λ₁ → 1) disagrees with computation; Table 1
+  of the paper uses (r+2)/3 for the binomial coefficient.
+- Totals now 114 entries and 23 refutations, 8 of them new; the overview paper says so.
+- OEIS A403966: S. Kapre posted the same witness on Zenodo on 26 December, two days after ours; noted in the registry.
 - An overview paper, *An Open Search for Counterexamples with AI* (`paper/`), with a page on the project site. The README, the project page and CITATION.cff now ask readers to cite it.
 - New introductions on the project page and in the README, and a shorter repository description.
 - Review statuses carry a coloured symbol: a clock for Pending, a green check for Confirmed, a blue check for

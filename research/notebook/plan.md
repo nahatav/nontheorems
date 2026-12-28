@@ -1,4 +1,4 @@
-# Where to aim next (25 December 2026)
+# Where to aim next (25 to 28 December 2026)
 
 ## What the landscape looks like now
 
@@ -110,3 +110,15 @@ What still pays:
   questions stated at the end of AI-assisted papers, where the authors' own checks are often small.
 - Watch shrinking margins. Lew's Conjecture 7.1 had its smallest slack fall from 0.0039 at 10 vertices to 0.0027 at 11;
   following the extremal family showed a positive slack of order n⁻³, so that lead is closed.
+
+## 28 December: Zenodo, and what to do next
+
+- Zenodo is now a main channel for refutations, many written with AI models, and arXiv and Scholar searches miss it.
+  Three of our results had been posted there first (the Brouwer-type distance Laplacian statements). The citing works
+  of a source paper (OpenAlex) found them when keyword searches had not; the triage playbook now asks for both.
+- Of the 23 refutations, 8 are new as far as we know. The most useful thing next is to read the papers we refute in
+  full, as with the caterpillar paper, where a second theorem (5.6) also failed. Papers with one error often have
+  more, and nobody else had looked past Theorem 3.2.
+- Next: Theorem 5.8 of the same paper (λ₂/λ₁ → 1) needs a proof or a clear counterexample family; the median
+  eigenvalue conjecture needs a connected counterexample; the open searches stopped on 27 December can resume if
+  the user wants them.

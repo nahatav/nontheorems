@@ -57,3 +57,25 @@ for g6 in ["E?qo", "ECR_", "ECZ_", "ECZO", "ECZG", "EQj_"]:
     ok, ex, W, _ = certify(G, 3, sign=1)
     print(f"signless, {g6}{' (tree)' if nx.is_tree(G) else ''}: W = {W}, M_3 - W - C(5,3) >= {ex:.4f}: fails {ok}"); assert ok
 print("OK: the distance signless Laplacian version fails for six 6-vertex graphs that are not paths")
+
+# 6. Theorem 5.6 of Alali, Rani, Mir and Nisar: for a uniform caterpillar of diameter at least 6 there is c < 2.2 with
+#    lambda_1(D^L) <= c n. The Rayleigh quotient of a unit vector e_v gives lambda_1 >= Tr(v), so the largest transmission
+#    is a lower bound. For the comb with k spine vertices (n = 2k) the end leaf has Tr = k^2 + 2k - 2 = n^2/4 + n - 2.
+def caterpillar(k, l):
+    G = nx.path_graph(k); nxt = k
+    for i in range(k):
+        for _ in range(l):
+            G.add_edge(i, nxt); nxt += 1
+    return G
+
+for k, l in [(5, 1), (5, 6), (6, 2)] + [(k, 1) for k in range(7, 41)]:
+    G = caterpillar(k, l); n = G.number_of_nodes(); assert nx.is_tree(G) and nx.diameter(G) >= 6
+    tr = max(sum(nx.single_source_shortest_path_length(G, v).values()) for v in G)
+    if l == 1: assert tr == k * k + 2 * k - 2
+    assert 10 * tr > 22 * n, (k, l)
+    if n <= 40:
+        D = np.array(nx.floyd_warshall_numpy(G)); lam1 = np.linalg.eigvalsh(np.diag(D.sum(1)) - D)[-1]
+        assert lam1 >= tr - 1e-9
+        print(f"Theorem 5.6, caterpillar k = {k}, l = {l} (n = {n}): lambda_1 = {lam1:.4f} >= max Tr = {tr} > 2.2n = {2.2*n:.1f}")
+print("combs with 7 to 40 spine vertices: max Tr = n^2/4 + n - 2 > 2.2n, so lambda_1/n is unbounded")
+print("OK: Theorem 5.6 of Alali et al. fails for the 10-vertex comb, for l = 6, and for long combs")

@@ -4,8 +4,8 @@
 
 Each counterexample below has a note written as a short paper, with the statement, the counterexample, a proof and a script
 that checks it, and a problem page with the full record of what was searched. "New" means that searches of arXiv,
-Zenodo, GitHub and the web on 24 or 25 December 2026, dated in each registry entry, found nothing earlier; they can
-miss things. Nothing here has been peer reviewed. Each counterexample has been confirmed by two independent programs,
+Zenodo, GitHub and the web, dated in each registry entry, found nothing earlier; they can miss things. Sections 3, 4,
+6 and 7 had been refuted before by others, who are credited there; each says what we add. Nothing here has been peer reviewed. Each counterexample has been confirmed by two independent programs,
 but an expert still needs to confirm that we read each conjecture as its authors meant it.
 
 <p align="center"><img src="docs/figures/wowii-425e.png" width="520" alt="A 12-vertex graph. A smallest independent dominating set of 5 vertices is filled in blue; the single vertex in fewest triangles and the single neighbour dominator are outlined."></p>
@@ -39,7 +39,9 @@ Laplacian eigenvalues of a uniform caterpillar of diameter at least six, by $`W(
 vertices has $`U_6 > 187 > 181`$, with an exact proof from its characteristic polynomial. Of 489 uniform caterpillars
 checked, 16 fail, all with one leaf per spine vertex and a spine of 5 to 9 vertices, which fits the "sufficiently
 large $`n`$" at the end of the published proof. If $`\ell = 0`$ is allowed, every path on 7 to 25 vertices fails too.
-The authors have confirmed the error and submitted a corrigendum (December 2026).
+The authors have confirmed the error and submitted a corrigendum (December 2026). Zhang (Zenodo, 30 November 2026)
+and Barlas (Zenodo, 2 December 2026) posted the same combs first; we found their preprints on 28 December. A second
+theorem of the paper fails too (section 11).
 [Note](notes/caterpillar-brouwer.md) · [search record](problems/distance-laplacian-brouwer.md)
 
 ### 4. Brouwer-type bounds for the distance signless Laplacian
@@ -47,9 +49,10 @@ The authors have confirmed the error and submitted a corrigendum (December 2026)
 Alhevaz, Baghipur, Ganie and Pirzada (Linear Multilinear Algebra 2021) conjectured that $`M_k(G) \le W(G) + \binom{k+2}{3}`$
 for connected graphs other than paths, where $`M_k`$ sums the $`k`$ largest distance signless Laplacian eigenvalues.
 A tree on 6 vertices has $`M_3 > 42.5 > 42`$. Among connected graphs that are not paths, none fails on 5 or fewer
-vertices, and 6, 16, 61 and 231 fail on 6, 7, 8 and 9 vertices, all at a middle value of $`k`$. The distance Laplacian
-version attributed to Zhou, Wang and Chai (2025) fails for $`P_4`$ as later papers quote it; we have not read the
-original, so that part is not counted.
+vertices, and 6, 16, 61 and 231 fail on 6, 7, 8 and 9 vertices, all at a middle value of $`k`$. Barlas (Zenodo,
+2 December 2026) and Besevic (Zenodo, 8 December 2026, with the same tree) refuted it first; the counts are what we
+add. The distance Laplacian version of Zhou, Wang and Chai (2025) fails for every path on four or more vertices, as
+Huang, Zhang, Eriksson, Barlas and Besevic had shown, so it is listed under Refuted first by others.
 [Note](notes/distance-brouwer.md) · [search record](problems/distance-laplacian-brouwer.md)
 
 ### 5. Unimodal intervals in the poset of graphs
@@ -103,6 +106,17 @@ of the rook's graph fail whenever $`a \le b < 5a/4`$. The example is disconnecte
 $`d < 2`$; we found no connected counterexample.
 [Note](notes/median-eigenvalues.md) · [search record](problems/arxiv-2603.27434-median.md)
 
+### 11. The largest eigenvalue of a uniform caterpillar
+
+Theorem 5.6 of Alali, Rani, Mir and Nisar (AIMS Math. 2026) states that a uniform caterpillar of order $`n`$ and
+diameter at least six has $`\lambda_1 \le cn`$ for some $`c < 2.2`$, where $`\lambda_1`$ is the largest distance
+Laplacian eigenvalue. Since $`\lambda_1`$ is at least every transmission, the comb with $`n = 2k`$ vertices has
+$`\lambda_1 \ge n^2/4 + n - 2`$, which is 33 against 22 for the 10-vertex comb, and $`\lambda_1/n`$ is unbounded.
+The paper's own Table 1 lists $`\lambda_1 = 66.37`$ for a caterpillar on 15 vertices. Theorem 5.8 of the paper,
+$`\lambda_2/\lambda_1 \to 1`$, also disagrees with computation (the ratio stays near 0.82 up to 384 vertices), but
+that part is not proved.
+[Note](notes/caterpillar-brouwer.md#5-the-largest-eigenvalue) · [search record](problems/distance-laplacian-brouwer.md)
+
 ## Other findings
 
 Results that are not counterexamples: smaller and further counterexamples to statements others had already refuted,
@@ -117,7 +131,6 @@ has been reviewed. The table is generated from `registry/findings.yaml`.
 | [**Laplacian spectral radius bounds**](problems/laplacian-radius-bounds.md) | Brankov, Hansen and Stevanović, 2006 | 21 bounds already refuted with 12 or more vertices first fail at 10, the smallest possible. | Smallest counterexamples | ⏳ Pending |
 | [**Zombie damage, Conjecture 22**](problems/arxiv-2607.16382-zombie.md) | Davila, 2026 | Refuted by others first. The smallest counterexamples have 9 vertices; there are 151 of them. | Smallest counterexamples | ⏳ Pending |
 | [**Orders of simple groups are Zumkeller**](problems/oeis-conjectures.md) | OEIS A001034 | Refuted by others at a(175). Among the first 10,000 terms, 148 more fail. | More counterexamples | ⏳ Pending |
-| [**Eccentricity minus remoteness**](notes/aouchiche-hansen.md) | Aouchiche and Hansen, 2011 | The bound holds, but for odd n the extremal graph is the path, not the cycle. | Wrong equality case | ⏳ Pending |
 | [**Distance Laplacian eigenvalues, Conjecture 5.3**](notes/aouchiche-hansen.md) | Aouchiche and Hansen, 2013 | At 5 vertices a spider ties the path, which was claimed to be the only maximiser. At 4 vertices the star beats the path, so the bound itself fails there, perhaps a misprinted range. | Wrong equality case | ⏳ Pending |
 | [**Remoteness and the least distance eigenvalue**](notes/lin-das-wu-star.md) | Lin, Das and Wu, 2016 | The bound holds, but the star also attains it; the complete graph was said to be the only case. | Wrong equality case | ⏳ Pending |
 | [**Graffiti.pc conjectures**](problems/wowii-leftovers-2.md) | Written on the Wall II | Proofs of 318, 343, 397c, 412b, 412d, 418b and 436c; 343 with computer help. | Proof | ⏳ Pending |
@@ -134,8 +147,8 @@ has been reviewed. The table is generated from `registry/findings.yaml`.
 
 ## Refuted first by others
 
-These failures had already been published when we found them, and the credit is theirs. Two rows add something new,
-and those also appear under Other findings.
+These failures had already been published when we found them, and the credit is theirs. Where a row adds something, it says
+what, and the larger additions also appear above or under Other findings.
 
 | Statement | Source | What we add |
 |:--|:--|:--|
@@ -149,6 +162,10 @@ and those also appear under Other findings.
 | [OEIS A083020](problems/oeis-conjectures.md) | OEIS | Found again |
 | [OEIS A001034](problems/oeis-conjectures.md) | OEIS | 148 later failures among the first 10,000 terms |
 | [Zombie damage, Conjectures 21 and 22](problems/arxiv-2607.16382-zombie.md) | Davila, arXiv 2607.16382 | For 22, the smallest counterexamples have 9 vertices |
+| [Eccentricity minus remoteness](notes/aouchiche-hansen.md) | Aouchiche and Hansen, 2011 | Found again: for odd $`n`$ the path, not the cycle, attains the bound. Yılmaz (Zenodo, 30 November 2026) proved the bound and gave the path first |
+| [Distance Laplacian analog of Brouwer's conjecture](problems/distance-laplacian-brouwer.md) | Zhou, Wang and Chai, 2025 | Found again; counts of failures by order and diameter to 10 vertices |
+| [Theorem 3.2 on uniform caterpillars](notes/caterpillar-brouwer.md) | Alali, Rani, Mir and Nisar, 2026 | Found again; confirmed by the authors (section 3) |
+| [Distance signless Laplacian sums](notes/distance-brouwer.md) | Alhevaz, Baghipur, Ganie and Pirzada, 2021 | Found again; none fails below 6 vertices, and counts to 9 (section 4) |
 
 ## Searched without success
 

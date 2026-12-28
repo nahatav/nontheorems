@@ -4,7 +4,8 @@
 distance signless Laplacian of a connected graph, other than a path, is at most its Wiener index plus
 $`\binom{k+2}{3}`$. A tree on 6 vertices violates this at $`k = 3`$: the sum exceeds 42.5, while the bound is 42. The
 proof uses the factored characteristic polynomial and three sign changes. Exhaustive search finds 314 counterexamples
-on 6 to 9 vertices and none on fewer.
+on 6 to 9 vertices and none on fewer. Barlas [4] and Besevic [5] refuted the conjecture before this note, Besevic
+with the same tree.
 
 <p align="center">
   <img src="figures/distance-brouwer-tree.png" width="420" alt="A path on five vertices with one extra leaf at its second-to-last vertex">
@@ -68,7 +69,13 @@ The same papers state an analogue for the distance Laplacian $`\mathrm{diag}(\ma
 and Chai [3]: $`U_r(G) \le W(G) + \binom{r+2}{3}`$, where $`U_r`$ is the sum of the $`r`$ largest eigenvalues. As
 quoted in [2], it already fails for the path $`P_4`$ at $`r = 2`$: the spectrum is $`0, 6, 7 \pm \sqrt5`$, so
 $`U_2 = 13 + \sqrt5 \approx 15.24`$, above $`W + \binom{4}{3} = 14`$. We have not been able to read [3], which may
-exclude such graphs, so we do not count this as a result.
+exclude such graphs, so we do not count this as a result. Huang [6] had already found $`K_{1,3}`$ and
+$`K_{1,4}`$, and several preprints since show that every path on at least four vertices fails [4, 5, 7].
+
+Barlas [4] (2 December 2026) gave caterpillars violating the conjecture of [1], and Besevic [5] (8 December 2026)
+gave the tree $`T`$ itself, with $`M_3(T) \ge 214/5 > 42`$. Both preprints appeared before this note, so the first
+refutation is theirs. We found them on 28 December 2026. The counts in Table 1, and the fact that no graph on five or
+fewer vertices fails, are not in either preprint as far as we can tell.
 
 ## Appendix A. Verification
 
@@ -118,6 +125,16 @@ independent exact code, and the proof above uses only arithmetic that can be che
 3. Y. Zhou, L. Wang, and Y. Chai, *Brouwer type conjecture for the eigenvalues of distance Laplacian matrix of a
    graph*, Comput. Appl. Math. **44** (2025), no. 3, Paper No. 138,
    [doi:10.1007/s40314-025-03095-0](https://doi.org/10.1007/s40314-025-03095-0).
+4. D. Barlas, *Asymptotic thresholds for Brouwer-type inequalities of the distance Laplacian and distance signless
+   Laplacian*, preprint, Zenodo, 2 December 2026,
+   [doi:10.5281/zenodo.24743869](https://doi.org/10.5281/zenodo.24743869).
+5. I. Besevic, *Infinite-family refutation and cubic divergence for the distance Laplacian analog of Brouwer's
+   conjecture*, preprint, Zenodo, 8 December 2026,
+   [doi:10.5281/zenodo.24984394](https://doi.org/10.5281/zenodo.24984394).
+6. S. Huang, *On a distance Laplacian analog of Brouwer's conjecture for several classes of graphs*, preprint,
+   [arXiv:2606.06945](https://arxiv.org/abs/2606.06945) (2026).
+7. R. Zhang, *Disproof and asymptotic analysis of a distance Laplacian analog of Brouwer's conjecture*, preprint,
+   Zenodo, 30 November 2026, [doi:10.5281/zenodo.24684122](https://doi.org/10.5281/zenodo.24684122).
 
 <br>
 

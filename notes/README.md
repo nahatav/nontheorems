@@ -6,7 +6,8 @@ the original statements, in the same order as the results table on the front pag
 
 1. [A twelve-vertex counterexample to Graffiti.pc conjecture 425e on independent domination](wowii-425e.md)
 2. [The bowtie is a counterexample to a conjecture of Jia and Song on remoteness and distance eigenvalues](jia-song.md)
-3. [A ten-vertex counterexample to a Brouwer-type bound for uniform caterpillars](caterpillar-brouwer.md)
+3. [A ten-vertex counterexample to a Brouwer-type bound for uniform caterpillars](caterpillar-brouwer.md), with a
+   second theorem of the same paper in section 5
 4. [A six-vertex tree violating a Brouwer-type bound for the distance signless Laplacian](distance-brouwer.md)
 5. [A seven-vertex counterexample to Smith's unimodality conjecture for connected graphs](smith-poset.md)
 6. [A twelve-vertex counterexample to the conjectures of Wocjan and Elphick on eigenvalues in (−1, 0)](wocjan-elphick.md)
