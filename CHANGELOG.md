@@ -1,6 +1,8 @@
 # Changelog
 
 ## Unreleased
+- The overview paper cites OpenProblemBench: Counterexample (arXiv 2612.38824). The Paper button on the project
+  page now opens the PDF.
 - The project is now called "An Open Search for Counterexamples with AI", the paper's title, instead of Nontheorems:
   on the project page, the README header, CITATION.cff and the link preview. The repository, its address and the
   Python package keep the name `nontheorems`.
