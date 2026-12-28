@@ -42,14 +42,31 @@ mpos.update({10 + 4 * i + j: (2.4 + 0.95 * j, -1.42 + 0.95 * i) for i in range(4
 p4 = nx.path_graph(4)
 friend = nx.Graph([(0, a) for a in range(1, 9)] + [(2 * i + 1, 2 * i + 2) for i in range(4)])   # friendship graph F_4
 fpos = {0: (0, 0), **{1 + k: (math.cos(math.radians(22.5 + 45 * k)), math.sin(math.radians(22.5 + 45 * k))) for k in range(8)}}
-spider = nx.Graph([(0, 1), (1, 2), (2, 3), (3, 4), (4, 5), (0, 6), (6, 7), (0, 8), (8, 9)])        # T(6,3,3), order 10
-spos = {0: (0, 0), **{k: (k, 0) for k in range(1, 6)}, 6: (-.75, .75), 7: (-1.5, 1.5), 8: (-.75, -.75), 9: (-1.5, -1.5)}
+def arms(*X, at=0):
+    """T(X): a centre with arms of X_i - 1 vertices, vertices numbered from at."""
+    E, c = [], at + 1
+    for a in X:
+        p = at
+        for _ in range(a - 1): E.append((p, c)); p = c; c += 1
+    return E
+spider = nx.Graph(arms(6, 3, 3) + arms(5, 5, 2, at=10))   # T(6,3,3) and T(5,5,2), order 10
+spos = {0: (0, 0), **{k: (k, 0) for k in range(1, 6)}, 6: (-.7, .7), 7: (-1.4, 1.4), 8: (-.7, -.7), 9: (-1.4, -1.4),
+        10: (0, -3.4), 11: (1, -3.4), 12: (2, -3.4), 13: (3, -3.4), 14: (4, -3.4), 15: (-1, -3.4), 16: (-2, -3.4), 17: (-3, -3.4), 18: (-4, -3.4), 19: (0, -2.4)}
 gp = nx.Graph([(i, (i + 1) % 9) for i in range(9)] + [(i, 9 + i) for i in range(9)] + [(9 + i, 9 + (i + 2) % 9) for i in range(9)])  # GP(9,2)
 gpos = {i: (math.sin(2 * math.pi * i / 9), math.cos(2 * math.pi * i / 9)) for i in range(9)}
 gpos.update({9 + i: (.55 * math.sin(2 * math.pi * i / 9), .55 * math.cos(2 * math.pi * i / 9)) for i in range(9)})
-tri = [(i, j) for i in range(5) for j in range(5 - i)]; tid = {v: k for k, v in enumerate(tri)}   # triangular grid of side 5
-trig = nx.Graph([(tid[a], tid[b]) for a in tri for b in ((a[0] + 1, a[1]), (a[0], a[1] + 1), (a[0] + 1, a[1] - 1)) if b in tid])
-tpos = {tid[(i, j)]: (j + i / 2, i * math.sqrt(3) / 2) for i, j in tri}
+def tiling(path):
+    """The 73 parts of the triangle of side 23 (verify/results/triangular), each cell coloured so touching parts differ."""
+    L = [l for l in open(os.path.join(ROOT, path)).read().split("\n") if l.strip()]; n = int(L[0])
+    part = {tuple(map(int, q.split(","))): k for k, l in enumerate(L[1:]) for q in l.split()}
+    nb = lambda r, c: [(r, c - 1), (r, c + 1), (r + 1, c + 1) if c % 2 == 0 else (r - 1, c - 1)]
+    touch = {k: set() for k in range(len(L) - 1)}
+    for (r, c), k in part.items():
+        for q in nb(r, c):
+            if q in part and part[q] != k: touch[k].add(part[q])
+    col = {}
+    for k in sorted(touch, key=lambda k: -len(touch[k])): col[k] = min(set(range(5)) - {col[j] for j in touch[k] if j in col})
+    return dict(tri=n, col=[col[part[(r, c)]] for r in range(n) for c in range(2 * r + 1)])
 zomb = nx.Graph([(0, 1), (1, 2), (2, 0), (3, 0), (3, 1), (4, 0), (4, 3), (5, 1), (5, 3), (6, 1), (6, 2), (7, 1), (7, 6),
                  (8, 2), (8, 6), (9, 2), (9, 0), (10, 2), (10, 9), (11, 0), (11, 9)])   # 12-vertex chordal graph (pranprann)
 row, ca = [0] * 30 + [1] + [0] * 30, []
@@ -65,7 +82,7 @@ NAMED = dict(
     wowii=named(g6(b"K_??ww[XJNNd")), wocjan=named(g6(b"KCOapYS^Txzr")), agf=named(agf, nx.kamada_kawai_layout(agf)), median=named(median, mpos),
     p4=named(p4, {i: (i, 0) for i in range(4)}), wow154=named(g6(b"WqC`A?SC__A?@G@C?`?GG?g?AO?CO?CG?@_??S??AO??G_?")),
     wow308=named(g6(b"L~]?Y?@G??a??@")), friend=named(friend, fpos), spider=named(spider, spos), gp92=named(gp, gpos),
-    trigrid=named(trig, tpos), zombie21=named(zomb), ca137=dict(cells=ca), skew=dict(cells=skew),
+    trigrid=tiling("verify/results/triangular/T23_73.txt"), zombie21=named(zomb), ca137=dict(cells=ca), skew=dict(cells=skew),
     tower=dict(dots=120, cols=20, mark=[18, 78]))
 with open(os.path.join(ROOT, "site", "data.js"), "w", encoding="utf8", newline="\n") as f:
     f.write("// Written by docs/figures/make_site_data.py\nconst NAMED = " + json.dumps(NAMED, separators=(",", ":")) + ";\n")
