@@ -1,0 +1,154 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{cmap}
+\usepackage{lmodern}
+\usepackage[letterpaper,top=0.95in,bottom=0.85in,left=1in,right=1in]{geometry}
+\usepackage{microtype}
+\usepackage{etoolbox}
+\usepackage{xcolor}
+\definecolor{link}{HTML}{1F3F77}
+\usepackage[colorlinks=true,allcolors=link]{hyperref}
+\hypersetup{
+  pdftitle={An Open Search for Counterexamples with AI},
+  pdfauthor={Valmik Nahata},
+  pdfkeywords={counterexamples, conjectures, exhaustive search, experimental mathematics, language models}
+}
+\urlstyle{same}
+% Title in mixed case and larger type, so that indexing services recognize it.
+\makeatletter
+\patchcmd{\@settitle}{\uppercasenonmath\@title}{\Large}{}{}
+\patchcmd{\@setauthors}{\MakeUppercase{\authors}}{\large\authors}{}{}
+\patchcmd{\@maketitle}{\global\topskip42\p@\relax}{\global\topskip18\p@\relax}{}{}
+\patchcmd{\@maketitle}{\dimen@34\p@}{\dimen@20\p@}{}{}
+\makeatother
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\doi}[2]{\href{https://doi.org/#1}{#2}}
+
+\title{An Open Search for Counterexamples with AI}
+\author{Valmik Nahata}
+\dedicatory{\upshape University of California San Diego\\[3pt] December 2026}
+
+\begin{document}
+\begin{abstract}
+Counterexamples have overturned conjectures that stood for centuries, yet finding them still depends largely on individual insight or on exhaustive
+computation, which is feasible only for small cases. Here we introduce a method that uses language models to guide the search. A model attempts to prove
+a conjecture, and the step that it cannot justify identifies a restricted class of candidates, which is then explored by exact computation at sizes
+far beyond the reach of enumeration. Because counterexamples are verified independently, the results do not depend on the correctness of the model. Combined with
+exhaustive search and applied to published conjectures across several areas of mathematics, the method has refuted statements that, to our knowledge, were not known to be
+false, and has extended the verified range of many others. These results suggest that language models can contribute to mathematical discovery even when
+their proofs fail, by revealing where a conjecture is most vulnerable.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+Euler's conjecture on sums of like powers stood for almost two centuries before Lander and Parkin refuted it in 1966 with a single example, found by computer
+and reported in two sentences~\cite{lander}. Many conjectures have never been tested as thoroughly. They are verified in small cases, and the verification stops where
+enumeration becomes infeasible, which happens early: there are about a billion connected graphs on 11 vertices and more than 160 billion on 12. Evidence of this
+kind can mislead. As Guy observed in his strong law of small numbers, small objects are too few to satisfy the many demands made of them, and
+patterns appear among them by coincidence~\cite{guy}. In a recent study of machine-generated conjectures, about one in seven of those that had survived both the small cases and an
+automated prover failed on larger graphs~\cite{cazenave}. Faster computers extend the range of enumeration by only a step or two, so searching well beyond
+it requires some indication of where a counterexample is likely to lie.
+
+Existing methods usually obtain this indication from a numerical score that measures how close an object comes to violating the conjecture. Following early systems such as
+Graffiti~\cite{graffiti} and AutoGraphiX~\cite{agx}, which generated and tested conjectures automatically, recent work has optimized such scores with reinforcement
+learning~\cite{wagner}, Monte Carlo search~\cite{roucairol}, generative models~\cite{patternboost} and programs written by language
+models~\cite{funsearch,alphaevolve}. These methods have been remarkably effective, but a score offers no guidance when many objects come equally close. Language models have also been asked to
+resolve conjectures directly, with encouraging but uneven results~\cite{openconjecture,oeisopen}, and growing collections of formal problems and counterexamples support
+further work in this direction~\cite{formal,sra}.
+
+We take a different approach, based on an idea that goes back to Lakatos: the analysis of a proof reveals the assumptions on which it depends, and therefore the
+cases in which the claim itself may fail~\cite{lakatos}. Such analysis has traditionally required the sustained attention of a mathematician, which few conjectures
+receive. We show that language models can carry it out systematically, and that a failed proof becomes a practical guide to counterexamples once the point of failure has been
+made precise.
+
+\section{Method}
+
+Suppose that a property $P$ is conjectured to hold for every object in a class $X$. An attempted proof often succeeds except at one point, where it needs a property $L$ that it cannot establish for every object. Such an attempt still proves that $L$ implies $P$, and therefore that
+\[
+  \{x\in X : P(x)\ \text{fails}\}\ \subseteq\ \{x\in X : L(x)\ \text{fails}\}.
+\]
+Every counterexample is confined to the set on the right, which is usually much smaller than $X$ and has more structure. It often contains families
+described by a few parameters, whose members can be examined at sizes where $X$ itself could never be enumerated. A language model
+writes the proof, isolates $L$ and describes the objects that violate it; a program then searches among them. If the search finds nothing, the roles are
+reversed. A property shared by all the objects examined becomes a candidate lemma, and the proof is attempted again from a stronger position. The conjectures
+come from research papers, problem collections and the On-Line Encyclopedia of Integer Sequences~\cite{oeis}, and are chosen because
+a single finite object could refute them, their published verification is limited, and no resolution is known in the literature or in public code repositories.
+
+How far to search is a mathematical question in its own right. If there are $a(n)$ objects of size $n$, each a counterexample with probability roughly $p(n)$, then
+the expected number of counterexamples of size at most $N$ is $\sum_{n\le N}a(n)\,p(n)$. Conjectures do not fail at random, but the behavior of this
+sum separates two situations: if it continues to grow, a longer search is justified, and if it has nearly converged within the range already
+examined, the effort belongs in a proof. The meaning of an empty search depends equally on how it was conducted. Exhaustive generation, typically with
+nauty~\cite{nauty}, excludes every object in its range; satisfiability and integer programming exclude the cases they encode; a parametrized family
+excludes only its own members; and heuristic optimization excludes nothing. We record the method and the range of every search, so that a negative result has a definite
+content and can be extended by others.
+
+Language models are capable of persuasive errors, and the method is built on the assumption that they will make them. A counterexample is accepted only as an
+explicit object whose properties can be recomputed from the original definitions, by a second program that shares no code with the one that found it.
+Exact arithmetic is used wherever possible, since rounding can make a true inequality appear to fail when its two sides nearly agree. Selected
+results have been verified in the proof assistant Lean~\cite{lean}, where correctness rests on a small trusted kernel.
+
+\section{Results and outlook}
+
+We have examined 113 conjectures and families of related conjectures, most of them in graph theory, and 22 are now known to be false. Twelve of these had already been refuted by others, who are credited, and for the remaining ten we found no earlier refutation. Several
+more have been proved. Some of the counterexamples are small enough to be reached by enumeration. Others lie
+beyond it, and were found by determining what a counterexample would have to satisfy. Most of the remaining conjectures are open, many of them now verified well beyond the published range. Well-known conjectures have withstood every search, while the refutations are concentrated among specialized bounds and extremal statements that had received little scrutiny. The literature contains a great many statements of the second kind, and it is now feasible to test them systematically.
+
+What computation cannot supply is judgment. Two programs may agree and still share a misreading of the conjecture, which only a specialist may notice, and an earlier refutation may exist in a source we did not find. The results have not yet been peer reviewed, and because we favored conjectures that
+looked vulnerable, their rate of failure should not be read as that of the literature as a whole. For these reasons the entire project is open. The code, the data, the verification
+programs and the history of every conjecture are available at \url{https://github.com/nahatav/nontheorems}, where each result can be reproduced, challenged or carried further.
+
+\subsection*{Acknowledgments}
+Language models were used in developing the proof attempts and software and in preparing the manuscript.
+
+\clearpage
+\begin{thebibliography}{99}
+\setlength{\itemsep}{3pt}\setlength{\parskip}{0pt}
+
+\bibitem{oeisopen} T.~Adamczewski. OEIS Open: How many conjectures can language models turn into theorems? \arxiv{2608.11941}, 2026.
+
+\bibitem{agx} G.~Caporossi and P.~Hansen. Variable neighborhood search for extremal graphs: 1. The AutoGraphiX system.
+\doi{10.1016/S0012-365X(99)00206-X}{\emph{Discrete Math.}\ 212:29--44}, 2000.
+
+\bibitem{cazenave} T.~Cazenave. Lemmas and conjectures in spectral graph theory. \arxiv{2611.03879}, 2026.
+
+\bibitem{patternboost} F.~Charton, J.~S. Ellenberg, A.~Z. Wagner, and G.~Williamson. PatternBoost: Constructions in mathematics with a
+little help from AI. \arxiv{2411.00566}, 2024.
+
+\bibitem{graffiti} S.~Fajtlowicz. On conjectures of Graffiti. \doi{10.1016/0012-365X(88)90199-9}{\emph{Discrete Math.}\ 72:113--118}, 1988.
+
+\bibitem{formal} M.~Firsching et~al. Formal Conjectures: An open and evolving benchmark for verified discovery in mathematics. \arxiv{2605.13171}, 2026.
+
+\bibitem{guy} R.~K. Guy. The strong law of small numbers. \doi{10.1080/00029890.1988.11972074}{\emph{Amer.\ Math.\ Monthly}
+95(8):697--712}, 1988.
+
+\bibitem{openconjecture} H.~Jenne, D.~Brown, J.~He, and H.~Kvinge. Beyond selected breakthroughs: Evaluating language models on randomly
+sampled mathematical conjectures. \arxiv{2610.40382}, 2026.
+
+\bibitem{lakatos} I.~Lakatos. \doi{10.1017/CBO9781139171472}{\emph{Proofs and Refutations: The Logic of Mathematical Discovery}}. Cambridge University Press, 1976.
+
+\bibitem{lander} L.~J. Lander and T.~R. Parkin. Counterexample to Euler's conjecture on sums of like powers. \doi{10.1090/S0002-9904-1966-11654-3}{\emph{Bull.\ Amer.\ Math.\ Soc.}\ 72:1079}, 1966.
+
+\bibitem{nauty} B.~D. McKay and A.~Piperno. Practical graph isomorphism, II. \doi{10.1016/j.jsc.2013.09.003}{\emph{J.~Symbolic
+Comput.}\ 60:94--112}, 2014.
+
+\bibitem{lean} L.~de~Moura and S.~Ullrich. The Lean 4 theorem prover and programming language. In \emph{CADE 28},
+\doi{10.1007/978-3-030-79876-5_37}{LNCS 12699:625--635}, 2021.
+
+\bibitem{alphaevolve} A.~Novikov et~al. AlphaEvolve: A coding agent for scientific and algorithmic discovery. \arxiv{2506.13131}, 2025.
+
+\bibitem{oeis} OEIS Foundation. The On-Line Encyclopedia of Integer Sequences. \url{https://oeis.org}.
+
+\bibitem{funsearch} B.~Romera-Paredes et~al. Mathematical discoveries from program search with large language models.
+\doi{10.1038/s41586-023-06924-6}{\emph{Nature} 625:468--475}, 2024.
+
+\bibitem{roucairol} M.~Roucairol and T.~Cazenave. Refutation of spectral graph theory conjectures with Monte Carlo search. In
+\emph{COCOON 2022}, \doi{10.1007/978-3-031-22105-7_15}{pages 162--176}. \arxiv{2207.03343}.
+
+\bibitem{sra} S.~Sra. GPT, the counterexample machine. \arxiv{2608.29595}, 2026.
+
+\bibitem{wagner} A.~Z. Wagner. Constructions in combinatorics via neural networks. \arxiv{2104.14516}, 2021.
+
+\end{thebibliography}
+\end{document}

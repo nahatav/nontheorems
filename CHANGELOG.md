@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- An overview paper, *An Open Search for Counterexamples with AI* (`paper/`), with a page on the project site. The README, the project page and CITATION.cff now ask readers to cite it.
 - New introductions on the project page and in the README, and a shorter repository description.
 - Review statuses carry a coloured symbol: a clock for Pending, a green check for Confirmed, a blue check for
   Acknowledged.

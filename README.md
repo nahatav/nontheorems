@@ -12,6 +12,8 @@
 
 Nontheorems is an open framework for testing published conjectures beyond the small cases where they were checked. An AI model reads a conjecture and attempts a proof. The step where the proof fails tells an exact computer search what to look for.
 
+The method and an overview of the results are described in the paper [An Open Search for Counterexamples with AI](https://nahatav.github.io/nontheorems/paper/).
+
 <br>
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="docs/figures/framework-v2-dark.png"><img src="docs/figures/framework-v2-light.png" alt="The framework. Collect: 25,875 arXiv abstracts, of which 2,861 state a conjecture and 1,884 of those are not on public lists; prior work is searched first, and a conjecture is kept if a finite example could refute it and it is still open. Prove: a chain of steps from claim to proof; where a step fails, ask what kind of object makes it fail. Its properties describe a possible counterexample, and the search returns patterns in small cases. Estimate: expected failures grow with size, and the search should reach the size where they pass one. Search: every small case, growing families and guided descent, using SAT, integer programming, exact solvers and annealing. Verify: the search program and a separate program must agree exactly, then Lean and minimality proofs, then the literature is searched again. Record: refuted (certificate page), proved (proof written), still open (range stated) or already known (source credited)." width="100%"></picture>
@@ -57,20 +59,20 @@ python -m nontheorems verify --ci     # every fast check, a few minutes
 | [`registry/`](registry/README.md) | One entry per conjecture: source, status, range checked and prior work |
 | [`verify/`](verify/README.md) | Separate checks for every result, and the Lean proofs |
 | [`src/`](src/README.md) | The search programs, one folder per topic |
+| [`paper/`](paper/nontheorems.pdf) | The overview paper and its LaTeX source |
 | [`docs/`](docs/README.md) | The [methods](docs/methods.md), playbooks, the full registry table and related work |
 
 ## Citation
 
-If you use the framework or its results, please cite this repository, and cite the original source of each conjecture.
+If you use the framework or its results, please cite the paper, and cite the original source of each conjecture.
 If you find it useful, please ⭐ star the repository; it helps the project reach more readers.
 
 ```bibtex
-@software{nahata2026nontheorems,
-  title  = {Nontheorems: Searching for Counterexamples to Conjectures with AI},
+@misc{nahata2026search,
+  title  = {An Open Search for Counterexamples with AI},
   author = {Nahata, Valmik},
   year   = {2026},
-  url    = {https://github.com/nahatav/nontheorems},
-  note   = {Version 0.2.0}
+  url    = {https://nahatav.github.io/nontheorems/paper/}
 }
 ```
 

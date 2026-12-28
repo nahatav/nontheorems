@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-message: "If you use this repository, please cite it as below, and cite the original source of each conjecture."
+message: "If you use this repository, please cite the paper below, and cite the original source of each conjecture."
 title: "Nontheorems: Searching for Counterexamples to Conjectures with AI"
 abstract: "Code, search records and computer checks for counterexamples to published conjectures. The counterexamples reported have not yet been reviewed by specialists."
 type: software
@@ -11,3 +11,13 @@ version: 0.2.0
 date-released: "2026-12-25"
 license: Apache-2.0
 keywords: [counterexamples, conjectures, combinatorics, graph theory, number theory]
+preferred-citation:
+  type: article
+  title: "An Open Search for Counterexamples with AI"
+  authors:
+    - family-names: "Nahata"
+      given-names: "Valmik"
+      affiliation: "University of California San Diego"
+  year: 2026
+  month: 12
+  url: "https://nahatav.github.io/nontheorems/paper/"

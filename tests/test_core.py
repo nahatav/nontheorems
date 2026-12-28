@@ -25,6 +25,12 @@ def test_squarefree_finds_a083020():
     assert (31, 18) in hits and pow(3, 3 ** 18, 31 * 31) == 31 * 31 - 2
     assert squarefree.expected_square_hits(100, 40, 5) > 1
 
+def test_paper_copies_match():
+    """The project site serves its own copy of the paper; it must be the one in paper/."""
+    root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    a, b = (open(os.path.join(root, *d, "nontheorems.pdf"), "rb").read() for d in (("paper",), ("site", "paper")))
+    assert a == b
+
 def test_anneal_toy():
     best, v = anneal.anneal(0, lambda s: -(s - 7) ** 2, lambda s, r: s + r.choice((-1, 1)), steps=3000, seed=1)
     assert best == 7 and v == 0
