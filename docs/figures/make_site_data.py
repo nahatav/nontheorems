@@ -38,12 +38,35 @@ median = nx.disjoint_union(nx.petersen_graph(), nx.convert_node_labels_to_intege
 mpos = {k: (1.4 * math.cos(math.radians(90 - 72 * k)), -1.4 * math.sin(math.radians(90 - 72 * k))) for k in range(5)}
 mpos.update({k + 5: (0.7 * math.cos(math.radians(90 - 72 * k)), -0.7 * math.sin(math.radians(90 - 72 * k))) for k in range(5)})
 mpos.update({10 + 4 * i + j: (2.4 + 0.95 * j, -1.42 + 0.95 * i) for i in range(4) for j in range(4)})
+# Pictures for the results that others published first (registry/findings.yaml, pic:)
+p4 = nx.path_graph(4)
+friend = nx.Graph([(0, a) for a in range(1, 9)] + [(2 * i + 1, 2 * i + 2) for i in range(4)])   # friendship graph F_4
+fpos = {0: (0, 0), **{1 + k: (math.cos(math.radians(22.5 + 45 * k)), math.sin(math.radians(22.5 + 45 * k))) for k in range(8)}}
+spider = nx.Graph([(0, 1), (1, 2), (2, 3), (3, 4), (4, 5), (0, 6), (6, 7), (0, 8), (8, 9)])        # T(6,3,3), order 10
+spos = {0: (0, 0), **{k: (k, 0) for k in range(1, 6)}, 6: (-.75, .75), 7: (-1.5, 1.5), 8: (-.75, -.75), 9: (-1.5, -1.5)}
+gp = nx.Graph([(i, (i + 1) % 9) for i in range(9)] + [(i, 9 + i) for i in range(9)] + [(9 + i, 9 + (i + 2) % 9) for i in range(9)])  # GP(9,2)
+gpos = {i: (math.sin(2 * math.pi * i / 9), math.cos(2 * math.pi * i / 9)) for i in range(9)}
+gpos.update({9 + i: (.55 * math.sin(2 * math.pi * i / 9), .55 * math.cos(2 * math.pi * i / 9)) for i in range(9)})
+tri = [(i, j) for i in range(5) for j in range(5 - i)]; tid = {v: k for k, v in enumerate(tri)}   # triangular grid of side 5
+trig = nx.Graph([(tid[a], tid[b]) for a in tri for b in ((a[0] + 1, a[1]), (a[0], a[1] + 1), (a[0] + 1, a[1] - 1)) if b in tid])
+tpos = {tid[(i, j)]: (j + i / 2, i * math.sqrt(3) / 2) for i, j in tri}
+zomb = nx.Graph([(0, 1), (1, 2), (2, 0), (3, 0), (3, 1), (4, 0), (4, 3), (5, 1), (5, 3), (6, 1), (6, 2), (7, 1), (7, 6),
+                 (8, 2), (8, 6), (9, 2), (9, 0), (10, 2), (10, 9), (11, 0), (11, 9)])   # 12-vertex chordal graph (pranprann)
+row, ca = [0] * 30 + [1] + [0] * 30, []
+for t in range(10):                                        # rule 137 from one cell (A267514), middle 21 columns shown
+    ca += [[x - 20, t] for x, c in enumerate(row) if c and 20 <= x <= 40]
+    row = [(137 >> (4 * row[x - 1] + 2 * row[x] + row[(x + 1) % 61])) & 1 for x in range(61)]
+skew = [[x, 0] for x in range(6, 15)] + [[x, 1] for x in range(8)]                                 # skew shape (15,8)/(6)
 NAMED = dict(
     bowtie=named(bowtie, {0: (0, 0), 1: (-1, .6), 2: (-1, -.6), 3: (1, .6), 4: (1, -.6)}),
     tree=named(tree, {0: (0, 0), 1: (1, 0), 2: (2, 0), 3: (3, 0), 4: (3.8, .7), 5: (3.8, -.7)}),
     comb=named(comb, {**{i: (i, 0) for i in range(5)}, **{i + 5: (i, -1) for i in range(5)}}),
     smith=named(smith, {**ring, 6: (0, 0)}),
-    wowii=named(g6(b"K_??ww[XJNNd")), wocjan=named(g6(b"KCOapYS^Txzr")), agf=named(agf, nx.kamada_kawai_layout(agf)), median=named(median, mpos))
+    wowii=named(g6(b"K_??ww[XJNNd")), wocjan=named(g6(b"KCOapYS^Txzr")), agf=named(agf, nx.kamada_kawai_layout(agf)), median=named(median, mpos),
+    p4=named(p4, {i: (i, 0) for i in range(4)}), wow154=named(g6(b"WqC`A?SC__A?@G@C?`?GG?g?AO?CO?CG?@_??S??AO??G_?")),
+    wow308=named(g6(b"L~]?Y?@G??a??@")), friend=named(friend, fpos), spider=named(spider, spos), gp92=named(gp, gpos),
+    trigrid=named(trig, tpos), zombie21=named(zomb), ca137=dict(cells=ca), skew=dict(cells=skew),
+    tower=dict(dots=120, cols=20, mark=[18, 78]))
 with open(os.path.join(ROOT, "site", "data.js"), "w", encoding="utf8", newline="\n") as f:
     f.write("// Written by docs/figures/make_site_data.py\nconst NAMED = " + json.dumps(NAMED, separators=(",", ":")) + ";\n")
 print(", ".join(NAMED))

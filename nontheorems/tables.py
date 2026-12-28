@@ -78,7 +78,11 @@ def findings_html(rows):
     def pills(r):
         out = "" if r["kind"] == "Counterexample" else f'<span class="pill">{e(r["kind"])}</span>'
         return out + (f'<span class="pill">{first_pill(r)}</span>' if r.get("first") else "")
-    return "\n".join(f'        <tr data-k="{TABS[r["kind"]]}"><td class="pic"><span class="glyph">{GLYPH[TABS[r["kind"]]]}</span></td>'
+    def pic(r):
+        if r.get("pic"):
+            return f'<svg viewBox="0 0 150 110" data-g="{e(r["pic"])}" aria-hidden="true"></svg>'
+        return f'<span class="glyph">{GLYPH[TABS[r["kind"]]]}</span>'
+    return "\n".join(f'        <tr data-k="{TABS[r["kind"]]}"><td class="pic">{pic(r)}</td>'
                      f'<td class="name"><a href="{SITE_BASE}{r["page"]}">{e(r["name"])}</a>{pills(r)}</td>'
                      f'<td class="src">{e(r["source"])}</td><td class="what"><span class="val">{e(r["val"])}</span></td>{review_html(r)}</tr>'
                      for r in on_site(rows))

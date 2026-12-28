@@ -1,6 +1,8 @@
 # Changelog
 
 ## Unreleased
+- Each counterexample that others found first now has its own picture on the project page (the graph, the cellular
+  automaton, the tableau shape or the sequence), drawn from `site/data.js` through a `pic:` field in `registry/findings.yaml`.
 - Every result that others refuted or proved first is now listed: on the project page, under its tab and marked
   "Refuted first by others" (or "Found first by others", "Proved first by others"), and in a generated "Found first by
   others" table in RESULTS.md, which replaces the hand-written one. The rows come from `registry/findings.yaml`

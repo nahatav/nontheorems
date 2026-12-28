@@ -2,10 +2,11 @@
 # Edit here, then run python -m nontheorems tables. val is the short math shown on the project page.
 # review: Pending once the authors have been written to, Not contacted if nobody has been, or what an author has said.
 # first: true marks a result that others published first; those rows go to the "Found first by others" table in
-# RESULTS.md. site: false keeps a row off the project page, where it already has a hand-written row. Keep rows
+# RESULTS.md. pic: names a drawing in site/data.js for the picture column. site: false keeps a row off the project page, where it already has a hand-written row. Keep rows
 # grouped by kind.
 - kind: Counterexample
   name: Distance Laplacian analog of Brouwer's conjecture
+  pic: p4
   page: problems/distance-laplacian-brouwer.md
   source: Zhou, Wang and Chai, 2025
   found: 'Every path on four or more vertices fails, as Huang, Zhang, Eriksson, Barlas and Besevic showed first. We add counts of the failing graphs by order and diameter up to 10 vertices.'
@@ -50,6 +51,7 @@
   site: false
 - kind: Counterexample
   name: Written on the Wall II, conjecture 154
+  pic: wow154
   page: problems/wowii-leftovers.md
   source: Graffiti.pc, conjecture 154
   found: 'Found again by hand with 24 vertices; others had one with 15 first.'
@@ -58,6 +60,7 @@
   first: true
 - kind: Counterexample
   name: Eight more Written on the Wall II conjectures
+  pic: wow308
   page: problems/wowii-rediscovered.md
   source: Graffiti.pc
   found: 'Conjectures 267, 281, 287, 308, 399b, 401b, 422c and 425d, found again; all published earlier by others.'
@@ -66,6 +69,7 @@
   first: true
 - kind: Counterexample
   name: A TxGraffiti conjecture
+  pic: friend
   page: problems/txgraffiti-2507.17780.md
   source: arXiv 2507.17780, 2025
   found: 'The friendship graph F4 is a smallest counterexample; Bıyıkoğlu and arXiv 2606.15761 refuted it first.'
@@ -74,6 +78,7 @@
   first: true
 - kind: Counterexample
   name: Two tree orderings
+  pic: spider
   page: problems/tree-ordering.md
   source: Oboudi, arXiv 1303.3222
   found: 'Both fail, at orders 8 and 10; found first by Beaton and Cameron and by others.'
@@ -82,6 +87,7 @@
   first: true
 - kind: Counterexample
   name: Total acquisition on the triangular grid
+  pic: trigrid
   page: problems/triangular-acquisition.md
   source: arXiv 2612.32412, 2026
   found: 'Refuted by others on 23 December 2026; found again here at n = 23.'
@@ -90,6 +96,7 @@
   first: true
 - kind: Counterexample
   name: Pandey's parity conjecture
+  pic: gp92
   page: problems/real-roots.md
   source: Pandey, arXiv 2601.03293
   found: 'Fails; several others published the failure first, some only days earlier.'
@@ -98,6 +105,7 @@
   first: true
 - kind: Counterexample
   name: Descents on skew tableaux
+  pic: skew
   page: problems/real-roots.md
   source: listed as open
   found: 'The descent polynomial is not always real-rooted; found first by others. The smallest failure found here has 17 cells.'
@@ -106,6 +114,7 @@
   first: true
 - kind: Counterexample
   name: Zombie damage, Conjecture 21
+  pic: zombie21
   page: problems/arxiv-2607.16382-zombie.md
   source: Davila, 2026
   found: 'Refuted by others with a 12-vertex chordal graph; it holds for every chordal graph with at most 9 vertices.'
@@ -114,6 +123,7 @@
   first: true
 - kind: Counterexample
   name: Eight OEIS cellular automaton formulas
+  pic: ca137
   page: problems/oeis-conjectures.md
   source: OEIS A267514, A281739–A281742, A285842, A285945, A285946
   found: 'All fail; each failure was already noted in the entries or by others.'
@@ -122,6 +132,7 @@
   first: true
 - kind: Counterexample
   name: A squarefree power tower
+  pic: tower
   page: problems/oeis-conjectures.md
   source: OEIS A083020
   found: 'Not squarefree whenever n is 18 mod 60, since 31² divides it; refuted earlier by others.'
