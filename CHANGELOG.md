@@ -1,6 +1,10 @@
 # Changelog
 
 ## Unreleased
+- A Review column in the README, RESULTS.md and project-page tables and on the certificate pages: Pending, or what
+  an author has said (the caterpillar theorem is confirmed by its authors; the r-good extension is acknowledged). It
+  comes from a `review` field on each headline entry and findings row. On the project page, What we found now shows
+  only the short mathematical statement (a new `val` field for the findings rows).
 - Second distance eigenvalue (arXiv 1805.09661, Problem 4): the odd-order near misses are K_{a,a+1}, which has
   diameter 2; graphs of diameter at least 3 near complete bipartite graphs stay below the bound
   (`src/remoteness/d2_families.py`).

@@ -107,7 +107,7 @@ def test_certificates_cover_every_headline():
     for e in entries:
         if e.get("headline"):
             page = pages[e["id"] + ".md"]
-            assert "Not yet reviewed" in page and f"verify {e['id']}" in page and e["statement"] in page
+            assert "| **Review** | " in page and f"verify {e['id']}" in page and e["statement"] in page
 
 if __name__ == "__main__":
     for k, f in list(globals().items()):

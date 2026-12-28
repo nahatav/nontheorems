@@ -76,8 +76,9 @@
     anchor: 3-a-brouwer-type-theorem-for-uniform-caterpillars
     page: notes/caterpillar-brouwer.md
     source: "[Alali, Rani, Mir and Nisar 2026](https://doi.org/10.3934/math.2026625), Thm. 3.2"
-    found: "A published theorem that fails: the 10-vertex comb has diameter 6 and breaks the bound, as do longer combs up to diameter 10. The authors have confirmed the error and submitted a corrigendum."
+    found: "A published theorem that fails: the 10-vertex comb has diameter 6 and breaks the bound, as do longer combs up to diameter 10."
     checked: "Exact root intervals; every uniform caterpillar to 15 spine vertices"
+    review: Confirmed by the authors
 
 - id: distance-laplacian-brouwer
   title: Distance Laplacian analog of Brouwer's conjecture (as quoted)

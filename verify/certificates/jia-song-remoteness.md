@@ -10,7 +10,7 @@ Generated from `registry/conjectures.yaml` by `python -m nontheorems tables`. Do
 | **Novelty** | new |
 | **Checked by** | Exact arithmetic; exhaustive search to 10 vertices |
 | **Prior-work search** | 2026-12-25: web, arXiv, survey arXiv 2310.12777. Nothing earlier found |
-| **Expert review** | Not yet reviewed |
+| **Review** | Pending |
 
 ## Check it
 

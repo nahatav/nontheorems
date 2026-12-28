@@ -13,7 +13,7 @@ def findings(path=FINDINGS):
     with open(path, encoding="utf8") as f:
         rows = yaml.safe_load(f) or []
     for r in rows:
-        missing = {"kind", "name", "page", "source", "found"} - set(r)
+        missing = {"kind", "name", "page", "source", "found", "val"} - set(r)
         if missing:
             raise SystemExit(f"{path.name}: row {r.get('name', '?')} lacks {', '.join(sorted(missing))}")
         if not (ROOT / r["page"].split("#")[0]).exists():
@@ -21,9 +21,9 @@ def findings(path=FINDINGS):
     return rows
 
 def findings_table(rows):
-    """Same columns as the counterexample table: statement, source, finding, then the kind of result."""
-    out = ["| Statement | Source | What we found | Kind |", "|:--|:--|:--|:--|"]
-    out += [f"| [**{r['name']}**]({r['page']}) | {r['source']} | {r['found']} | {r['kind']} |" for r in rows]
+    """Same columns as the counterexample table: statement, source, finding, the kind of result, then review."""
+    out = ["| Statement | Source | What we found | Kind | Review |", "|:--|:--|:--|:--|:--|"]
+    out += [f"| [**{r['name']}**]({r['page']}) | {r['source']} | {r['found']} | {r['kind']} | {review(r)} |" for r in rows]
     return "\n".join(out)
 
 # the page's result tabs: each finding kind belongs to one tab, shown with a symbol in the picture column
@@ -33,6 +33,14 @@ TABS = {"Smaller example": "Smaller examples", "Smallest counterexamples": "Smal
 GLYPH = {"Smaller examples": "&lt;", "Equality cases": "=", "Proofs": "&#8718;", "Checked further": "&#8230;"}
 TSTART, TEND = "<!-- results-tabs:start -->", "<!-- results-tabs:end -->"
 
+def review(item):
+    """Review status of a result: Pending until an author or referee has looked at it."""
+    return item.get("review", "Pending")
+
+def review_html(item):
+    r = review(item)
+    return f'<td class="rev{"" if r == "Pending" else " ok"}">{html.escape(r)}</td>'
+
 def findings_html(rows):
     e = html.escape
     for r in rows:
@@ -40,7 +48,7 @@ def findings_html(rows):
             raise SystemExit(f"findings.yaml: kind {r['kind']!r} has no tab on the project page")
     return "\n".join(f'        <tr data-k="{TABS[r["kind"]]}"><td class="pic"><span class="glyph">{GLYPH[TABS[r["kind"]]]}</span></td>'
                      f'<td class="name"><a href="{SITE_BASE}{r["page"]}">{e(r["name"])}</a><span class="pill">{e(r["kind"])}</span></td>'
-                     f'<td class="src">{e(r["source"])}</td><td class="what">{e(r["found"])}</td></tr>'
+                     f'<td class="src">{e(r["source"])}</td><td class="what"><span class="val">{e(r["val"])}</span></td>{review_html(r)}</tr>'
                      for r in rows)
 
 def tabs_html(rows, site_text):
@@ -71,11 +79,11 @@ def views(entries):
     return out
 
 def results_table(entries):
-    rows = ["| Statement | Source | What we found | Checked by |", "|:--|:--|:--|:--|"]
+    rows = ["| Statement | Source | What we found | Checked by | Review |", "|:--|:--|:--|:--|:--|"]
     for e in entries:
         h = e.get("headline")
         if h:
-            rows.append(f"| [**{h['name']}**]({h.get('page') or 'RESULTS.md#' + h['anchor']}) | {h['source']} | {h['found']} | {h.get('checked', '')} |")
+            rows.append(f"| [**{h['name']}**]({h.get('page') or 'RESULTS.md#' + h['anchor']}) | {h['source']} | {h['found']} | {h.get('checked', '')} | {review(h)} |")
     return "\n".join(rows)
 
 def update_readme(entries):
@@ -128,7 +136,7 @@ def certificate(e):
            f"| **Novelty** | {e.get('novelty', '')} |",
            f"| **Checked by** | {h.get('checked', '')} |",
            f"| **Prior-work search** | {pw.get('date', '')}: {', '.join(pw.get('searched', []))}" + (f". Found: {pw['found']}" if pw.get("found") else ". Nothing earlier found") + " |",
-           "| **Expert review** | Not yet reviewed |"]
+           f"| **Review** | {review(h)} |"]
     if objs:
         out.append("| **Objects** | " + ", ".join(f"`{o}`" for o in objs) + " |")
     out += ["", "## Check it", "", "```bash", f"python -m nontheorems verify {e['id']}      # every step below", "```", ""]

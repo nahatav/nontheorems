@@ -10,7 +10,7 @@ Generated from `registry/conjectures.yaml` by `python -m nontheorems tables`. Do
 | **Novelty** | smallest-known |
 | **Checked by** | Exact rational inertia; factored characteristic polynomial |
 | **Prior-work search** | 2026-12-24: arXiv, web, GitHub code. Nothing earlier found |
-| **Expert review** | Not yet reviewed |
+| **Review** | Pending |
 | **Objects** | `KCOapYS^Txzr` |
 
 ## Check it

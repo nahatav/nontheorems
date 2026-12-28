@@ -10,7 +10,7 @@ Generated from `registry/conjectures.yaml` by `python -m nontheorems tables`. Do
 | **Novelty** | new |
 | **Checked by** | Exact root intervals; exhaustive search to 9 vertices |
 | **Prior-work search** | 2026-12-25: web, arXiv, publisher abstract, Mushtaq-Pirzada-Khan 2026. Nothing earlier found |
-| **Expert review** | Not yet reviewed |
+| **Review** | Pending |
 
 ## Check it
 

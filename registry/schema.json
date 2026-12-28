@@ -168,6 +168,10 @@
             "type": "string",
             "description": "Optional reader page linked from the README results table, such as notes/wowii-425e.md"
           },
+          "review": {
+            "type": "string",
+            "description": "Review status shown in the results tables; Pending when absent. Use only what an author or referee has said, e.g. Confirmed by the authors"
+          },
           "source": {
             "type": "string"
           },
