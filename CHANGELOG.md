@@ -1,6 +1,8 @@
 # Changelog
 
 ## Unreleased
+- A new logo: the project page and the paper page use it as their tab icon and phone icon (`docs/figures/logo.png`,
+  turned into the page icons by `docs/figures/make_favicon.py`).
 - Each counterexample that others found first now has its own picture on the project page (the graph, the cellular
   automaton, the tableau shape or the sequence), drawn from `site/data.js` through a `pic:` field in `registry/findings.yaml`.
 - Every result that others refuted or proved first is now listed: on the project page, under its tab and marked
