@@ -2,7 +2,7 @@
 
   validate                 check registry/conjectures.yaml against the schema and that every file it names exists
   verify [ID ...]          run the verify steps (all, or of the given entries); --ci runs only the fast ones; --json FILE saves verdicts
-  tables [--check]         rebuild the results tables (README, RESULTS, site) and docs/REGISTRY.md; --check fails if they are out of date
+  tables [--check]         rebuild the results tables (RESULTS, site) and docs/REGISTRY.md; --check fails if they are out of date
   new ID --title ... --kind arxiv --ref 1806.01821 --statement ... --objects graphs
                            start a problem file and a registry entry
   priorwork "QUERY"        search arXiv, OEIS and GitHub for earlier work, and print the manual checklist

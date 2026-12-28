@@ -1,6 +1,13 @@
 # Changelog
 
 ## Unreleased
+- Every result that others refuted or proved first is now listed: on the project page, under its tab and marked
+  "Refuted first by others" (or "Found first by others", "Proved first by others"), and in a generated "Found first by
+  others" table in RESULTS.md, which replaces the hand-written one. The rows come from `registry/findings.yaml`
+  (`first: true`; `site: false` where the page already has a hand-written row).
+- A new review status, Not contacted, for results whose authors nobody has written to; Pending now means the authors
+  have been written to and have not answered.
+- The README no longer has a results table; it links to the project page, which holds the full list.
 - Prior work found on Zenodo (28 December): the caterpillar theorem (Alali, Rani, Mir and Nisar, Theorem 3.2), the
   distance signless Laplacian conjecture (Alhevaz, Baghipur, Ganie and Pirzada) and the distance Laplacian analog of
   Zhou, Wang and Chai had all been refuted in Zenodo preprints by Zhang, Eriksson, Barlas and Besevic, posted 28

@@ -55,7 +55,7 @@ A tree on 6 vertices has $`M_3 > 42.5 > 42`$. Among connected graphs that are no
 vertices, and 6, 16, 61 and 231 fail on 6, 7, 8 and 9 vertices, all at a middle value of $`k`$. Barlas (Zenodo,
 2 December 2026) and Besevic (Zenodo, 8 December 2026, with the same tree) refuted it first; the counts are what we
 add. The distance Laplacian version of Zhou, Wang and Chai (2025) fails for every path on four or more vertices, as
-Huang, Zhang, Eriksson, Barlas and Besevic had shown, so it is listed under Refuted first by others.
+Huang, Zhang, Eriksson, Barlas and Besevic had shown, so it is listed under Found first by others.
 [Note](notes/distance-brouwer.md) · [search record](problems/distance-laplacian-brouwer.md)
 
 ### 5. Unimodal intervals in the poset of graphs
@@ -122,53 +122,60 @@ that part is not proved.
 
 ## Other findings
 
-Results that are not counterexamples: smaller and further counterexamples to statements others had already refuted,
-corrected equality cases, proofs, and checks taken well past the published range. As far as we know each is new; none
-has been reviewed. The table is generated from `registry/findings.yaml`.
+Results that are not counterexamples: smaller and further counterexamples, corrected equality cases, proofs, and
+checks taken well past the published range. As far as we know each is new; none has been reviewed. Review says
+Pending once the authors have been written to, and Not contacted if nobody has written to them yet. The table is generated from `registry/findings.yaml`.
 
 <!-- findings-table:start -->
 | Statement | Source | What we found | Kind | Review |
 |:--|:--|:--|:--|:--|
 | [**Cops and attacking robbers**](notes/cops-attacking-robbers.md) | Brendle, Lacaze-Masmonteil and Ueckerdt, 2026 | A 13-vertex graph whose attacking cop number exceeds its cop number by 2, one vertex fewer than the published example. A graph needing 4 attacking cops first appears at 12 vertices. | Smaller example | ⏳ Pending |
 | [**Cubic graphs without connected 9-partitions**](notes/cubic-s-partitions.md) | Barát, Blázsik, Máčajová and Mazák, 2026 | A cubic 2-edge-connected graph on 30 vertices whose 45 edges cannot be split into five connected 9-edge pieces, a ring of three of the authors' own blocks. Their construction for 9 has at least 198 vertices. | Smaller example | ⏳ Pending |
-| [**Laplacian spectral radius bounds**](problems/laplacian-radius-bounds.md) | Brankov, Hansen and Stevanović, 2006 | 21 bounds already refuted with 12 or more vertices first fail at 10, the smallest possible. | Smallest counterexamples | ⏳ Pending |
-| [**Zombie damage, Conjecture 22**](problems/arxiv-2607.16382-zombie.md) | Davila, 2026 | Refuted by others first. The smallest counterexamples have 9 vertices; there are 151 of them. | Smallest counterexamples | ⏳ Pending |
-| [**Orders of simple groups are Zumkeller**](problems/oeis-conjectures.md) | OEIS A001034 | Refuted by others at a(175). Among the first 10,000 terms, 148 more fail. | More counterexamples | ⏳ Pending |
+| [**Laplacian spectral radius bounds**](problems/laplacian-radius-bounds.md) | Brankov, Hansen and Stevanović, 2006 | 21 bounds already refuted with 12 or more vertices first fail at 10, the smallest possible. | Smallest counterexamples | ➖ Not contacted |
 | [**Distance Laplacian eigenvalues, Conjecture 5.3**](notes/aouchiche-hansen.md) | Aouchiche and Hansen, 2013 | At 5 vertices a spider ties the path, which was claimed to be the only maximiser. At 4 vertices the star beats the path, so the bound itself fails there, perhaps a misprinted range. | Wrong equality case | ⏳ Pending |
 | [**Remoteness and the least distance eigenvalue**](notes/lin-das-wu-star.md) | Lin, Das and Wu, 2016 | The bound holds, but the star also attains it; the complete graph was said to be the only case. | Wrong equality case | ⏳ Pending |
-| [**Graffiti.pc conjectures**](problems/wowii-leftovers-2.md) | Written on the Wall II | Proofs of 318, 343, 397c, 412b, 412d, 418b and 436c; 343 with computer help. | Proof | ⏳ Pending |
-| [**Three OEIS conjectures**](problems/oeis-conjectures.md) | OEIS A072041, A394407, A256386 | A proof of each. | Proof | ⏳ Pending |
-| [**Semicharacters of finite groups**](problems/semicharacters.md) | Alon, 2011 | The order of the group divides the number of semicharacters for every group of nilpotency class at most 2. | Proof | ⏳ Pending |
+| [**Graffiti.pc conjectures**](problems/wowii-leftovers-2.md) | Written on the Wall II | Proofs of 318, 343, 397c, 412b, 412d, 418b and 436c; 343 with computer help. | Proof | ➖ Not contacted |
+| [**Three OEIS conjectures**](problems/oeis-conjectures.md) | OEIS A072041, A394407, A256386 | A proof of each. | Proof | ➖ Not contacted |
+| [**Semicharacters of finite groups**](problems/semicharacters.md) | Alon, 2011 | The order of the group divides the number of semicharacters for every group of nilpotency class at most 2. | Proof | ➖ Not contacted |
 | [**r-good primes for coloured partitions**](notes/rgood-primes.md) | arXiv 2612.35186, 2026 | Every prime from 61 to 397 is r-good for r = 2 to 5, each with a certificate. The authors' list stops at 59. | Proof | ☑️ Acknowledged by the authors |
-| [**Hamilton paths in vertex-transitive graphs**](problems/dupuis-wagon.md) | Dupuis and Wagon, 2015 | No counterexample among 1,409 graphs up to 306 vertices. The published check stopped at 31. | Range checked | ⏳ Pending |
-| [**Trees with a vertex of degree 4 are not e-positive**](problems/dsw-trees-e-positivity.md) | Dahlberg, She and van Willigenburg, 2020 | Every tree to 24 vertices. The published check stopped at 12. | Range checked | ⏳ Pending |
-| [**Locally irregular colourings of snarks**](problems/december-2026.md#locally-irregular-2-colourings-of-snarks-botler-and-lomenha-arxiv-261237965-conjecture-2-no-counterexample-so-far) | Botler and Lomenha, 2026 | Every snark of girth at least 4 to 24 vertices. The published check stopped at 20. | Range checked | ⏳ Pending |
-| [**Divisor sums c(2^n) mod 4**](problems/arxiv-2612.14686-c6.12.md) | Sarmah and Kalita, 2026 | Holds for every n from 2 to 52. The published check stopped at 30. | Range checked | ⏳ Pending |
-| [**Restricted overpartition congruences**](problems/arxiv-2612.27900-overpartitions.md) | Alanazi and Saikia, 2026 | Holds in every case checked, including k = 6 of Conjecture 7.1 and k = 8 of 7.2, which the authors did not check. | Range checked | ⏳ Pending |
-| [**r-dynamic colourings of planar graphs**](problems/december-2026.md#dynamic-colourings-of-planar-graphs-arxiv-261215099-conjecture-1) | Song, Fan, Chen, Sun and Lai, 2014 | Every connected planar graph to 11 vertices, at every r. | Range checked | ⏳ Pending |
+| [**Hamilton paths in vertex-transitive graphs**](problems/dupuis-wagon.md) | Dupuis and Wagon, 2015 | No counterexample among 1,409 graphs up to 306 vertices. The published check stopped at 31. | Range checked | ➖ Not contacted |
+| [**Trees with a vertex of degree 4 are not e-positive**](problems/dsw-trees-e-positivity.md) | Dahlberg, She and van Willigenburg, 2020 | Every tree to 24 vertices. The published check stopped at 12. | Range checked | ➖ Not contacted |
+| [**Locally irregular colourings of snarks**](problems/december-2026.md#locally-irregular-2-colourings-of-snarks-botler-and-lomenha-arxiv-261237965-conjecture-2-no-counterexample-so-far) | Botler and Lomenha, 2026 | Every snark of girth at least 4 to 24 vertices. The published check stopped at 20. | Range checked | ➖ Not contacted |
+| [**Divisor sums c(2^n) mod 4**](problems/arxiv-2612.14686-c6.12.md) | Sarmah and Kalita, 2026 | Holds for every n from 2 to 52. The published check stopped at 30. | Range checked | ➖ Not contacted |
+| [**Restricted overpartition congruences**](problems/arxiv-2612.27900-overpartitions.md) | Alanazi and Saikia, 2026 | Holds in every case checked, including k = 6 of Conjecture 7.1 and k = 8 of 7.2, which the authors did not check. | Range checked | ➖ Not contacted |
+| [**r-dynamic colourings of planar graphs**](problems/december-2026.md#dynamic-colourings-of-planar-graphs-arxiv-261215099-conjecture-1) | Song, Fan, Chen, Sun and Lai, 2014 | Every connected planar graph to 11 vertices, at every r. | Range checked | ➖ Not contacted |
 <!-- findings-table:end -->
 
-## Refuted first by others
+## Found first by others
 
-These failures had already been published when we found them, and the credit is theirs. Where a row adds something, it says
-what, and the larger additions also appear above or under Other findings.
+These had already been refuted or proved by others when we found them, and the credit is theirs. Where a row adds
+something, it says what. The project page lists them too, marked as found first by others. The table is generated
+from `registry/findings.yaml`.
 
-| Statement | Source | What we add |
-|:--|:--|:--|
-| [WOWII 154](problems/wowii-leftovers.md) | Written on the Wall II | Found again by hand with 24 vertices; others had one with 15 |
-| [WOWII 267, 281, 287, 308, 399b, 401b, 422c and 425d](problems/wowii-rediscovered.md) | Written on the Wall II | Found again |
-| [Oboudi's two tree orderings](problems/tree-ordering.md) | arXiv 1303.3222 | Found again |
-| [Total acquisition on the triangular grid](problems/triangular-acquisition.md) | arXiv 2612.32412, Conjecture 5.21 | Found again |
-| [Pandey's parity conjecture](problems/real-roots.md) | arXiv 2601.03293, Conjecture 4.1 | Found again |
-| [Descents on skew tableaux](problems/real-roots.md) | listed as open | Found again; smallest failure found has 17 cells |
-| [Eight OEIS cellular automaton formulas](problems/oeis-conjectures.md) | OEIS | Found again |
-| [OEIS A083020](problems/oeis-conjectures.md) | OEIS | Found again |
-| [OEIS A001034](problems/oeis-conjectures.md) | OEIS | 148 later failures among the first 10,000 terms |
-| [Zombie damage, Conjectures 21 and 22](problems/arxiv-2607.16382-zombie.md) | Davila, arXiv 2607.16382 | For 22, the smallest counterexamples have 9 vertices |
-| [Eccentricity minus remoteness](notes/aouchiche-hansen.md) | Aouchiche and Hansen, 2011 | Found again: for odd $`n`$ the path, not the cycle, attains the bound. Yılmaz (Zenodo, 30 November 2026) proved the bound and gave the path first |
-| [Distance Laplacian analog of Brouwer's conjecture](problems/distance-laplacian-brouwer.md) | Zhou, Wang and Chai, 2025 | Found again; counts of failures by order and diameter to 10 vertices |
-| [Theorem 3.2 on uniform caterpillars](notes/caterpillar-brouwer.md) | Alali, Rani, Mir and Nisar, 2026 | Found again; confirmed by the authors (section 3) |
-| [Distance signless Laplacian sums](notes/distance-brouwer.md) | Alhevaz, Baghipur, Ganie and Pirzada, 2021 | Found again; none fails below 6 vertices, and counts to 9 (section 4) |
+<!-- known-table:start -->
+| Statement | Source | What we found | Kind | Review |
+|:--|:--|:--|:--|:--|
+| [**Distance Laplacian analog of Brouwer's conjecture**](problems/distance-laplacian-brouwer.md) | Zhou, Wang and Chai, 2025 | Every path on four or more vertices fails, as Huang, Zhang, Eriksson, Barlas and Besevic showed first. We add counts of the failing graphs by order and diameter up to 10 vertices. | Counterexample | ➖ Not contacted |
+| [**Theorem 3.2 on uniform caterpillars**](notes/caterpillar-brouwer.md) | Alali, Rani, Mir and Nisar, 2026 | Zhang and Barlas posted the same combs first. The authors have confirmed the error. | Counterexample | ✅ Confirmed by the authors |
+| [**Distance signless Laplacian sums**](notes/distance-brouwer.md) | Alhevaz, Baghipur, Ganie and Pirzada, 2021 | Barlas and Besevic refuted it first, Besevic with the same tree. We add that nothing fails below 6 vertices, and the counts up to 9. | Counterexample | ⏳ Pending |
+| [**Intersecting partitions**](notes/intersecting-partitions.md) | Borg, 2016 | Person and Schweser refuted it first. We add the first failures, at (n, k) = (29, 8) and at n = 57. | Counterexample | ⏳ Pending |
+| [**Eigenvalues between −1 and 0**](notes/wocjan-elphick.md) | Wocjan and Elphick, 2017 | Withdrawn by its authors after a 31-vertex example. We add the smallest counterexample, with 12 vertices. | Counterexample | ⏳ Pending |
+| [**Written on the Wall II, conjecture 154**](problems/wowii-leftovers.md) | Graffiti.pc, conjecture 154 | Found again by hand with 24 vertices; others had one with 15 first. | Counterexample | ➖ Not contacted |
+| [**Eight more Written on the Wall II conjectures**](problems/wowii-rediscovered.md) | Graffiti.pc | Conjectures 267, 281, 287, 308, 399b, 401b, 422c and 425d, found again; all published earlier by others. | Counterexample | ➖ Not contacted |
+| [**A TxGraffiti conjecture**](problems/txgraffiti-2507.17780.md) | arXiv 2507.17780, 2025 | The friendship graph F4 is a smallest counterexample; Bıyıkoğlu and arXiv 2606.15761 refuted it first. | Counterexample | ➖ Not contacted |
+| [**Two tree orderings**](problems/tree-ordering.md) | Oboudi, arXiv 1303.3222 | Both fail, at orders 8 and 10; found first by Beaton and Cameron and by others. | Counterexample | ➖ Not contacted |
+| [**Total acquisition on the triangular grid**](problems/triangular-acquisition.md) | arXiv 2612.32412, 2026 | Refuted by others on 23 December 2026; found again here at n = 23. | Counterexample | ➖ Not contacted |
+| [**Pandey's parity conjecture**](problems/real-roots.md) | Pandey, arXiv 2601.03293 | Fails; several others published the failure first, some only days earlier. | Counterexample | ➖ Not contacted |
+| [**Descents on skew tableaux**](problems/real-roots.md) | listed as open | The descent polynomial is not always real-rooted; found first by others. The smallest failure found here has 17 cells. | Counterexample | ➖ Not contacted |
+| [**Zombie damage, Conjecture 21**](problems/arxiv-2607.16382-zombie.md) | Davila, 2026 | Refuted by others with a 12-vertex chordal graph; it holds for every chordal graph with at most 9 vertices. | Counterexample | ➖ Not contacted |
+| [**Eight OEIS cellular automaton formulas**](problems/oeis-conjectures.md) | OEIS A267514, A281739–A281742, A285842, A285945, A285946 | All fail; each failure was already noted in the entries or by others. | Counterexample | ➖ Not contacted |
+| [**A squarefree power tower**](problems/oeis-conjectures.md) | OEIS A083020 | Not squarefree whenever n is 18 mod 60, since 31² divides it; refuted earlier by others. | Counterexample | ➖ Not contacted |
+| [**Zombie damage, Conjecture 22**](problems/arxiv-2607.16382-zombie.md) | Davila, 2026 | Refuted by others first. The smallest counterexamples have 9 vertices; there are 151 of them. | Smallest counterexamples | ➖ Not contacted |
+| [**Orders of simple groups are Zumkeller**](problems/oeis-conjectures.md) | OEIS A001034 | Refuted by others at a(175). Among the first 10,000 terms, 148 more fail. | More counterexamples | ➖ Not contacted |
+| [**Eccentricity minus remoteness**](notes/aouchiche-hansen.md) | Aouchiche and Hansen, 2011 | For odd n the path, not the cycle, attains the bound. Yılmaz proved the bound and gave the path first. | Wrong equality case | ⏳ Pending |
+| [**Positive and negative eigenvalues against cycles**](problems/signature-cycles.md) | Ma, Yang and Li, 2013 | A full proof written here; another person claimed a proof first. | Proof | ➖ Not contacted |
+| [**Slow colouring of Ferrers rook graphs**](problems/arxiv-2612.32287-slowcolor.md) | Mahoney and Rose, arXiv 2612.32287 | Proved by others in Lean on 24 December 2026; our exact solver agrees on every case checked. | Proof | ➖ Not contacted |
+<!-- known-table:end -->
 
 ## Searched without success
 

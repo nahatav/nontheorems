@@ -1,11 +1,11 @@
-"""Build human-readable views from the registry: the results tables in README.md, RESULTS.md and site/index.html
-(each between markers), docs/REGISTRY.md and the certificate pages."""
+"""Build human-readable views from the registry: the results tables in RESULTS.md and site/index.html (each between
+markers), docs/REGISTRY.md and the certificate pages."""
 import html
 import yaml
 from .registry import ROOT
 
-START, END = "<!-- results-table:start -->", "<!-- results-table:end -->"
 FSTART, FEND = "<!-- findings-table:start -->", "<!-- findings-table:end -->"
+KSTART, KEND = "<!-- known-table:start -->", "<!-- known-table:end -->"
 FINDINGS = ROOT / "registry" / "findings.yaml"
 SITE_BASE = "https://github.com/nahatav/nontheorems/blob/main/"
 
@@ -21,20 +21,22 @@ def findings(path=FINDINGS):
     return rows
 
 def findings_table(rows):
-    """Same columns as the counterexample table: statement, source, finding, the kind of result, then review."""
+    """Statement, source, finding, the kind of result, then review."""
     out = ["| Statement | Source | What we found | Kind | Review |", "|:--|:--|:--|:--|:--|"]
     out += [f"| [**{r['name']}**]({r['page']}) | {r['source']} | {r['found']} | {r['kind']} | {review(r)} |" for r in rows]
     return "\n".join(out)
 
 # the page's result tabs: each finding kind belongs to one tab, shown with a symbol in the picture column
-TABS = {"Smaller example": "Smaller examples", "Smallest counterexamples": "Smaller examples",
+TABS = {"Counterexample": "Counterexamples", "Smaller example": "Smaller examples", "Smallest counterexamples": "Smaller examples",
         "More counterexamples": "Smaller examples", "Wrong equality case": "Equality cases",
         "Proof": "Proofs", "Range checked": "Checked further"}
-GLYPH = {"Smaller examples": "&lt;", "Equality cases": "=", "Proofs": "&#8718;", "Checked further": "&#8230;"}
+GLYPH = {"Counterexamples": "&#215;", "Smaller examples": "&lt;", "Equality cases": "=", "Proofs": "&#8718;", "Checked further": "&#8230;"}
 TSTART, TEND = "<!-- results-tabs:start -->", "<!-- results-tabs:end -->"
 
 # review status -> (symbol for Markdown, short label, CSS class). The status text is free, but must start with one of these.
-REVIEW = {"Pending": ("⏳", "Pending", "pend"), "Confirmed": ("✅", "Confirmed", "conf"), "Acknowledged": ("☑️", "Acknowledged", "ack")}
+# Pending: the authors have been written to and have not answered. Not contacted: nobody has written to them.
+REVIEW = {"Pending": ("⏳", "Pending", "pend"), "Confirmed": ("✅", "Confirmed", "conf"), "Acknowledged": ("☑️", "Acknowledged", "ack"),
+          "Not contacted": ("➖", "Not contacted", "none")}
 # small inline icons for the project page, coloured by the CSS class
 REVIEW_SVG = {
     "pend": '<svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.6"/>'
@@ -42,7 +44,9 @@ REVIEW_SVG = {
     "conf": '<svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7.5" fill="currentColor"/>'
             '<path d="M4.8 8.2l2.2 2.2 4.3-4.6" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>',
     "ack": '<svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.6"/>'
-           '<path d="M5 8.2l2 2 4-4.3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>'}
+           '<path d="M5 8.2l2 2 4-4.3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    "none": '<svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.6"/>'
+            '<path d="M5 8h6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>'}
 
 def _status(item):
     r = item.get("review", "Pending")
@@ -59,21 +63,32 @@ def review_html(item):
     r, (_, short, cls) = _status(item)
     return f'<td class="rev {cls}" title="{html.escape(r)}">{REVIEW_SVG[cls]}{html.escape(short)}</td>'
 
+def first_pill(r):
+    """The label for a result that others published first."""
+    return {"Proof": "Proved first by others", "Wrong equality case": "Found first by others"}.get(r["kind"], "Refuted first by others")
+
+def on_site(rows):
+    return [r for r in rows if r.get("site", True)]
+
 def findings_html(rows):
     e = html.escape
     for r in rows:
         if r["kind"] not in TABS:
             raise SystemExit(f"findings.yaml: kind {r['kind']!r} has no tab on the project page")
+    def pills(r):
+        out = "" if r["kind"] == "Counterexample" else f'<span class="pill">{e(r["kind"])}</span>'
+        return out + (f'<span class="pill">{first_pill(r)}</span>' if r.get("first") else "")
     return "\n".join(f'        <tr data-k="{TABS[r["kind"]]}"><td class="pic"><span class="glyph">{GLYPH[TABS[r["kind"]]]}</span></td>'
-                     f'<td class="name"><a href="{SITE_BASE}{r["page"]}">{e(r["name"])}</a><span class="pill">{e(r["kind"])}</span></td>'
+                     f'<td class="name"><a href="{SITE_BASE}{r["page"]}">{e(r["name"])}</a>{pills(r)}</td>'
                      f'<td class="src">{e(r["source"])}</td><td class="what"><span class="val">{e(r["val"])}</span></td>{review_html(r)}</tr>'
-                     for r in rows)
+                     for r in on_site(rows))
 
 def tabs_html(rows, site_text):
-    """One button per tab with its count; Counterexamples is first and selected."""
+    """One button per tab with its count; Counterexamples is first and selected. site_text already holds every row."""
     counts = {"Counterexamples": site_text.count('<tr data-k="Counterexamples">')}
-    for r in rows:
-        counts[TABS[r["kind"]]] = counts.get(TABS[r["kind"]], 0) + 1
+    for r in on_site(rows):
+        if TABS[r["kind"]] != "Counterexamples":
+            counts[TABS[r["kind"]]] = counts.get(TABS[r["kind"]], 0) + 1
     return "".join(f'<button class="chip{" on" if k == "Counterexamples" else ""}" data-k="{k}" '
                    f'aria-pressed="{str(k == "Counterexamples").lower()}">{k} <b>{n}</b></button>' for k, n in counts.items())
 
@@ -86,23 +101,13 @@ def _replace(text, start, end, body, name):
 def views(entries):
     """The new text of every file that holds a generated table, keyed by path."""
     rows, out = findings(), {}
-    readme = ROOT / "README.md"
-    t = _replace(readme.read_text(encoding="utf8"), START, END, results_table(entries), readme.name)
-    out[readme] = _replace(t, FSTART, FEND, findings_table(rows), readme.name) if FSTART in t else t
     res = ROOT / "RESULTS.md"
-    out[res] = _replace(res.read_text(encoding="utf8"), FSTART, FEND, findings_table(rows), res.name)
+    t = _replace(res.read_text(encoding="utf8"), FSTART, FEND, findings_table([r for r in rows if not r.get("first")]), res.name)
+    out[res] = _replace(t, KSTART, KEND, findings_table([r for r in rows if r.get("first")]), res.name)
     site = ROOT / "site" / "index.html"
     t = _replace(site.read_text(encoding="utf8"), FSTART, FEND, findings_html(rows), site.name)
     out[site] = _replace(t, TSTART, TEND, tabs_html(rows, t), site.name)
     return out
-
-def results_table(entries):
-    rows = ["| Statement | Source | What we found | Checked by | Review |", "|:--|:--|:--|:--|:--|"]
-    for e in entries:
-        h = e.get("headline")
-        if h:
-            rows.append(f"| [**{h['name']}**]({h.get('page') or 'RESULTS.md#' + h['anchor']}) | {h['source']} | {h['found']} | {h.get('checked', '')} | {review(h)} |")
-    return "\n".join(rows)
 
 def update_readme(entries):
     """Write every generated table; return True if any file changed."""

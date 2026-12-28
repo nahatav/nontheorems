@@ -1,6 +1,6 @@
 # The registry: one entry per conjecture this project has worked on. Schema: registry/schema.json.
 # `python -m nontheorems validate` checks it, `python -m nontheorems verify` runs every `verify` step,
-# and `python -m nontheorems tables` rebuilds the README results table and docs/REGISTRY.md from it.
+# and `python -m nontheorems tables` rebuilds the results tables in RESULTS.md and on the project page, and docs/REGISTRY.md, from it.
 
 # ---------------------------------------------------------------- refuted, not found earlier
 - id: wowii-425e

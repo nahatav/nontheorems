@@ -1,6 +1,133 @@
-# Results that are not counterexamples, shown in README.md, RESULTS.md and site/index.html.
-# Edit here, then run python -m nontheorems tables. val is the short math shown on the project page;
-# review defaults to Pending. Keep rows grouped by kind.
+# Results that are not new counterexamples, shown in RESULTS.md and site/index.html.
+# Edit here, then run python -m nontheorems tables. val is the short math shown on the project page.
+# review: Pending once the authors have been written to, Not contacted if nobody has been, or what an author has said.
+# first: true marks a result that others published first; those rows go to the "Found first by others" table in
+# RESULTS.md. site: false keeps a row off the project page, where it already has a hand-written row. Keep rows
+# grouped by kind.
+- kind: Counterexample
+  name: Distance Laplacian analog of Brouwer's conjecture
+  page: problems/distance-laplacian-brouwer.md
+  source: Zhou, Wang and Chai, 2025
+  found: 'Every path on four or more vertices fails, as Huang, Zhang, Eriksson, Barlas and Besevic showed first. We add counts of the failing graphs by order and diameter up to 10 vertices.'
+  val: '\(U_2(P_4) = 13 + \sqrt5 > 14\)'
+  review: Not contacted
+  first: true
+- kind: Counterexample
+  name: Theorem 3.2 on uniform caterpillars
+  page: notes/caterpillar-brouwer.md
+  source: Alali, Rani, Mir and Nisar, 2026
+  found: 'Zhang and Barlas posted the same combs first. The authors have confirmed the error.'
+  val: ''
+  review: Confirmed by the authors
+  first: true
+  site: false
+- kind: Counterexample
+  name: Distance signless Laplacian sums
+  page: notes/distance-brouwer.md
+  source: Alhevaz, Baghipur, Ganie and Pirzada, 2021
+  found: 'Barlas and Besevic refuted it first, Besevic with the same tree. We add that nothing fails below 6 vertices, and the counts up to 9.'
+  val: ''
+  review: Pending
+  first: true
+  site: false
+- kind: Counterexample
+  name: Intersecting partitions
+  page: notes/intersecting-partitions.md
+  source: Borg, 2016
+  found: 'Person and Schweser refuted it first. We add the first failures, at (n, k) = (29, 8) and at n = 57.'
+  val: ''
+  review: Pending
+  first: true
+  site: false
+- kind: Counterexample
+  name: Eigenvalues between −1 and 0
+  page: notes/wocjan-elphick.md
+  source: Wocjan and Elphick, 2017
+  found: 'Withdrawn by its authors after a 31-vertex example. We add the smallest counterexample, with 12 vertices.'
+  val: ''
+  review: Pending
+  first: true
+  site: false
+- kind: Counterexample
+  name: Written on the Wall II, conjecture 154
+  page: problems/wowii-leftovers.md
+  source: Graffiti.pc, conjecture 154
+  found: 'Found again by hand with 24 vertices; others had one with 15 first.'
+  val: '\(n = 24\); earlier example has 15'
+  review: Not contacted
+  first: true
+- kind: Counterexample
+  name: Eight more Written on the Wall II conjectures
+  page: problems/wowii-rediscovered.md
+  source: Graffiti.pc
+  found: 'Conjectures 267, 281, 287, 308, 399b, 401b, 422c and 425d, found again; all published earlier by others.'
+  val: '267, 281, 287, 308, 399b, 401b, 422c, 425d'
+  review: Not contacted
+  first: true
+- kind: Counterexample
+  name: A TxGraffiti conjecture
+  page: problems/txgraffiti-2507.17780.md
+  source: arXiv 2507.17780, 2025
+  found: 'The friendship graph F4 is a smallest counterexample; Bıyıkoğlu and arXiv 2606.15761 refuted it first.'
+  val: '\(F_4\): \(\mu^* = 4\), \(H = 18/5\)'
+  review: Not contacted
+  first: true
+- kind: Counterexample
+  name: Two tree orderings
+  page: problems/tree-ordering.md
+  source: Oboudi, arXiv 1303.3222
+  found: 'Both fail, at orders 8 and 10; found first by Beaton and Cameron and by others.'
+  val: '\(n = 8\) and \(n = 10\)'
+  review: Not contacted
+  first: true
+- kind: Counterexample
+  name: Total acquisition on the triangular grid
+  page: problems/triangular-acquisition.md
+  source: arXiv 2612.32412, 2026
+  found: 'Refuted by others on 23 December 2026; found again here at n = 23.'
+  val: '\(n = 23\)'
+  review: Not contacted
+  first: true
+- kind: Counterexample
+  name: Pandey's parity conjecture
+  page: problems/real-roots.md
+  source: Pandey, arXiv 2601.03293
+  found: 'Fails; several others published the failure first, some only days earlier.'
+  val: 'Conjecture 4.1'
+  review: Not contacted
+  first: true
+- kind: Counterexample
+  name: Descents on skew tableaux
+  page: problems/real-roots.md
+  source: listed as open
+  found: 'The descent polynomial is not always real-rooted; found first by others. The smallest failure found here has 17 cells.'
+  val: '17 cells, shape (15,8)/(6)'
+  review: Not contacted
+  first: true
+- kind: Counterexample
+  name: Zombie damage, Conjecture 21
+  page: problems/arxiv-2607.16382-zombie.md
+  source: Davila, 2026
+  found: 'Refuted by others with a 12-vertex chordal graph; it holds for every chordal graph with at most 9 vertices.'
+  val: '12-vertex chordal graph'
+  review: Not contacted
+  first: true
+- kind: Counterexample
+  name: Eight OEIS cellular automaton formulas
+  page: problems/oeis-conjectures.md
+  source: OEIS A267514, A281739–A281742, A285842, A285945, A285946
+  found: 'All fail; each failure was already noted in the entries or by others.'
+  val: '8 formulas'
+  review: Not contacted
+  first: true
+- kind: Counterexample
+  name: A squarefree power tower
+  page: problems/oeis-conjectures.md
+  source: OEIS A083020
+  found: 'Not squarefree whenever n is 18 mod 60, since 31² divides it; refuted earlier by others.'
+  val: '\(31^2 \mid 3^{3^n} + 2\), \(n \equiv 18 \pmod{60}\)'
+  review: Not contacted
+  first: true
 - kind: Smaller example
   name: Cops and attacking robbers
   page: notes/cops-attacking-robbers.md
@@ -19,18 +146,31 @@
   source: Brankov, Hansen and Stevanović, 2006
   found: 21 bounds already refuted with 12 or more vertices first fail at 10, the smallest possible.
   val: '21 bounds first fail at \(n = 10\)'
+  review: Not contacted
 - kind: Smallest counterexamples
   name: Zombie damage, Conjecture 22
   page: problems/arxiv-2607.16382-zombie.md
   source: Davila, 2026
   found: Refuted by others first. The smallest counterexamples have 9 vertices; there are 151 of them.
   val: '151 counterexamples at \(n = 9\)'
+  review: Not contacted
+  first: true
 - kind: More counterexamples
   name: Orders of simple groups are Zumkeller
   page: problems/oeis-conjectures.md
   source: OEIS A001034
   found: Refuted by others at a(175). Among the first 10,000 terms, 148 more fail.
   val: '148 more failures below \(a(10^4)\)'
+  review: Not contacted
+  first: true
+- kind: Wrong equality case
+  name: Eccentricity minus remoteness
+  page: notes/aouchiche-hansen.md
+  source: Aouchiche and Hansen, 2011
+  found: 'For odd n the path, not the cycle, attains the bound. Yılmaz proved the bound and gave the path first.'
+  val: 'odd \(n\): extremal graph \(P_n\), not \(C_n\)'
+  review: Pending
+  first: true
 - kind: Wrong equality case
   name: Distance Laplacian eigenvalues, Conjecture 5.3
   page: notes/aouchiche-hansen.md
@@ -49,18 +189,21 @@
   source: Written on the Wall II
   found: Proofs of 318, 343, 397c, 412b, 412d, 418b and 436c; 343 with computer help.
   val: '318, 343, 397c, 412b, 412d, 418b, 436c'
+  review: Not contacted
 - kind: Proof
   name: Three OEIS conjectures
   page: problems/oeis-conjectures.md
   source: OEIS A072041, A394407, A256386
   found: A proof of each.
   val: 'all three proved'
+  review: Not contacted
 - kind: Proof
   name: Semicharacters of finite groups
   page: problems/semicharacters.md
   source: Alon, 2011
   found: The order of the group divides the number of semicharacters for every group of nilpotency class at most 2.
   val: '\(\lvert G\rvert \mid s(G)\) for class \(\le 2\)'
+  review: Not contacted
 - kind: Proof
   name: r-good primes for coloured partitions
   page: notes/rgood-primes.md
@@ -68,39 +211,61 @@
   found: Every prime from 61 to 397 is r-good for r = 2 to 5, each with a certificate. The authors' list stops at 59.
   val: '\(61 \le p \le 397\), \(r = 2, \dots, 5\)'
   review: Acknowledged by the authors
+- kind: Proof
+  name: Positive and negative eigenvalues against cycles
+  page: problems/signature-cycles.md
+  source: Ma, Yang and Li, 2013
+  found: 'A full proof written here; another person claimed a proof first.'
+  val: '\(-c_3 \le p - n \le c_5\)'
+  review: Not contacted
+  first: true
+- kind: Proof
+  name: Slow colouring of Ferrers rook graphs
+  page: problems/arxiv-2612.32287-slowcolor.md
+  source: Mahoney and Rose, arXiv 2612.32287
+  found: 'Proved by others in Lean on 24 December 2026; our exact solver agrees on every case checked.'
+  val: 'Conjectures 3.10–3.12'
+  review: Not contacted
+  first: true
 - kind: Range checked
   name: Hamilton paths in vertex-transitive graphs
   page: problems/dupuis-wagon.md
   source: Dupuis and Wagon, 2015
   found: No counterexample among 1,409 graphs up to 306 vertices. The published check stopped at 31.
   val: '\(n \le 306\) (published: 31)'
+  review: Not contacted
 - kind: Range checked
   name: Trees with a vertex of degree 4 are not e-positive
   page: problems/dsw-trees-e-positivity.md
   source: Dahlberg, She and van Willigenburg, 2020
   found: Every tree to 24 vertices. The published check stopped at 12.
   val: '\(n \le 24\) (published: 12)'
+  review: Not contacted
 - kind: Range checked
   name: Locally irregular colourings of snarks
   page: "problems/december-2026.md#locally-irregular-2-colourings-of-snarks-botler-and-lomenha-arxiv-261237965-conjecture-2-no-counterexample-so-far"
   source: Botler and Lomenha, 2026
   found: Every snark of girth at least 4 to 24 vertices. The published check stopped at 20.
   val: '\(n \le 24\) (published: 20)'
+  review: Not contacted
 - kind: Range checked
   name: Divisor sums c(2^n) mod 4
   page: problems/arxiv-2612.14686-c6.12.md
   source: Sarmah and Kalita, 2026
   found: Holds for every n from 2 to 52. The published check stopped at 30.
   val: '\(2 \le n \le 52\) (published: 30)'
+  review: Not contacted
 - kind: Range checked
   name: Restricted overpartition congruences
   page: problems/arxiv-2612.27900-overpartitions.md
   source: Alanazi and Saikia, 2026
   found: Holds in every case checked, including k = 6 of Conjecture 7.1 and k = 8 of 7.2, which the authors did not check.
   val: 'new cases \(k = 6\) (7.1), \(k = 8\) (7.2)'
+  review: Not contacted
 - kind: Range checked
   name: r-dynamic colourings of planar graphs
   page: "problems/december-2026.md#dynamic-colourings-of-planar-graphs-arxiv-261215099-conjecture-1"
   source: Song, Fan, Chen, Sun and Lai, 2014
   found: Every connected planar graph to 11 vertices, at every r.
   val: '\(n \le 11\), every \(r\)'
+  review: Not contacted
