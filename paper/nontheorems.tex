@@ -110,6 +110,11 @@ explicit object whose properties can be recomputed from the original definitions
 Exact arithmetic is used wherever possible, since rounding can make a true inequality appear to fail when its two sides nearly agree. Selected
 results have been verified in the proof assistant Lean~\citep{lean}, where correctness rests on a small trusted kernel.
 
+The framework is assembled almost entirely from existing tools. Conjectures are taken from the literature and the OEIS, exhaustive
+generation relies on nauty, finite cases are handed to standard satisfiability and integer-programming solvers, heuristic searches follow
+the score-based methods described above, proofs are checked in Lean, and the proof attempts are made by general-purpose language models.
+What the framework adds is the way these parts are connected: a failed proof decides where the established search methods are applied.
+
 \section{Results and outlook}
 
 We have examined 114 conjectures and families of related conjectures, most of them in graph theory, and 23 are now known to be false. Fifteen of these had already been refuted by others, who

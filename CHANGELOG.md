@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- The paper says which existing tools the framework is built from. The paper's web address now opens the PDF directly.
 - The paper is now the COLM preprint version: the same text in the COLM template, with the framework figure and
   author-year citations (`paper/nontheorems.tex`, `references.bib`, `preprint.sty`, `preprint.bst`, `paper/figures/`).
 - The project page's buttons are now Code, Paper and Contribute; Notes and Conjectures are gone.
