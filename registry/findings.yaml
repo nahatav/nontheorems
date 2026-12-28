@@ -60,7 +60,7 @@
   page: problems/oeis-conjectures.md
   source: OEIS A072041, A394407, A256386
   found: A proof of each.
-  val: 'A072041, A394407, A256386'
+  val: 'all three proved'
 - kind: Proof
   name: Semicharacters of finite groups
   page: problems/semicharacters.md
