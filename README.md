@@ -43,6 +43,12 @@ proof that can be checked by hand wherever the result allows one, and a script t
 [RESULTS.md](RESULTS.md) has the rest: smaller examples, wrong equality cases and proofs, failures that others
 published first, and the conjectures that survived, with the range searched.
 
+Some of these may have been found before. Before calling a result new we search arXiv, Zenodo, GitHub, the web and
+the papers that cite the source, but refutations now often appear first as preprints or in repositories, sometimes in
+the same week as ours, and a search can miss them. When earlier work turns up, the result is credited to its authors
+and moved to the failures published first by others; three were moved this way on 28 December 2026. If you know of
+earlier work on anything here, please [open an issue](https://github.com/nahatav/nontheorems/issues).
+
 ## Check a result
 
 ```bash

@@ -4,9 +4,12 @@
 
 Each counterexample below has a note written as a short paper, with the statement, the counterexample, a proof and a script
 that checks it, and a problem page with the full record of what was searched. "New" means that searches of arXiv,
-Zenodo, GitHub and the web, dated in each registry entry, found nothing earlier; they can miss things. Sections 3, 4,
-6 and 7 had been refuted before by others, who are credited there; each says what we add. Nothing here has been peer reviewed. Each counterexample has been confirmed by two independent programs,
-but an expert still needs to confirm that we read each conjecture as its authors meant it.
+Zenodo, GitHub, the web and the papers citing the source, dated in each registry entry, found nothing earlier. Those
+searches can miss things: refutations now often appear first as preprints or in repositories, sometimes in the same
+week as ours, so any result here may turn out to have been found before. Sections 3, 4, 6 and 7 had been refuted
+before by others, who are credited there; each says what we add. If you know of earlier work on any result, please
+[open an issue](https://github.com/nahatav/nontheorems/issues). Nothing here has been peer reviewed. Each counterexample has been confirmed by two
+independent programs, but an expert still needs to confirm that we read each conjecture as its authors meant it.
 
 <p align="center"><img src="docs/figures/wowii-425e.png" width="520" alt="A 12-vertex graph. A smallest independent dominating set of 5 vertices is filled in blue; the single vertex in fewest triangles and the single neighbour dominator are outlined."></p>
 <p align="center"><sub>Figure 1. A smallest counterexample to conjecture 425e. It needs five vertices (blue) where the conjecture allows four.</sub></p>
