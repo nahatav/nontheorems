@@ -1,0 +1,190 @@
+# Erdős counterexample hunt: log (from 28 December 2026)
+
+Goal: disprove an Erdős problem (or a conjecture attached to one) with an explicit, independently verified counterexample.
+Working files outside the repo: the scratchpad folder `erdos/` (database, Lean statements, problem pages).
+
+## Sources gathered
+- teorth/erdosproblems `data/problems.yaml` (1221 problems; 614 open, falsifiable, decidable or verifiable).
+- google-deepmind/formal-conjectures `FormalConjectures/ErdosProblems` (1115 files): 746 open research statements, 154 of them
+  with no asymptotic language (111 problems) — the pool where one finite object can be a counterexample.
+- lefttosolve2/open-math-agents catalog (AI-agent registry; many Erdős statements already settled there in Lean).
+- Every open problem page on erdosproblems.com, including its "Recent developments" box.
+
+## Screened and dropped (prior art first)
+- 883 (coprime graph, all odd cycles): proved for every n in Lean on 2 Dec 2026 (hamiltoneyeinc/erdos883-lean).
+- 931: counterexample already found by AlphaProof; an affirmative proof of the intended version is claimed.
+- 811: K4 settled by Clemen–Wagner; C6 claimed proved in Lean.
+- 213: uniform upper bound now unconditional (Bombieri–Lang resolved), so the answer is already no for large n.
+- 132: a counterexample needs every distance except the diameter to occur more than n times; with about n/2 distinct
+  distances at best, that is essentially impossible for small n, and a proof of n^{1/32768} many such distances is claimed.
+- 719: claimed proved for all large r.
+
+## Current lead
+- Problem 10, Granville–Soundararajan variant: every odd integer is a prime plus at most three powers of 2.
+  A counterexample has to come from a covering-congruence obstruction (random failure is hopeless: about (log n)^2 representations).
+
+## 28 Dec, morning: #778, #203, #1186
+- #778 (clique game): Bob's win is computer-verified for 3 ≤ n ≤ 8 (Cambie et al., arXiv 2505.03497); n = 9 has 36 edges,
+  beyond an exhaustive game search here. Dropped.
+- #203 (is there m, (m,6)=1, with every 2^k 3^l m + 1 composite?): a real open covering problem. Forum (veljjanoski, Sep 2026)
+  reports greedy/local search plateaus at 72–76% coverage. Our analysis: a covering reduces to one dimension exactly when the
+  joint quotient of the lattices is cyclic, which forces, for every prime r, all primes p with r | |<2,3> mod p| to share one
+  "slope" (the classes of 2 and 3 in H_p/H_p^r). Already for r = 2 the small primes split three ways
+  (5, 19, 43 | 7, 17, 31, 41, 73 | 11, 13, 37), so a one-dimensional covering has far too little density. Not pursued further.
+- #1186 (PRS conjecture δ_3 = 117/2192 for monochromatic 3-APs in 2-colourings of [n]): reduced exactly to
+  δ_3 = 1/16 + min over μ:[0,1]→[−1,1] of (1/4)∬_{0<2b−a≤1} μ(a)μ(b) + (1/16)(∫μ)², using the identity of PRS; parity
+  splits and fine-scale mixing cannot help. Checked against brute-force counts. Tabu search from random starts on 200,
+  1096 and 1999 cells always returns the PRS 12-block colouring (0.0533759). Evidence for the conjecture; no counterexample.
+- #1160 (sum form): Σ_{n<2^m} g(n) ≤ g(2^m) holds for m = 7..10 from the OEIS A000001 table (fails for m ≤ 6, as stated).
+- #458: our 25 Dec survey said a failure needs two prime squares in one prime gap. That is incomplete: three prime powers
+  with exponents 2, 3 and 5 (or 6) in one gap would also do, since 1/2 + 1/3 + 1/5 > 1. Checked directly for p_k < 10^8,
+  and up to 10^24 by listing every pair of prime powers within 3000 of each other: only five prime gaps contain two or
+  more prime powers ((7,11), (23,29), (113,127), (2179,2203), (32749,32771)), none fails. Still no counterexample.
+- #835, #850, #647, #261, #366, #364, #7: existence questions or heavily searched; not counterexample targets.
+- #677: no two equal lcms of k consecutive integers (k = 2..14, both blocks starting below 60000). Low odds; not pursued further.
+- #151: page records a check for n ≤ 46 by another project. Dropped.
+- #743: forum (8 Sep 2026) reports an exhaustive check at n = 12 (about 220 core-hours, one implementation); n = 10 and 11 done before. n = 13 is beyond a laptop. Dropped.
+- #114: a paper claims the full result; interval certificates cover n ≤ 14 (forum). Dropped.
+- #149: all connected 4-regular graphs on 15 vertices (805,491) have strong chromatic index ≤ 20 (our sec.c, exact DSATUR). 16 and 17 running.
+- #472 (seed 3, 5): the sequence runs for 200,000 terms (last 5,849,653) and never needs a partner index above 135. No sign of stopping.
+- #556 and #551: each has a claimed proof (page, 2026). #614: no conjectured value to refute. Problems above 1100: none can be settled by a finite counterexample.
+- #64: planned an exhaustive search on 17 to 20 vertices, then dropped it before running. Two September 2026 preprints
+  already go much further. Garcia (arXiv 2609.04686) proves by SAT with DRAT certificates that every graph with minimum
+  degree 3 on at most 23 vertices has a 4-cycle or an 8-cycle. Ducoffe and Dumitru (arXiv 2609.28594) verify the conjecture
+  for all graphs on at most 40 vertices, bipartite graphs on at most 66 and cubic graphs on at most 48. Burkhart
+  (arXiv 2611.05060) proves it for Cayley graphs of odd order. Not a laptop target.
+  The published general bound is still Markström's 17. Plan: build geng (nauty 2.9.3 source, now in the scratchpad) with a
+  PRUNE hook that rejects any graph whose newest vertex lies on a cycle of length 4, 8 or 16, run with -d3, and check it
+  against plain geng output for small n.
+- #149 result: every connected 4-regular graph on 16 vertices (8,037,418) and on 17 vertices (86,221,634) has a strong edge
+  colouring with 20 colours. The totals match the known counts of connected 4-regular graphs (OEIS A006820), so geng split
+  the work without losing graphs. Regular graphs only; non-regular graphs with maximum degree 4 at 15–17 vertices are not checked.
+
+## 28 Dec, afternoon: literature sweep, #23, #993, #939
+- arXiv sweep: 800 recent listings mentioning Erdős (April to December 2026), saved in the scratchpad (`erdos/arx/`). Many
+  Erdős statements were settled in 2026 by computer or AI-assisted work, so every target now needs a fresh arXiv check.
+- OEIS data is mirrored on GitHub (oeis/oeisdata, updated 24 Dec 2026) and readable with curl. All 390 sequences linked
+  to open Erdős problems are in `erdos/oeisgh/`, with a ranked list of short ones in `short.txt`.
+- #23 (n²/25): a June 2026 computer proof for small n was withdrawn, but McKay's catalogue settles every N ≤ 23
+  (OEIS A389646). Not pursued.
+- #993 (tree independence polynomials unimodal): trees are bipartite, so the last third of the sequence is already known to
+  decrease; recent work finds only log-concavity breaks. Low odds.
+- #939, r = 4: the open Lean statement `erdos_939` needs one coprime triple a + b = c of 4-full numbers. Cambie's
+  exhaustive search (forum, May 2026) excludes max(a, b) ≤ 10^14. Our search (`/root/e939/full3sum_d.c`, all r-full
+  numbers up to X, then a two-pointer pass for each c) checks every c ≤ X. It reproduces Nitaj's 271³ + 2³·3⁵·73³ = 919³
+  for r = 3 and also finds 1392672604221 + 2126285555779 = 3518958160000 below 10^13. An independent Python program
+  (different generator, numpy matching) gives the same counts of r-full numbers and the identical list of 3281 solutions
+  for r = 2 below 10^7. r = 4: no solution with c ≤ 10^18 (both programs agree to 10^16); the run to 10^23 is going.
+- #85 (is f(n+1) ≥ f(n) for large n, f the minimum degree forcing a C4): Cambie (forum, 17 Sep 2026) reports f(48) = 8 and
+  f(50) = 8 and says f(49) is the hard case. A C4-free graph on 49 vertices with minimum degree 7 decides whether f drops at 49,
+  but the question is about all large n, so one drop would not disprove it. Not a finite target.
+- #97 (convex polygon, every vertex with 4 equidistant others): the page (edited 20 Dec 2026) records a claimed formalised
+  disproof with ≫ log log n equidistant vertices. Done by others.
+- #939, r = 5: one polynomial identity T1 + T2 + T3 = T0 whose terms stay 5-powerful after X = u^5, Y = v^5 would give
+  infinitely many solutions (as the r ≥ 6 construction does). With terms X^a Y^b (pX + qY)^5 and monomials, degree 5 is
+  impossible (two fifth powers of linear forms never differ by fewer than three monomials), and an exact search over
+  |p|, q ≤ 3 finds nothing in degrees 6 and 7. The polynomial abc theorem bounds the degree of any such identity.
+- #149 reduction (our argument, unreviewed): a smallest counterexample with Δ = 4 has minimum degree at least 3. For a leaf
+  edge uv, the edges within distance one number at most 3 + 9 = 12. For a vertex v of degree 2 with neighbours u and w, the
+  edge vu conflicts with at most 4 + 9 + 3 = 16 edges. So, after 20-colouring G − v, both edges at v can still be coloured.
+  All graphs with Δ ≤ 4 on at most 14 vertices are already checked, so 15 vertices needs only connected graphs with
+  degrees 3 and 4 (about 4 × 10^8; counts 35,452, 327,041 and 3,325,439 at 11, 12 and 13 vertices). The run on 15 vertices
+  is going (two jobs). Control: the C5 blow-up is flagged at 19 colours and passes at 20.
+- #939 r = 5 identity search: nothing in degrees 8, 9 and 10 either (|p|, q ≤ 3).
+
+## 28 Dec, evening: prior art on GitHub; new target from the "Missing Erdős problems" thread
+- GitHub search is the fastest prior-art check. It showed that #939 r = 4 is already settled in the negative: an OpenAI
+  preprint (14 Dec 2026, "Beal's conjecture and primes of order three", Corollary 7.3) excludes two coprime 4-full summands
+  with a 4-full sum, formalised in Lean (dumbjack/erdos-939-lean; dawncx0825/jsp-000780-erdos-939-paper).
+  joaquimmj/erdos-939 has exhaustive r = 5 searches to 10^22 and identity classifications. Our r = 4 run was stopped.
+- #149: James-Software/erdos-149 (Nov 2026) reports exhaustive checks excluding minimal counterexamples on at most 17
+  vertices (all degree sequences), plus Lean-checked reductions (minimum degree 3, essential 5-edge-connectivity).
+  Our 15-vertex run was stopped. Our note problems/erdos-149.md still says no exhaustive check was published; that
+  sentence is now out of date (not changed; to raise with the user).
+- New target, not on erdosproblems.com (posted by LouisD in the forum thread "Missing Erdős problems", 29 Apr 2026):
+  Erdős, Füredi, Gould and Gunderson (JCTB 1995) proved ex(n, F_k) = ⌊n²/4⌋ + k² − k (k odd), ⌊n²/4⌋ + k² − 3k/2 (k even)
+  for n ≥ 50k², and conjectured it for all n ≥ 4k. F_k is k triangles sharing a vertex. One F_k-free graph with more
+  edges, n ≥ 4k, disproves it. arXiv and GitHub show no small-case computation.
+  - Tool: geng with a PRUNE hook (`/root/efgg/fkprune.c`): G has F_k iff some neighbourhood has a matching of size k; a new
+    copy must be centred at the new vertex or a neighbour of it. Validated against an independent networkx checker on
+    every graph: 2,290 F_2-free graphs on 8 vertices, 8,820 F_3-free on 8 and 123,685 on 9, equal counts.
+  - k = 3: n = 12 has exactly one F_3-free graph with 42 edges (the formula) and none with more; n = 13 has exactly two
+    with 48 edges and none with more. The conjecture holds there. n = 14 is running (8 parts).
+  - Local search (`/root/efgg/fkls.c`) reaches 42 and 48 in seconds; it will be used for k ≥ 4 near n = 4k.
+  - Exact statement (forum post, citing the two paragraphs after Theorem 2.1 of the paper): the formula is proved for
+    k ≤ √(n/50) and conjectured for all k ≤ n/4. Of the 114 works citing the paper (OpenAlex), none improves the range
+    or computes small cases. The publisher page refuses automated reads, so the paper text itself was not read.
+  - Hand checks: K_{n−2k+2,k−1,k−1} is F_k-free and has 5k²−2k−3 edges at n = 4k, k+3 short of the formula, and admits
+    no extra edge. Bipartite graphs with extra edges on both sides cannot beat the formula (Chvátal–Hanson bound).
+  - Local search: k = 4 reaches the formula exactly at n = 16, 17, 18 (74, 82, 91); k = 5 reaches 118/120 (n = 20) and
+    128/130 (n = 21); k = 6 reaches 170/171 (n = 24). Nothing above the formula.
+  - Reduction (rigorous). Write f(n) for the formula; f(n) − f(n−1) = ⌊n/2⌋. If ex(n−1, F_k) ≤ f(n−1) and G is F_k-free
+    on n vertices with more than f(n) edges, then δ(G) ≥ ⌊n/2⌋ + 1 (else delete a low-degree vertex). For a vertex v of
+    degree d, every vertex of N(v) has at least d + δ − n neighbours in N(v); a graph of minimum degree t on d vertices
+    has a matching of size min(t, ⌊d/2⌋); so when ⌊δ/2⌋ ≥ k, Δ ≤ n + k − 1 − δ. For k = 3 and even n the graph would be
+    (n/2+1)-regular. Script: /root/efgg/climb.sh (geng with -d/-D and the F_k prune).
+  - ex(n, F_3) by exhaustive search: n = 5..11 gives 10, 15, 17, 20, 25, 30, 36 against f(n) = 12, 15, 18, 22, 26, 31, 36,
+    so f is an upper bound for all n ≤ 13 and the reduction applies from n = 12 on. The climb reproduces n = 12, 13 (0
+    graphs) in under a second; n = 14..22 running.
+  - EFGG paper read (Gunderson's preprint, home.cc.umanitoba.ca/~gunderso/published_work/paper3.pdf). Conjecture, in
+    the paragraph after Theorem 2.1: "(1) gives ex(n,F_k) for all n ≥ 4k (rather than n ≥ 50k²)"; also ex(2k+1,F_k) =
+    2k²−1, above (1) for even k ≥ 4. k = 2 is proved for all n ≥ 5 (their Theorem 3.2). Lemma 6.2 (no lower bound on n):
+    a graph with a partition V0 ∪ V1 where each side has matching number and maximum degree ≤ k−1, and
+    deg_{G[Vi]}(x) + ν(G[N(x) ∩ V_{1−i}]) ≤ k−1, has at most |V0||V1| + f(k−1,k−1) edges. So a counterexample has no such
+    partition. Li–Lu–Peng (arXiv 2212.05739, 2023): "This conjecture remains open." Chen–Gould–Pfender–Wei
+    (intersecting cliques) and Hou–Qiu–Liu (intersecting odd cycles) make no all-n conjecture.
+  - k = 3 climb: no F_3-free graph above (1) for n = 14, 15, 16 (degree windows 8–8, 8–9, 9–9). With the exhaustive
+    n ≤ 13 results, the k = 3 case of the conjecture now holds for all n ≤ 16. n = 17 running.
+
+## 28 Dec, night: Erdős–Pomerance analogue of Grimm's problem (from an OEIS comment)
+- Source: OEIS A059751 comment, then the paper (Erdős and Pomerance, Util. Math. 24 (1983) 45–65,
+  math.dartmouth.edu/~carlp/PDF/38.pdf). f(n) is the largest k such that the composites in n+1..n+k have distinct proper
+  divisors; S(n) is the unique minimal blocking set. §6: "We have computed the blocking configurations for all n ≤ 436
+  … we conjecture that … for every n, S(n) consists solely of integers the product of two primes." Theorem 3.1(iii)
+  proves it for large n, and the proof works whenever f(n) < n^{2/3}. Not an erdosproblems.com entry (#375 is the prime
+  version).
+- Program /root/grimm/ep.c: sliding window over n with an incremental maximum matching. When the new composite m
+  cannot be added, the elements reached by the failed search form a deficient set containing m; every deficient set
+  containing m contains them, so they are exactly S(n). It matches all 71 OEIS terms of A059751.
+- Result: the conjecture holds for every n ≤ 10^6, and every blocker n+f(n)+1 there is an odd semiprime. A Colab job
+  (grimm_ep.sh) runs n ≤ 10^9. A counterexample needs f(n) ≥ n^{2/3}, so this is very unlikely to fail; it is a
+  verification, not a lead.
+- Colab: n ≤ 10^8 also clean (596 s); the run to 10^9 is going.
+
+## 28 Dec, late night: #699, exact Erdős–Sárközy, F_k climbs, #137, and screening
+- #699 (Erdős–Szekeres: for 1 ≤ i < j ≤ n/2 some prime p ≥ i divides gcd(C(n,i), C(n,j))). Status on the site:
+  falsifiable, open. Proved for j ≤ 3i/2 and for n = 2j (proof claim on the page); Cong Lu's Rust search covered
+  n ≤ 10^7 (github.com/conglu1997/erdos_699_rust).
+  - Reduction used: for a prime p > i, p | C(n,i) iff p divides one of n−i+1..n, and p ∤ C(n,j) iff every base-p digit
+    of j is at most the matching digit of n (Lucas). So a counterexample needs (n−i, n] prime-free, j ≥ every such p,
+    digit domination of j for every such p, and for prime i with i | C(n,i) also domination in base i.
+  - Program /root/e699/s699.c: segmented factor sieve, window grown one member at a time, candidates for j built by the
+    Chinese remainder theorem from the primes with the largest p/(n mod p + 1), survivors filtered as the window grows.
+  - Controls: with p > i required (the stronger form) it finds exactly (10,3,5), (28,3,14), (28,5,14), (244,3,122),
+    (2188,3,1094), (1594324,3,797162) up to 3·10^6, the published list for i ≥ 3; an exact big-integer gcd brute
+    force agrees in both forms for n ≤ 400.
+  - Result: no counterexample for any n ≤ 10^9 (about 1.5·10^10 (n,i) pairs). Colab job e699 runs 10^9..10^10.
+- Erdős–Sárközy exact bound (#13 is solved in the N/3 + O(1) form; Bedert proves |A| ≤ ⌊N/3⌋+1 only for large N).
+  SAT (sequential counter, cadical):
+  - b = c allowed (the #13 and A016777 reading): for N = 3m, no set of size m+1 for m ≤ 46 (published check: n ≤ 12).
+    Bedert's form, size ⌊N/3⌋+2 for every N: none for N ≤ 83 so far; the run continues to N = 200.
+  - b ≠ c required: fails already at N = 7 with {3, 4, 6, 7}, size 4 > ⌊7/3⌋+1. This reading is not the one on the
+    site, so this is not a counterexample to #13.
+- F_k climbs on Colab (same geng prune and degree window): k = 4, no F_4-free graph above the formula for n = 10..14;
+  k = 5, none for n = 10..14; k = 6 beats the formula at n = 12..14, below its range n ≥ 24, as expected.
+- #137 (can a product of k ≥ 3 consecutive integers be powerful?). Program /root/es2/esp.c: every prime ≥ k divides
+  one member, so each member is (k−1)-smooth times powerful; anchors are the member coprime to 6 (or 2·odd for k = 3),
+  enumerated as smooth × powerful. Agrees with direct factorisation to 10^6 for k = 3..12. Result: none for k = 3, 4
+  up to 10^14. Tao (arXiv 2603.27990) reports no very bad interval beyond the trivial ones but gives no search bound.
+- Erdős powerful binomial conjecture (C(n,k) powerful for 3 ≤ k ≤ n/2 only for C(50,3)): the same anchor method
+  (/root/es2/esb.c, which tests the stronger "no prime p ≥ k with exponent exactly 1") finds only C(50,3) for k = 3
+  up to 10^12; brute force agrees for n ≤ 2·10^5. Not an erdosproblems.com entry.
+- Screened and dropped this stretch: #583 (Gallai; all 11,000 connected even-degree circulants on 19–31 vertices and
+  34,000 random dense even graphs decompose; dense case proved by Girão–Granet–Kühn–Osthus), #388 (fixed block lengths
+  are finite by Beukers–Shorey–Tijdeman 1999; a disproof needs an infinite family), #114 (certified for n ≤ 14), #151
+  (proved for n ≤ 39), #743 (exhaustive to n = 12), #375 (n ≤ 1.9·10^10), #723, #779, #617 and #1160 (proof claims),
+  A330076 Erdős–Nicolas (H(n)/d(n) along highly composite numbers falls from 1.07 at 5040 to 0.15 at d(n) = 11520).
+- Research agents: one found that 1052 of 1221 problems already have a GitHub repo and that most 2026 disproofs came
+  from the literature or from modified classical constructions; the other ranked new searches. Next targets:
+  trees versus odd cycles (R(T_n, C_m) = 2n−1 for n ≥ ⌈(2m−1)/3⌉; open window m = 7, n = 5..9 and m = 9, n = 6..13; no
+  prior computation found) and the 4-colour Bondy–Erdős case R_4(C_5) = 33 (Boza, Zenodo 22086831, claims R_5(C_5) ≥ 73).
