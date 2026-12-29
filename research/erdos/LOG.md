@@ -275,3 +275,12 @@ Working files outside the repo: the scratchpad folder `erdos/` (database, Lean s
   6 h): random cubic 3-edge-connected graphs by iterated 3-terminal substitution of cubic 3-edge-connected gadgets on
   4-10 vertices, 40-127 edges, exact s-partition search (spart -DWIDE) for 5 ≤ s ≤ 22, 30 s per graph. First 700
   graphs: every s has a partition; timeouts are logged and rise with size.
+
+## 29 Dec, 04:20 UTC: hourly check
+- Colab: EFGG k = 4, no F_4-free graph above the formula at n = 15 (15,972 s; degree window 8-10), so the k = 4 case
+  holds for all n ≤ 15; n = 16 running. k = 5: n = 15 running. jrp1: 700 graphs, no failure.
+- Local: trees versus C_7 at n = 8 and C_9 at n = 7, 8 still in the lazy SAT loop; K_33 under Z_6 with 3 fixed points
+  past 75 minutes.
+- Prior work for our remaining new results (Zenodo, arXiv): nothing for Borg's partition conjectures (arXiv 1304.6563),
+  the (-1, 0) eigenvalue conjectures (1709.04009) or Aouchiche–Hansen 5.3; A403966 only Kapre's later record (26 Dec),
+  already credited. OpenAlex rate-limited again (429).
