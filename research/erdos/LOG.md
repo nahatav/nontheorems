@@ -659,3 +659,11 @@ Working files outside the repo: the scratchpad folder `erdos/` (database, Lean s
   survey (arXiv 2305.10290) is mined there conjecture by conjecture (1, 2, 5, 16, 17, 18, 19, 22, 23, 24).
 - Started: CCF Conjectures 3 and 6 on all connected graphs with 10 vertices, every m (5 threads,
   /root/ccf/c36_10_*.txt); previously done at n = 10 only for m >= 35.
+
+## 29 Dec, 22:20 UTC: CCF Conjectures 3 and 6 hold at 10 vertices
+
+- CCF Conjecture 3 (ED >= 4(n - 1 - m/n)) and Conjecture 6 (upper bound for m >= n(n-3)/2) on all 11,716,571
+  connected graphs with 10 vertices, every m: no failure. Both are tight: Conjecture 3 has equality at m = 15
+  (bound 30) and Conjecture 6 at K_10 (m = 45). Started the same at n = 11 (5 threads, /root/ccf/c36_11_*.txt).
+- Research agent: open conjectures on topological indices in MATCH and related journals (2022-2026), with prior-work
+  checks against the AI Village README, GitHub, arXiv and DataCite.
