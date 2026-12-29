@@ -21,6 +21,17 @@ open-math-agents and 1337isnot1337/solved-conjectures. Changes:
   total colouring and rainbow diamonds at Delta = 6, multiplicative Merino–Welsh with few degree-2 vertices, and
   e-positivity of caterpillars.
 
+## Randić index times algebraic connectivity, 29 December 2026
+
+Conjecture 4 of VNS 19 (Aouchiche, Hansen and Zheng, MATCH 2007), that R * a is least for a balanced double comet
+from n = 10, is false (`notes/vns19-randic-algebraic-connectivity.md`): at n = 37 DC(8, 7) beats every balanced
+double comet and the path, exactly; also n = 48, 55. For 10 <= n <= 13 the path beats every balanced double comet.
+Marked new: none of the 23 citing works, the 2013 survey or Gebendorfer's audit (R/a only) treats it. In the same
+sweep the Table 9 bound q1 * pi <= 2n - 2 fails first at n = 10; Zixuan He (Zenodo 25039169) refuted it first.
+Both came from a candidate-search agent over the AGX papers and were rechecked here.
+Also: VNS 17 Theorem 2.2 (alpha + lambda1) has a wrong equality clause for every n = 3k + 2, two complete split
+graphs attaining the bound (`problems/vns17-theorems.md`).
+
 ## Minimum algebraic connectivity, 29 December 2026
 
 Conjecture 1.1 of Belhaiza, de Abreu, Hansen and Oliveira (2005), that the graphs of least algebraic connectivity for

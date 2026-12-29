@@ -1,6 +1,20 @@
 # Changelog
 
 ## Unreleased
+- A refutation of Conjecture 4 of Aouchiche, Hansen and Zheng (VNS for extremal graphs 19, MATCH 2007), that R * a
+  (Randic index times algebraic connectivity) is least for a balanced double comet from 10 vertices. On 37 vertices
+  the double comet DC(8, 7) has 0.1221867, below every balanced double comet (best 0.1222091) and the path; also at
+  48 and 55 vertices. For 10 to 13 vertices the path is below every balanced double comet, and at 10 vertices it is
+  the only minimiser over all connected graphs. Note `notes/vns19-randic-algebraic-connectivity.md`, check
+  `verify/check_vns19_randic.py`, search `src/agx/`.
+- Theorem 2.2 of VNS 17 (Aouchiche et al., 2009), repeated as Theorem 4.8 of the 2013 survey: the bound on
+  alpha + lambda1 holds, but for every n = 3k + 2 two complete split graphs attain it, S(n, 2k+1) and S(n, 2k+2), both
+  with value 4k + 2; the theorem names one. Record `problems/vns17-theorems.md`, check
+  `verify/check_vns17_alpha_index.py`. Theorem 2.3 of the same paper (lambda1 - beta) is attained by no graph as
+  printed; with 2 pi/(n + 2) in place of 2 pi/(n + 1) the comb attains it, the unique minimiser up to 8 vertices.
+- The Table 9 bound q1 * pi <= 2n - 2 of the 2013 AutoGraphiX survey (Hansen and Lucas) fails first at 10 vertices
+  (ICQRDitlW, q1 * pi = 18.017 > 18), and holds to 9. Zixuan He refuted it first (Zenodo 10.5281/zenodo.25039169,
+  Ki(13, 6)); marked already-known. Check `verify/check_agx_q1_proximity.py`, record `problems/agx-survey-2013.md`.
 - A refutation of Conjecture 1.1 of Belhaiza, de Abreu, Hansen and Oliveira (VNS for extremal graphs XI, 2005): the
   graphs of least algebraic connectivity for given order and size are not all path-complete. For 7 vertices and 8
   edges, two triangles joined through a middle vertex have 2 − √3 ≈ 0.2679, against 0.2765 for the only

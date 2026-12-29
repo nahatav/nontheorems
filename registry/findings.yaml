@@ -68,6 +68,15 @@
   first: true
   site: false
 - kind: Counterexample
+  name: Signless Laplacian index times proximity
+  pic: qpi10
+  page: problems/agx-survey-2013.md#table-9-29-december-2026
+  source: Hansen and Lucas, 2010; AutoGraphiX survey, 2013
+  found: 'Zixuan He refuted it first, with a kite on 13 vertices. We add the smallest counterexample, on 10 vertices, and check that the bound holds up to 9.'
+  val: '\(q_1 \pi = 18.017 > 18\)'
+  review: Not contacted
+  first: true
+- kind: Counterexample
   name: Eigenvalues between −1 and 0
   page: notes/wocjan-elphick.md
   source: Wocjan and Elphick, 2017
@@ -215,6 +224,20 @@
   source: Aouchiche and Hansen, 2013
   found: At 5 vertices a spider ties the path, which was claimed to be the only maximiser. At 4 vertices the star beats the path, so the bound itself fails there, perhaps a misprinted range.
   val: '\(\partial^L_2(K_{1,3}) = 7 > 6 = \partial^L_2(P_4)\)'
+- kind: Wrong equality case
+  name: Independence number plus index
+  page: problems/vns17-theorems.md
+  source: Aouchiche, Bell, Cvetković, Hansen, Rowlinson, Simić and Stevanović, 2009
+  found: 'The bound is right, but for every n ≡ 2 (mod 3) two complete split graphs attain it, not one. At 5 vertices the star is the second.'
+  val: '\(\alpha + \lambda_1 = 4k + 2\) twice for \(n = 3k + 2\)'
+  review: Not contacted
+- kind: Wrong equality case
+  name: Index minus domination number
+  page: problems/vns17-theorems.md
+  source: Aouchiche, Bell, Cvetković, Hansen, Rowlinson, Simić and Stevanović, 2009
+  found: 'As printed the bound is attained by no graph. With n + 2 in place of n + 1 the comb attains it, and the comb is the only minimiser up to 8 vertices.'
+  val: '\(2\pi/(n+2)\), not \(2\pi/(n+1)\)'
+  review: Not contacted
 - kind: Wrong equality case
   name: Remoteness and the least distance eigenvalue
   page: notes/lin-das-wu-star.md

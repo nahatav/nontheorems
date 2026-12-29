@@ -160,6 +160,16 @@ Shan (2008), who did not connect it to the conjecture. We add the smallest count
 numbers of edges.
 [Note](notes/belhaiza-algebraic-connectivity.md) · [search record](problems/belhaiza-algebraic-connectivity.md)
 
+### 15. Randić index times algebraic connectivity
+
+Aouchiche, Hansen and Zheng (2007, VNS 19, Conjecture 4) conjectured from AutoGraphiX runs that the product $`R \cdot a`$
+of the Randić index and the algebraic connectivity is least for the path when $`n \le 9`$ and for a balanced double
+comet, two equal stars joined by a path, when $`n \ge 10`$. On 37 vertices the double comet with 8 and 7 leaves has
+$`R \cdot a \approx 0.1221867`$, below every balanced double comet (the best has $`0.1222091`$) and below the path, and
+the same happens on 48 and 55 vertices. For 10 to 13 vertices the path is still below every balanced double comet, and
+on 10 vertices it is the only minimiser over all 11,716,571 connected graphs.
+[Note](notes/vns19-randic-algebraic-connectivity.md) · [certificate](verify/certificates/vns19-randic-algebraic-connectivity.md)
+
 ## Other findings
 
 Results that are not counterexamples: smaller and further counterexamples, corrected equality cases, proofs, and
@@ -173,6 +183,8 @@ Pending once the authors have been written to, and Not contacted if nobody has w
 | [**Cubic graphs without connected 9-partitions**](notes/cubic-s-partitions.md) | Barát, Blázsik, Máčajová and Mazák, 2026 | A cubic 2-edge-connected graph on 30 vertices whose 45 edges cannot be split into five connected 9-edge pieces, a ring of three of the authors' own blocks. Their construction for 9 has at least 198 vertices. | Smaller example | ⏳ Pending |
 | [**Laplacian spectral radius bounds**](problems/laplacian-radius-bounds.md) | Brankov, Hansen and Stevanović, 2006 | 21 bounds already refuted with 12 or more vertices first fail at 10, the smallest possible. | Smallest counterexamples | ➖ Not contacted |
 | [**Distance Laplacian eigenvalues, Conjecture 5.3**](notes/aouchiche-hansen.md) | Aouchiche and Hansen, 2013 | At 5 vertices a spider ties the path, which was claimed to be the only maximiser. At 4 vertices the star beats the path, so the bound itself fails there, perhaps a misprinted range. | Wrong equality case | ⏳ Pending |
+| [**Independence number plus index**](problems/vns17-theorems.md) | Aouchiche, Bell, Cvetković, Hansen, Rowlinson, Simić and Stevanović, 2009 | The bound is right, but for every n ≡ 2 (mod 3) two complete split graphs attain it, not one. At 5 vertices the star is the second. | Wrong equality case | ➖ Not contacted |
+| [**Index minus domination number**](problems/vns17-theorems.md) | Aouchiche, Bell, Cvetković, Hansen, Rowlinson, Simić and Stevanović, 2009 | As printed the bound is attained by no graph. With n + 2 in place of n + 1 the comb attains it, and the comb is the only minimiser up to 8 vertices. | Wrong equality case | ➖ Not contacted |
 | [**Remoteness and the least distance eigenvalue**](notes/lin-das-wu-star.md) | Lin, Das and Wu, 2016 | The bound holds, but the star also attains it; the complete graph was said to be the only case. | Wrong equality case | ⏳ Pending |
 | [**Graffiti.pc conjecture 436c**](problems/wowii-leftovers-2.md) | Written on the Wall II | A proof of 436c, using a bound of DeLaVina and Pepper quoted on the register. | Proof | ➖ Not contacted |
 | [**Three OEIS conjectures**](problems/oeis-conjectures.md) | OEIS A072041, A394407, A256386 | A proof of each. | Proof | ➖ Not contacted |
@@ -200,6 +212,7 @@ from `registry/findings.yaml`.
 | [**Distance signless Laplacian sums**](notes/distance-brouwer.md) | Alhevaz, Baghipur, Ganie and Pirzada, 2021 | Barlas and Besevic refuted it first, Besevic with the same tree. We add that nothing fails below 6 vertices, and the counts up to 9. | Counterexample | ⏳ Pending |
 | [**Intersecting partitions**](notes/intersecting-partitions.md) | Borg, 2016 | Person and Schweser refuted it first. We add the first failures, at (n, k) = (29, 8) and at n = 57. | Counterexample | ⏳ Pending |
 | [**Minimum algebraic connectivity**](notes/belhaiza-algebraic-connectivity.md) | Belhaiza, de Abreu, Hansen and Oliveira, 2005 | Results of Shao, Guo and Shan (2008) already imply failures with n + 1 edges from 9 vertices, without linking them to the conjecture. We give the smallest counterexample, with 7 vertices, and the failures with other numbers of edges. | Counterexample | ➖ Not contacted |
+| [**Signless Laplacian index times proximity**](problems/agx-survey-2013.md#table-9-29-december-2026) | Hansen and Lucas, 2010; AutoGraphiX survey, 2013 | Zixuan He refuted it first, with a kite on 13 vertices. We add the smallest counterexample, on 10 vertices, and check that the bound holds up to 9. | Counterexample | ➖ Not contacted |
 | [**Eigenvalues between −1 and 0**](notes/wocjan-elphick.md) | Wocjan and Elphick, 2017 | Withdrawn by its authors after a 31-vertex example. We add the smallest counterexample, with 12 vertices. | Counterexample | ⏳ Pending |
 | [**Written on the Wall II, conjecture 154**](problems/wowii-leftovers.md) | Graffiti.pc, conjecture 154 | Found again by hand with 24 vertices; others had one with 15 first. | Counterexample | ➖ Not contacted |
 | [**Eight more Written on the Wall II conjectures**](problems/wowii-rediscovered.md) | Graffiti.pc | Conjectures 267, 281, 287, 308, 399b, 401b, 422c and 425d, found again; all published earlier by others. | Counterexample | ➖ Not contacted |

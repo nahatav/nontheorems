@@ -86,6 +86,14 @@ for i in range(6):
         cpos[v] = (math.cos(t), -math.sin(t))
 tt7 = nx.Graph([(0, 1), (1, 2), (0, 2), (2, 3), (3, 4), (4, 5), (5, 6), (4, 6)])   # two triangles through a middle vertex
 tpos = {0: (-1.9, .6), 1: (-1.9, -.6), 2: (-1, 0), 3: (0, 0), 4: (1, 0), 5: (1.9, .6), 6: (1.9, -.6)}
+qpi10 = g6(b"ICQRDitlW")                                                   # q1 * pi = 18.017 > 18 on 10 vertices
+qpos = {**{v: (math.cos(2 * math.pi * i / 6 + math.pi / 6), math.sin(2 * math.pi * i / 6 + math.pi / 6)) for i, v in enumerate([7, 9, 3, 5, 0, 8])},
+        2: (1.9, 0), 6: (2.8, 0), 1: (3.7, 0), 4: (4.6, 0)}
+dc87 = nx.path_graph(8); dpos = {i: (i * 0.55, 0) for i in range(8)}      # double comet, 5 and 4 leaves (shape of DC(8, 7))
+for i in range(5):
+    t = math.pi / 2 + math.pi * (i + 0.5) / 5; dc87.add_edge(0, 8 + i); dpos[8 + i] = (0.8 * math.cos(t), 0.8 * math.sin(t))
+for i in range(4):
+    t = -math.pi / 2 + math.pi * (i + 0.5) / 4; dc87.add_edge(7, 13 + i); dpos[13 + i] = (3.85 + 0.8 * math.cos(t), 0.8 * math.sin(t))
 skew = [[x, 0] for x in range(6, 15)] + [[x, 1] for x in range(8)]                                 # skew shape (15,8)/(6)
 NAMED = dict(
     bowtie=named(bowtie, {0: (0, 0), 1: (-1, .6), 2: (-1, -.6), 3: (1, .6), 4: (1, -.6)}),
@@ -96,7 +104,7 @@ NAMED = dict(
     p4=named(p4, {i: (i, 0) for i in range(4)}), wow154=named(g6(b"WqC`A?SC__A?@G@C?`?GG?g?AO?CO?CG?@_??S??AO??G_?")),
     wow308=named(g6(b"L~]?Y?@G??a??@")), friend=named(friend, fpos), spider=named(spider, spos), gp92=named(gp, gpos),
     trigrid=tiling("verify/results/triangular/T23_73.txt"), zombie21=named(zomb), ca137=dict(cells=ca), skew=dict(cells=skew),
-    tower=dict(dots=120, cols=20, mark=[18, 78]), kk7=named(kk7, kpos), c6dbl=named(c6, cpos), tt7=named(tt7, tpos))
+    tower=dict(dots=120, cols=20, mark=[18, 78]), kk7=named(kk7, kpos), c6dbl=named(c6, cpos), tt7=named(tt7, tpos), qpi10=named(qpi10, qpos), dc87=named(dc87, dpos))
 with open(os.path.join(ROOT, "site", "data.js"), "w", encoding="utf8", newline="\n") as f:
     f.write("// Written by docs/figures/make_site_data.py\nconst NAMED = " + json.dumps(NAMED, separators=(",", ":")) + ";\n")
 print(", ".join(NAMED))

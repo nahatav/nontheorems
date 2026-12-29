@@ -465,3 +465,28 @@ Working files outside the repo: the scratchpad folder `erdos/` (database, Lean s
   (C(5, n − 10); 279,793,450 trees at n = 26, gap 0.0000429). n = 27 and 28 are running.
 - Colab dsr1 (Stevanović–Ilić): Δ = 3 at n = 29 (75,021,749 trees), the complete tree is again the unique minimiser.
   Colab is overloaded (load 25 on 8 cores), so the rest of dsr1 is slow; no new Colab jobs this hour.
+
+## 29 Dec, 13:30 UTC: two AutoGraphiX products
+
+- VNS 19 Conjecture 4 (Aouchiche, Hansen and Zheng, MATCH 58, 2007): R * a least for a balanced double comet from
+  n = 10. False: at n = 37 DC(8, 7) has 0.1221867 < 0.1222091 (best balanced, DC(7, 7)) and the path; exact by
+  inertia counts in rationals plus interval arithmetic (`verify/check_vns19_randic.py`). Same at n = 48 and 55. For
+  10 <= n <= 13 the path beats every balanced double comet; at n = 10 the path is the unique minimiser over all
+  11,716,571 connected graphs. Prior work: 23 citing works (OpenAlex), the 2013 survey and Gebendorfer's audit
+  (zenodo 21843723, R/a only) say nothing on it; Li-Shi (arXiv 1012.4856) prove only path cases. Marked new.
+  Note `notes/vns19-randic-algebraic-connectivity.md`.
+- Survey G-2013-12 Table 9, q1 * pi <= 2n - 2: first fails at n = 10 (ICQRDitlW, 18.017 > 18), holds to 9; kites fail
+  from 11. Zixuan He (zenodo 25039169) refuted it first with Ki(13, 6); the record itself was rate-limited (410, then
+  403), so only its DataCite description was read. Marked already-known, credited on `problems/agx-survey-2013.md`.
+- Still to check from the same agent sweep: the equality cases of VNS 17 Theorems 2.2 and 2.3, the Table 9 kite rows
+  q1 * rho and q1 / a, and the misprints in Theorem 4.10 and Conjecture 5.6 of the survey.
+- VNS 17 Theorem 2.2 (and survey Theorem 4.8): for n = 3k + 2 both S(n, 2k+1) and S(n, 2k+2) reach alpha + lambda1 =
+  4k + 2 (the square roots are 3k + 2 and 3k + 1), so the "if and only if S(n, a')" is wrong; at n = 5 the star is
+  the second graph. Recorded as a wrong equality case, `problems/vns17-theorems.md`.
+- Gebendorfer's tadpole record zenodo 21827917 (Aug 2026, "Randic index-algebraic connectivity conjecture") has no
+  readable description; tadpoles are above the best trees for R * a at every n from 10 to 60, so it is not about the
+  double comet part. Added to the R * a note's earlier work.
+- Started: R * a minimum over all trees, n = 17 to 25 (WSL, /root/tra, 3 threads); to 16 the best double comet (or the
+  path) is the unique tree minimiser.
+- VNS 17 Theorem 2.3 (lambda1 - beta, even n): as printed (2 pi/(n+1)) attained by no graph; the comb's index uses
+  2 pi/(n+2). All connected graphs on 4, 6, 8 vertices: comb is the unique minimiser at the n + 2 value. Same page.

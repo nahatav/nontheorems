@@ -71,10 +71,24 @@ q₁ − χ ≤ (3n − 8)/2 (Conjecture 4.2 of G-2013-12) fails from 11 vertice
 it (arXiv 1209.3214, Linear Algebra Appl. 2013). The bound π − Ra ≤ 1 − √(n − 1) of Table 8 fails for 4 ≤ n ≤ 8 (the
 path P₄ gives 5/6 − √2 > 1 − √3) and holds at 9 and 10 vertices, so those are small exceptions only.
 
+### Table 9, 29 December 2026
+
+Table 9 of the survey lists the conjectures of Hansen and Lucas on the signless Laplacian index q₁. Its row for the
+product with the proximity π (the least average distance from a vertex) gives the upper bound q₁ · π ≤ 2n − 2, attained
+by Kₙ, as open. `src/agx/sweep_qpi_ra.py` over all connected graphs up to 10 vertices (11,716,571 at n = 10) finds the
+bound true up to 9 vertices and false at 10: the graph `ICQRDitlW`, a K₆ with one more vertex joined to three of its
+vertices and a path of three vertices hanging from that vertex, has π = 5/3 and q₁ ≈ 10.8102, so q₁ · π ≈ 18.017 > 18.
+The kites Ki(n, k), a clique with a path attached, fail from 11 vertices (Ki(11, 6) gives 20.44 > 20).
+`verify/check_agx_q1_proximity.py` decides both cases exactly, by counting the roots of the characteristic
+polynomial above (2n − 2)/π. Zixuan He refuted the bound first (Zenodo,
+[doi:10.5281/zenodo.25039169](https://doi.org/10.5281/zenodo.25039169), 2026), with the kite Ki(13, 6) and
+q₁ · π ≥ 80/3 > 24 against Conjecture 22 of Hansen and Lucas. We could read only the record's description, not the
+paper, so we do not know whether it also gives the smaller cases. The 10-vertex graph is the smallest counterexample.
+
 ## Result
 
 Conjecture 3.3 is false for every δ ≥ 6: two copies of K_{δ+1} joined by an edge exceed the bound by
 (2δ³ − 25δ² + 101δ − 134)/((δ+1)(2δ+1)), which is 4/91 for δ = 6 (l = 25/13 > 171/91 on 14 vertices), and the stated
 extremal graph (b) also exceeds it. The odd-n bound on r/ρ in Table 8 is false for n = 9 (12/7 > 8/5) and for every
-n = 3q with q odd. The odd-n bounds on r − Ra and r/Ra are false for every odd n ≥ 5. Proofs:
+n = 3q with q odd. The odd-n bounds on r − Ra and r/Ra are false for every odd n ≥ 5. The Table 9 bound q₁ · π ≤ 2n − 2, refuted first by Zixuan He, fails first at 10 vertices. Proofs:
 [notes/autographix-survey.md](../notes/autographix-survey.md); check: `python verify/check_agx_survey.py`.
