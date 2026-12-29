@@ -229,3 +229,6 @@ Working files outside the repo: the scratchpad folder `erdos/` (database, Lean s
   19 dropped. The paper's totals now read 17 refuted first by others and 6 new.
 - New target from this: Jünger–Reinelt–Pulleyblank is disproved only for s >= 53868 (solved-conjectures, 27 Dec).
   A counterexample with small s (5 <= s < 53868) is open; our search covered 3-edge-connected graphs to 10 vertices.
+- Colab, 03:06 UTC: Erdős–Pomerance clean to 10^9 (11,106 s, bad = 0 in both forms). Still running: #699 from 10^9 to
+  10^10 (3 h 13 min, no candidate), F_k climbs for k = 4 and 5. Locally: no symmetric 4-colouring of K_33 under Z_4 with one
+  fixed vertex was found in 2 h (timeout, undecided); every tree on 6 vertices satisfies R(T, C_9) = 11.
