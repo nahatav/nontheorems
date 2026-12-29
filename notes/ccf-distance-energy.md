@@ -6,7 +6,8 @@ $`F_9`$, a clique on six vertices with a seventh vertex joined to four of them a
 $`n = 9`$, $`m = 21`$ and distance energy $`28.6718`$. The bound is $`360/13 \approx 27.6923`$. The same construction
 $`F_n`$ breaks the bound for every $`n`$ from 6 to 10, and the path $`P_5`$ breaks it at $`n = 5`$. The proof is a
 computation in exact arithmetic. A search of all connected graphs with edge counts in the stated range shows that the
-bound fails for some $`m`$ at every order from 5 to 10, always near the lower end of the range, and nowhere else.
+bound fails for some $`m`$ at every order from 5 to 10, always near the lower end of the range, and nowhere else,
+and that it holds for every graph on 11 vertices.
 
 <p align="center">
   <img src="figures/ccf-distance-energy.png" width="520" alt="A six-vertex complete graph, a seventh vertex x joined to four of its vertices, and a path from x through y to z.">
@@ -57,7 +58,7 @@ $`\blacksquare`$
 At $`n = 5`$ the range in (1) starts at $`m = 3`$, so it contains the trees. The path $`P_5`$ has $`m = 4`$ and
 distance energy $`16.5764`$, above the bound $`240/17 \approx 14.1176`$.
 
-## 3. A search of all graphs to 10 vertices
+## 3. A search of all graphs to 11 vertices
 
 For every $`n`$ from 5 to 10 and every $`m`$ in the range of (1), we computed the distance energy of every connected
 graph with $`n`$ vertices and $`m`$ edges from `nauty-geng`. Table 2 lists the pairs $`(n, m)`$ where some graph exceeds
@@ -80,7 +81,9 @@ $`n = 10`$.
 
 For $`n \ge 11`$ the graph $`F_n`$ satisfies (1), and the margin grows: $`ED(F_n)`$ is below the bound by $`0.74`$ at
 $`n = 11`$ and by $`30.6`$ at $`n = 40`$. So the failures are confined to small orders as far as we can see, and
-whether (1) holds for all $`n \ge 11`$ is open. We have not searched $`n = 11`$ exhaustively.
+whether (1) holds for all $`n \ge 11`$ is open. At $`n = 11`$ we checked every connected graph in the range,
+$`36 \le m \le 44`$ (17,388,811 graphs, 8,639,030 of them with $`m = 36`$): none exceeds the bound, and at
+$`m = 36`$ the largest distance energy, $`33.3782`$ against the bound $`34.1224`$, is again that of $`F_{11}`$.
 
 ## 4. Discussion
 

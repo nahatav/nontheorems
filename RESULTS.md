@@ -176,8 +176,8 @@ Caporossi, Chasset and Furtula (2009, Conjecture 5) proposed from AutoGraphiX ru
 vertices and $`(n-2)(n-3)/2 \le m \le n(n-3)/2`$ edges has distance energy at most $`4n(n^2-2m-n)/(n^2-2m)`$. A
 clique on six vertices, a seventh vertex joined to four of them and a path of two more has 9 vertices, 21 edges and
 distance energy $`28.67`$, above the bound $`360/13 \approx 27.69`$. The same construction fails for every order from
-6 to 10, and the path does at 5. A search of all graphs in the range to 10 vertices finds failures only at the lowest
-edge counts; for 11 vertices and more the construction satisfies the bound.
+6 to 10, and the path does at 5. A search of all graphs in the range to 11 vertices finds failures only at the lowest
+edge counts and none at 11 vertices; from 11 vertices on the construction satisfies the bound.
 [Note](notes/ccf-distance-energy.md) · [certificate](verify/certificates/ccf-distance-energy.md)
 
 ## Other findings

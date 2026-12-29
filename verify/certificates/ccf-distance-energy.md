@@ -8,7 +8,7 @@ Generated from `registry/conjectures.yaml` by `python -m nontheorems tables`. Do
 | **Source** | [G. Caporossi, E. Chasset, B. Furtula, Some conjectures and properties on distance energy, Les Cahiers du GERAD G-2009-64 (2009), Conjecture 5](https://www.gerad.ca/en/papers/G-2009-64) |
 | **Finding** | An AutoGraphiX bound on distance energy for dense graphs fails at every order from 5 to 10: a clique with a short tail on 9 vertices and 21 edges has 28.67, above the bound 360/13. |
 | **Novelty** | new |
-| **Checked by** | Exact; all graphs in the range to 10 vertices |
+| **Checked by** | Exact; all graphs in the range to 11 vertices |
 | **Prior-work search** | 2026-12-29: web, OpenAlex citing works (28), DataCite/Zenodo, GitHub code, conjecture-lab, survey G-2013-12, G-2017-96, priorwork tool. Found: only the complete multipartite conjecture of the same paper is settled (Stevanovic, Milosevic, Hic, Pokorny, MATCH 70 (2013)); nothing on Conjecture 5 |
 | **Review** | ➖ Not contacted |
 

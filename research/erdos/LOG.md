@@ -519,3 +519,19 @@ Working files outside the repo: the scratchpad folder `erdos/` (database, Lean s
   which is the structure of the paper's own Conjecture 4. F_n holds the bound from n = 11. Exact check. Prior work:
   28 citing works, DataCite, GitHub, conjecture-lab: only the complete multipartite conjecture (Stevanovic et al.
   2013) is settled. Marked new; note `notes/ccf-distance-energy.md`.
+
+## 29 Dec, 15:40 UTC: trees to 29; distance energy at 11 vertices
+
+- R * a over all trees, n = 29 (5,469,566,585 trees in 4 parts): DC(5, 5) is the unique minimiser. Note and registry
+  updated to 29.
+- CCF Conjecture 5 at n = 11, all connected graphs with 36 <= m <= 44 (17,387,811): no violator; the maximiser at
+  m = 36 is F_11 (33.3782 < 34.1224). The note says so.
+- CCF Conjectures 3 (ED >= 4(n - 1 - m/n)) and 6 (upper bound for m >= n(n-3)/2): hold for all connected graphs to
+  9 vertices and for n = 10 with m >= 35. Neither claims equality cases, so the agent's "not attained" flags are
+  not counterexamples. AH11 Conjecture 4.4 (PK(n, m) maximises the distance signless Laplacian index) claims no
+  uniqueness, so the tie at (10, 42) is not one either.
+- Das, Aouchiche, Hansen (G-2017-96) Problem 4, a connected G other than K_n with E = LE = SLE = DE = DLE = DSLE:
+  none on at most 9 vertices (all connected graphs), and no circulant on 4 to 30 vertices has E = DE (for
+  circulants the six reduce to E = DE). A question, not a conjecture; nothing to record.
+- Started: CCF Conjecture 4 (maximisers for m <= (n-2)(n-3)/2 are path-complete) at n = 11, m = 10..35, 3 threads
+  (/root/ccf/c4_11_*.txt).
