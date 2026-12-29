@@ -13,4 +13,4 @@ checked, the dated prior-work search, review status, and the commands that reche
 - [Intersecting partitions](arxiv-1304.6563.md): [arXiv 1304.6563](https://arxiv.org/abs/1304.6563)
 - [A squarefree sequence](oeis-A403966.md): [OEIS A403966](https://oeis.org/A403966)
 - [Machine-generated inequalities](arxiv-2609.03478.md): [arXiv 2609.03478](https://arxiv.org/abs/2609.03478)
-- [Median eigenvalues and average degree](arxiv-2603.27434-c6.4.md): [arXiv arXiv 2603.27434, Conjecture 6.4](https://arxiv.org/abs/2603.27434)
+- [Median eigenvalues and average degree](arxiv-2603.27434-c6.4.md): [arXiv 2603.27434, Conjecture 6.4](https://arxiv.org/abs/2603.27434)

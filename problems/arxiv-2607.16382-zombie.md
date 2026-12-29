@@ -42,7 +42,7 @@ path 5-0-4.
 ## Result
 
 Conjecture 22: refuted by others first; our addition is that the smallest counterexamples have 9 vertices (151 of them).
-Conjecture 21: refuted by others; holds for n ≤ 9. Conjecture 24: open, holds for n ≤ 14.
+Conjecture 21: refuted by others; holds for n ≤ 9. Conjecture 24: proved by others (L. Rudolph, Palomar PALOMAR-2026-09-10-000001, September 2026, Lean); our search agrees for n = 10 to 16.
 
 ### Lesson
 

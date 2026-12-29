@@ -40,5 +40,5 @@ We found no report of a computation for small n.
 
 ## Result
 
-Open; holds for n ≤ 10 exhaustively. The exhaustive minima equal the proved extremal family, which suggests the conjecture
-is true for small n as well.
+Proved by others for every n ≥ 5 (Meng and Zhang, arXiv 2612.41195). Our search agrees: the conjecture holds for
+n ≤ 10 exhaustively, and the exhaustive minima equal the proved extremal family.

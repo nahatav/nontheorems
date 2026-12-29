@@ -34,4 +34,4 @@ Exact values, for example: c(2^50) = 4,285,124,218 and c(2^52) = 9,255,010,928.
 
 ## Result
 
-Open; holds for 2 ≤ n ≤ 52 (previously n ≤ 30).
+Proved by others in Lean (lefttosolve2/open-math-agents, PRs 250700 and 357178); our check agrees for 2 ≤ n ≤ 52 (the authors checked n ≤ 30).

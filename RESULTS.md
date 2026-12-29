@@ -6,8 +6,8 @@ Each counterexample below has a note written as a short paper, with the statemen
 that checks it, and a problem page with the full record of what was searched. "New" means that searches of arXiv,
 Zenodo, GitHub, the web and the papers citing the source, dated in each registry entry, found nothing earlier. Those
 searches can miss things: refutations now often appear first as preprints or in repositories, sometimes in the same
-week as ours, so any result here may turn out to have been found before. Sections 3, 4, 6 and 7 had been refuted
-before by others, who are credited there; each says what we add. If you know of earlier work on any result, please
+week as ours, so any result here may turn out to have been found before. Sections 2, 3, 4, 6, 7 and 10 had been
+refuted before by others, who are credited there; each says what we add. If you know of earlier work on any result, please
 [open an issue](https://github.com/nahatav/nontheorems/issues). Nothing here has been peer reviewed. Each counterexample has been confirmed by two
 independent programs, but an expert still needs to confirm that we read each conjecture as its authors meant it.
 
@@ -198,13 +198,13 @@ Named conjectures, with how far each was taken here.
 | [Erdős Problem 149](problems/erdos-149.md) (strong edge colouring), maximum degree 4 | all connected graphs to 14 vertices, 4-regular graphs to 17 (others: minimal counterexamples excluded to 17) |
 | [Erdős Problem 64](problems/erdos-64.md) (Erdős–Gyárfás) | annealing over cubic graphs, 50 to 120 vertices |
 | [Distance antimagic conjecture](problems/aim-problem-lists.md) | all graphs to 11 vertices |
-| [DeLaViña–Waller conjecture](problems/delavina-waller-wiener.md) | all graphs on 7, 9 and 11 vertices, 13 vertices with at most 20 edges, trees to 21; annealing at 13 to 17 |
+| [DeLaViña–Waller conjecture](problems/delavina-waller-wiener.md) | all graphs on 7, 9 and 11 vertices, 13 vertices with at most 20 edges, trees to 21; annealing at 13 to 41 |
 | [Dahlberg–She–van Willigenburg conjecture](problems/dsw-trees-e-positivity.md) (trees of maximum degree ≥ 4 are not e-positive) | all trees to 24 vertices |
 | [Dupuis–Wagon conjecture](problems/dupuis-wagon.md) (Hamilton paths in vertex-transitive graphs) | 1,409 vertex-transitive graphs to 306 vertices, past the published 31 |
 | [Botler–Lomenha conjecture](problems/december-2026.md#locally-irregular-2-colourings-of-snarks-botler-and-lomenha-arxiv-261237965-conjecture-2-no-counterexample-so-far) (locally irregular 2-colourings of snarks of girth ≥ 4) | all snarks to 24 vertices |
 | [Song et al. conjecture](problems/december-2026.md#dynamic-colourings-of-planar-graphs-arxiv-261215099-conjecture-1) (r-dynamic colourings of planar graphs) | all planar graphs to 11 vertices |
-| [Sarmah–Kalita Conjecture 6.12](problems/arxiv-2612.14686-c6.12.md) (divisor sums c(2^n) mod 4) | every n from 2 to 52 (authors: 30) |
-| [Alanazi–Saikia Conjectures 7.1 and 7.2](problems/arxiv-2612.27900-overpartitions.md) (restricted overpartitions) | series to 2·10^7 terms, including cases the authors did not check |
+| [Sarmah–Kalita Conjecture 6.12](problems/arxiv-2612.14686-c6.12.md) (divisor sums c(2^n) mod 4) | every n from 2 to 52 (authors: 30); since proved by others (open-math-agents, Lean) |
+| [Alanazi–Saikia Conjectures 7.1 and 7.2](problems/arxiv-2612.27900-overpartitions.md) (restricted overpartitions) | series to 2·10^7 terms, including cases the authors did not check; since claimed proved by others (hexagon 2612.05976) |
 
 ## Claimed proofs tested
 
@@ -212,8 +212,8 @@ Recent papers whose proofs we tested on every small graph, without finding a pro
 
 | Paper | Range tested |
 |:--|:--|
-| [arXiv 2609.06442](problems/mojallal-laplacian-energy.md) (the pineapple and Laplacian energy) | every graph to 9 vertices |
+| [arXiv 2609.06442](problems/mojallal-laplacian-energy.md) (the pineapple and Laplacian energy) | every connected graph to 11 vertices |
 | [arXiv 2610.29048](problems/induced-subgraph-spectral-radius.md) (spectral radius and induced subgraphs) | every graph to 9 vertices |
-| [arXiv 2609.31355](problems/spectral-sum-bounds.md) (spectral sum bounds) | every graph to 9 vertices |
+| [arXiv 2609.31355](problems/spectral-sum-bounds.md) (spectral sum bounds) | every graph to 11 vertices |
 
 The [registry](docs/REGISTRY.md) lists every conjecture searched and how far each was checked.

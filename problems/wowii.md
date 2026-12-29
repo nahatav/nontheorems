@@ -24,8 +24,9 @@ G is a simple connected graph with n > 1.
 ## Result
 
 Prior search found: exhaustive to 9 vertices (leepokai/conjecture-hunt; 133 not run).
-- 40, 84, 189, 199: no counterexample, 3-10 vertices (11,716,571 graphs at n = 10; enumeration totals match the known counts).
-- 133: no counterexample, 4-14 vertices (8,596,844 graphs at n = 14).
+- 40, 189, 199: no counterexample, 3-11 vertices (11,716,571 graphs at n = 10; enumeration totals match the known counts).
+- 84: since proved by others in Lean (Palomar PALOMAR-2026-11-03-000005, November 2026, after Gebendorfer's manuscript of 28 October 2026); no counterexample to 11 vertices here.
+- 133: no counterexample, 4-15 vertices (8,596,844 graphs at n = 14 and 93,762,704 at n = 15).
 - At n = 10: 182 graphs meet 84 with equality; 177 miss 199's hypothesis by one and 31 miss 189's by one. 40 is never within one.
 
 Validation: `verify/check_invariants.py` recomputed every invariant from definitions, with 0 mismatches on 283 graphs (40/84/189/199) and 1,013 graphs (133).

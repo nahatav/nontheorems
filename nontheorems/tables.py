@@ -123,29 +123,34 @@ def update_readme(entries):
 
 def _link(e):
     s = e["source"]
-    label = {"arxiv": "arXiv ", "oeis": "OEIS ", "wowii": "WOWII "}.get(s["kind"], "") + s["ref"]
+    prefix = {"arxiv": "arXiv ", "oeis": "OEIS ", "wowii": "WOWII "}.get(s["kind"], "")
+    # no prefix when the ref already names it ("arXiv 2607.16382") or is a full citation ("W. Barrett, ...")
+    if s["ref"].startswith(prefix.strip()) or (s["kind"] == "arxiv" and not s["ref"][:1].isdigit()):
+        prefix = ""
+    label = prefix + s["ref"]
     if s.get("location"):
         label += ", " + s["location"]
     return f"[{label}]({s['url']})" if s.get("url") else label
 
 def registry_page(entries):
     out = ["# Registry", "", "Generated from `registry/conjectures.yaml` by `python -m nontheorems tables`. Do not edit by hand.", "",
-           "Every entry is unreviewed. \"Refuted\" means a counterexample passed independent computer checks; \"proved\" means a proof was written here; neither has been examined by experts.", ""]
+           "Every entry is unreviewed. \"Refuted\" means a counterexample passed independent computer checks; \"proved\" means a proof was written here, or by others first where the novelty is already-known; neither has been examined by experts.", ""]
     counts = {}
     for e in entries:
         counts[e["status"]] = counts.get(e["status"], 0) + 1
     out.append(" · ".join(f"{k}: {v}" for k, v in sorted(counts.items())))
-    for status, title, col in (("refuted", "Refuted", "result"), ("proved", "Proved here (unreviewed)", "result"),
+    for status, title, col in (("refuted", "Refuted", "result"), ("proved", "Proved (unreviewed)", "result"),
                                ("open", "Open, with the range checked", "checked"), ("dropped", "Dropped", "result")):
         sel = [e for e in entries if e["status"] == status]
         if not sel:
             continue
-        out += ["", f"## {title}", "", "| Conjecture | Source | " + ("Novelty | " if status == "refuted" else "") + ("Range checked" if col == "checked" else "Result") + " | Verified by |",
-                "|---|---|" + ("---|" if status == "refuted" else "") + "---|---|"]
+        nov_col = status in ("refuted", "proved")
+        out += ["", f"## {title}", "", "| Conjecture | Source | " + ("Novelty | " if nov_col else "") + ("Range checked" if col == "checked" else "Result") + " | Verified by |",
+                "|---|---|" + ("---|" if nov_col else "") + "---|---|"]
         for e in sel:
             name = f"[{e['title']}](../{e['notes']})" if e.get("notes") else e["title"]
             ver = ", ".join(f"`{s['run'][0]}`" for s in e.get("verify", [])) or "-"
-            nov = f"{e.get('novelty', '')} | " if status == "refuted" else ""
+            nov = f"{e.get('novelty', '')} | " if nov_col else ""
             out.append(f"| {name} | {_link(e)} | {nov}{e.get(col, '')} | {ver} |")
     return "\n".join(out) + "\n"
 

@@ -23,6 +23,10 @@ m ≤ s: exactly the groups of order 2^m. m = s+1: the cyclic group of order 2^(
 
 The authors write that they had not found examples; the range of their search is not stated.
 
+Checked 28 December 2026: Q6 has been answered no and Q11 yes by others in Lean (lean4human L4H-20261209-215240-12F9,
+10 December 2026, and L4H-20261211-050141-6149, 11 December 2026; the Q11 example is a Golay-code quotient of order 2048
+with s = 3 and m = 23). Q7 and Q10 are still open.
+
 ## What we checked
 
 `src/perfectbasis/search.c`: exhaustive backtracking over subsets {a1 < … < am} of Z_n1 × … × Z_nk, keeping the sums of at most s distinct chosen elements and pruning at the first repeat. No symmetry reduction, so every basis is found (counted as ordered sets in the element order). Group orders follow from |G| = Σ_{h ≤ s} C(m, h). `verify/check_perfect_bases.py` repeats the small cases by trying every

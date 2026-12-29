@@ -100,7 +100,7 @@ Working files outside the repo: the scratchpad folder `erdos/` (database, Lean s
 - #149: James-Software/erdos-149 (Nov 2026) reports exhaustive checks excluding minimal counterexamples on at most 17
   vertices (all degree sequences), plus Lean-checked reductions (minimum degree 3, essential 5-edge-connectivity).
   Our 15-vertex run was stopped. Our note problems/erdos-149.md still says no exhaustive check was published; that
-  sentence is now out of date (not changed; to raise with the user).
+  sentence is now out of date (fixed later the same day).
 - New target, not on erdosproblems.com (posted by LouisD in the forum thread "Missing Erdős problems", 29 Apr 2026):
   Erdős, Füredi, Gould and Gunderson (JCTB 1995) proved ex(n, F_k) = ⌊n²/4⌋ + k² − k (k odd), ⌊n²/4⌋ + k² − 3k/2 (k even)
   for n ≥ 50k², and conjectured it for all n ≥ 4k. F_k is k triangles sharing a vertex. One F_k-free graph with more
@@ -154,7 +154,9 @@ Working files outside the repo: the scratchpad folder `erdos/` (database, Lean s
 ## 28 Dec, late night: #699, exact Erdős–Sárközy, F_k climbs, #137, and screening
 - #699 (Erdős–Szekeres: for 1 ≤ i < j ≤ n/2 some prime p ≥ i divides gcd(C(n,i), C(n,j))). Status on the site:
   falsifiable, open. Proved for j ≤ 3i/2 and for n = 2j (proof claim on the page); Cong Lu's Rust search covered
-  n ≤ 10^7 (github.com/conglu1997/erdos_699_rust).
+  n ≤ 10^7 (github.com/conglu1997/erdos_699_rust). Correction, 29 Dec: Zining Li (kingsgold/erdos-699-binomial-gcd,
+  Zenodo 10.5281/zenodo.25341167, 17-18 Dec 2026) had already searched to n = 2·10^10, and arshad3e/erdos-699-index-3
+  covers i = 3 to 10^24, as problems/erdos-699.md already said. So the run below does not go past published work.
   - Reduction used: for a prime p > i, p | C(n,i) iff p divides one of n−i+1..n, and p ∤ C(n,j) iff every base-p digit
     of j is at most the matching digit of n (Lucas). So a counterexample needs (n−i, n] prime-free, j ≥ every such p,
     digit domination of j for every such p, and for prime i with i | C(n,i) also domination in base i.
@@ -163,11 +165,15 @@ Working files outside the repo: the scratchpad folder `erdos/` (database, Lean s
   - Controls: with p > i required (the stronger form) it finds exactly (10,3,5), (28,3,14), (28,5,14), (244,3,122),
     (2188,3,1094), (1594324,3,797162) up to 3·10^6, the published list for i ≥ 3; an exact big-integer gcd brute
     force agrees in both forms for n ≤ 400.
-  - Result: no counterexample for any n ≤ 10^9 (about 1.5·10^10 (n,i) pairs). Colab job e699 runs 10^9..10^10.
+  - Result: no counterexample for any n ≤ 10^9 (about 1.5·10^10 (n,i) pairs), an independent check of part of the
+    published range. The Colab job for 10^9..10^10 was stopped on 29 Dec once the earlier 2·10^10 search was found.
 - Erdős–Sárközy exact bound (#13 is solved in the N/3 + O(1) form; Bedert proves |A| ≤ ⌊N/3⌋+1 only for large N).
   SAT (sequential counter, cadical):
-  - b = c allowed (the #13 and A016777 reading): for N = 3m, no set of size m+1 for m ≤ 46 (published check: n ≤ 12).
-    Bedert's form, size ⌊N/3⌋+2 for every N: none for N ≤ 83 so far; the run continues to N = 200.
+  - b = c allowed (the #13 and A016777 reading): for N = 3m, no set of size m+1 for m ≤ 46 (Greathouse's OEIS check: sets of up to 12 elements). Correction,
+    29 Dec: Bitmatico (Zenodo 10.5281/zenodo.25714835, 28 Dec 2026) already computed F_2(N) = ⌈N/3⌉ for every N ≤ 290
+    in this reading, so our SAT run (stopped at N = 145) only confirms part of their range.
+    Bedert's form, size ⌊N/3⌋+2 for every N: none for N ≤ 83 so far; the run continues to N = 200 (it was stopped
+    at N = 145; see below).
   - b ≠ c required: fails already at N = 7 with {3, 4, 6, 7}, size 4 > ⌊7/3⌋+1. This reading is not the one on the
     site, so this is not a counterexample to #13.
 - F_k climbs on Colab (same geng prune and degree window): k = 4, no F_4-free graph above the formula for n = 10..14;
@@ -178,7 +184,10 @@ Working files outside the repo: the scratchpad folder `erdos/` (database, Lean s
   up to 10^14. Tao (arXiv 2603.27990) reports no very bad interval beyond the trivial ones but gives no search bound.
 - Erdős powerful binomial conjecture (C(n,k) powerful for 3 ≤ k ≤ n/2 only for C(50,3)): the same anchor method
   (/root/es2/esb.c, which tests the stronger "no prime p ≥ k with exponent exactly 1") finds only C(50,3) for k = 3
-  up to 10^12; brute force agrees for n ≤ 2·10^5. Not an erdosproblems.com entry.
+  up to 10^12; brute force agrees for n ≤ 2·10^5. Not an erdosproblems.com entry. Prior work found 29 Dec: M. K. Pham
+  (github.com/robertkohahimn/erdos-powerful-products-binomials, 20 Dec 2026) classifies k = 3, 4, 5 completely, but
+  conditionally on an announced height inequality; R. R. Kawane (Zenodo 10.5281/zenodo.25365484) closes k = 3 and 4 of
+  #137 to 10^24.
 - Screened and dropped this stretch: #583 (Gallai; all 11,000 connected even-degree circulants on 19–31 vertices and
   34,000 random dense even graphs decompose; dense case proved by Girão–Granet–Kühn–Osthus), #388 (fixed block lengths
   are finite by Beukers–Shorey–Tijdeman 1999; a disproof needs an infinite family), #114 (certified for n ≤ 14), #151
@@ -232,3 +241,25 @@ Working files outside the repo: the scratchpad folder `erdos/` (database, Lean s
 - Colab, 03:06 UTC: Erdős–Pomerance clean to 10^9 (11,106 s, bad = 0 in both forms). Still running: #699 from 10^9 to
   10^10 (3 h 13 min, no candidate), F_k climbs for k = 4 and 5. Locally: no symmetric 4-colouring of K_33 under Z_4 with one
   fixed vertex was found in 2 h (timeout, undecided); every tree on 6 vertices satisfies R(T, C_9) = 11.
+- #699 correction: the earlier search by Zining Li reached n = 2·10^10 (Dec 2026), so our 10^9 run is only an
+  independent check of part of it; the Colab job e699 (10^9 to 10^10) was stopped at 03:16 UTC.
+- Erdős–Sárközy SAT run stopped at N = 145 (all UNSAT): Bitmatico's Zenodo record of 28 Dec already covers N ≤ 290.
+- Powerful binomials to 10^16: none for k = 7 either (3028 s); run stopped, since Pham's conditional classification
+  covers k ≤ 5 and larger k have no lead.
+- Also found: Paul J. Lee (Paulee314/erdos699, Zenodo 10.5281/zenodo.25306666) searched #699 to 2.2·10^12, past Li's
+  2·10^10.
+
+## 29 Dec, 04:00 UTC: four-colour Bondy–Erdős, second SAT generator
+- R_4(C_5) = 33 is open (33 ≤ R_4(C_5) ≤ 77). The Bondy–Erdős formula already fails at k = 5 (Boza, Zenodo
+  10.5281/zenodo.22086831) and for large k (Day–Johnson). No K_33 SAT or symmetric search by others was found (GitHub,
+  Zenodo, erdosproblems #556 covers three colours only).
+- A second, independent CNF generator (edge orbits of a permutation group G; UNSAT rules out every G-invariant
+  colouring). Controls: every K_32 instance under Z_32, Z_16, Z_8, Z_4, Z_2^5, Z_2^4, Z_2^3, Z_2^2 is SAT in seconds, and a
+  separate checker confirms the decoded colourings and rejects a planted bad one.
+- K_33, 4 colours, no one-coloured C_5, UNSAT under (vertex-orbit sizes): Z_33 (33), Z_32 (32+1), Z_16 (16+16+1),
+  Z_11 (11×3), Z_8 (8×4+1), Z_15 (15×2+3), Z_10 (10×3+3), Z_7 (7×4+5), Z_5 (5×6+3), Z_31 (31+2), Z_2^5 (32+1),
+  Z_2^4 (16×2+1). Undecided at 40 minutes: Z_4 (4×8+1), Z_3 (3×11), Z_2^3 (8×4+1), Z_3 (3×10+3), Z_6 (6×5+3). Cayley
+  colourings: none for Z_33, Z_34, D_17, Z_35, Z_36, Z_3×Z_12, Z_3×Z_3×Z_4.
+- 39 C_5-free 4-colourings of K_32 from random seeds have at least four colour-class edge profiles, (256, 128, 64, 48)
+  (the Bondy–Erdős blow-up), (240, 128, 80, 48), (224, 124, 82, 66) and (160, 156, 108, 72), so the blow-up is not the
+  only extremal colouring. None of the 39 extends to K_33.

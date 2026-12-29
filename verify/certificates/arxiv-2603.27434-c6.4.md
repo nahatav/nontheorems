@@ -5,7 +5,7 @@ Generated from `registry/conjectures.yaml` by `python -m nontheorems tables`. Do
 | | |
 |:--|:--|
 | **Conjecture** | For every real d >= 2, the median eigenvalues of any graph of average degree at most d are at most sqrt(d-1) in absolute value. |
-| **Source** | [arXiv arXiv 2603.27434, Conjecture 6.4](https://arxiv.org/abs/2603.27434) |
+| **Source** | [arXiv 2603.27434, Conjecture 6.4](https://arxiv.org/abs/2603.27434) |
 | **Finding** | Fails for the Petersen graph and the 4 x 4 rook's graph taken together: 26 vertices, average degree 63/13, lower median eigenvalue -2. Copies of the two give a family. Hu posted the same graph first, with a connected 16-vertex counterexample. |
 | **Novelty** | already-known |
 | **Checked by** | Exact characteristic polynomials; hand proof from the two spectra |

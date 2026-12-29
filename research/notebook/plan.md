@@ -61,8 +61,7 @@ What still pays:
 
 - The 26 Nov – 24 Dec 2026 window in math.CO, math.NT, cs.DM, math.PR: about 3,000 papers; scan, then first attacks in score order.
 - Pre-2020 "verified for small n" conjectures: harvest with the `small_evidence` feature over older listings (`--start` paging).
-- Open items in the registry that only need more compute: Davila Conjecture 24 at n = 16, 18; Wenger W₂(4) half-lengths 62, 63
-  (SAT with symmetry breaking).
+- Open items in the registry that only need more compute: Wenger W₂(4) half-lengths 62, 63 (SAT with symmetry breaking).
 
 ## Sources and methods added 25 December (from other projects)
 - AIM problem lists (aimpl.org, 164 lists): lesser-known named problems with precise statements. 19 combinatorics and
@@ -114,11 +113,11 @@ What still pays:
 ## 28 December: Zenodo, and what to do next
 
 - Zenodo is now a main channel for refutations, many written with AI models, and arXiv and Scholar searches miss it.
-  Three of our results had been posted there first (the Brouwer-type distance Laplacian statements). The citing works
-  of a source paper (OpenAlex) found them when keyword searches had not; the triage playbook now asks for both.
-- Of the 23 refutations, 8 are new as far as we know. The most useful thing next is to read the papers we refute in
+  Six of our results had been posted there first (the three Brouwer-type statements, Jia–Song, the median
+  Conjecture 6.4 and the ecc − ρ equality case). The citing works of a source paper (OpenAlex) found the Brouwer-type
+  preprints when keyword searches had not; the triage playbook now asks for both.
+- Of the 23 refutations, 6 are new as far as we know. The most useful thing next is to read the papers we refute in
   full, as with the caterpillar paper, where a second theorem (5.6) also failed. Papers with one error often have
   more, and nobody else had looked past Theorem 3.2.
-- Next: Theorem 5.8 of the same paper (λ₂/λ₁ → 1) needs a proof or a clear counterexample family; the median
-  eigenvalue conjecture needs a connected counterexample; the open searches stopped on 27 December can resume if
-  the user wants them.
+- Next: Theorem 5.8 of the same paper (λ₂/λ₁ → 1) needs a proof or a clear counterexample family; the open searches
+  stopped on 27 December can resume if the user wants them.

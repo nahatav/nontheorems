@@ -33,7 +33,9 @@ Prior-work search on 26 December (arXiv, OEIS, GitHub code and issues):
 - A399658: the entry checks n ≤ 100,000. [shaivsaga/formal-math-shelf](https://github.com/shaivsaga/formal-math-shelf) proves
   the bound in Lean for special families (n tied to the multiplicative order of 2, and powers of 3 and 5), not in general.
 - 2501.03234: Conjecture 4.4 is proved in a preprint by Fraser (Zenodo, November 2026), and a formal-conjectures issue reduces
-  the four open conjectures to bounds on one quantity. No counterexample has been reported.
+  the four open conjectures to bounds on one quantity. No counterexample has been reported. Checked 28 December 2026:
+  S(p) > 0 for every prime p has since been proved in hexagon 2612.10597 (28 December 2026, Lean), with S(p) > p/1250,
+  so three bounds remain open: S(k) > k, 2k and 3k.
 - Toda primes: no other computation found.
 
 ## What we checked

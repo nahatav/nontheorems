@@ -33,7 +33,7 @@ open-math-agents and 1337isnot1337/solved-conjectures. Changes:
 | Alali, Rani, Mir, Nisar (AIMS Math. 2026) Theorem 3.2, Brouwer-type bound for uniform caterpillars | FALSE: the 10-vertex comb (diameter 6) and combs to diameter 10 | refuted first by Zhang (Zenodo, 30 Nov) and Barlas (2 Dec), found on 28 Dec; authors confirmed; Theorem 5.6 of the same paper also fails (new, 28 Dec) | [notes](../../problems/distance-laplacian-brouwer.md), `src/remoteness/dlb.c`, `verify/check_dl_brouwer.py` |
 | Alhevaz–Baghipur–Ganie–Pirzada 2021, distance signless Laplacian Brouwer-type conjecture | FALSE from 6 vertices (6 graphs, 2 of them trees; 231 at 9 vertices) | refuted first by Barlas (Zenodo, 2 Dec) and Besevic (8 Dec, the same tree), found on 28 Dec; the counts are new | [notes](../../problems/distance-laplacian-brouwer.md), `verify/check_dl_brouwer.py` |
 | Zhou–Wang–Chai 2025, distance Laplacian Brouwer-type conjecture, as quoted by three papers | FALSE as quoted (P4 already); original paper not read, so not counted | refuted first by Huang (arXiv, June 2026) and four Zenodo preprints (Nov-Dec 2026); counted as known | [notes](../../problems/distance-laplacian-brouwer.md) |
-| Aouchiche–Hansen: ecc − ρ bound; Conjecture 5.3 on ∂ᴸ₂; Lin–Das–Wu (DAM 2016) Theorem 3.2 | equality clauses wrong (path for odd n; a spider ties P5; the star meets Theorem 3.2); inequalities hold as far as checked, except 5.3 at n = 4, where the star beats the path | no earlier statement found; minor | [ecc − ρ](../../problems/agx-ecc-remoteness.md), [5.3](../../problems/aouchiche-hansen-distance-laplacian.md), [Lin–Das–Wu](../../problems/lin-das-wu-remoteness.md) |
+| Aouchiche–Hansen: ecc − ρ bound; Conjecture 5.3 on ∂ᴸ₂; Lin–Das–Wu (DAM 2016) Theorem 3.2 | equality clauses wrong (path for odd n; a spider ties P5; the star meets Theorem 3.2); inequalities hold as far as checked, except 5.3 at n = 4, where the star beats the path | ecc − ρ equality case found first by Yılmaz (Zenodo, 30 Nov); the other two not found elsewhere; minor | [ecc − ρ](../../problems/agx-ecc-remoteness.md), [5.3](../../problems/aouchiche-hansen-distance-laplacian.md), [Lin–Das–Wu](../../problems/lin-das-wu-remoteness.md) |
 | OEIS A403966, "a(n) is squarefree for n >= 7" | FALSE: 1709^2 divides a(1589) | no earlier refutation; found again independently by Kapre (Zenodo, 26 Dec); conjecture two days old, low significance | [notes](../../problems/oeis-conjectures.md), `verify/check_a403966.py` |
 | arXiv 1806.01821 Conj. 5.2, unimodal intervals of graphs under induced containment | FALSE for connected graphs (7 vertices, smallest); all graphs fail from 8 vertices | connected case new; the general case follows from Stanton 1987 | [notes](../../problems/graph-poset-unimodal.md), `src/graphposet/unimodal.cpp`, `verify/check_graph_poset.py` |
 | OEIS A083020, 3^(3^n) + 2 squarefree | FALSE: 31^2 divides it for n = 18 (mod 60) | already published by others | [notes](../../problems/oeis-conjectures.md), `src/oeis/a083020.cpp` |
@@ -45,8 +45,8 @@ open-math-agents and 1337isnot1337/solved-conjectures. Changes:
 ## Exhaustive searches with no counterexample
 | Problem | Range |
 |---|---|
-| WOWII 40, 84, 189, 199 | all connected graphs, 3 to 11 vertices |
-| Cazenave survivors N2, N2b, C21s, CH (arXiv 2611.03879) | all connected graphs to 11 vertices: [notes](../../problems/arxiv-2611.03879-survivors.md) |
+| WOWII 40, 189, 199 (84 since proved by others, Palomar, Nov 2026) | all connected graphs, 3 to 11 vertices |
+| Cazenave survivors N2b, C21s, CH (arXiv 2611.03879; N2 is Fajtlowicz's conjecture, proved by others in arXiv 2607.19817) | all connected graphs to 11 vertices: [notes](../../problems/arxiv-2611.03879-survivors.md) |
 | WOWII 232, 325 | all connected graphs, 4 to 10 vertices: [notes](../../problems/wowii-leftovers-2.md) |
 | Ehrhart roots of hypersimplices (arXiv 1304.7587) | all n <= 66, exact: [scan notes](../../problems/arxiv-scan.md) |
 | Averaged matching polynomial real-rooted (arXiv 2612.29742) | all connected graphs, 4 to 9 vertices: [scan notes](../../problems/arxiv-scan.md) |
@@ -54,7 +54,7 @@ open-math-agents and 1337isnot1337/solved-conjectures. Changes:
 | Small counterexample to Zaker's greedy colouring conjecture (refuted by others for large degree) | 154 million clique blow-ups, plane graphs, cages: [notes](../../problems/grundy-c4-free.md) |
 | Number of semicharacters divisible by the group order (arXiv 1112.6125) | about 13,000 random p-groups and 43,000 glued cases; proved here for class at most 2: [notes](../../problems/semicharacters.md) |
 | Even perfect numbers as sums of three cubes (arXiv 1504.07322) | exponents 3 to 31, complete; half of all exponents proved, already known: [scan notes](../../problems/arxiv-scan.md) |
-| Moebius values on path and house intervals (arXiv 1806.01821 Conj. 4.16, 4.17) | 4.16 for all n <= 9, 4.17 for n <= 8: [notes](../../problems/graph-poset-unimodal.md) |
+| Moebius values on path and house intervals (arXiv 1806.01821 Conj. 4.16, 4.17; claimed proved by Ireland, hexagon 2612.07619) | 4.16 for all n <= 9, 4.17 for n <= 8: [notes](../../problems/graph-poset-unimodal.md) |
 | Oriented diameter of Hamiltonian graphs, od <= floor(3n/(delta+1)) (arXiv 2612.40225, Section 6) | all graphs with minimum degree >= 3, n <= 11: [notes](../../problems/arxiv-2612.40225-oriented-diameter.md) |
 | q,t-Catalan flat middle (arXiv 2605.13003 Conj. 5.38; proved since, arXiv 2609.21403) | all n <= 20: [triage](../../problems/openconjecture-triage.md) |
 | Numerical semigroups, s_m >= c + d - e (arXiv 1002.1744 Conj. 3.5) | all 21.3 million semigroups of genus <= 31: [scan notes](../../problems/arxiv-scan.md) |
@@ -62,7 +62,7 @@ open-math-agents and 1337isnot1337/solved-conjectures. Changes:
 | Least sum-Balaban index; unimodal overpartition binomials; Wiener index minus eccentricity | ranges in the [scan notes](../../problems/arxiv-scan.md) |
 | WOWII 133 | all connected C4-free graphs, 4 to 15 vertices |
 | Integral Cayley graphs, minimal forts n/3, primes ax+by, Laplacian energy N2b | see [recent papers](../../problems/recent-papers.md) |
-| Fewest connected induced subgraphs with c cut vertices (arXiv 2612.00029) | all cactus graphs to 34 vertices |
+| Fewest connected induced subgraphs with c cut vertices (arXiv 2612.00029; proved by others in Lean, Dec 2026) | all cactus graphs to 34 vertices |
 | Five real-rootedness and extremal conjectures (cube slices, set partitions, unit interval orders, circulant energy, Glasby-Paseman) | see [real roots](../../problems/real-roots.md) |
 | X-rays of permutations, arXiv 2606.21532 Conj. 4.17 (implies two 2005 conjectures) | 52.5 million sequences to n = 20, and all n for small excess: [notes](../../problems/xrays.md) |
 | Stern Hankel determinants, arXiv 2612.26228 Conj. 5.1-5.3 | n <= 8000, shifts to 2^11: [notes](../../problems/december-2026.md) |
@@ -74,13 +74,13 @@ open-math-agents and 1337isnot1337/solved-conjectures. Changes:
 | Edge-magic maximal outerplanar graphs, arXiv 1207.2977 | all graphs of order 11 and 13, 40 of order 17: [notes](../../problems/edge-magic-outerplanar.md) |
 | Triangular grid acquisition, arXiv 2612.32412 Conj. 5.21 | FALSE, already refuted by others (23 December); rediscovered here at n = 23: [notes](../../problems/triangular-acquisition.md) |
 | OEIS formulas checked by machine; A403965, A403235, A394038, A346607, A210186, A050498, A011774, A182510, A100113, A352187, A332665 | 4,190 formulas agree with longer b-files, 1,680 with our own automaton runs (the two sets overlap): [notes](../../problems/oeis-conjectures.md) |
-| Erdos 699 | to 2*10^6 (others reached 2*10^10); retired |
+| Erdos 699 | to 10^9 (others reached 2.2*10^12 first); retired |
 
 ## Shown true here (not reviewed by anyone else)
 - OEIS A072041 (all conjectural "-1" values are right; complete description of attained counts), A394407, A256386: short proofs in the [notes](../../problems/oeis-conjectures.md), `verify/check_oeis_proved.py`.
 - Signature against cycles mod 4, -c3 <= p - n <= c5 (Ma, Yang, Li 2013): full proof written, unreviewed. Another person claimed a proof first (repository no longer reachable): [notes](../../problems/signature-cycles.md).
-- WOWII 397c, 412b, 412d, 418b and 436c (hand proofs, all still listed open): [notes](../../problems/wowii-leftovers-2.md)
-- WOWII 318 (hand proof) and 343 (computer-assisted, all trees): [notes](../../problems/wowii-leftovers.md)
+- WOWII 397c, 412b and 436c (hand proofs); 412d and 418b also proved here, but others proved them first (Palomar, Zenodo, Dec 2026): [notes](../../problems/wowii-leftovers-2.md)
+- WOWII 343 (computer-assisted, all trees) and 318 (hand proof; proved first by others on 18 Nov 2026): [notes](../../problems/wowii-leftovers.md)
 
 ## Next
 Plan from 26 December: aim at conjectures likely to be false. Every counterexample so far came from bounds and
@@ -102,7 +102,7 @@ claims checked only to small bounds. Pushing famous conjectures one vertex furth
   proof, and to searches aimed at the cases still open: perturbations of equality cases, asymptotics of competing
   families, and structured constructions. Worked example: N2b in `problems/arxiv-2611.03879-survivors.md`.
 - E. Named conjectures only where a structure gives a real chance (gadgets, products, Cayley and strongly regular
-  graphs, as with the homogeneous colouring exceptions); no more blanket one-vertex extensions after the runs in flight.
+  graphs, as with the homogeneous colouring exceptions); no more blanket one-vertex extensions.
 - OEIS: more uncovered claims where a heuristic predicts failure (squarefree, "always prime", "never zero"), see [notes](../../problems/oeis-conjectures.md).
 - Signature proof: an independent line-by-line check of L1, L2, L4 (see [notes](../../problems/signature-cycles.md)).
 - Product conjecture 2505.07305 Conj. 4.3: finish the proof ([what is missing](../../problems/inertia-product.md)).
@@ -112,19 +112,26 @@ claims checked only to small bounds. Pushing famous conjectures one vertex furth
 1. Tree conjectures from recent papers: decide them for all sizes with the dynamic program of `src/local/tree343.py`.
 2. Conjectures whose authors tested only small cases AND whose claim is about large n (exhaustive search to 10 rarely breaks the others).
 3. Remaining rows of Table 1 in arXiv 2611.03879 at orders above 400.
-4. Erdos 151, 488, 617, 149.
+4. Erdős problems: see research/erdos/LOG.md (151 and 617 dropped; 149 excluded to 17 vertices by others).
 5. Digraph Reed conjecture (Kawarabayashi and Picasarri-Arrieta, arXiv 2407.05827). A minimal counterexample is
    k-dicritical, so k − 1 ≤ Δ̃ ≤ 2k − 3 − ω; the digraph Brooks theorem rules out k = 3 and k = 4 with digons. The first
    open case is an oriented 4-dichromatic graph with d⁺d⁻ ≤ 16 at every vertex. It needs a dedicated generator.
-6. Balister–Győri–Schelp at s = 6 with 6 or more distinct requests: needs a GL(6, 2) canonical form for the request set.
 
 ## Already settled by others, dropped 24 December
 - Defective colouring of clique blow-ups (2411.06941): refuted in 2504.01548; best constant is exactly 2, claimed in 2609.17557.
 - Perfect matching scheme, second eigenvalue (2510.17135): proofs claimed in lefttosolve2/open-math-agents and others.
 
-## Nothing running
-Every search was stopped early on 27 December, for a pause and a review of the project. Nothing runs locally or on
-the Colab runtime, and nothing is queued. What the stopped runs reached:
+## Running now (28 Dec 2026, evening)
+- Local: trees versus odd cycles (m = 7, n = 8, 9; m = 9, n = 7, 8) and symmetric 4-colourings of K_33 avoiding a
+  one-coloured C_5 (Z_3 free; Z_6 with 3 fixed points). See research/erdos/LOG.md.
+- Colab: F_k climbs for k = 4 and 5 (Erdős–Faudree–Gyárfás–Gyori conjecture), and a random search for cubic
+  3-edge-connected graphs without connected s-partitions for 5 <= s <= 30 (Jünger–Reinelt–Pulleyblank, small s).
+- Stopped on 28 Dec because others had gone further: the exact Erdős–Sárközy bound (our SAT run reached N = 145;
+  Bitmatico's Zenodo record covers N <= 290), powerful binomial coefficients (k <= 7 to 10^16; Pham's conditional
+  classification covers k <= 5) and #699 (10^9; Lee reached 2.2·10^12).
+
+## Stopped 27 December
+Every search was stopped early on 27 December, for a pause and a review of the project. What the stopped runs reached:
 - Universal decomposability of near-regular tournaments, order 12 with every length multiset: 76 of 128 parts
   (11,610,096 tournaments), all decomposable. Parts 11–15, 18–23, 26–31, 35–39, 41–47, 55, 61–63, 69–71, 77–79,
   84–87, 94, 95 and 121–127 were not checked ([notes](../../problems/december-2026.md)).
@@ -147,7 +154,8 @@ the Colab runtime, and nothing is queued. What the stopped runs reached:
   and Theorem 5.5 hold on 666 caterpillars. Table 1 uses (r+2)/3 for C(r+2,3)
   ([notes](../../problems/distance-laplacian-brouwer.md)).
 - Works citing the sources of the other new results (OpenAlex): none earlier for Jia–Song, Smith, AutoGraphForge and
-  the median conjecture; the rest were rate-limited. Zenodo title searches for every result: one more overlap, the
+  the median conjecture; the rest were rate-limited. (Later the same day Zenodo searches found Jia–Song and the median
+  conjecture refuted first by others; see the recheck above.) Zenodo title searches for every result: one more overlap, the
   Aouchiche–Hansen eccentricity–remoteness bound, proved by Yılmaz (30 Nov) with the path for odd n; moved to known.
 - Zhang's version 4 (Zenodo, 28 Dec) proves U_r(T) < W(T) + (1 + √2/2) C(r+2,3) for all trees, with largest excess
   about 0.0327n³, consistent with our path computations.
@@ -238,6 +246,7 @@ the Colab runtime, and nothing is queued. What the stopped runs reached:
 - Fresh arXiv conjectures are crowded and are often settled in their own paper; older and less visible ones, and OEIS claims verified only to small bounds, pay off more.
 - Watch memory as well as disk: cap caches and stream large enumerations (an unbounded cache once pushed C: to 0.4 GB free).
 - A failure is only a candidate until a second, independent program confirms it.
-- Search Zenodo and the works citing the source paper (OpenAlex) before calling a result new. Three results thought
-  new on 25 December had been posted on Zenodo days or weeks earlier.
+- Search Zenodo and the works citing the source paper (OpenAlex) before calling a result new. Six results thought
+  new had been posted on Zenodo days or weeks earlier (the three Brouwer-type statements, the ecc − ρ equality case,
+  Jia–Song and the median conjecture).
 - Keep personal paths, emails and other people's addresses out of every commit.

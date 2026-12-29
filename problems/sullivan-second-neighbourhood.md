@@ -10,7 +10,9 @@ exactly 2 from v and N⁻(v) is the in-neighbourhood of v.
 True for tournaments, planar oriented graphs, some oriented split graphs and almost all oriented graphs
 (Ai and Gerke, arXiv 2306.03493), and for several other classes (Li and Sheng). Seymour's version has been checked for
 all oriented graphs on at most seven vertices (Halkiewicz, arXiv 2601.21563) and holds whenever the minimum out-degree is
-at most 6, but no small-order computation of Sullivan's version was found.
+at most 6, but no small-order computation of Sullivan's version was found. Checked 28 December 2026: Seymour's version
+has since been proved (OpenAI, 2026; Bourneuf, Charbit, Coulomb and Thomassé, arXiv 2611.32872). Sullivan's version,
+which compares with the in-neighbourhood, does not follow from it directly, and we found no proof of it.
 
 ## What we checked
 

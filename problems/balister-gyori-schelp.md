@@ -4,7 +4,7 @@
 
 Let N = 2^(s−1) and let v₁, …, v_N be nonzero vectors of 𝔽₂^s, not necessarily distinct, with
 v₁ + ⋯ + v_N = 0. Then 𝔽₂^s splits into N pairs {xᵢ, yᵢ} with xᵢ + yᵢ = vᵢ (P. N. Balister, E. Győri and R. H. Schelp,
-Eur. J. Combin. 32 (2011); open in google-deepmind/formal-conjectures). It would settle the functional batch code
+Eur. J. Combin. 32 (2011); listed as open in google-deepmind/formal-conjectures when we took it up). It would settle the functional batch code
 conjecture FB(s, 2^(s−1)) = 2^s − 1.
 
 ## What is known

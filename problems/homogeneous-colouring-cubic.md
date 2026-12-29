@@ -6,7 +6,7 @@ A *k-homogeneous colouring* is a proper vertex colouring in which exactly k colo
 open neighbourhood of every vertex. Some cubic graphs have no 2-homogeneous colouring, and every bipartite cubic graph
 has one with at most 4 colours (Hao, Liu and Romaniello, [arXiv 2611.16649](https://arxiv.org/abs/2611.16649)).
 B. Lužar and R. Soták ask, as Problems 5.1 and 5.2 of the 33rd Workshop on Cycles and Colourings
-([arXiv 2511.02892](https://arxiv.org/abs/2511.02892), both open in google-deepmind/formal-conjectures):
+([arXiv 2511.02892](https://arxiv.org/abs/2511.02892), both listed as open in google-deepmind/formal-conjectures when we took them up):
 - 5.1 If a cubic graph has a 2-homogeneous colouring, does it have one with at most 4 colours?
 - 5.2 Are there only finitely many connected bridgeless cubic graphs without a 2-homogeneous colouring?
 

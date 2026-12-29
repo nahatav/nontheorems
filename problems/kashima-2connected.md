@@ -10,9 +10,9 @@ Tian–Ye, arXiv 2612.39670, Conjecture 1.3. Every 2-connected graph G of order 
 
 Checked 28 December 2026: Proved in a stronger form in [hexagon 2612.10269](https://hexagonmath.org/abs/2612.10269) (28 December 2026): δ(G) > √(3n+1) − 2 suffices, which is best possible for infinitely many n, and the least order of a failing graph is found for every minimum degree.
 
-### Status
+### Status before that (25 December 2026)
 
-Open. Best known: δ ≥ (1+√7)√n suffices (Tian–Ye, 23 Dec 2026); Corollary 2.2 there gives every order
+Open then. Best known: δ ≥ (1+√7)√n suffices (Tian–Ye, 23 Dec 2026); Corollary 2.2 there gives every order
 4 ≤ ℓ ≤ (c − 1/c)√n + 1 when δ ≥ c√n, c ≥ √3. Kashima's example (t copies of K_{3t−2} minus an edge, joined in a cycle by
 single edges) has δ = √(3n+1) − 2 and misses order 3t − 1.
 

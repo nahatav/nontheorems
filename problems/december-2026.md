@@ -290,7 +290,8 @@ and Merino conjectured A(G)D(G) ≥ B(G)². For general matroids the inequality 
 arXiv 2612.39953 (da Fonseca and Goyal, 23 December) proves it for simple graphs and, with a factor (15/14) raised to the
 number of extra parallel edges, for multigraphs, and states that the multigraph case remains open. The digon has
 A = D = B = 2, so equality can hold. Issue 44 of 1337isnot1337/solved-conjectures works on a proof; we found no
-exhaustive search of small multigraphs.
+exhaustive search of small multigraphs. Checked 28 December 2026: J. Chen (arXiv 2612.32558, 19 December 2026) proves
+the inequality for multigraphs of minimum degree at least 3 and for multigraphs with at most two vertices of degree 2.
 
 `src/merinowelsh/mw.c` computes A and D exactly from the random-cluster sum by a recurrence over vertex subsets, and B by
 the weighted matrix-tree determinant. `src/merinowelsh/brute.py` counts acyclic and strongly connected orientations and

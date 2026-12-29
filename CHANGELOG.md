@@ -52,7 +52,7 @@
   λ₁ ≥ 33 > 22, and combs on n vertices have λ₁ ≥ n²/4 + n − 2 (`verify/check_dl_brouwer.py`, section 5 of
   `notes/caterpillar-brouwer.md`, RESULTS.md section 11). Theorem 5.8 (λ₂/λ₁ → 1) disagrees with computation; Table 1
   of the paper uses (r+2)/3 for the binomial coefficient.
-- Totals now 114 entries and 23 refutations, 8 of them new; the overview paper says so.
+- Totals then 114 entries and 23 refutations, 8 of them new (now 6; see the first item); the overview paper says so.
 - OEIS A403966: S. Kapre posted the same witness on Zenodo on 26 December, two days after ours; noted in the registry.
 - An overview paper, *An Open Search for Counterexamples with AI* (`paper/`), with a page on the project site. The README, the project page and CITATION.cff now ask readers to cite it.
 - New introductions on the project page and in the README, and a shorter repository description.

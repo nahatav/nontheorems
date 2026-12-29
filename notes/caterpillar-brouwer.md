@@ -120,17 +120,17 @@ and* $`\lambda_1(C_k)/n`$ *is unbounded.*
 \mathrm{Tr}(v)`$. Let $`v`$ be the leaf at an end of the spine. It is at distance $`j + 1`$ from the $`j`$-th spine
 vertex and $`j + 2`$ from the leaf at the $`j`$-th spine vertex ($`j \ge 1`$), counting from its own end, so
 $`\mathrm{Tr}(v) = \sum_{j=0}^{k-1} (j+1) + \sum_{j=1}^{k-1} (j+2) = k^2 + 2k - 2 = n^2/4 + n - 2`$. For $`k = 5`$
-this is 33. $`lacksquare`$
+this is 33. $`\blacksquare`$
 
 The same holds for every uniform caterpillar we tried, 666 trees with diameter at least six: $`\lambda_1/n`$ is always
 above 4. The paper's own Table 1 lists $`\lambda_1 = 66.37`$ for a caterpillar on 15 vertices, more than
 $`2.2 \cdot 15 = 33`$. The proof of Theorem 3.2 also uses the estimate $`\max_v \mathrm{Tr}(v) \le cn`$ with
 $`c < 2`$, which fails for the same reason.
 
-Theorem 5.8 of [1] states that $`\lambda_2/\lambda_1 	o 1`$. Our computations disagree but are not a proof: the ratio
+Theorem 5.8 of [1] states that $`\lambda_2/\lambda_1 \to 1`$. Our computations disagree but are not a proof: the ratio
 stays between 0.80 and 0.84 for combs with up to 320 vertices, for spines of six vertices with up to 50 leaves each,
 and for three leaves per spine vertex with up to 384 vertices. Finally, the last column of Table 1 of [1] appears to
-use $`(r+2)/3`$ in place of $`inom{r+2}{3}`$; for example the entry for $`r = 2`$ is $`320 + 4/3`$ rather than
+use $`(r+2)/3`$ in place of $`\binom{r+2}{3}`$; for example the entry for $`r = 2`$ is $`320 + 4/3`$ rather than
 $`320 + 4`$.
 
 ## Appendix A. Verification

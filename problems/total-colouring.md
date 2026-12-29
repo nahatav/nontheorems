@@ -5,7 +5,7 @@
 The vertices and edges of any graph can be coloured with Δ + 2 colours so that adjacent vertices, adjacent
 edges, and a vertex and its edges all get different colours. Open. Proved for Δ ≤ 5 (Kostochka) and for Δ ≥ 3n/4
 (Hilton and Hind 1993), so a counterexample has Δ ≥ 6 and at least 9 vertices. We found no published exhaustive check of
-small graphs.
+small graphs. Checked 28 December 2026: Δ = 6 is claimed proved in hexagon 2612.00547 (December 2026, Lean).
 
 ## What we checked
 

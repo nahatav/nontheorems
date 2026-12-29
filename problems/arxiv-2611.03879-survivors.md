@@ -8,7 +8,7 @@ T. Cazenave, *Lemmas and Conjectures in Spectral Graph Theory*, arXiv 2611.03879
 of 305,755 generated conjectures, the report lists statements that survived annealing, an SMT prover and a ladder of
 language models. Among them:
 
-- N2 E ≥ 2(n − α) (E the energy; Conjecture 20 of Liu and Ning's survey; a proof was announced in July 2026);
+- N2 E ≥ 2(n − α) (E the energy; Conjecture 20 of Liu and Ning's survey; proved by Kumar and Pragada, arXiv 2607.19817, July 2026);
 - N2b LE ≥ 2(n − α) (LE the Laplacian energy);
 - C21s E ≥ n − 1 + δ when the adjacency matrix is non-singular;
 - CH R ≥ rad + √2 − 3/2 (R the Randić index; the Caporossi–Hansen conjecture, long studied).
@@ -53,7 +53,7 @@ rounding; comparisons involving approximate invariants now allow a relative tole
 
 ### Where a counterexample could live
 
-- On d-regular graphs LE equals the ordinary energy E, so N2b is N2 there (a proof of N2 was announced in July 2026).
+- On d-regular graphs LE equals the ordinary energy E, so N2b is N2 there (N2 was proved by Kumar and Pragada, arXiv 2607.19817, July 2026).
   Regular graphs are out.
 - If LE ≥ E held, N2b would follow from N2. But Gutman's LE ≥ E fails for some graphs (Stevanović, Stanković and
   Milošević, 2009), so a counterexample has to be irregular, with LE well below E.

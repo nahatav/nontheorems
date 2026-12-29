@@ -33,8 +33,9 @@ and lists the conjectures that survived, with the range searched.
 Some of these may have been found before. Before calling a result new we search arXiv, Zenodo, GitHub, the web and
 the papers that cite the source, but refutations now often appear first as preprints or in repositories, sometimes in
 the same week as ours, and a search can miss them. When earlier work turns up, the result is credited to its authors
-and moved to the failures published first by others; three were moved this way on 28 December 2026. If you know of
-earlier work on anything here, please [open an issue](https://github.com/nahatav/nontheorems/issues).
+and moved to the failures published first by others; five refutations and one equality case were moved this way on
+28 December 2026, and three proofs were marked proved first by others. If you know of earlier work on anything here,
+please [open an issue](https://github.com/nahatav/nontheorems/issues).
 
 ## Check a result
 

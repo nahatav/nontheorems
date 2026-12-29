@@ -69,6 +69,7 @@ unions of connected graphs with at most 20 vertices in our library, 26 vertices 
 
 Neither component fails alone: the Petersen graph has 4 of 10 eigenvalues at −2 and average degree 3, the rook's graph
 9 of 16 and average degree 6. Joining the two components by any one of the 160 possible edges moves the lower median to
-about −1.597, the two-edge joins we tried do no better, and we have no connected counterexample.
+about −1.597, the two-edge joins we tried do no better, and our own search found no connected counterexample; Hu's
+16-vertex graph (above) is one.
 
 Exact check: `verify/check_median_union.py` (sympy), which also checks the family. Unreviewed.

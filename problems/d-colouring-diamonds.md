@@ -6,7 +6,8 @@ A *D-colouring* of a graph is a proper edge colouring in which every diamond (K�
 five distinct colours; χ'_D(G) is the least number of colours. Conjecture 1.4 of
 [arXiv 2606.06831](https://arxiv.org/abs/2606.06831) (open in google-deepmind/formal-conjectures) says that
 χ'_D(G) ≤ C(Δ + 1, 2) = Δ²/2 + Δ/2 for every graph of maximum degree Δ. K_{Δ+1} attains the bound. The paper proves
-the conjecture for Δ ≤ 5 and proves χ'_D ≤ 9Δ²/16 + Δ/2 in general, so Δ = 6 with 21 colours is the first open case.
+the conjecture for Δ ≤ 5 and proves χ'_D ≤ 9Δ²/16 + Δ/2 in general. Checked 28 December 2026: Δ = 6 has since been
+proved in Lean (Palomar PALOMAR-2026-12-07-000038, December 2026), so Δ = 7 is the first open case.
 
 ## What we checked
 

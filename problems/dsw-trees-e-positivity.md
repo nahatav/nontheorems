@@ -14,8 +14,9 @@ vertices.
 Not e-positive if the tree has a vertex of degree at least 5 (Zheng for degree at least 6; Tom,
 [arXiv 2409.12934](https://arxiv.org/abs/2409.12934)), if it is a spider of maximum degree 4, or if some vertex of degree
 4 has no leaf neighbour (Tom). Further classes: Li and coauthors,
-[arXiv 2503.09484](https://arxiv.org/abs/2503.09484). The open class: maximum degree 4, every degree-4 vertex adjacent
-to a leaf, not a spider.
+[arXiv 2503.09484](https://arxiv.org/abs/2503.09484). Checked 28 December 2026: the conjecture is also proved for
+caterpillars (Tang, Wang and Wang, [arXiv 2610.39481](https://arxiv.org/abs/2610.39481), October 2026). The open
+class: maximum degree 4, every degree-4 vertex adjacent to a leaf, not a spider and not a caterpillar.
 
 ## What we checked
 

@@ -5,7 +5,7 @@
 ### Source
 
 W. Barrett, E. Evans, H. T. Hall and M. Kempton, *New conjectures on algebraic connectivity and the Laplacian
-spread of graphs*, [arXiv 2201.04225](https://arxiv.org/abs/2201.04225). Conjecture 1 is open in
+spread of graphs*, [arXiv 2201.04225](https://arxiv.org/abs/2201.04225). Conjecture 1 was listed as open in
 google-deepmind/formal-conjectures (`Arxiv/2201.04225`).
 
 - *Conjecture 1.* Let D(G) be the vertices of eccentricity at least 3 and k = |D(G)|/2. Then
