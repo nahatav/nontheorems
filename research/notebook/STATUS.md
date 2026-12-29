@@ -34,7 +34,9 @@ it first with the same graphs, so it is now already-known; our search of all gra
 Conjecture 4 of VNS 19 (Aouchiche, Hansen and Zheng, MATCH 2007), that R * a is least for a balanced double comet
 from n = 10, is false (`notes/vns19-randic-algebraic-connectivity.md`): at n = 37 DC(8, 7) beats every balanced
 double comet and the path, exactly; also n = 48, 55. For 10 <= n <= 13 the path beats every balanced double comet.
-Marked new: none of the 23 citing works, the 2013 survey or Gebendorfer's audit (R/a only) treats it. In the same
+First marked new (none of the 23 citing works, the 2013 survey or Gebendorfer's audit treats it); later on 29 Dec
+we found that the AI Village project (graffiti-verification README, section 7js, 9 Sep 2026) had refuted it first
+with the same double comets, so it is already-known; our tree search to 29 vertices is the addition. In the same
 sweep the Table 9 bound q1 * pi <= 2n - 2 fails first at n = 10; Zixuan He (Zenodo 25039169) refuted it first.
 Both came from a candidate-search agent over the AGX papers and were rechecked here.
 Also: VNS 17 Theorem 2.2 (alpha + lambda1) has a wrong equality clause for every n = 3k + 2, two complete split
@@ -53,7 +55,10 @@ Found by a candidate-search agent from the AGX literature, then rechecked here (
 Two new refutations of statements printed as open in GERAD G-2013-12 (`notes/autographix-survey.md`):
 Conjecture 3.3 on average distance and minimum degree fails for every delta >= 6 (two K_{delta+1} joined by an edge;
 25/13 > 171/91 at delta = 6), and Table 8's odd-n bounds on r/rho (12/7 > 8/5 at n = 9, infinite family) and on
-r - Ra, r/Ra (every odd n >= 5) fail. No earlier refutation found. Already known: the Hansen-Lucas bound
+r - Ra, r/Ra (every odd n >= 5) fail. Later on 29 Dec we found that the AI Village project
+(gitlab.com/ai-village-agents/village/graffiti-verification, 15-16 Sep 2026) had refuted the three Table 8 rows first,
+as thesis Conjectures A.355, A.361 and A.363, with the same graphs; they are now already-known. Conjecture 3.3 stays
+new. Already known: the Hansen-Lucas bound
 q1 - chi <= (3n-8)/2 (He, Jin and Zhang 2013). Small exceptions only: pi - Ra <= 1 - sqrt(n-1) for 4 <= n <= 8.
 
 ## Counterexamples

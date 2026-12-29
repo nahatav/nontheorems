@@ -589,3 +589,29 @@ Working files outside the repo: the scratchpad folder `erdos/` (database, Lean s
   216 pages, Type 3 fonts, no text layer). A research agent is transcribing it from page images into a list of
   conjectures with their 2004 status, to pick open ones with NP-hard invariants on 20 to 30 vertices.
 - Started: tree spectral gap (JKS) uniqueness at n = 28 (2,023,443,032 trees), 3 threads, /root/tgap_out.
+
+## 29 Dec, 19:40 UTC: Written on the Wall transcribed; two AutoGraphiX results already known (AI Village)
+
+- A research agent transcribed Written on the Wall (July 2004) from page images: 618 conjectures, pp. 3-215, with
+  the 2004 status (228 open, 194 unclear, 103 proved, 93 refuted). Scratch copy only (wow_conjectures.jsonl,
+  wow_glossary.md, open_computable.md), not committed: the transcription is unchecked.
+- WOW 876 (d-regular triangle-free: d <= min over v of the odd-sphere vertices minus their inner edges): checked on the
+  page image. Holds for every 4-regular triangle-free graph to 14 vertices, fails for the circulant C_19(1, 7)
+  (omega = 3 < 4), C_19(2, 3), and C_25(1, 7) (omega = 2); independent BFS check agrees. Already refuted: the AI
+  Village project (gitlab.com/ai-village-agents/village/graffiti-verification, section 7ak) and B. Senk's project
+  (15 vertices). The agent's other suggestions, 863 and 766-768, 773, are settled there too (sections 7at, 7al, 7jl).
+- Their README (5.5 MB, 481 refutations, 234 from Graffiti and WOWII and 247 from the literature, including some
+  2,000 lines on the 2006 AutoGraphiX thesis of Aouchiche) was searched for every result we mark new. Two were there
+  first:
+  - VNS 19 Conjecture 4 (R * a): section 7js, 9 Sep 2026, same DC(8, 7) at n = 37, same orders 48 and 55, the path
+    for 10 <= n <= 13, all graphs at n = 10. Reclassified already-known; our trees to 29 vertices stay as the addition.
+  - The three Table 8 rows of G-2013-12 (r/rho, r - Ra, r/Ra): sections 7ku and 7kt, 15-16 Sep 2026, as thesis
+    Conjectures A.355, A.361 and A.363, with HCOethk, twinned even cycles and the same tree. Reclassified
+    already-known.
+  - Not there: 425e (they refuted 425d), Alali Theorem 5.6, Conjecture 3.3 on average distance, 1806.01821, A403966,
+    AutoGraphForge, dL2 path (Conjecture 5.3), Belhaiza.
+  Both moved from the headline results to the findings in every view (registry, findings, site, RESULTS, notes,
+  notes/README, problem page, CHANGELOG, STATUS); the stale certificate pages (and the one left from distance energy)
+  were removed.
+- Lesson: Graffiti, WOWII and the AutoGraphiX thesis are heavily mined by the AI Village project; their README is the
+  first prior-work check for any of these sources (download it with curl from gitlab raw, grep for witnesses).

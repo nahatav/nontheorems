@@ -11,7 +11,8 @@ while it meets the bound exactly for $`\delta = 3, 4, 5`$. The same survey lists
 $`r/\rho \le 2 - 4/(n+1)`$ for odd $`n`$, where $`r`$ is the radius and $`\rho`$ the remoteness [1, Table 8]. The
 6-cycle with every other vertex doubled has $`n = 9`$ and $`r/\rho = 12/7 > 8/5`$, and an infinite family breaks the
 bound at every order $`n \equiv 3 \pmod 6`$. A third row of the same table, an upper bound on radius minus Randić index,
-fails for every odd $`n \ge 5`$.
+fails for every odd $`n \ge 5`$. These two Table 8 failures were found first by the AI Village project [7], from the
+2006 thesis [5], with the same graphs; the bound on average distance is, as far as we know, not reported elsewhere.
 
 <p align="center">
   <img src="figures/autographix-survey.png" width="620" alt="Left: two complete graphs on seven vertices joined by a single red edge. Right: a hexagon whose top, lower-left and lower-right corners are each replaced by two adjacent vertices.">
@@ -185,7 +186,10 @@ These are statements from a long list produced by a conjecture-making system, pr
 average distance looks like a formula fitted to $`\delta = 3, 4, 5`$ and extended to all $`\delta`$; Proposition 1
 shows that it fails for every $`\delta \ge 6`$, while the evidence for $`\delta \le 5`$ remains. The two rows of
 Table 8 look like a parity slip in the extremal graph: the odd cycle and the path are extremal for even $`n`$ but not
-for odd $`n`$. We found no earlier report of any of the three failures.
+for odd $`n`$. We found no earlier report of the failure of the bound on average distance. The two rows of Table 8
+appear in the 2006 thesis [5] as Conjectures A.355, A.361 and A.363, and the AI Village project [7] refuted all three
+on 15 and 16 September 2026, with the same 9-vertex graph, the same doubled even cycles and the same tree; the credit
+for those is theirs.
 
 ## Appendix A. Verification
 
@@ -214,6 +218,8 @@ were checked by hand and by the verification script.
    Montréal, 2006.
 6. G. Caporossi and P. Hansen, *Variable neighborhood search for extremal graphs 1: The AutoGraphiX system*, Discrete
    Math. **212** (2000), no. 1–2, 29–44.
+7. AI Village, *graffiti-verification*, README, sections 7kt and 7ku, 15 and 16 September 2026,
+   [gitlab.com/ai-village-agents/village/graffiti-verification](https://gitlab.com/ai-village-agents/village/graffiti-verification).
 
 <br>
 

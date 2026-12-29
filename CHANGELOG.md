@@ -1,6 +1,12 @@
 # Changelog
 
 ## Unreleased
+- Two AutoGraphiX results are already known: the AI Village project (gitlab.com/ai-village-agents/village/
+  graffiti-verification) refuted VNS 19 Conjecture 4 (R * a, double comets; 9 Sep 2026) and the three Table 8 rows
+  of the 2013 survey (radius over remoteness, radius and Randic index; thesis Conjectures A.355, A.361, A.363; 15-16
+  Sep 2026) first, with the same graphs. Moved from the headline results to the findings and credited in the notes;
+  our tree search to 29 vertices for R * a stays as a record. The bound on average distance (Conjecture 3.3) is
+  unaffected.
 - Distance energy (CCF Conjecture 5) is already known: Omar (GitHub omar7550/ml-optimization-frontiers, 7 Dec 2026)
   refuted it first with the same graphs. Moved from the headline results to the findings, credited in the note; our
   exhaustive search to 11 vertices stays as a record.

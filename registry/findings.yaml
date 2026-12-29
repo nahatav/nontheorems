@@ -77,6 +77,24 @@
   review: Not contacted
   first: true
 - kind: Counterexample
+  name: Randić index times algebraic connectivity
+  pic: dc87
+  page: notes/vns19-randic-algebraic-connectivity.md
+  source: Aouchiche, Hansen and Zheng, 2007
+  found: 'The AI Village project refuted it first, with the same double comets on 37, 48 and 55 vertices and the path for 10 to 13 vertices. We add a search of all trees, in which the best path or double comet is the only minimiser up to 29 vertices.'
+  val: '\(R \cdot a = 0.12219 < 0.12221\)'
+  review: Not contacted
+  first: true
+- kind: Counterexample
+  name: Radius over remoteness
+  pic: c6dbl
+  page: notes/autographix-survey.md#4-radius-over-remoteness
+  source: AutoGraphiX survey, 2013
+  found: 'The AI Village project refuted all three bounds first, from the 2006 thesis of Aouchiche, with the same 9-vertex graph, the same doubled cycles and the same tree.'
+  val: '\(r/\rho = 12/7 > 8/5\)'
+  review: Not contacted
+  first: true
+- kind: Counterexample
   name: Signless Laplacian index times proximity
   pic: qpi10
   page: problems/agx-survey-2013.md#table-9-29-december-2026

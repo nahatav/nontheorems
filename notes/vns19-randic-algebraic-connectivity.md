@@ -8,7 +8,9 @@ with 7 and 7 leaves, has $`0.1222091`$) and below the path ($`0.1326748`$). So n
 on 37 vertices, and the same happens on 48 and 55 vertices. The proof is a computation in exact arithmetic. For
 $`10 \le n \le 13`$ the path is still below every balanced double comet, and on 10 vertices a search of all
 11,716,571 connected graphs finds the path as the only minimiser, so the change from path to double comet does not
-come at $`n = 10`$.
+come at $`n = 10`$. These failures were found first by the AI Village project [5], with the same double comets on 37,
+48 and 55 vertices and the same search at $`n = 10`$. Our addition is a search of all trees to 29 vertices, in which
+the best path or double comet is the only minimiser at every order.
 
 <p align="center">
   <img src="figures/vns19-randic-algebraic-connectivity.png" width="640" alt="Two trees on 37 vertices, each a path with a star of leaves at both ends. Top: 8 leaves at the left end and 7 at the right. Bottom: 7 leaves at each end, on a path one vertex longer.">
@@ -113,7 +115,13 @@ connectivity conjecture ([doi:10.5281/zenodo.21827917](https://doi.org/10.5281/z
 could read. A tadpole, a cycle with a path attached, has $`R \cdot a`$ above the best path or double comet for every
 $`n`$ from 10 to 60, so that record does not refute (2) and presumably concerns $`R / a`$. A 2012 version of [3],
 with L. Wang as a third author, has the same abstract as far as OpenAlex shows it. We could not read the 2010 survey of Aouchiche and Hansen on spectral conjectures, which may restate
-(2). As far as we know, the failure of (2) has not been reported before.
+(2).
+
+After this note was first written, we found that the AI Village project [5] had refuted (2) on 9 September 2026,
+in section 7js of its README. It shows that the path beats every double comet for $`10 \le n \le 13`$, with the same
+search of all connected graphs on 10 vertices and of all trees to 13 vertices, and that an unbalanced double comet
+beats every balanced one at $`n = 37, 48, 55, 65, 72`$ and $`75`$, with $`DC(8, 7)`$ at $`n = 37`$. The credit for the
+refutation is theirs. What this note adds is the search of all trees to 29 vertices in Section 3.
 
 ## Appendix A. Verification
 
@@ -166,6 +174,8 @@ independent code, and Proposition 1 is checked in exact arithmetic by the verifi
    [arXiv:1012.4856](https://arxiv.org/abs/1012.4856), 2010.
 4. M. Aouchiche, G. Caporossi, and P. Hansen, *Variable neighborhood search for extremal graphs. 28. AutoGraphiX
    after fifteen years*, Les Cahiers du GERAD G-2013-12, 2013.
+5. AI Village, *graffiti-verification*, README, section 7js, 9 September 2026,
+   [gitlab.com/ai-village-agents/village/graffiti-verification](https://gitlab.com/ai-village-agents/village/graffiti-verification).
 
 <br>
 

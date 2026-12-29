@@ -20,5 +20,5 @@ python -m nontheorems verify belhaiza-algebraic-connectivity      # every step b
 
 - `python verify/check_belhaiza.py` prints a line matching `OK: Conjecture 1.1 of Belhaiza et al. fails at n = 7, m = 8`
 
-Proofs and discussion: [RESULTS.md](../../RESULTS.md#14-minimum-algebraic-connectivity-for-given-order-and-size); working notes: [problems/belhaiza-algebraic-connectivity.md](../../problems/belhaiza-algebraic-connectivity.md).
+Proofs and discussion: [RESULTS.md](../../RESULTS.md#13-minimum-algebraic-connectivity-for-given-order-and-size); working notes: [problems/belhaiza-algebraic-connectivity.md](../../problems/belhaiza-algebraic-connectivity.md).
 Search code: [`src/algcon/min_algcon.py`](../../src/algcon/min_algcon.py), [`src/algcon/family.py`](../../src/algcon/family.py).

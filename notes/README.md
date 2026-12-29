@@ -16,14 +16,15 @@ the original statements, in the same order as the results in RESULTS.md.
 9. [Counterexamples to 158 AutoGraphForge statements about graph invariants](autographforge.md)
 10. [A 26-vertex counterexample to a conjecture of Acharya, Jiang and Zhang on median eigenvalues and average degree](median-eigenvalues.md)
 11. [Two joined cliques against an AutoGraphiX bound on average distance, and a blown-up cycle against a bound on
-    radius over remoteness](autographix-survey.md)
+    radius over remoteness](autographix-survey.md); the radius bounds were refuted first by the AI Village project
 12. [Two triangles and a middle vertex against the path-complete conjecture for minimum algebraic
     connectivity](belhaiza-algebraic-connectivity.md)
-13. [An unbalanced double comet against an AutoGraphiX conjecture on the Randić index times the algebraic
-    connectivity](vns19-randic-algebraic-connectivity.md)
 
 Other findings, written the same way:
 
+13. [An unbalanced double comet against an AutoGraphiX conjecture on the Randić index times the algebraic
+    connectivity](vns19-randic-algebraic-connectivity.md), refuted first by the AI Village project; our addition is
+    the search of all trees to 29 vertices
 14. [A clique with a short tail against an upper bound on distance energy](ccf-distance-energy.md), refuted first by
     Omar; our addition is the search of all graphs to 11 vertices
 15. [A cubic graph on 30 vertices with no connected 9-partition](cubic-s-partitions.md)

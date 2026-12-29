@@ -26,6 +26,12 @@ Aouchiche and Rather on proximity and remoteness (arXiv 2310.12777), and Zenodo 
 for AutoGraphiX, Aouchiche, average distance with minimum degree, and remoteness with radius). We found no paper that proves or refutes Conjecture 3.3 or these rows of
 Table 8.
 
+Later the same day we found that the AI Village project (gitlab.com/ai-village-agents/village/graffiti-verification,
+README sections 7kt and 7ku) had refuted the three Table 8 rows on 15 and 16 September 2026, as Conjectures A.355,
+A.361 and A.363 of the 2006 thesis of Aouchiche, with the same 9-vertex graph (HCOethk), twinned even cycles and the
+same tree (their "V-path"). Those failures are theirs and are listed as found first by others. Their README has
+nothing on Conjecture 3.3.
+
 Related results that are proved: ρ − r ≥ (3 − n)/4 for odd n (Wu and Zhang; Hua, Chen and Das, DAM 2015), which the
 family below satisfies; Hua and Das (DAM 2014) settled other proximity and remoteness conjectures, on degrees, girth
 and clique number, not on radius. For the Randić index, R ≥ r for every connected graph other than the even paths was conjectured by

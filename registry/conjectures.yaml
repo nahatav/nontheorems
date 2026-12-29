@@ -120,7 +120,7 @@
   prior_work: {date: 2026-12-29, searched: [web, arXiv, OpenAlex citing works, hexagonmath, GitHub, Zenodo, priorwork tool, Li-Guo-Shiu 2010, Abdi-Ghorbani arXiv 2609.26699], found: "Shao-Guo-Shan 2008 and Li-Guo-Shiu 2010 (EJC 17 R162, Thm 3.1) imply failure at m = n + 1, n >= 9 without citing the conjecture; Biyikoglu-Leydold 2012 still call it a conjecture; no explicit refutation"}
   headline:
     name: Minimum algebraic connectivity
-    anchor: 14-minimum-algebraic-connectivity-for-given-order-and-size
+    anchor: 13-minimum-algebraic-connectivity-for-given-order-and-size
     page: notes/belhaiza-algebraic-connectivity.md
     source: "Belhaiza, de Abreu, Hansen and Oliveira 2005, Conj. 1.1"
     found: "An AutoGraphiX conjecture says the graphs of least algebraic connectivity for given order and size are path-complete. For 7 vertices and 8 edges two triangles joined through a middle vertex have 2 - sqrt 3, below the only path-complete graph."
@@ -133,8 +133,8 @@
   statement: "Over connected graphs on n vertices, the product R * a of the Randic index and the algebraic connectivity is minimum for a path if n <= 9 and for a balanced double comet (two equal sized stars joined by a path) if n >= 10."
   objects: graphs
   status: refuted
-  novelty: new
-  result: "False at n = 37: the double comet DC(8, 7) has R * a = 0.1221867, below every balanced double comet DC(k, k), 1 <= k <= 17 (best DC(7, 7), 0.1222091) and the path (0.1326748); exact, by inertia counts in rational arithmetic and interval arithmetic for R. Also at n = 48 and 55. For 10 <= n <= 13 the path is below every balanced double comet with k >= 2, and at n = 10 the path is the unique minimiser over all connected graphs."
+  novelty: already-known
+  result: "Refuted first by the AI Village project (gitlab.com/ai-village-agents/village/graffiti-verification, README section 7js, 9 Sep 2026), with the same double comets at n = 37, 48 and 55 and the path below every double comet for 10 <= n <= 13. False at n = 37: the double comet DC(8, 7) has R * a = 0.1221867, below every balanced double comet DC(k, k), 1 <= k <= 17 (best DC(7, 7), 0.1222091) and the path (0.1326748); exact, by inertia counts in rational arithmetic and interval arithmetic for R. Also at n = 48 and 55. For 10 <= n <= 13 the path is below every balanced double comet with k >= 2, and at n = 10 the path is the unique minimiser over all connected graphs."
   checked: "all connected graphs to 10 vertices (11,716,571 at n = 10): the path is the unique minimiser for 4 <= n <= 10; the path and every double comet DC(p, q), p >= q >= 2, for 10 <= n <= 60; all trees to 29 vertices (5,469,566,585 at n = 29): the best path or double comet is the unique tree minimiser"
   notes: notes/vns19-randic-algebraic-connectivity.md
   code: [src/agx/sweep_qpi_ra.py, src/agx/double_comets.py, src/agx/tree_ra.c]
@@ -142,15 +142,7 @@
     - run: [verify/check_vns19_randic.py]
       expect: "OK: VNS 19 Conjecture 4 \\(R\\*a\\) fails"
       ci: true
-  prior_work: {date: 2026-12-29, searched: [web, arXiv, OpenAlex citing works (23), hexagonmath, GitHub, Zenodo, formal-conjectures, priorwork tool, survey G-2013-12, Gebendorfer AGX audit zenodo 21843723, Gebendorfer tadpole record zenodo 21827917, Li-Shi arXiv 1012.4856 and Li-Shi-Wang 2012], found: "Li-Shi prove the path part under conditions on diameter or minimum degree; Gebendorfer's audit covers R/a only, and tadpoles (his zenodo 21827917) are above the best trees for R * a at every n from 10 to 60; no report on the double comet part"}
-  headline:
-    name: Randić index times algebraic connectivity
-    anchor: 15-randić-index-times-algebraic-connectivity
-    page: notes/vns19-randic-algebraic-connectivity.md
-    source: "Aouchiche, Hansen and Zheng 2007, Conj. 4"
-    found: "An AutoGraphiX conjecture says R times a is least for a balanced double comet from 10 vertices. On 37 vertices the double comet with 8 and 7 leaves is below every balanced one, and for 10 to 13 vertices the path is below them all."
-    checked: "Exact; all graphs to 10 vertices"
-    review: Not contacted
+  prior_work: {date: 2026-12-29, searched: [AI Village graffiti-verification README, web, arXiv, OpenAlex citing works (23), hexagonmath, GitHub, Zenodo, formal-conjectures, priorwork tool, survey G-2013-12, Gebendorfer AGX audit zenodo 21843723, Gebendorfer tadpole record zenodo 21827917, Li-Shi arXiv 1012.4856 and Li-Shi-Wang 2012], found: "AI Village graffiti-verification (section 7js, kill 233, 9 Sep 2026) refuted it first with the same graphs, all connected graphs at n = 10 and trees to 13; our addition is the tree search to 29 vertices. Li-Shi prove the path part under conditions on diameter or minimum degree; Gebendorfer's audit covers R/a only, and tadpoles (his zenodo 21827917) are above the best trees for R * a at every n from 10 to 60; no report on the double comet part"}
 
 - id: agx-q1-proximity
   title: "q1 * pi <= 2n - 2 with equality for K_n (AutoGraphiX survey G-2013-12, Table 9, from Hansen and Lucas)"
@@ -275,8 +267,8 @@
   statement: "For connected graphs on an odd number n of vertices: r/rho <= 2 - 4/(n+1) (radius over remoteness); r - Ra <= floor(n/2) - (n-3+2 sqrt 2)/2 and r/Ra <= 2 floor(n/2)/(n-3+2 sqrt 2), attained by the path (Ra the Randic index)."
   objects: graphs
   status: refuted
-  novelty: new
-  result: "r/rho: the 6-cycle with every other vertex doubled (n = 9, graph6 HCOethk) has r = 3 and rho = 7/4, so r/rho = 12/7 > 8/5; C_{2q} with every other vertex doubled exceeds the bound for every odd q >= 3 (n = 3q), by u(3u+1)/((3u^2+3u+1)(3u+2)) with q = 2u + 1. r - Ra and r/Ra: the path P_{n-1} with a leaf on its second vertex has r - Ra = 2 - 2/sqrt 3 - 1/sqrt 6 - 1/sqrt 2 = -0.270 > 1 - sqrt 2 for every odd n >= 5. Exact (radicals bounded with margin 0.14)."
+  novelty: already-known
+  result: "Refuted first by the AI Village project (gitlab.com/ai-village-agents/village/graffiti-verification, README sections 7kt and 7ku, 15 and 16 Sep 2026), as thesis Conjectures A.361, A.363 and A.355, with the same 9-vertex graph and the same tree. r/rho: the 6-cycle with every other vertex doubled (n = 9, graph6 HCOethk) has r = 3 and rho = 7/4, so r/rho = 12/7 > 8/5; C_{2q} with every other vertex doubled exceeds the bound for every odd q >= 3 (n = 3q), by u(3u+1)/((3u^2+3u+1)(3u+2)) with q = 2u + 1. r - Ra and r/Ra: the path P_{n-1} with a leaf on its second vertex has r - Ra = 2 - 2/sqrt 3 - 1/sqrt 6 - 1/sqrt 2 = -0.270 > 1 - sqrt 2 for every odd n >= 5. Exact (radicals bounded with margin 0.14)."
   checked: "all connected graphs to 10 vertices (the 20 invariants of the table); trees of odd order to 19; blown-up cycles at odd n from 9 to 31"
   notes: problems/agx-survey-2013.md
   code: [src/agx_survey/agx20.c, src/agx_survey/rrho_blowup.py, src/agx_survey/anneal_rrho.c, src/agx_survey/treepr.c]
@@ -284,15 +276,7 @@
     - run: [verify/check_agx_survey.py]
       expect: "r/rho and r - Ra exceed the odd-n bounds"
       ci: true
-  prior_work: {date: 2026-12-29, searched: [web, arXiv, OpenAlex, hexagonmath, GitHub, Palomar, Zenodo, survey arXiv 2310.12777, Hua-Chen-Das 2015, Hua-Das 2014, arXiv 2612.21083, hexagonmath 2612.02797], found: "nothing on these rows; the proved bound rho - r >= (3-n)/4 for odd n and the claimed proofs of R >= r do not decide them"}
-  headline:
-    name: Radius over remoteness
-    anchor: 13-radius-over-remoteness-and-the-randić-index
-    page: notes/autographix-survey.md#4-radius-over-remoteness
-    source: "Aouchiche, Caporossi, Hansen and Lucas 2013, Table 8"
-    found: "Two bounds listed as open in the AutoGraphiX survey fail for odd orders: a 9-vertex graph has radius over remoteness 12/7, above 8/5, and a tree breaks the bound on radius minus the Randic index."
-    checked: "Exact; all graphs to 10 vertices, infinite families"
-    review: Not contacted
+  prior_work: {date: 2026-12-29, searched: [AI Village graffiti-verification README, web, arXiv, OpenAlex, hexagonmath, GitHub, Palomar, Zenodo, survey arXiv 2310.12777, Hua-Chen-Das 2015, Hua-Das 2014, arXiv 2612.21083, hexagonmath 2612.02797], found: "AI Village graffiti-verification refuted all three rows first (kills 260 to 262, 15-16 Sep 2026), from the 2006 thesis of Aouchiche, with HCOethk, the twinned even cycles and the V-path; earlier we had found nothing on these rows; the proved bound rho - r >= (3-n)/4 for odd n and the claimed proofs of R >= r do not decide them"}
 
 - id: distance-laplacian-brouwer
   title: Distance Laplacian analog of Brouwer's conjecture (Zhou, Wang and Chai)

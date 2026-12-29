@@ -7,7 +7,7 @@ that checks it, and a problem page with the full record of what was searched. "N
 Zenodo, GitHub, the web and the papers citing the source, dated in each registry entry, found nothing earlier. Those
 searches can miss things: refutations now often appear first as preprints or in repositories, sometimes in the same
 week as ours, so any result here may turn out to have been found before. Sections 2, 3, 4, 6, 7 and 10 had been
-refuted before by others, and section 14 follows in part from earlier results; all are credited there, and each says
+refuted before by others, and section 13 follows in part from earlier results; all are credited there, and each says
 what we add. If you know of earlier work on any result, please
 [open an issue](https://github.com/nahatav/nontheorems/issues). Nothing here has been peer reviewed. Each counterexample has been confirmed by two
 independent programs, but an expert still needs to confirm that we read each conjecture as its authors meant it.
@@ -138,17 +138,7 @@ for $`\delta = 3, 4, 5`$ and exceeds it from $`\delta = 6`$, so the formula appe
 $`\delta \le 5`$. For $`\delta \le 5`$ we found no counterexample.
 [Note](notes/autographix-survey.md) · [search record](problems/agx-survey-2013.md)
 
-### 13. Radius over remoteness and the Randić index
-
-Table 8 of the same survey lists as open the bound $`r/\rho \le 2 - 4/(n+1)`$ for odd $`n`$, where $`r`$ is the radius
-and $`\rho`$ the remoteness. The 6-cycle with every other vertex doubled has 9 vertices, $`r = 3`$ and every
-transmission 14, so $`r/\rho = 12/7 > 8/5`$. The cycle $`C_{2q}`$ with every other vertex doubled breaks the bound for
-every odd $`q \ge 3`$. Two rows of the same table, upper bounds on $`r - Ra`$ and $`r/Ra`$ with $`Ra`$ the Randić
-index, fail for every odd $`n \ge 5`$: the path on $`n - 1`$ vertices with a leaf added at its second vertex has
-$`r - Ra \approx -0.270`$ against $`1 - \sqrt2 \approx -0.414`$.
-[Note](notes/autographix-survey.md#4-radius-over-remoteness) · [search record](problems/agx-survey-2013.md)
-
-### 14. Minimum algebraic connectivity for given order and size
+### 13. Minimum algebraic connectivity for given order and size
 
 Belhaiza, de Abreu, Hansen and Oliveira (2005, Conjecture 1.1) conjectured from AutoGraphiX runs with up to 11 vertices
 that the connected graphs other than $`K_n`$ with least algebraic connectivity, for fixed order $`n`$ and size $`m`$,
@@ -159,16 +149,6 @@ vertices the minimiser is not path-complete for 10 pairs $`(n, m)`$, and ties wi
 Shan (2008), who did not connect it to the conjecture. We add the smallest counterexample and the failures with other
 numbers of edges.
 [Note](notes/belhaiza-algebraic-connectivity.md) · [search record](problems/belhaiza-algebraic-connectivity.md)
-
-### 15. Randić index times algebraic connectivity
-
-Aouchiche, Hansen and Zheng (2007, VNS 19, Conjecture 4) conjectured from AutoGraphiX runs that the product $`R \cdot a`$
-of the Randić index and the algebraic connectivity is least for the path when $`n \le 9`$ and for a balanced double
-comet, two equal stars joined by a path, when $`n \ge 10`$. On 37 vertices the double comet with 8 and 7 leaves has
-$`R \cdot a \approx 0.1221867`$, below every balanced double comet (the best has $`0.1222091`$) and below the path, and
-the same happens on 48 and 55 vertices. For 10 to 13 vertices the path is still below every balanced double comet, and
-on 10 vertices it is the only minimiser over all 11,716,571 connected graphs.
-[Note](notes/vns19-randic-algebraic-connectivity.md) · [certificate](verify/certificates/vns19-randic-algebraic-connectivity.md)
 
 ## Other findings
 
@@ -213,6 +193,8 @@ from `registry/findings.yaml`.
 | [**Intersecting partitions**](notes/intersecting-partitions.md) | Borg, 2016 | Person and Schweser refuted it first. We add the first failures, at (n, k) = (29, 8) and at n = 57. | Counterexample | ⏳ Pending |
 | [**Minimum algebraic connectivity**](notes/belhaiza-algebraic-connectivity.md) | Belhaiza, de Abreu, Hansen and Oliveira, 2005 | Results of Shao, Guo and Shan (2008) already imply failures with n + 1 edges from 9 vertices, without linking them to the conjecture. We give the smallest counterexample, with 7 vertices, and the failures with other numbers of edges. | Counterexample | ➖ Not contacted |
 | [**Distance energy for many edges**](notes/ccf-distance-energy.md) | Caporossi, Chasset and Furtula, 2009 | Omar refuted it first, with the same path-complete graphs for 5 to 10 vertices. We add a search of all graphs, which finds no other failure up to 11 vertices. | Counterexample | ➖ Not contacted |
+| [**Randić index times algebraic connectivity**](notes/vns19-randic-algebraic-connectivity.md) | Aouchiche, Hansen and Zheng, 2007 | The AI Village project refuted it first, with the same double comets on 37, 48 and 55 vertices and the path for 10 to 13 vertices. We add a search of all trees, in which the best path or double comet is the only minimiser up to 29 vertices. | Counterexample | ➖ Not contacted |
+| [**Radius over remoteness**](notes/autographix-survey.md#4-radius-over-remoteness) | AutoGraphiX survey, 2013 | The AI Village project refuted all three bounds first, from the 2006 thesis of Aouchiche, with the same 9-vertex graph, the same doubled cycles and the same tree. | Counterexample | ➖ Not contacted |
 | [**Signless Laplacian index times proximity**](problems/agx-survey-2013.md#table-9-29-december-2026) | Hansen and Lucas, 2010; AutoGraphiX survey, 2013 | Zixuan He refuted it first, with a kite on 13 vertices. We add the smallest counterexample, on 10 vertices, and check that the bound holds up to 9. | Counterexample | ➖ Not contacted |
 | [**Two kite rows of a signless Laplacian table**](problems/agx-survey-2013.md#table-9-29-december-2026) | Hansen and Lucas, 2010; AutoGraphiX survey, 2013 | The kites named as maximisers of q1/a and of q1 · ρ are not the maximisers; Zixuan He and J. Nistal refuted both first. We add that the maximiser up to 9 vertices is always a kite of another size. | Counterexample | ➖ Not contacted |
 | [**Eigenvalues between −1 and 0**](notes/wocjan-elphick.md) | Wocjan and Elphick, 2017 | Withdrawn by its authors after a 31-vertex example. We add the smallest counterexample, with 12 vertices. | Counterexample | ⏳ Pending |
