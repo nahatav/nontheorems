@@ -615,3 +615,9 @@ Working files outside the repo: the scratchpad folder `erdos/` (database, Lean s
   were removed.
 - Lesson: Graffiti, WOWII and the AutoGraphiX thesis are heavily mined by the AI Village project; their README is the
   first prior-work check for any of these sources (download it with curl from gitlab raw, grep for witnesses).
+- Of the 2004 "open" Written on the Wall entries, 36 are never named in the AI Village README; most are number
+  theory, Paley graphs, interpolation problems or the fullerene block (which they scanned to order 80 in bulk). Seven
+  general ones with clear definitions (150, 168, 219, 254, 262, 290, 291: derivatives of Laplacian and gravity
+  spectra, the smallest adjacency eigenvalue against Even, girth-5 bounds with mean gravity) hold for all connected
+  graphs to 9 vertices; 262 is tight (equality), the rest have slack growing with n. Not pursued further: WOW looks
+  mined out.
