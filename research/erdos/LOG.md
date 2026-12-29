@@ -436,3 +436,22 @@ Working files outside the repo: the scratchpad folder `erdos/` (database, Lean s
   (`wsl --terminate Ubuntu`); Docker's distribution was untouched. The runs were started a second time. C: has 6.6 GB
   free (12 GB this morning). The 31.9 GB WSL image is mostly the user's own folders, which were left alone; four old
   CNF files of ours (about 200 MB) were deleted inside WSL.
+
+## 29 Dec, 11:45 UTC: Cayley check confirmed; spectral gap conjectures
+
+- WSL: Ubuntu was restarted a second time at about 05:36 WSL time, and not by me (the AutoGraphiX agent was asked not
+  to restart WSL). The K₃₃ and tree-versus-cycle runs were started again, detached inside WSL. C: is steady at 6.1 GB.
+- Colab cvt7 matched cvt6 exactly (file by file, and the 19,556 graphs that need 32). Every cycle was checked edge by
+  edge, and networkx re-read 3,584 sampled graphs. The Cayley-graph result is now confirmed. Code:
+  src/erdosgyarfas/eg7.c.
+- Colab jrp1 finished: 12,700 random cubic 3-edge-connected graphs, no failure, 3,357 timeouts (re-run in jrp2: so
+  far no FAIL and 55 still open after 120 s).
+- Citing works of Belhaiza et al. (OpenAlex, 24): none reports a counterexample. Among them is Stanić, Graphs with
+  small spectral gap (ELA 2013), whose Conjecture 2.1 says the double kite minimises λ₁ − λ₂ over connected graphs
+  (checked by him to 10 vertices). Liu, Tait and Wang (arXiv 2609.37774) prove it only for sufficiently large n.
+  The tree version (Jovović, Koledin and Stanić 2017, double comets) was checked to 20 vertices.
+- New search, src/spectralgap/tgap.c: Jacobs–Trevisan elimination counts the eigenvalues above x in O(n), λ₁ by
+  bisection between √Δ and 2√(Δ−1), then one count decides whether a tree beats the best double comet. It reproduces
+  the paper's minimisers (n ≤ 20), and numpy agrees on C(2,5). All trees to 22 vertices: the best double comet is the
+  unique minimiser (C(5,12), gap 0.000687 at n = 22). Colab tgap1 runs n = 23 to 28. A general-graph run at
+  n = 11 (about 10⁹ graphs) is next, after alg11 frees Colab.

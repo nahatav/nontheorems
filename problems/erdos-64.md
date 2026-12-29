@@ -51,6 +51,7 @@ the census of cubic symmetric (arc-transitive) graphs to 10,000 vertices.
 None needed 64, no search ran out of budget, and every graph read was connected and cubic. We found no earlier check of
 all cubic Cayley graphs from 1282 to 5000 vertices; the arc-transitive ones among them are inside Marszałek's census,
 and C. Kwok (Zenodo, [doi:10.5281/zenodo.25749060](https://doi.org/10.5281/zenodo.25749060)) treats the special
-families Cay(PSL₂(p), {A, A⁻¹, S}). This is a record extension, not a counterexample. A second program (new parser,
-a different start vertex in each graph, every cycle checked edge by edge, and a networkx re-check of a sample) is
-running on the same files.
+families Cay(PSL₂(p), {A, A⁻¹, S}). This is a record extension, not a counterexample. A second program,
+`src/erdosgyarfas/eg7.c` (new sparse6 parser, iterative search from a start vertex that changes from graph to graph,
+every cycle checked edge by edge), gave the same counts file by file and the same list of 19,556 graphs that need 32,
+and networkx re-read 3,584 sampled graphs and confirmed their cycles.
