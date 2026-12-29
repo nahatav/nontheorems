@@ -683,3 +683,13 @@ Working files outside the repo: the scratchpad folder `erdos/` (database, Lean s
   counterexample has no cut edge and may be taken connected. All connected graphs with minimum degree 2 to 9
   vertices: none (filter checked: EQzO on 6 vertices has E(G - e) = E(G) for one edge). n = 10 started
   (/root/wangso/ws10.txt, 1 thread).
+
+## 29 Dec, 23:40 UTC: Tomescu's forgotten-index bound over threshold graphs to 40 vertices
+
+- Jobs: Wang-So n = 10 and CCF Conjectures 3 and 6 at n = 11 still running (no output yet); 8 threads busy.
+- Tomescu (MATCH 85, 2021), restated open by Zhang-Wang-Zhang (MATCH 95, 2026, Conjecture 1.1): for connected
+  (n, m)-graphs with n - 1 <= m <= C(n-1, 2)/2, F = sum d^3 is at most F(S_{n,m}). Proved for m up to about n^2/8;
+  the authors checked connected threshold graphs to 16 vertices. Exact DP over threshold creation sequences (state:
+  dominating vertices after position i, edges so far; scratch forgotten/tdp.py) reproduces their remark that
+  S_{16,m} is first beaten at m = 93 (31938 > 31530), and finds the bound attained and never exceeded for every m in
+  the range and every n from 6 to 40. Record only (over connected threshold graphs, the same class the authors used).
