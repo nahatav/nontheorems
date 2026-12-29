@@ -424,3 +424,6 @@ Working files outside the repo: the scratchpad folder `erdos/` (database, Lean s
 - Read Roucairol–Cazenave (arXiv 2207.03343, 2409.18626): Graffiti and Wagner conjectures, nothing on Belhaiza or the
   AutoGraphiX algebraic-connectivity statements. The 2010 spectral survey (for C29) is still unreadable here: GERAD has
   no PDF, and ScienceDirect blocks this connection.
+- Stevanović–Ilić, local runs finished: Δ = 5 to 25 vertices (37.5 million trees at n = 25) and Δ = 6 to 24, besides
+  Δ = 3 to 28 and Δ = 4 to 25. The complete tree is the unique minimiser in every case; the smallest margin to the
+  runner-up is 0.179 (Δ = 5).
