@@ -93,7 +93,7 @@
     - run: [verify/check_dl_brouwer.py]
       expect: "OK: Theorem 5.6 of Alali et al. fails for the 10-vertex comb, for l = 6, and for long combs"
       ci: true
-  prior_work: {date: 2026-12-28, searched: [web, arXiv, Zenodo, OpenAlex works citing Zhou-Wang-Chai, the preprints of Zhang, Eriksson, Barlas and Besevic]}
+  prior_work: {date: 2026-12-29, searched: [web, arXiv, Zenodo, OpenAlex works citing Zhou-Wang-Chai, the preprints of Zhang, Eriksson, Barlas and Besevic, hexagonmath], found: "A. Kolumum Raja, hexagonmath 2612.10704 (29 Dec 2026, 00:10 UTC), refutes Theorems 3.2 and 5.6 independently, about 15 hours after our note"}
   headline:
     name: Largest eigenvalue of caterpillars
     anchor: 11-the-largest-eigenvalue-of-a-uniform-caterpillar

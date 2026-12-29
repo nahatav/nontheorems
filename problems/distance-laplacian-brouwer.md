@@ -129,7 +129,7 @@ of a unit vector e_v gives λ₁ ≥ Tr(v). For the comb with k spine vertices (
 has Tr = k² + 2k − 2 = n²/4 + n − 2, so λ₁ ≥ 33 > 22 for the 10-vertex comb and λ₁/n is unbounded. All 666 uniform
 caterpillars we computed (spines of 3 to 30 vertices, ℓ = 1 to 5, diameter at least 6) have λ₁/n > 4.15. The paper's
 own Table 1 gives λ₁ = 66.37 for a caterpillar on 15 vertices, above 2.2 · 15 = 33. The proof of Theorem 3.2 also
-uses max Tr(v) ≤ cn with c < 2, which fails in the same way. `verify/check_dl_brouwer.py` checks the transmission
+uses max Tr(v) ≤ cn with c < 2, which fails in the same way. Checked 28 December 2026: A. Kolumum Raja (hexagonmath 2612.10704, posted 29 December 00:10 UTC, about 15 hours after our note) refutes Theorems 3.2 and 5.6 independently, with combs and internal-spine caterpillars and a Lean check. `verify/check_dl_brouwer.py` checks the transmission
 formula for combs with 5 to 40 spine vertices and λ₁ ≥ Tr_max for those up to 40 vertices.
 
 Theorem 5.8 states λ₁ − λ₂ = O(λ₁/n²), so λ₂/λ₁ → 1. Numerically the ratio does not approach 1: it is 0.828, 0.831,

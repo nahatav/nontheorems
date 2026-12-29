@@ -284,3 +284,13 @@ Working files outside the repo: the scratchpad folder `erdos/` (database, Lean s
 - Prior work for our remaining new results (Zenodo, arXiv): nothing for Borg's partition conjectures (arXiv 1304.6563),
   the (-1, 0) eigenvalue conjectures (1709.04009) or Aouchiche–Hansen 5.3; A403966 only Kapre's later record (26 Dec),
   already credited. OpenAlex rate-limited again (429).
+
+## 29 Dec, 04:50 UTC: hourly check
+- K_33, 4 colours, no one-coloured C_5: UNSAT under Z_6 with 3 fixed points (5002 s; undecided in the earlier
+  40-minute run) and Z_5 with 3 fixed points. Z_2 with 1 fixed point (272 orbits) running.
+- jrp1: about 1,700 graphs, no s without a partition. About a quarter hit the 30 s limit; a graph with no partition
+  needs an exhaustive search and would most likely be among them, so the timeouts get a longer rerun next.
+- hexagonmath API (api/v1/works, 600 works from 2612.10303 to 2612.10906) matched against every open entry and our
+  new results by arXiv number and author names. One overlap: A. Kolumum Raja (2612.10704, 29 Dec 00:10 UTC) refutes
+  Theorems 3.2 and 5.6 of Alali, Rani, Mir and Nisar independently, about 15 hours after our note (pushed 28 Dec,
+  09:40 UTC). Theorem 5.6 stays new for us; the later work is credited in the note, problem page and registry.

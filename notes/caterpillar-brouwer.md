@@ -110,7 +110,8 @@ path on at least four vertices.
 
 Theorem 5.6 of [1] states that for a uniform caterpillar of order $`n`$ and diameter at least six there is a
 constant $`c < 2.2`$ with $`\lambda_1 \le cn`$, where $`\lambda_1`$ is the largest eigenvalue of $`L`$. We found no
-earlier report that this fails.
+earlier report that this fails. A. Kolumum Raja [6] refuted Theorems 3.2 and 5.6 independently, about 15 hours after
+this section first appeared.
 
 **Proposition 2.** *Let* $`C_k`$ *be the comb with* $`k \ge 5`$ *spine vertices and* $`n = 2k`$ *vertices. Then*
 $`\lambda_1(C_k) \ge n^2/4 + n - 2`$*. In particular* $`\lambda_1(C) \ge 33 > 22 = 2.2n`$ *for the comb of Figure 1,
@@ -186,6 +187,8 @@ independent exact code, and the proof above uses only arithmetic that can be che
 5. D. Barlas, *Asymptotic thresholds for Brouwer-type inequalities of the distance Laplacian and distance signless
    Laplacian*, preprint, Zenodo, 2 December 2026,
    [doi:10.5281/zenodo.24743869](https://doi.org/10.5281/zenodo.24743869).
+6. A. Kolumum Raja, *Cubic excess in two Brouwer-type inequalities for distance matrices*, preprint,
+   hexagonmath.org/abs/2612.10704 (29 December 2026).
 
 <br>
 
