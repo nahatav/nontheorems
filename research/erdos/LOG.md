@@ -635,3 +635,10 @@ Working files outside the repo: the scratchpad folder `erdos/` (database, Lean s
   for n >= 3k, so Conjecture 4 (which predicts two stars there for small k) is settled when n >= 3k. The first open
   cases are n = 2k + s < 3k with s >= 3: K(11, 4) (prediction 204), K(13, 5) and K(14, 5) (825, 1210).
   CP-SAT on K(11, 4), two colours, started (1 thread, 50 min limit).
+- Correction: K(11, 4) is not open. The bound alpha_2(K(v, d)) <= C(v-1, d-1) + C(v-2, d-1) (two stars) holds for
+  v >= (3 + sqrt 5) d / 2, as quoted in Kuryatnikova-Sotirov-Vera (arXiv 2001.09644, bound (34)), so Conjecture 4
+  is settled for n >= 2.618k. The CP-SAT run on K(11, 4) (1 thread, 50 min) found no solution and is moot. Open
+  cases with s >= 3: K(13, 5), K(15, 6), K(17, 7), K(18, 7), K(19, 8), K(20, 8), ...
+- Hill-climbing over pairs of integer weight vectors on K(13, 5), K(15, 6), K(17, 7) (40 restarts each) reaches
+  exactly the Conjecture 4 values 825, 3289 and 13013 and never more. A real test needs families that are not
+  unions of weighted majorities; exact methods do not reach 1,287 vertices with two colours here. Line closed.
