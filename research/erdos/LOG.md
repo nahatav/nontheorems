@@ -404,3 +404,23 @@ Working files outside the repo: the scratchpad folder `erdos/` (database, Lean s
 - GAP: Wilde 19.108 also holds on all 9,310 groups of order 3^7.
 - An agent was started to sweep the "VNS for extremal graphs" series exhaustively to about 10 vertices, the method that
   found the Belhaiza counterexample.
+
+## 29 Dec, 11:20 UTC: Erdős–Gyárfás on all cubic Cayley graphs to 5000 vertices
+
+- Colab cvt6 (933 s): all 1,939,864 cubic Cayley graphs in the graphsym.net lists (2,499 files, orders 4 to 5000)
+  have a cycle of length 4, 8, 16 or 32 through vertex 0 (39,585 / 185,799 / 1,694,924 / 19,556). None needed 64,
+  nothing timed out, every graph was connected and cubic. Recorded on problems/erdos-64.md and the registry as a
+  record extension.
+- Prior work: Gebendorfer's Zenodo record (read through the DataCite API, since Zenodo pages show a bot check) covers
+  only the vertex-transitive census to 1280. Marszałek's Machina Mundi has the same census plus cubic symmetric graphs
+  to 10,000. Kwok covers special PSL₂(p) Cayley families. GitHub repos (nicogarrr, graphoratory, eg-explorer,
+  Prixkuri) have no Cayley-graph census. We found no earlier check of all cubic Cayley graphs past 1280.
+- Independent re-check cvt7 queued on Colab: a new sparse6 parser, iterative DFS from a start vertex that depends on
+  the graph, edge-by-edge cycle checks, a comparison of per-file counts and L = 32 lists with cvt6, and a networkx
+  re-parse of a sample.
+- Stevanović–Ilić: Δ = 5 holds through 23 vertices so far. Larger cases (Δ = 3 at 29 to 31, Δ = 4 at 25 to 27) were
+  moved to Colab (dsr1), to keep local use at 8 threads. The GAP Wilde 19.108 run was stopped after 3^7 (9,310
+  groups) and 5^5 (77 groups), both clean.
+- Read Roucairol–Cazenave (arXiv 2207.03343, 2409.18626): Graffiti and Wagner conjectures, nothing on Belhaiza or the
+  AutoGraphiX algebraic-connectivity statements. The 2010 spectral survey (for C29) is still unreadable here: GERAD has
+  no PDF, and ScienceDirect blocks this connection.

@@ -41,5 +41,16 @@ these, 5,756 have a 4-cycle, 16,624 have an 8-cycle but no 4-cycle, and 88,880 h
 power-of-2 cycle. Exactly 100 have no 4-, 8- or 16-cycle, and every one of those has a 32-cycle. A second program
 (networkx `simple_cycles` with a length bound, on the ball of radius 8) confirmed the 100. This repeats a result of
 J. J. Gebendorfer (Zenodo, [doi:10.5281/zenodo.18631619](https://doi.org/10.5281/zenodo.18631619), 13 February
-2026), who found the same 100 graphs. It is not new. A run on all cubic Cayley graphs to 5000 vertices
-(graphsym.net), past that census window, is under way.
+2026), who found the same 100 graphs. It is not new. A. Marszałek's Machina Mundi collection (Zenodo,
+[doi:10.5281/zenodo.25737575](https://doi.org/10.5281/zenodo.25737575)) also reports the census to 1280 vertices, and
+the census of cubic symmetric (arc-transitive) graphs to 10,000 vertices.
+
+`src/erdosgyarfas/eg6.c` then ran on all 1,939,864 cubic Cayley graphs to 5000 vertices in the graphsym.net lists
+(2,499 files, one per even order from 4 to 5000). Each one has a cycle of length 4, 8, 16 or 32 through vertex 0:
+39,585 have a 4-cycle, 185,799 an 8-cycle but no 4-cycle, 1,694,924 a 16-cycle first, and 19,556 a 32-cycle first.
+None needed 64, no search ran out of budget, and every graph read was connected and cubic. We found no earlier check of
+all cubic Cayley graphs from 1282 to 5000 vertices; the arc-transitive ones among them are inside Marszałek's census,
+and C. Kwok (Zenodo, [doi:10.5281/zenodo.25749060](https://doi.org/10.5281/zenodo.25749060)) treats the special
+families Cay(PSL₂(p), {A, A⁻¹, S}). This is a record extension, not a counterexample. A second program (new parser,
+a different start vertex in each graph, every cycle checked edge by edge, and a networkx re-check of a sample) is
+running on the same files.
