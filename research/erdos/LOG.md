@@ -294,3 +294,9 @@ Working files outside the repo: the scratchpad folder `erdos/` (database, Lean s
   new results by arXiv number and author names. One overlap: A. Kolumum Raja (2612.10704, 29 Dec 00:10 UTC) refutes
   Theorems 3.2 and 5.6 of Alali, Rani, Mir and Nisar independently, about 15 hours after our note (pushed 28 Dec,
   09:40 UTC). Theorem 5.6 stays new for us; the later work is credited in the note, problem page and registry.
+- OEIS pass on fresh entries (agent, verified with two programs each): four false statements, all already recorded by
+  others in Nov 2026, so none counted. A064169 exceptions continue past "tested to 20000" (4136, 9333, 9416, 9702,
+  18030 below 60000; snapss-dev/discoveries, 11 Nov). A000846 and A051924 fail at n = 16843^2 and A014062 at
+  n = 16843^4, through the Wolstenholme prime 16843 (snapss-dev, 11 Nov; soux369/math, 27 Nov). Held: A401850 to 7000,
+  A392329/A391055/A391269/A392508 to 2·10^8, A392664-A392666, A238977 to 60000, A087178, A108866. Only 5 entries are
+  newer than the mirror. Round 2 targets the 1,223 recent conjecture entries that no other project covers.
