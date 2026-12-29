@@ -135,7 +135,7 @@
   status: refuted
   novelty: new
   result: "False at n = 37: the double comet DC(8, 7) has R * a = 0.1221867, below every balanced double comet DC(k, k), 1 <= k <= 17 (best DC(7, 7), 0.1222091) and the path (0.1326748); exact, by inertia counts in rational arithmetic and interval arithmetic for R. Also at n = 48 and 55. For 10 <= n <= 13 the path is below every balanced double comet with k >= 2, and at n = 10 the path is the unique minimiser over all connected graphs."
-  checked: "all connected graphs to 10 vertices (11,716,571 at n = 10): the path is the unique minimiser for 4 <= n <= 10; the path and every double comet DC(p, q), p >= q >= 2, for 10 <= n <= 60; all trees to 26 vertices (279,793,450 at n = 26): the best path or double comet is the unique tree minimiser"
+  checked: "all connected graphs to 10 vertices (11,716,571 at n = 10): the path is the unique minimiser for 4 <= n <= 10; the path and every double comet DC(p, q), p >= q >= 2, for 10 <= n <= 60; all trees to 28 vertices (2,023,443,032 at n = 28): the best path or double comet is the unique tree minimiser"
   notes: notes/vns19-randic-algebraic-connectivity.md
   code: [src/agx/sweep_qpi_ra.py, src/agx/double_comets.py, src/agx/tree_ra.c]
   verify:
@@ -168,6 +168,31 @@
       expect: "OK: q1 \\* pi <= 2n - 2 fails at n = 10"
       ci: true
   prior_work: {date: 2026-12-29, searched: [web, arXiv, OpenAlex, hexagonmath, GitHub, Zenodo, DataCite, Gebendorfer AGX audit zenodo 21843723], found: "Zixuan He, Zenodo 10.5281/zenodo.25039169 (2026), Ki(13,6) against Hansen-Lucas Conjecture 22; Nistal, conjecture-lab hansen-lucas-spectral-products (maximiser clause only)"}
+
+- id: ccf-distance-energy
+  title: "Upper bound on distance energy for (n-2)(n-3)/2 <= m <= n(n-3)/2 (Caporossi, Chasset and Furtula 2009, Conjecture 5)"
+  source: {kind: paper, ref: "G. Caporossi, E. Chasset, B. Furtula, Some conjectures and properties on distance energy, Les Cahiers du GERAD G-2009-64 (2009), Conjecture 5", url: "https://www.gerad.ca/en/papers/G-2009-64"}
+  statement: "For a connected graph on n vertices with (n-2)(n-3)/2 <= m <= n(n-3)/2 edges, ED(G) <= 4n(n^2 - 2m - n)/(n^2 - 2m), tight for complete multipartite graphs."
+  objects: graphs
+  status: refuted
+  novelty: new
+  result: "False for every n from 5 to 10: F_n (a clique K_{n-3}, a vertex joined to n - 5 of its vertices, and a path of two more) has m = (n-2)(n-3)/2 and exceeds the bound, e.g. F_9 (HCZUmnV): ED = 28.6718 > 360/13 = 27.6923; at n = 5 the path P_5 (16.5764 > 240/17). Exact (root isolation of the integer characteristic polynomial). F_n satisfies the bound for n >= 11."
+  checked: "all connected graphs with n vertices and m edges in the range, 5 <= n <= 10: failures only at the lowest one to three m (e.g. n = 10: only m = 28, only F_10); F_n against the bound to 200 vertices"
+  notes: notes/ccf-distance-energy.md
+  code: [src/agx/ccf_distance_energy.py]
+  verify:
+    - run: [verify/check_ccf_distance_energy.py]
+      expect: "OK: CCF Conjecture 5 fails for F_n, 6 <= n <= 10, and at n = 5"
+      ci: true
+  prior_work: {date: 2026-12-29, searched: [web, OpenAlex citing works (28), DataCite/Zenodo, GitHub code, conjecture-lab, survey G-2013-12, G-2017-96, priorwork tool], found: "only the complete multipartite conjecture of the same paper is settled (Stevanovic, Milosevic, Hic, Pokorny, MATCH 70 (2013)); nothing on Conjecture 5"}
+  headline:
+    name: Distance energy for many edges
+    anchor: 16-distance-energy-for-many-edges
+    page: notes/ccf-distance-energy.md
+    source: "Caporossi, Chasset and Furtula 2009, Conj. 5"
+    found: "An AutoGraphiX bound on distance energy for dense graphs fails at every order from 5 to 10: a clique with a short tail on 9 vertices and 21 edges has 28.67, above the bound 360/13."
+    checked: "Exact; all graphs in the range to 10 vertices"
+    review: Not contacted
 
 - id: agx-q1-over-a
   title: "q1/a is maximum for the kite Ki(n, ceil(n/3) + 1) (AutoGraphiX survey G-2013-12, Table 9, from Hansen and Lucas)"

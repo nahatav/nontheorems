@@ -509,3 +509,13 @@ Working files outside the repo: the scratchpad folder `erdos/` (database, Lean s
   hansen-lucas-spectral-products (maximiser clauses of Conjectures 22 and 23; the finite-order inequality of 22 is
   not addressed, so our n = 10 is still the smallest counterexample to it). Nothing there on R * a, VNS 17, Belhaiza,
   Stanic's double kite or Stevanovic-Ilic. Add conjecture-lab's results-index.md to every prior-work search.
+
+## 29 Dec, 15:00 UTC: distance energy; trees to 28
+
+- R * a over all trees: n = 27 (751,065,460) and 28 (2,023,443,032): DC(5, 5) unique. n = 29 running (4 parts).
+- Caporossi-Chasset-Furtula 2009 (GERAD G-2009-64) Conjecture 5, ED <= 4n(n^2-2m-n)/(n^2-2m) for
+  (n-2)(n-3)/2 <= m <= n(n-3)/2: false for every n from 5 to 10. Exhaustive over the range: failures only at the lowest
+  1-3 values of m; at m = (n-2)(n-3)/2 the maximiser is F_n (K_{n-3}, x joined to n - 5 clique vertices, path x y z),
+  which is the structure of the paper's own Conjecture 4. F_n holds the bound from n = 11. Exact check. Prior work:
+  28 citing works, DataCite, GitHub, conjecture-lab: only the complete multipartite conjecture (Stevanovic et al.
+  2013) is settled. Marked new; note `notes/ccf-distance-energy.md`.

@@ -94,6 +94,9 @@ for i in range(5):
     t = math.pi / 2 + math.pi * (i + 0.5) / 5; dc87.add_edge(0, 8 + i); dpos[8 + i] = (0.8 * math.cos(t), 0.8 * math.sin(t))
 for i in range(4):
     t = -math.pi / 2 + math.pi * (i + 0.5) / 4; dc87.add_edge(7, 13 + i); dpos[13 + i] = (3.85 + 0.8 * math.cos(t), 0.8 * math.sin(t))
+f9 = nx.complete_graph(6); f9.add_edges_from([(6, 0), (6, 1), (6, 2), (6, 3), (6, 7), (7, 8)])   # F_9, distance energy
+f9pos = {**{v: (math.cos(math.pi / 3 * k + math.pi / 6), math.sin(math.pi / 3 * k + math.pi / 6)) for k, v in enumerate([0, 1, 4, 5, 2, 3])},
+         6: (1.9, 0), 7: (2.8, 0), 8: (3.7, 0)}
 skew = [[x, 0] for x in range(6, 15)] + [[x, 1] for x in range(8)]                                 # skew shape (15,8)/(6)
 NAMED = dict(
     bowtie=named(bowtie, {0: (0, 0), 1: (-1, .6), 2: (-1, -.6), 3: (1, .6), 4: (1, -.6)}),
@@ -104,7 +107,7 @@ NAMED = dict(
     p4=named(p4, {i: (i, 0) for i in range(4)}), wow154=named(g6(b"WqC`A?SC__A?@G@C?`?GG?g?AO?CO?CG?@_??S??AO??G_?")),
     wow308=named(g6(b"L~]?Y?@G??a??@")), friend=named(friend, fpos), spider=named(spider, spos), gp92=named(gp, gpos),
     trigrid=tiling("verify/results/triangular/T23_73.txt"), zombie21=named(zomb), ca137=dict(cells=ca), skew=dict(cells=skew),
-    tower=dict(dots=120, cols=20, mark=[18, 78]), kk7=named(kk7, kpos), c6dbl=named(c6, cpos), tt7=named(tt7, tpos), qpi10=named(qpi10, qpos), dc87=named(dc87, dpos))
+    tower=dict(dots=120, cols=20, mark=[18, 78]), kk7=named(kk7, kpos), c6dbl=named(c6, cpos), tt7=named(tt7, tpos), qpi10=named(qpi10, qpos), dc87=named(dc87, dpos), f9=named(f9, f9pos))
 with open(os.path.join(ROOT, "site", "data.js"), "w", encoding="utf8", newline="\n") as f:
     f.write("// Written by docs/figures/make_site_data.py\nconst NAMED = " + json.dumps(NAMED, separators=(",", ":")) + ";\n")
 print(", ".join(NAMED))

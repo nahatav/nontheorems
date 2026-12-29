@@ -1,6 +1,11 @@
 # Changelog
 
 ## Unreleased
+- A refutation of Conjecture 5 of Caporossi, Chasset and Furtula (distance energy, GERAD G-2009-64): the upper bound
+  4n(n^2 - 2m - n)/(n^2 - 2m) for (n-2)(n-3)/2 <= m <= n(n-3)/2 fails at every order from 5 to 10, e.g. a clique K6
+  with a vertex joined to four of its vertices and a two-edge tail has ED = 28.67 > 360/13 on 9 vertices and 21
+  edges. Exhaustive to 10 vertices; exact check. Note `notes/ccf-distance-energy.md`, check
+  `verify/check_ccf_distance_energy.py`.
 - Jovovic-Koledin-Stanic tree spectral gap conjecture: now settled by others (Cai, Chen and Zhang, arXiv 2610.02913,
   n >= 200; J. Nistal, conjecture-lab, 21 <= n <= 199, unrefereed); our check to 26 vertices stays as a record.
 - Table 9 of the 2013 AutoGraphiX survey: the kites named as maximisers of q1/a and q1 * rho are wrong (Ki(9, 5) beats
