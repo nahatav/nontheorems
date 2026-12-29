@@ -94,7 +94,7 @@ if __name__ == "__main__":
     src = open("problems/autographforge.md", encoding="utf8").read()
     rows = []
     for l in src.splitlines():
-        if re.match(r"\| `[0-9a-f]{8}` \|", l):
+        if re.match(r"\| `[0-9a-f]{8}`†? \|", l):
             c = [x.strip() for x in l.strip("|").split("|")]
             rows.append((c[0], sentence(c[1]), c[2], value(c[-1])))
     page = open("notes/autographforge.md", encoding="utf8").read()

@@ -96,8 +96,9 @@ below it.
 
 ### 9. Machine-generated graph inequalities
 
-AutoGraphForge published statements that had survived its own tests on 348,207 graphs. We refute 158 of them. Many
-overlap or fail for the same few reasons, so they amount to far fewer than 158 separate ideas.
+AutoGraphForge published statements that had survived its own tests on 348,207 graphs. We refute 158 of them; 19 of
+these had been refuted first by M. Llorens Giménez (Zenodo, December 2026). Many overlap or fail for the same few
+reasons, so they amount to far fewer than 158 separate ideas.
 [Note](notes/autographforge.md) · [search record](problems/autographforge.md)
 
 ### 10. Median eigenvalues and average degree

@@ -256,18 +256,21 @@
   objects: graphs
   status: refuted
   novelty: new
-  result: "158 refuted, each with a stored graph; many fail for the same few reasons."
+  result: "158 refuted, each with a stored graph; many fail for the same few reasons. 19 of them were refuted first by M. Llorens Giménez (Zenodo 10.5281/zenodo.24862411, Dec 2026); 139 have no earlier refutation that we know of."
   notes: problems/autographforge.md
   verify:
     - run: [verify/check_agf.py]
       ci: false
-  prior_work: {date: 2026-12-24, searched: [arXiv, web, GitHub code]}
+  prior_work:
+    date: 2026-12-28
+    searched: [arXiv, web, GitHub code, Zenodo, OpenAlex, statement-text match against AIAYN-creator/graffiti-counterexamples and the source repo]
+    found: "19 of 158 in M. Llorens Giménez, graffiti-counterexamples v1.0.0 (Zenodo 10.5281/zenodo.24862411, files dated 4-5 Dec 2026), under different identifiers"
   headline:
     name: Machine-generated inequalities
     anchor: 9-machine-generated-graph-inequalities
     page: notes/autographforge.md
     source: "[arXiv 2609.03478](https://arxiv.org/abs/2609.03478)"
-    found: "158 fail, many for the same few reasons."
+    found: "158 fail, many for the same few reasons; 19 of them were refuted first by Llorens Giménez."
     checked: "Certified bounds; two exact solvers"
 
 # ---------------------------------------------------------------- refuted, others were first

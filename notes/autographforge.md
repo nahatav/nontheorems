@@ -5,6 +5,8 @@ each of which held on all 348,207 graphs in its test set. We show that 158 of th
 graph whose invariants are computed by two independent programs. As an example, statement `94a61388` asserts that a
 $`K_4`$-free claw-free graph has connected zero forcing number at most twice its independence number; a graph on 12
 vertices has connected zero forcing number 9 and independence number 4. We give a short proof of this case.
+Nineteen of the 158 had already been refuted by M. Llorens Giménez [2], by paths, cycles and complete bipartite
+graphs; they are marked † in Table 1. We know of no earlier refutation of the other 139.
 
 <p align="center">
   <img src="figures/autographforge.png" width="380" alt="A triangle with a triangle hanging from each corner">
@@ -59,6 +61,11 @@ Many of the statements overlap or fail for the same few reasons; for instance, t
 statements at once. Every statement held on the 348,207 graphs tested in [1], while the counterexamples here have
 between 12 and 900 vertices.
 
+After this note first appeared we found that 19 of the statements in Table 1, all from the second round of searching,
+had been refuted earlier by Llorens Giménez [2], who posted 265 refuted AutoGraphForge statements in early December
+2026. The statement identifiers there are computed differently, so the overlap was found by comparing the statements
+themselves. Those 19 are credited to [2] and marked †.
+
 ## Appendix A. Verification
 
 The script below needs Python and networkx. It checks that the graph is $`K_4`$-free and claw-free, and finds the
@@ -110,7 +117,7 @@ graph6 `KJ?GY?B?[?o@`
 
 ## Appendix B. The 158 statements that fail
 
-<details open><summary>Table 1. Every statement that fails, with the order of the counterexample and the two values on it</summary>
+<details open><summary>Table 1. Every statement that fails, with the order of the counterexample and the two values on it († refuted earlier in [2])</summary>
 
 | ID | Statement | Vertices | Values on the graph found |
 |---|---|---|---|
@@ -169,7 +176,7 @@ graph6 `KJ?GY?B?[?o@`
 | `94cfa6f1` | If G is claw-free and Eulerian, then two forcing ≤ largest Laplacian eigenvalue − 2. | 15 | largest Laplacian eigenvalue = [10.85, 10.85; two forcing = 9] |
 | `e7bfe25e` | If smallest adjacency eigenvalue ≤ -3/2 · residue, then G is not chordal. | 15 | residue = 2; smallest adjacency eigenvalue = [-3.374, -3.37] |
 | `1f738762` | If positive semidefinite zero forcing ≤ 1/17 · residue + 16/17, then G is connected and triangle-free. | 20 | positive semidefinite zero forcing = 2; residue = 18 |
-| `18daf2cb` | If positive semidefinite zero forcing ≤ 1/17 · residue + 16/17, then G is planar and triangle-free. | 20 | positive semidefinite zero forcing = 2; residue = 18 |
+| `18daf2cb`† | If positive semidefinite zero forcing ≤ 1/17 · residue + 16/17, then G is planar and triangle-free. | 20 | positive semidefinite zero forcing = 2; residue = 18 |
 | `fb0a2f18` | If positive semidefinite zero forcing ≤ 1/17 · residue + 16/17, then G is triangle-free. | 20 | positive semidefinite zero forcing = 2; residue = 18 |
 | `7d33b243` | If radius < 1/6 · three rainbow domination + 1/2, then G is not regular. | 20 | radius = 2; three rainbow domination = 10 |
 | `fe47c4e2` | If radius ≤ 1/5 · three rainbow domination, then G is not regular. | 20 | radius = 2; three rainbow domination = 10 |
@@ -188,20 +195,20 @@ graph6 `KJ?GY?B?[?o@`
 | `a31b7d0b` | If G is Eulerian and planar, then two rainbow domination ≤ 2 · residue. | 27 | residue = 8; two rainbow domination = 18 |
 | `5f02a52f` | If 4 · radius − 2 ≤ vertex clique cover, then G is not cubic. | 28 | radius = 4; vertex clique cover = 14 |
 | `6a4b2cdd` | If G is cubic and triangle-free, then two rainbow domination ≤ 7/2 · radius − 2. | 28 | radius = 4; two rainbow domination = 13 |
-| `f63e0022` | If 4 · well splitting < burning, then G is not Eulerian. | 28 | burning = 5; well splitting = 1 |
+| `f63e0022`† | If 4 · well splitting < burning, then G is not Eulerian. | 28 | burning = 5; well splitting = 1 |
 | `cedc82fd` | If average shortest path length < 1/6 · vertex clique cover + 5/6, then G is not cubic. | 28 | average shortest path length = 383/126; vertex clique cover = 14 |
-| `d420d373` | If burning < 1/7 · two rainbow domination + 12/7, then G is not regular. | 28 | burning = 3; two rainbow domination = 10 |
+| `d420d373`† | If burning < 1/7 · two rainbow domination + 12/7, then G is not regular. | 28 | burning = 3; two rainbow domination = 10 |
 | `09227000` | If minimum degree ≤ 2/9 · vertex clique cover, then G is not cubic. | 28 | minimum degree = 3; vertex clique cover = 14 |
 | `adf1e30c` | If second largest adjacency eigenvalue < 6/19 · vertex clique cover − 25/19, then G is not cubic. | 28 | second largest adjacency eigenvalue = [2.611, 2.611; vertex clique cover = 14] |
 | `713e4e72` | If 1/2 · total zero forcing + 5/2 ≤ average degree, then G is not triangle-free. | 29 | average degree = 150/29; total zero forcing = 5 |
 | `2873d93f` | If 11/18 · zero forcing + 37/18 ≤ average degree, then G is not triangle-free. | 29 | average degree = 150/29; zero forcing = 5 |
-| `b40de688` | If 3/2 · average shortest path length ≤ radius, then G is not tree. | 29 | average shortest path length = 1040/203; radius = 8 |
+| `b40de688`† | If 3/2 · average shortest path length ≤ radius, then G is not tree. | 29 | average shortest path length = 1040/203; radius = 8 |
 | `222a6739` | If 2 · average degree ≤ clique, then G is not Eulerian. | 29 | average degree = 90/29; clique = 7 |
-| `bf21af7d` | If burning = 1/7 · edge cover + 10/7, then G is not subcubic. | 29 | burning = 4; edge cover = 18 |
+| `bf21af7d`† | If burning = 1/7 · edge cover + 10/7, then G is not subcubic. | 29 | burning = 4; edge cover = 18 |
 | `d2e9e1a8` | If positive semidefinite zero forcing ≤ 1/16 · restrained domination + 7/8, then G is connected and triangle-free. | 29 | positive semidefinite zero forcing = 2; restrained domination = 18 |
 | `5fb39670` | If positive semidefinite zero forcing ≤ 1/16 · restrained domination + 7/8, then G is planar and triangle-free. | 29 | positive semidefinite zero forcing = 2; restrained domination = 18 |
 | `2fda64c9` | If positive semidefinite zero forcing ≤ 1/16 · restrained domination + 7/8, then G is triangle-free. | 29 | positive semidefinite zero forcing = 2; restrained domination = 18 |
-| `e23e0b6b` | If vertex clique cover = 5/4 · min maximal matching + 5/2, then G is not regular. | 29 | min maximal matching = 10; vertex clique cover = 15 |
+| `e23e0b6b`† | If vertex clique cover = 5/4 · min maximal matching + 5/2, then G is not regular. | 29 | min maximal matching = 10; vertex clique cover = 15 |
 | `5f0f29c5` | If 25/16 · clique − 9/8 ≤ second largest adjacency eigenvalue, then G is K₄-free. | 30 | clique = 4; second largest adjacency eigenvalue = [5.541, 5.541] |
 | `81873c16` | If G is K₄-free and cubic, then two rainbow domination ≤ 4 · radius − 3. | 30 | radius = 4; two rainbow domination = 14 |
 | `2828dd22` | If radius < 3/11 · two rainbow domination + 5/11, then G is not cubic. | 30 | radius = 4; two rainbow domination = 14 |
@@ -217,10 +224,10 @@ graph6 `KJ?GY?B?[?o@`
 | `6739d9c4` | If largest Laplacian eigenvalue < 1/9 · diameter + 35/9, then G is connected and planar. | 42 | diameter = 11; largest Laplacian eigenvalue = [5, 5] |
 | `125f92ec` | If 7/6 · slater + 11/3 < residue, then G is not subcubic. | 44 | residue = 17; slater = 11 |
 | `b1810681` | If positive semidefinite zero forcing ≤ 2/3 · average shortest path length, then G is connected and planar. | 44 | average shortest path length = 263/43; positive semidefinite zero forcing = [3, 4] |
-| `24a8d82c` | If average degree < 1/17 · slater + 16/17, then G is not connected. | 52 | average degree = 51/26; slater = 18 |
-| `b5f20c3f` | If average degree < 1/17 · domination + 16/17, then G is not Eulerian. | 55 | average degree = 2; domination = [19, 20] |
+| `24a8d82c`† | If average degree < 1/17 · slater + 16/17, then G is not connected. | 52 | average degree = 51/26; slater = 18 |
+| `b5f20c3f`† | If average degree < 1/17 · domination + 16/17, then G is not Eulerian. | 55 | average degree = 2; domination = [19, 20] |
 | `21853858` | If radius < 2/7 · residue + 5/7, then G is not regular. | 60 | radius = 4; residue = 12 |
-| `2f809ff4` | If spectral radius < 1/17 · zero adjacency eigenvalues count + 32/17, then G is not Eulerian. | 80 | spectral radius = [4, 4; zero adjacency eigenvalues count = 42] |
+| `2f809ff4`† | If spectral radius < 1/17 · zero adjacency eigenvalues count + 32/17, then G is not Eulerian. | 80 | spectral radius = [4, 4; zero adjacency eigenvalues count = 42] |
 | `45545c9a` | If largest Laplacian eigenvalue < 1/14 · residue + 55/14, then G is planar. | 90 | largest Laplacian eigenvalue = [5, 5; residue = 23] |
 | `3c5a74cb` | If largest Laplacian eigenvalue < 1/14 · residue + 55/14, then G is planar and subcubic. | 90 | largest Laplacian eigenvalue = [5, 5; residue = 23] |
 | `20097c97` | If largest Laplacian eigenvalue < 1/17 · independence + 65/17, then G is not cubic. | 90 | independence = [30, 36]; largest Laplacian eigenvalue = [5, 5] |
@@ -230,11 +237,11 @@ graph6 `KJ?GY?B?[?o@`
 | `36ceea9d` | If 2 · minimum degree + 1 ≤ well splitting, then G is not regular. | 100 | minimum degree = 6; well splitting = [15, 100] |
 | `da209e95` | If 4 · radius − 3 < outer connected domination, then G is not regular. | 100 | outer connected domination = [15, 100]; radius = 4 |
 | `6485afbe` | If 2 · minimum degree < well splitting, then G is not regular. | 100 | minimum degree = 6; well splitting = [15, 100] |
-| `73476071` | If 87 ≤ size, then G is not tree. | 100 | size = 99 |
+| `73476071`† | If 87 ≤ size, then G is not tree. | 100 | size = 99 |
 | `ef1ec915` | If average shortest path length < 2/19 · independence + 17/19, then G is not cubic. | 100 | average shortest path length = 23909/4950; independence = [45, 48] |
 | `54391c4e` | If average shortest path length < 2/19 · independence + 17/19, then G is not subcubic. | 100 | average shortest path length = 23909/4950; independence = [45, 48] |
 | `a0bd3ab4` | If average shortest path length ≤ 1/5 · harmonic index + 3/5, then G is not tree. | 100 | average shortest path length = 147/25; harmonic index = 4887/140 |
-| `7083f7be` | If burning < 2/9 · residue + 14/9, then G is not regular. | 100 | burning = 4; residue = 13 |
+| `7083f7be`† | If burning < 2/9 · residue + 14/9, then G is not regular. | 100 | burning = 4; residue = 13 |
 | `ad0b028c` | If diameter < 1/3 · residue + 2/3, then G is not regular. | 100 | diameter = 8; residue = 25 |
 | `6f33b56d` | If diameter < 1/3 · vertex cover + 2/3, then G is not tree. | 100 | diameter = 8; vertex cover = 26 |
 | `aab66a4c` | If diameter < 1/5 · independence + 4/5, then G is not cubic. | 100 | diameter = 8; independence = [45, 48] |
@@ -250,21 +257,21 @@ graph6 `KJ?GY?B?[?o@`
 | `91357758` | If 18/5 · average degree − 17/5 ≤ burning, then G is not cubic. | 120 | average degree = 3; burning = [9, 32] |
 | `5dda9813` | If 5/13 · vertex cover + 48/13 < independent domination, then G is not cubic. | 120 | independent domination = [30, 40]; vertex cover = 60 |
 | `23709162` | If burning < 1/4 · outer connected domination + 3/2, then G is not cubic. | 120 | burning = [6, 8]; outer connected domination = [30, 120] |
-| `f83066b2` | If burning < 1/9 · matching + 16/9, then G is not subcubic. | 120 | burning = [6, 8]; matching = 60 |
-| `8868ad92` | If burning ≤ 2/17 · edge cover + 26/17, then G is not subcubic. | 120 | burning = [6, 8]; edge cover = 60 |
+| `f83066b2`† | If burning < 1/9 · matching + 16/9, then G is not subcubic. | 120 | burning = [6, 8]; matching = 60 |
+| `8868ad92`† | If burning ≤ 2/17 · edge cover + 26/17, then G is not subcubic. | 120 | burning = [6, 8]; edge cover = 60 |
 | `c9821133` | If 25/13 · sub total domination + 15/13 ≤ edge cover, then G is not subcubic. | 127 | edge cover = 85; sub total domination = 43 |
 | `01fe8b6b` | If 9/11 · total domination + 26/11 < residue, then G is not subcubic. | 127 | residue = 48; total domination = [43, 52] |
-| `f97e1945` | If burning ≤ 1/6 · vertex cover, then G is not tree. | 127 | burning = [6, 7]; vertex cover = 42 |
-| `21b55cc8` | If 3 · burning ≤ residue, then G is not claw-free. | 150 | burning = [4, 5]; residue = 17 |
-| `404a95ee` | If burning ≤ 4/11 · residue, then G is not claw-free. | 150 | burning = [4, 5]; residue = 17 |
+| `f97e1945`† | If burning ≤ 1/6 · vertex cover, then G is not tree. | 127 | burning = [6, 7]; vertex cover = 42 |
+| `21b55cc8`† | If 3 · burning ≤ residue, then G is not claw-free. | 150 | burning = [4, 5]; residue = 17 |
+| `404a95ee`† | If burning ≤ 4/11 · residue, then G is not claw-free. | 150 | burning = [4, 5]; residue = 17 |
 | `86cd3e5f` | If diameter ≤ 2/5 · residue, then G is not claw-free. | 150 | diameter = 5; residue = 17 |
 | `42af6599` | If 2/3 · sub total domination + 11/3 ≤ independent domination, then G is not cubic. | 180 | independent domination = [45, 56]; sub total domination = 60 |
 | `6a81e05a` | If average degree ≤ 1/17 · domination + 16/17, then G is planar and K₄-free. | 180 | average degree = 3; domination = [45, 52] |
 | `4bfd0326` | If 2 · minimum degree + 1 ≤ well splitting, then G is not cubic. | 200 | minimum degree = 3; well splitting = [7, 200] |
 | `04568d6c` | If burning < 1/10 · vertex cover + 17/10, then G is not cubic. | 200 | burning = [7, 9]; vertex cover = [104, 113] |
-| `12e15c22` | If burning < 1/10 · vertex cover + 17/10, then G is not subcubic. | 200 | burning = [7, 9]; vertex cover = [104, 113] |
-| `ef746bd3` | If burning < 1/6 · restrained domination + 5/3, then G is not regular. | 200 | burning = [5, 6]; restrained domination = [34, 200] |
-| `2262d4df` | If burning < 3/17 · min maximal matching + 28/17, then G is not subcubic. | 200 | burning = [7, 9]; min maximal matching = [60, 100] |
+| `12e15c22`† | If burning < 1/10 · vertex cover + 17/10, then G is not subcubic. | 200 | burning = [7, 9]; vertex cover = [104, 113] |
+| `ef746bd3`† | If burning < 1/6 · restrained domination + 5/3, then G is not regular. | 200 | burning = [5, 6]; restrained domination = [34, 200] |
+| `2262d4df`† | If burning < 3/17 · min maximal matching + 28/17, then G is not subcubic. | 200 | burning = [7, 9]; min maximal matching = [60, 100] |
 | `153271d6` | If burning ≤ 1/5 · outer connected domination + 8/5, then G is not cubic. | 200 | burning = [7, 9]; outer connected domination = [50, 200] |
 | `d642f64c` | If 1/8 · triameter + 9/4 < burning, then G is not tree. | 256 | burning = 6; triameter = 28 |
 | `2f0aaee7` | If 3 · residue < matching, then G is not planar. | 289 | matching = 144; residue = 46 |
@@ -284,6 +291,8 @@ independent exact code, and the proof above uses only arithmetic that can be che
 
 1. J. Pastorek, *AutoGraphForge: towards automated graph theory discovery*, preprint (2026),
    [arXiv:2609.03478](https://arxiv.org/abs/2609.03478).
+2. M. Llorens Giménez, *graffiti-counterexamples: CPU search and Lean 4 certificates for graph theory conjectures*,
+   v1.0.0 (December 2026), [doi:10.5281/zenodo.24862411](https://doi.org/10.5281/zenodo.24862411).
 
 <br>
 

@@ -1,6 +1,12 @@
 # Changelog
 
 ## Unreleased
+- AutoGraphForge: 19 of our 158 refuted statements, all from the second round, had been refuted first by M. Llorens
+  Giménez (graffiti-counterexamples, Zenodo 10.5281/zenodo.24862411, early December 2026). The earlier search compared
+  statement identifiers, which that release computes differently; comparing the statements found them. They are marked
+  † in the note and the search record. The other 139 have no earlier refutation that we know of.
+- Staleness audit of every public page against the registry: corrected ranges and counts on the project page, README
+  and RESULTS.md; settled entries are no longer called open; partial results by others added to eight problem pages.
 - Two refutations listed as new were found first by others, so they are now marked refuted first by others, with
   credit on the notes, problem pages, registry, RESULTS.md and the project page: Jia and Song's remoteness conjecture
   (Gebendorfer, Zenodo, 22 August 2026; Martin Venti, Zenodo, 8 September 2026) and Conjecture 6.4 of Acharya, Jiang
