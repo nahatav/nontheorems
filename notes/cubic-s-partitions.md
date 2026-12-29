@@ -23,7 +23,8 @@ E(G) = E_1 \cup E_2 \cup \cdots \cup E_k \qquad\qquad (1)
 
 in which every $`E_i`$ induces a connected subgraph and $`|E_i| = s`$ for all $`i`$, except that one part has
 $`m \bmod s`$ edges when $`s`$ does not divide $`m`$. Jünger, Reinelt and Pulleyblank [2] conjectured that every
-3-edge-connected graph has an $`s`$-partition for every $`s`$. Theorem 1.2 of [1] shows that 2-edge-connectivity is not
+3-edge-connected graph has an $`s`$-partition for every $`s`$; in December 2026 C. Davis disproved this for every
+$`s \ge 53868`$ [3], and it remains open for $`5 \le s < 53868`$. Theorem 1.2 of [1] shows that 2-edge-connectivity is not
 enough, even for simple cubic graphs.
 
 The block $`B`$ of [1] consists of two copies of $`K_4 - e`$ whose two vertices of degree 2 are joined in pairs to two
@@ -116,6 +117,8 @@ independent exact code.
    (2026), [arXiv:2612.40746](https://arxiv.org/abs/2612.40746).
 2. M. Jünger, G. Reinelt and W. R. Pulleyblank, *On partitioning the edges of graphs into connected subgraphs*,
    J. Graph Theory **9** (1985), 539–549.
+3. C. Davis, *The Jünger–Reinelt–Pulleyblank conjecture on connected edge partitions* (27 December 2026),
+   github.com/1337isnot1337/solved-conjectures, results/connected-edge-partitions, with a Lean proof.
 
 <br>
 

@@ -19,7 +19,8 @@ $`G`$. The rank of a graph is its number of vertices. Conjecture 5.2 of [1] stat
 and of its subposet of connected graphs, has a unimodal rank sequence. For the full poset the answer was already known in effect:
 Stanton found non-unimodal examples for the analogous question on partitions in 1987, and the survey [2] notes that
 the disjoint union $`K_8 + K_8 + K_4 + K_4`$ is a counterexample. A disjoint union of cliques is not connected, and we
-know of no earlier counterexample for connected graphs.
+know of no earlier counterexample for connected graphs. D. Ireland [3] found the same smallest counterexamples
+independently, one day after this note first appeared.
 
 In the connected poset the interval $`[K_1, G]`$ consists of the connected induced subgraphs of $`G`$ up to
 isomorphism, so its rank sequence counts them by number of vertices.
@@ -115,6 +116,7 @@ independent exact code, and the proof above uses only arithmetic that can be che
 2. V. Vatter, *An assortment of problems in permutation patterns: unimodality, equivalence, derangements, and
    sorting*, Discrete Math. Theor. Comput. Sci. **28** (2026), no. 1,
    [doi:10.46298/dmtcs.17543](https://doi.org/10.46298/dmtcs.17543).
+3. D. Ireland, preprint, hexagonmath.org/abs/2612.07619 (25 December 2026).
 
 <br>
 

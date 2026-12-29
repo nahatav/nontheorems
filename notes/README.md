@@ -2,7 +2,7 @@
 
 Each result has a short self-contained note written like a paper: an abstract, the statement as published, the
 counterexample with a proof, and an appendix with a script that checks it. The notes are written for the authors of
-the original statements, in the same order as the results on the project page.
+the original statements, in the same order as the results in RESULTS.md.
 
 1. [A twelve-vertex counterexample to Graffiti.pc conjecture 425e on independent domination](wowii-425e.md)
 2. [The bowtie is a counterexample to a conjecture of Jia and Song on remoteness and distance eigenvalues](jia-song.md)
