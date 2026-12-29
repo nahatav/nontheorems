@@ -311,3 +311,10 @@ Working files outside the repo: the scratchpad folder `erdos/` (database, Lean s
   web, arXiv, OpenAlex, hexagonmath, GitHub, Palomar, the 2023 remoteness survey; nothing found (Zenodo returned 403).
   Not counted: q1 - chi <= (3n-8)/2 (He, Jin and Zhang 2013 first); pi - Ra fails only for 4 <= n <= 8.
 - Totals now 116 entries, 25 refuted, 8 new; the paper's count sentence and PDF are updated.
+
+## 29 Dec, 05:30 UTC: queued while away
+- Colab jrp2: waits for jrp1 to finish (about 09:40 UTC), then reruns every graph that hit jrp1's 30 s limit, one s at
+  a time from 5 to 22 with 120 s each, 7 workers, 9 hours at most. Prints FAIL (no s-partition) and TO2 (still open).
+- Local: K_33, 4 colours, Z_4 with 1 fixed point again, now with kissat and a 6-hour limit (cadical timed out at 2 h).
+- Still running: K_33 Z_2 with 1 fixed point, trees against C_7 (n = 8, 9) and C_9 (n = 7, 8), Colab EFGG k = 4
+  (n = 16) and k = 5 (n = 15), and the OEIS second-round agent.
