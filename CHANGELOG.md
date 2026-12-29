@@ -1,6 +1,9 @@
 # Changelog
 
 ## Unreleased
+- Erdős Problem 149 page: it no longer says no exhaustive small-graph check was published. James-Software/erdos-149
+  (November 2026) excludes minimal counterexamples on at most 17 vertices; the page credits it and adds our checks of
+  all connected 4-regular graphs on 15, 16 and 17 vertices.
 - The Strong Target Conjecture for graph pebbling (arXiv 2112.09753) is no longer listed as open. William Lundberg
   disproved it in December 2026 with a 92-vertex graph and a Lean 4 proof (hexagonmath.org/2612.08613), as reported in
   issue 1. The registry entry is now dropped with his result, and the problem page credits him.
