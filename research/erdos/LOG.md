@@ -322,3 +322,5 @@ Working files outside the repo: the scratchpad folder `erdos/` (database, Lean s
   32 parts, 4 low-priority workers), largest average distance per minimum degree against Conjecture 3.3 of the
   AutoGraphiX survey, the open case delta = 3, 4, 5; sanity check at n = 10 first. Local: K_33 4-colour Z_3 with
   3 fixed points (kissat, 6 h). The OEIS second-round agent was stopped.
+- Also queued, 05:40 UTC: K_33 4-colour Z_3 without fixed points (kissat, 6 h) and trees against C_9 at n = 9
+  (6 h). Local load is now 8 solver threads.
