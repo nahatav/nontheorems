@@ -188,3 +188,24 @@ Working files outside the repo: the scratchpad folder `erdos/` (database, Lean s
   from the literature or from modified classical constructions; the other ranked new searches. Next targets:
   trees versus odd cycles (R(T_n, C_m) = 2n−1 for n ≥ ⌈(2m−1)/3⌉; open window m = 7, n = 5..9 and m = 9, n = 6..13; no
   prior computation found) and the 4-colour Bondy–Erdős case R_4(C_5) = 33 (Boza, Zenodo 22086831, claims R_5(C_5) ≥ 73).
+
+## 29 Dec, early: trees versus odd cycles, 4-colour Bondy–Erdős, repository fixes
+- Trees versus odd cycles (Burr–Erdős–Faudree–Rousseau–Schelp 1982; conjecture of Huang, Zhang and Chen restated in
+  arXiv 2607.17831): R(T_n, C_m) = 2n−1 for every tree T_n with n ≥ ⌈(2m−1)/3⌉, m odd. Proved for n ≥ 2m−4 and, by
+  arXiv 2609.00944, for all large m with an ineffective constant. Open window: m = 7, n = 5..9; m = 9, n = 6..13.
+  - Program /root/tc/tc.py: lazy SAT with cadical. A colouring of K_{2n−1} is red/blue; each round, red copies of T
+    (networkx monomorphisms) and blue m-cycles (DFS) found in the model become clauses. SAT is a counterexample.
+  - Controls: m = 5 gives UNSAT at N = 2n−1 and SAT at N = 2n−2 for all trees on 3, 4, 5 vertices.
+  - Results so far: every tree on 5 and 6 vertices satisfies R(T, C_7) = 2n−1. m = 7, n = 7..9 and m = 9, n = 6..8 running.
+- Bondy–Erdős, 4 colours: is every 4-colouring of K_33 forced to have a one-coloured C_5? (k = 5 claimed false by
+  Boza, Zenodo 22086831.) Program /root/be/be.py, be2.py: colourings invariant under Z_g acting freely on n − f vertices
+  and fixing f; one SAT variable per edge orbit and colour, one clause per 5-cycle and colour. Controls: R(C_5, C_5) = 9,
+  K_16 3-colourable under Z_2 and Z_4, K_17 circulant UNSAT. Results: no Z_11-invariant colouring of K_33 (48 edge
+  orbits, 1 s). Z_3 (176 orbits) and the fixed-point symmetries (Z_32, Z_16, Z_8, Z_4, Z_2 with one fixed vertex; Z_30,
+  Z_15, Z_10, Z_6, Z_5 with three) are running.
+- Powerful binomials: for k = 3, C(50,3) is still the only case up to 10^16 (1530 s).
+- Erdős–Sárközy exact bound, b = c allowed: holds for every N ≤ 124 so far.
+- Repository: the Strong Target Conjecture entry is now dropped with credit to Lundberg's 92-vertex counterexample
+  (issue 1; the Lean statement matches ours and its CI replay passes). The #149 page now credits James-Software/erdos-149
+  (minimal counterexamples excluded to 17 vertices) and lists our 4-regular checks at 15–17 vertices.
+- Colab: the k = 6 F_k job was stopped (it searched below n = 24, where the formula is expected to fail).
