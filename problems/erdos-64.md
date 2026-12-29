@@ -3,10 +3,13 @@
 ## Statement
 
 Every graph with minimum degree at least 3 contains a cycle whose length is a power of 2. Open. Computer
-searches show a counterexample has at least 17 vertices and a cubic one at least 30 (Markström, Royle); MathWorld reports
+searches show a counterexample has at least 24 vertices (D. Garcia, arXiv 2609.04686, September 2026: a
+DRAT-certified SAT search shows every graph with minimum degree at least 3 on at most 23 vertices has a 4- or 8-cycle)
+and a cubic one at least 30 (Markström, Royle); MathWorld reports
 cubic graphs checked to 48 vertices (not confirmed here). Markström found cubic graphs on 24 vertices whose only
 power-of-2 cycle length is 16. Proved for some classes (3-connected cubic planar, claw-free planar, diameter 2 for
-lengths 4 or 8, arXiv 2508.19302); minimal counterexamples are mostly cubic (arXiv 2605.22844).
+lengths 4 or 8, arXiv 2508.19302); minimal counterexamples are mostly cubic (arXiv 2605.22844); 3-connected cubic graphs in the projective plane of
+edge-width at least 48 (arXiv 2610.26403).
 
 ## What we checked
 

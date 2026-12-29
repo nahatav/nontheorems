@@ -338,3 +338,15 @@ Working files outside the repo: the scratchpad folder `erdos/` (database, Lean s
   entries. Erdős #137 (no product of consecutive integers is powerful): X. An, hexagonmath 2612.10968, gives the
   negative answer with a Lean proof (posted 15-17 Dec on GitHub, dawncx0825/jsp-000141-erdos-137), so our #137 search
   is retired. Zenodo, searched by hand (the API returns 403): nothing on Conjecture 3.3 or the Table 8 rows.
+
+## 29 Dec, 08:10 UTC: new search methods
+- #64 (Erdős–Gyárfás): prior work updated. D. Garcia (arXiv 2609.04686, September 2026) shows by a DRAT-certified SAT
+  search that any counterexample has at least 24 vertices (our page said 17); J.-F. Culus (arXiv 2610.26403) covers
+  projective cubic graphs of large edge-width. Nothing found on vertex-transitive or Cayley graphs, so a Colab job now
+  streams the census of all 111,360 cubic vertex-transitive graphs to 1,280 vertices (Potočnik, Spiga, Verret; Zenodo
+  6576526) and looks for a 4-, 8- or 16-cycle through one vertex of each (enough, by vertex-transitivity).
+- Family sweep (new method): the AutoGraphiX average-distance bound first fails at 14 vertices, past our exhaustive
+  searches, so the open bound conjectures are now also tested on about 25 structured families (cliques joined or
+  sharing vertices, barbells, lollipops, pineapples, complete splits, Turán graphs, cycle blow-ups, tadpoles, brooms,
+  prisms, generalized Petersen graphs). Up to 16 vertices only the known equality cases are tight; 17 to 40 running.
+- Stopped the trees-against-C_9 runs at n = 8 and 9 (5 h and 2.5 h with no SAT round finished) to free two threads.
