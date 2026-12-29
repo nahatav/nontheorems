@@ -368,3 +368,24 @@ Working files outside the repo: the scratchpad folder `erdos/` (database, Lean s
   for 111, 137, 177 and 183 (137 has a three-line proof: a connected graph with no induced P_4 is a cograph, whose
   complement is disconnected). The other nine (180, 182, 384b, 389a and its rounding variants, 399c, 402, 434d,
   434e) hold on every connected graph to 8 vertices (12,111); 9 vertices running.
+
+## 29 Dec, 10:30 UTC: a refuted AutoGraphiX conjecture on algebraic connectivity, and census checks
+
+- New result (smallest-known): Belhaiza, de Abreu, Hansen and Oliveira (2005) Conjecture 1.1 fails. At n = 7, m = 8,
+  two triangles through a middle vertex (FCQrO) have a = 2 - sqrt 3, below the only path-complete graph (0.2765).
+  The candidate agent found it; here it was rechecked by hand (symmetry argument, exact quintic), by
+  `verify/check_belhaiza.py` (sympy, networkx atlas) and by a separate batched numpy search of all graphs to 10
+  vertices (10 failing pairs, 5 ties). Prior work: Shao-Guo-Shan 2008 / Li-Guo-Shiu 2010 Fig. 4 give the bicyclic
+  minimiser B1 (two triangles and a path) for n >= 9, which already contradicts the conjecture at m = n + 1. Neither
+  connects it to the conjecture; Biyikoglu-Leydold 2012 still call it a conjecture (full text blocked by Cloudflare).
+- Erdős–Gyárfás on the cubic vertex-transitive census (cvt3, Colab): 100 of 111,360 graphs have no 4-, 8- or 16-cycle.
+  This repeats Gebendorfer, Zenodo 10.5281/zenodo.18631619 (13 Feb 2026), who found exactly these 100 and a 32-cycle
+  in each. Not new. cvt5 (Colab) checks the 32-cycles independently; the Cayley set to 5000 vertices (cvt2) would
+  extend his window.
+- Kourovka 20.115 (Wilde): o(x) chi(1) divides |G| whenever chi(x) != 0 holds on all 2,678 tables of the GAP
+  character table library. 19.108 (odd p-groups): holds on all groups of order 3^k, k <= 6 (a run on 3^7, 5^5, 5^6, 7^5 and up is in progress). These
+  are sanity checks; Wilde and Malle-Navarro-Tiep cover far more.
+- Graffiti conjectures 180, 182, 384b, 389a, 399c, 402, 434d, 434e (formal-conjectures): hold on all 261,080 connected
+  9-vertex graphs.
+- The claims-check agent recomputed 25 claims from December papers and all held. It extended two published checks:
+  arXiv 2612.03860 Conj. 7.1 holds for trees to 20 vertices, and arXiv 2612.43547 holds for cubic graphs to 20 vertices.

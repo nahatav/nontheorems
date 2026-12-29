@@ -21,6 +21,14 @@ open-math-agents and 1337isnot1337/solved-conjectures. Changes:
   total colouring and rainbow diamonds at Delta = 6, multiplicative Merino–Welsh with few degree-2 vertices, and
   e-positivity of caterpillars.
 
+## Minimum algebraic connectivity, 29 December 2026
+
+Conjecture 1.1 of Belhaiza, de Abreu, Hansen and Oliveira (2005), that the graphs of least algebraic connectivity for
+given n and m are all path-complete, is false (`notes/belhaiza-algebraic-connectivity.md`): at n = 7, m = 8 two
+triangles through a middle vertex have 2 - sqrt 3 < 0.2765. Up to 10 vertices: 10 failing pairs, 5 ties. Marked
+smallest-known, since Shao-Guo-Shan (2008) and Li-Guo-Shiu (2010) imply the m = n + 1, n >= 9 case without saying so.
+Found by a candidate-search agent from the AGX literature, then rechecked here (exact and exhaustive).
+
 ## AutoGraphiX survey, 29 December 2026
 
 Two new refutations of statements printed as open in GERAD G-2013-12 (`notes/autographix-survey.md`):

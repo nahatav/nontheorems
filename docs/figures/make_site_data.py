@@ -84,6 +84,8 @@ for i in range(6):
     for j, v in enumerate(cs[i]):
         t = math.radians(90 - 60 * i) + (0.24 if j else -0.24) * (len(cs[i]) == 2)
         cpos[v] = (math.cos(t), -math.sin(t))
+tt7 = nx.Graph([(0, 1), (1, 2), (0, 2), (2, 3), (3, 4), (4, 5), (5, 6), (4, 6)])   # two triangles through a middle vertex
+tpos = {0: (-1.9, .6), 1: (-1.9, -.6), 2: (-1, 0), 3: (0, 0), 4: (1, 0), 5: (1.9, .6), 6: (1.9, -.6)}
 skew = [[x, 0] for x in range(6, 15)] + [[x, 1] for x in range(8)]                                 # skew shape (15,8)/(6)
 NAMED = dict(
     bowtie=named(bowtie, {0: (0, 0), 1: (-1, .6), 2: (-1, -.6), 3: (1, .6), 4: (1, -.6)}),
@@ -94,7 +96,7 @@ NAMED = dict(
     p4=named(p4, {i: (i, 0) for i in range(4)}), wow154=named(g6(b"WqC`A?SC__A?@G@C?`?GG?g?AO?CO?CG?@_??S??AO??G_?")),
     wow308=named(g6(b"L~]?Y?@G??a??@")), friend=named(friend, fpos), spider=named(spider, spos), gp92=named(gp, gpos),
     trigrid=tiling("verify/results/triangular/T23_73.txt"), zombie21=named(zomb), ca137=dict(cells=ca), skew=dict(cells=skew),
-    tower=dict(dots=120, cols=20, mark=[18, 78]), kk7=named(kk7, kpos), c6dbl=named(c6, cpos))
+    tower=dict(dots=120, cols=20, mark=[18, 78]), kk7=named(kk7, kpos), c6dbl=named(c6, cpos), tt7=named(tt7, tpos))
 with open(os.path.join(ROOT, "site", "data.js"), "w", encoding="utf8", newline="\n") as f:
     f.write("// Written by docs/figures/make_site_data.py\nconst NAMED = " + json.dumps(NAMED, separators=(",", ":")) + ";\n")
 print(", ".join(NAMED))

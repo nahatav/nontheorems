@@ -7,7 +7,8 @@ that checks it, and a problem page with the full record of what was searched. "N
 Zenodo, GitHub, the web and the papers citing the source, dated in each registry entry, found nothing earlier. Those
 searches can miss things: refutations now often appear first as preprints or in repositories, sometimes in the same
 week as ours, so any result here may turn out to have been found before. Sections 2, 3, 4, 6, 7 and 10 had been
-refuted before by others, who are credited there; each says what we add. If you know of earlier work on any result, please
+refuted before by others, and section 14 follows in part from earlier results; all are credited there, and each says
+what we add. If you know of earlier work on any result, please
 [open an issue](https://github.com/nahatav/nontheorems/issues). Nothing here has been peer reviewed. Each counterexample has been confirmed by two
 independent programs, but an expert still needs to confirm that we read each conjecture as its authors meant it.
 
@@ -147,6 +148,18 @@ index, fail for every odd $`n \ge 5`$: the path on $`n - 1`$ vertices with a lea
 $`r - Ra \approx -0.270`$ against $`1 - \sqrt2 \approx -0.414`$.
 [Note](notes/autographix-survey.md#4-radius-over-remoteness) · [search record](problems/agx-survey-2013.md)
 
+### 14. Minimum algebraic connectivity for given order and size
+
+Belhaiza, de Abreu, Hansen and Oliveira (2005, Conjecture 1.1) conjectured from AutoGraphiX runs with up to 11 vertices
+that the connected graphs other than $`K_n`$ with least algebraic connectivity, for fixed order $`n`$ and size $`m`$,
+are all path-complete graphs. For $`n = 7`$ and $`m = 8`$, two triangles joined through a middle vertex have algebraic
+connectivity $`2 - \sqrt3 \approx 0.2679`$, and the only path-complete graph has $`0.2765`$. Over all graphs to 10
+vertices the minimiser is not path-complete for 10 pairs $`(n, m)`$, and ties with a graph that is not path-complete for
+5 more. For $`m = n + 1`$ and $`n \ge 9`$ the failure already follows from the bicyclic minimiser found by Shao, Guo and
+Shan (2008), who did not connect it to the conjecture. We add the smallest counterexample and the failures with other
+numbers of edges.
+[Note](notes/belhaiza-algebraic-connectivity.md) · [search record](problems/belhaiza-algebraic-connectivity.md)
+
 ## Other findings
 
 Results that are not counterexamples: smaller and further counterexamples, corrected equality cases, proofs, and
@@ -186,6 +199,7 @@ from `registry/findings.yaml`.
 | [**Median eigenvalues and average degree**](notes/median-eigenvalues.md) | Acharya, Jiang and Zhang, 2026 | Hu posted the same union first, with a connected counterexample on 16 vertices, which we checked. | Counterexample | ⏳ Pending |
 | [**Distance signless Laplacian sums**](notes/distance-brouwer.md) | Alhevaz, Baghipur, Ganie and Pirzada, 2021 | Barlas and Besevic refuted it first, Besevic with the same tree. We add that nothing fails below 6 vertices, and the counts up to 9. | Counterexample | ⏳ Pending |
 | [**Intersecting partitions**](notes/intersecting-partitions.md) | Borg, 2016 | Person and Schweser refuted it first. We add the first failures, at (n, k) = (29, 8) and at n = 57. | Counterexample | ⏳ Pending |
+| [**Minimum algebraic connectivity**](notes/belhaiza-algebraic-connectivity.md) | Belhaiza, de Abreu, Hansen and Oliveira, 2005 | Results of Shao, Guo and Shan (2008) already imply failures with n + 1 edges from 9 vertices, without linking them to the conjecture. We give the smallest counterexample, with 7 vertices, and the failures with other numbers of edges. | Counterexample | ➖ Not contacted |
 | [**Eigenvalues between −1 and 0**](notes/wocjan-elphick.md) | Wocjan and Elphick, 2017 | Withdrawn by its authors after a 31-vertex example. We add the smallest counterexample, with 12 vertices. | Counterexample | ⏳ Pending |
 | [**Written on the Wall II, conjecture 154**](problems/wowii-leftovers.md) | Graffiti.pc, conjecture 154 | Found again by hand with 24 vertices; others had one with 15 first. | Counterexample | ➖ Not contacted |
 | [**Eight more Written on the Wall II conjectures**](problems/wowii-rediscovered.md) | Graffiti.pc | Conjectures 267, 281, 287, 308, 399b, 401b, 422c and 425d, found again; all published earlier by others. | Counterexample | ➖ Not contacted |

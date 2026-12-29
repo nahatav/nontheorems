@@ -1,6 +1,13 @@
 # Changelog
 
 ## Unreleased
+- A refutation of Conjecture 1.1 of Belhaiza, de Abreu, Hansen and Oliveira (VNS for extremal graphs XI, 2005): the
+  graphs of least algebraic connectivity for given order and size are not all path-complete. For 7 vertices and 8
+  edges, two triangles joined through a middle vertex have 2 − √3 ≈ 0.2679, against 0.2765 for the only
+  path-complete graph. All graphs to 10 vertices give 10 failing pairs (n, m) and 5 ties. The case m = n + 1, n ≥ 9
+  already follows from Shao, Guo and Shan (2008), so the result is marked smallest-known. Note
+  `notes/belhaiza-algebraic-connectivity.md`, record `problems/belhaiza-algebraic-connectivity.md`, check
+  `verify/check_belhaiza.py`, search `src/algcon/`.
 - Graffiti.pc proofs: 343, 397c and 412b were proved first by others (Gebendorfer, filed with formal-conjectures in
   October 2026; levzzz5154 in November), and 412d was proved first by Gebendorfer, not on Palomar. Of our seven
   proofs only 436c is new; the rows on the site and in RESULTS.md now say so. 232 and 325 (no counterexample from us)

@@ -59,6 +59,15 @@
   first: true
   site: false
 - kind: Counterexample
+  name: Minimum algebraic connectivity
+  page: notes/belhaiza-algebraic-connectivity.md
+  source: Belhaiza, de Abreu, Hansen and Oliveira, 2005
+  found: 'Results of Shao, Guo and Shan (2008) already imply failures with n + 1 edges from 9 vertices, without linking them to the conjecture. We give the smallest counterexample, with 7 vertices, and the failures with other numbers of edges.'
+  val: ''
+  review: Not contacted
+  first: true
+  site: false
+- kind: Counterexample
   name: Eigenvalues between −1 and 0
   page: notes/wocjan-elphick.md
   source: Wocjan and Elphick, 2017

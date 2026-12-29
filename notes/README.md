@@ -17,14 +17,16 @@ the original statements, in the same order as the results in RESULTS.md.
 10. [A 26-vertex counterexample to a conjecture of Acharya, Jiang and Zhang on median eigenvalues and average degree](median-eigenvalues.md)
 11. [Two joined cliques against an AutoGraphiX bound on average distance, and a blown-up cycle against a bound on
     radius over remoteness](autographix-survey.md)
+12. [Two triangles and a middle vertex against the path-complete conjecture for minimum algebraic
+    connectivity](belhaiza-algebraic-connectivity.md)
 
 Other findings, written the same way:
 
-12. [A cubic graph on 30 vertices with no connected 9-partition](cubic-s-partitions.md)
-13. [A 13-vertex graph with cop number 2 and attacking cop number 4](cops-attacking-robbers.md)
-14. [Every prime from 61 to 397 is r-good for r = 2, 3, 4 and 5](rgood-primes.md)
-15. [The path attains two bounds of Aouchiche and Hansen said to be attained only by other graphs](aouchiche-hansen.md)
-16. [The star attains the bound of Theorem 3.2 of Lin, Das and Wu](lin-das-wu-star.md)
+13. [A cubic graph on 30 vertices with no connected 9-partition](cubic-s-partitions.md)
+14. [A 13-vertex graph with cop number 2 and attacking cop number 4](cops-attacking-robbers.md)
+15. [Every prime from 61 to 397 is r-good for r = 2, 3, 4 and 5](rgood-primes.md)
+16. [The path attains two bounds of Aouchiche and Hansen said to be attained only by other graphs](aouchiche-hansen.md)
+17. [The star attains the bound of Theorem 3.2 of Lin, Das and Wu](lin-das-wu-star.md)
 
 The notes have not been peer reviewed.
 

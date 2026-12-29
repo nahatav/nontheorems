@@ -32,3 +32,14 @@ The search finds graphs whose only power-of-2 cycles are 16-cycles easily (as Ma
 question is whether the 16-cycles can all be removed at some size. They could not here: the fewest left was 26, at 70
 vertices. Edge switches on random cubic graphs seem a poor way to reach that; a structured family (for example graphs
 with girth above 16, which then need to avoid 32-cycles) would be the next idea. Unreviewed.
+
+### Cubic vertex-transitive graphs, 29 December 2026
+
+For a vertex-transitive graph it is enough to look for cycles through one vertex. `src/erdosgyarfas/egc.c` did this
+for all 111,360 connected cubic vertex-transitive graphs to 1280 vertices (the Potočnik–Spiga–Verret census). Of
+these, 5,756 have a 4-cycle, 16,624 have an 8-cycle but no 4-cycle, and 88,880 have a 16-cycle as their first
+power-of-2 cycle. Exactly 100 have no 4-, 8- or 16-cycle, and every one of those has a 32-cycle. A second program
+(networkx `simple_cycles` with a length bound, on the ball of radius 8) confirmed the 100. This repeats a result of
+J. J. Gebendorfer (Zenodo, [doi:10.5281/zenodo.18631619](https://doi.org/10.5281/zenodo.18631619), 13 February
+2026), who found the same 100 graphs. It is not new. A run on all cubic Cayley graphs to 5000 vertices
+(graphsym.net), past that census window, is under way.
