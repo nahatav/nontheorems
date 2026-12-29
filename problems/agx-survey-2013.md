@@ -22,8 +22,8 @@ r − Ra ≤ ⌊n/2⌋ − (n − 3 + 2√2)/2 and r/Ra ≤ 2⌊n/2⌋/(n − 3 
 
 Searched 29 December 2026: web, arXiv, OpenAlex, hexagonmath.org (title and abstract
 search), GitHub (including google-deepmind/formal-conjectures) and the Palomar registry, plus the survey of
-Aouchiche and Rather on proximity and remoteness (arXiv 2310.12777). Zenodo refused automated searches that day
-(HTTP 403); an earlier pass found nothing. We found no paper that proves or refutes Conjecture 3.3 or these rows of
+Aouchiche and Rather on proximity and remoteness (arXiv 2310.12777), and Zenodo (searched again by hand on 29 December
+for AutoGraphiX, Aouchiche, average distance with minimum degree, and remoteness with radius). We found no paper that proves or refutes Conjecture 3.3 or these rows of
 Table 8.
 
 Related results that are proved: ρ − r ≥ (3 − n)/4 for odd n (Wu and Zhang; Hua, Chen and Das, DAM 2015), which the
@@ -46,7 +46,9 @@ exceed the bound of Conjecture 3.3; for δ = 3, 4, 5 graph (b) meets it exactly 
 consecutive layers completely joined (minimum degree at least δ): for δ = 3, 4, 5 up to 40 vertices it never exceeds the
 bound, and for δ = 6 it exceeds it at many orders, not only those of graphs (a) and (b). `src/agx_survey/avgdeg.c` on all
 connected graphs on 10 vertices (from nauty's geng): the maximum for δ = 3 is the graph `I?`cspoX?`, exactly on the
-bound; for δ = 4 and 5 the maxima are below it. As printed, the statement has no lower bound on n and fails for a few
+bound; for δ = 4 and 5 the maxima are below it. On 11 vertices, all 577,076,528 connected graphs with minimum degree at least 3
+(nauty's geng, on the Colab machine, 29 December): the largest average distances are 141/55, 118/55, 82/55 and 7/5 for
+δ = 3, 4, 5, 6, all below the bound. As printed, the statement has no lower bound on n and fails for a few
 tiny graphs: K₅ (δ = 4, l = 1 > 0.9), and some graphs on 6 and 7 vertices with δ = 4 or 5.
 
 ### Table 8, 28 December 2026

@@ -9,7 +9,7 @@ Generated from `registry/conjectures.yaml` by `python -m nontheorems tables`. Do
 | **Finding** | Two bounds listed as open in the AutoGraphiX survey fail for odd orders: a 9-vertex graph has radius over remoteness 12/7, above 8/5, and a tree breaks the bound on radius minus the Randic index. |
 | **Novelty** | new |
 | **Checked by** | Exact; all graphs to 10 vertices, infinite families |
-| **Prior-work search** | 2026-12-29: web, arXiv, OpenAlex, hexagonmath, GitHub, Palomar, survey arXiv 2310.12777, Hua-Chen-Das 2015, Hua-Das 2014, arXiv 2612.21083, hexagonmath 2612.02797. Found: nothing on these rows; the proved bound rho - r >= (3-n)/4 for odd n and the claimed proofs of R >= r do not decide them |
+| **Prior-work search** | 2026-12-29: web, arXiv, OpenAlex, hexagonmath, GitHub, Palomar, Zenodo, survey arXiv 2310.12777, Hua-Chen-Das 2015, Hua-Das 2014, arXiv 2612.21083, hexagonmath 2612.02797. Found: nothing on these rows; the proved bound rho - r >= (3-n)/4 for odd n and the claimed proofs of R >= r do not decide them |
 | **Review** | ➖ Not contacted |
 
 ## Check it

@@ -9,7 +9,7 @@ Generated from `registry/conjectures.yaml` by `python -m nontheorems tables`. Do
 | **Finding** | An AutoGraphiX conjecture on average distance fails for minimum degree 6 and up: two copies of K7 joined by an edge have average distance 25/13, above the bound 171/91. |
 | **Novelty** | new |
 | **Checked by** | Exact; every minimum degree from 6 up |
-| **Prior-work search** | 2026-12-29: web, arXiv, OpenAlex, hexagonmath, GitHub, Palomar, survey arXiv 2310.12777. Found: nothing; the 2009 original was not available, and Zenodo refused automated searches on 29 Dec |
+| **Prior-work search** | 2026-12-29: web, arXiv, OpenAlex, hexagonmath, GitHub, Palomar, Zenodo, survey arXiv 2310.12777. Found: nothing; the 2009 original was not available |
 | **Review** | ➖ Not contacted |
 
 ## Check it

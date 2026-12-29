@@ -110,14 +110,14 @@
   status: refuted
   novelty: new
   result: "False for every delta >= 6: two copies of K_{delta+1} joined by an edge have l = (4 delta + 1)/(2 delta + 1), above the bound by (2 delta^3 - 25 delta^2 + 101 delta - 134)/((delta+1)(2 delta+1)); for delta = 6, n = 14, l = 25/13 > 171/91. The survey's own extremal graph (b) also exceeds the bound for 6 <= delta <= 12 and meets it exactly for delta = 3, 4, 5, so the formula fits delta <= 5 only. As printed it also fails for a few tiny graphs such as K_5. Exact."
-  checked: "graphs (a) and (b) for 3 <= delta <= 12, 2 <= k <= 6; layered graphs (exact optimum) to 40 vertices for delta = 3, 4, 5, no failure; all connected graphs on 10 vertices"
+  checked: "graphs (a) and (b) for 3 <= delta <= 12, 2 <= k <= 6; layered graphs (exact optimum) to 40 vertices for delta = 3, 4, 5, no failure; all connected graphs with minimum degree at least 3 on 10 and 11 vertices (5,203,110 and 577,076,528 graphs): no failure for delta = 3, 4, 5, 6"
   notes: problems/agx-survey-2013.md
   code: [src/agx_survey/avgdist_delta.py, src/agx_survey/layered_dp.py, src/agx_survey/avgdeg.c]
   verify:
     - run: [verify/check_agx_survey.py]
       expect: "OK: Conjecture 3.3 fails for two joined copies of K_\\{d\\+1\\}"
       ci: true
-  prior_work: {date: 2026-12-29, searched: [web, arXiv, OpenAlex, hexagonmath, GitHub, Palomar, survey arXiv 2310.12777], found: "nothing; the 2009 original was not available, and Zenodo refused automated searches on 29 Dec"}
+  prior_work: {date: 2026-12-29, searched: [web, arXiv, OpenAlex, hexagonmath, GitHub, Palomar, Zenodo, survey arXiv 2310.12777], found: "nothing; the 2009 original was not available"}
   headline:
     name: Average distance and minimum degree
     anchor: 12-average-distance-and-minimum-degree
@@ -142,7 +142,7 @@
     - run: [verify/check_agx_survey.py]
       expect: "r/rho and r - Ra exceed the odd-n bounds"
       ci: true
-  prior_work: {date: 2026-12-29, searched: [web, arXiv, OpenAlex, hexagonmath, GitHub, Palomar, survey arXiv 2310.12777, Hua-Chen-Das 2015, Hua-Das 2014, arXiv 2612.21083, hexagonmath 2612.02797], found: "nothing on these rows; the proved bound rho - r >= (3-n)/4 for odd n and the claimed proofs of R >= r do not decide them"}
+  prior_work: {date: 2026-12-29, searched: [web, arXiv, OpenAlex, hexagonmath, GitHub, Palomar, Zenodo, survey arXiv 2310.12777, Hua-Chen-Das 2015, Hua-Das 2014, arXiv 2612.21083, hexagonmath 2612.02797], found: "nothing on these rows; the proved bound rho - r >= (3-n)/4 for odd n and the claimed proofs of R >= r do not decide them"}
   headline:
     name: Radius over remoteness
     anchor: 13-radius-over-remoteness-and-the-randić-index

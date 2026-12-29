@@ -324,3 +324,17 @@ Working files outside the repo: the scratchpad folder `erdos/` (database, Lean s
   3 fixed points (kissat, 6 h). The OEIS second-round agent was stopped.
 - Also queued, 05:40 UTC: trees against C_9 at n = 9 (6 h). A K_33 Z_3 run without fixed points was started and
   stopped at once to keep WSL under 3 GB; it waits for a free slot. Local load is now 7 solver threads.
+
+## 29 Dec, 07:45 UTC: hourly check
+- Colab agx3 finished: all 577,076,528 connected graphs on 11 vertices with minimum degree at least 3 (count agrees
+  with the registry's earlier enumeration). Largest average distance 141/55, 118/55, 82/55, 7/5 for delta = 3, 4, 5, 6,
+  all below the bound of AutoGraphiX Conjecture 3.3; the n = 10 sanity check matched (maxW 111, 85, 65). So the open
+  part of the conjecture (delta <= 5) holds to 11 vertices.
+- Colab efgg_k5: n = 14 none; n = 15 hit the 20,000 s limit. efgg_k4b n = 16 still running (8 h). jrp1: about 7,600
+  graphs, no FAIL, about 2,000 timeouts; jrp2 waits for it (ends about 09:40 UTC).
+- Local: K_33 Z_2 with 1 fixed point hit its 2 h limit (undecided). Z_4 f1 and Z_3 f3 (kissat) at 2 h 18 min, Z_3
+  without fixed points started (6 h). Trees against C_7 at n = 8 and C_9 at n = 7, 8, 9 still in SAT rounds.
+- Prior work: hexagonmath works 2612.10898-2612.10988 (76 new) checked against the registry; nothing touches our
+  entries. Erdős #137 (no product of consecutive integers is powerful): X. An, hexagonmath 2612.10968, gives the
+  negative answer with a Lean proof (posted 15-17 Dec on GitHub, dawncx0825/jsp-000141-erdos-137), so our #137 search
+  is retired. Zenodo, searched by hand (the API returns 403): nothing on Conjecture 3.3 or the Table 8 rows.
