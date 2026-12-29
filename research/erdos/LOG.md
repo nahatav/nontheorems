@@ -209,3 +209,13 @@ Working files outside the repo: the scratchpad folder `erdos/` (database, Lean s
   (issue 1; the Lean statement matches ours and its CI replay passes). The #149 page now credits James-Software/erdos-149
   (minimal counterexamples excluded to 17 vertices) and lists our 4-regular checks at 15–17 vertices.
 - Colab: the k = 6 F_k job was stopped (it searched below n = 24, where the formula is expected to fail).
+
+## 29 Dec, 02:45 UTC
+- Bondy–Erdős, 4 colours on K_33: no colouring avoiding a one-coloured C_5 is invariant under Z_32, Z_16 or Z_8 with one
+  fixed vertex (Z_8: 251 s), or under Z_30, Z_15 or Z_10 with three fixed vertices. Z_3 (free) and Z_4 (one fixed vertex)
+  still solving after two hours.
+- Trees versus C_7: every tree on 7 vertices (11 trees) satisfies R(T, C_7) = 13. n = 8, 9 running; m = 9 restarted.
+- Erdős–Sárközy exact bound, b = c allowed: holds for every N ≤ 144 (single SAT calls now take 5 to 14 minutes).
+- Powerful binomials C(n,k) to 10^16: none for k = 4, 5, 6 (k = 3 has only C(50,3)). k = 7 onward running.
+- Colab: #699 from 10^9 to 10^10 has run 2 h 40 min with no candidate (no part finished yet); F_k climbs for k = 4 and
+  k = 5 found no graph above the formula at n = 14; Erdős–Pomerance clean to 10^8, 10^9 running.
