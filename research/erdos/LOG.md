@@ -554,3 +554,8 @@ Working files outside the repo: the scratchpad folder `erdos/` (database, Lean s
   the c5-k4 graph arsenal (Kuberwastaken/c5-k4).
 - Colab bridge: status.txt last written 15:25 UTC; the runtime has stopped. Final outputs: tgap1 to n = 27
   (comet unique), dsr1 Delta = 3 to 29, jrp2 1 of ~30 parts, alg11 and cvt4 nothing. Needs the bridge cell rerun.
+- WOW 32 and 283 also hold for all 261,080 connected graphs on 9 vertices.
+- Global GitHub code search (report numbers, titles, author names, arXiv ids) for the other eight results marked
+  new (425e, Alali Thm 5.6, VNS 19 R * a, the two G-2013-12 rows, 1806.01821, A403966, 2609.03478, G-2011-77 path):
+  nothing earlier found; the only hit (nidrissi/mathbox) cites the AutoGraphForge paper. All eight stay new.
+- All 8 local threads busy (3 kissat, 2 cadical, 3 for the CCF Conjecture 4 run at n = 11); no new search started.
