@@ -455,3 +455,13 @@ Working files outside the repo: the scratchpad folder `erdos/` (database, Lean s
   the paper's minimisers (n ≤ 20), and numpy agrees on C(2,5). All trees to 22 vertices: the best double comet is the
   unique minimiser (C(5,12), gap 0.000687 at n = 22). Colab tgap1 runs n = 23 to 28. A general-graph run at
   n = 11 (about 10⁹ graphs) is next, after alg11 frees Colab.
+
+## 29 Dec, 12:45 UTC: after a usage-limit pause
+
+- The WSL VM shut down during the pause (it had just booted at 12:41 UTC), so the K₃₃ and tree-versus-cycle runs were
+  started a fourth time; the AutoGraphiX agent, stopped by the usage limit while checking its n = 10 run, was resumed.
+  C: has 7.9 GB free.
+- Colab tgap1 (trees, spectral gap): n = 23 to 26 all have the best double comet as the unique minimiser
+  (C(5, n − 10); 279,793,450 trees at n = 26, gap 0.0000429). n = 27 and 28 are running.
+- Colab dsr1 (Stevanović–Ilić): Δ = 3 at n = 29 (75,021,749 trees), the complete tree is again the unique minimiser.
+  Colab is overloaded (load 25 on 8 cores), so the rest of dsr1 is slow; no new Colab jobs this hour.
