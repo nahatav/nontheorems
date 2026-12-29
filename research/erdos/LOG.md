@@ -559,3 +559,17 @@ Working files outside the repo: the scratchpad folder `erdos/` (database, Lean s
   new (425e, Alali Thm 5.6, VNS 19 R * a, the two G-2013-12 rows, 1806.01821, A403966, 2609.03478, G-2011-77 path):
   nothing earlier found; the only hit (nidrissi/mathbox) cites the AutoGraphForge paper. All eight stay new.
 - All 8 local threads busy (3 kissat, 2 cadical, 3 for the CCF Conjecture 4 run at n = 11); no new search started.
+
+## 29 Dec, 17:40 UTC: Kneser r-independent sets (taken); tree spectral gap to 27
+
+- Scanned the 60 newest math.CO arXiv papers with "conjecture" in the abstract. Picked arXiv 2612.43430 (Zhang, 27
+  Dec), Conjectures A and B on alpha_r(K_{n:k}), the largest union of r intersecting k-families (a question of
+  Erdős). Exact CP-SAT checks (values, and the structure claim by forbidding every conjectured labelled family):
+  both hold at (6,2,2), (6,2,3), (7,2,3), (7,2,4), (8,2,2), (8,2,3), (7,3,2). Then the global GitHub search found
+  Conjecture A already disproved twice (Matthew-Eucaristo/math-problems at n = 25, k = r = 8;
+  blakestone-x/math at (26, 10, 5), today) and B's structure settled for k = 3 (math-problems, kneser-triples).
+  Recorded as dropped. Lesson: new arXiv conjectures are claimed within a day or two; search GitHub before computing.
+- jks-tree-spectral-gap: Colab tgap1 finished n = 27 before the runtime stopped (751,065,460 trees, C(5, 17)
+  unique); registry updated.
+- Colab still down (status.txt 15:25 UTC). Local: 3 kissat (near their 6 h limit), 2 cadical, CCF Conjecture 4 at
+  n = 11 on 3 threads (paused twice briefly for the CP-SAT runs, resumed).
