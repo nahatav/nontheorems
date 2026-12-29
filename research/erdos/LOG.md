@@ -642,3 +642,20 @@ Working files outside the repo: the scratchpad folder `erdos/` (database, Lean s
 - Hill-climbing over pairs of integer weight vectors on K(13, 5), K(15, 6), K(17, 7) (40 restarts each) reaches
   exactly the Conjecture 4 values 825, 3289 and 13013 and never more. A real test needs families that are not
   unions of weighted majorities; exact methods do not reach 1,287 vertices with two colours here. Line closed.
+
+## 29 Dec, 21:20 UTC: tree spectral gap to 28; CCF Conjecture 4 holds at 11 vertices
+
+- jks-tree-spectral-gap: n = 28 finished (3 parts, 675,080,915 + 674,487,475 + 673,874,642 = 2,023,443,032 trees,
+  the count of trees on 28 vertices). The double comet C(6, 16) is the unique minimiser, gap 0.0000098304; the other
+  two parts had no tree near it. Registry checked-range updated to 28.
+- CCF Conjecture 4 (maximisers of distance energy for m <= (n-2)(n-3)/2 are path-complete), all 989,307,034
+  connected graphs on 11 vertices with 10 <= m <= 35 (summed over the three parts): for every m the maximiser is unique and is the best
+  path-complete graph PC(11, p, t) (isomorphism checked; e.g. m = 21, t = 5, p = 1, ED = 55.3486). Omar refuted the
+  conjecture for every n >= 12 with complete multipartite graphs, so n = 11 is the largest order where it holds.
+  Record only (scratch: verA/c4check.py, /root/ccf/c4_11_*.txt).
+- Freed 3 + 2 threads.
+- Stanic double kite (connected graphs): the AI Village README reports all connected graphs on 11 vertices checked
+  (as Liu-Ning survey Conjecture 18), so our planned n = 11 run is dropped; registry entry updated. The Liu-Ning
+  survey (arXiv 2305.10290) is mined there conjecture by conjecture (1, 2, 5, 16, 17, 18, 19, 22, 23, 24).
+- Started: CCF Conjectures 3 and 6 on all connected graphs with 10 vertices, every m (5 threads,
+  /root/ccf/c36_10_*.txt); previously done at n = 10 only for m >= 35.
