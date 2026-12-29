@@ -23,6 +23,24 @@
   first: true
   site: false
 - kind: Counterexample
+  name: Remoteness and distance eigenvalues
+  page: notes/jia-song.md
+  source: Jia and Song, 2018
+  found: 'Gebendorfer and Martin Venti posted the bowtie and the same family first; Gebendorfer also found the exact minimum for every n of at least 9.'
+  val: ''
+  review: Pending
+  first: true
+  site: false
+- kind: Counterexample
+  name: Median eigenvalues and average degree
+  page: notes/median-eigenvalues.md
+  source: Acharya, Jiang and Zhang, 2026
+  found: 'Hu posted the same union first, with a connected counterexample on 16 vertices, which we checked.'
+  val: ''
+  review: Pending
+  first: true
+  site: false
+- kind: Counterexample
   name: Distance signless Laplacian sums
   page: notes/distance-brouwer.md
   source: Alhevaz, Baghipur, Ganie and Pirzada, 2021
@@ -198,9 +216,17 @@
   name: Graffiti.pc conjectures
   page: problems/wowii-leftovers-2.md
   source: Written on the Wall II
-  found: Proofs of 318, 343, 397c, 412b, 412d, 418b and 436c; 343 with computer help.
-  val: '318, 343, 397c, 412b, 412d, 418b, 436c'
+  found: Proofs of 343, 397c, 412b and 436c; 343 with computer help.
+  val: '343, 397c, 412b, 436c'
   review: Not contacted
+- kind: Proof
+  name: Three more Graffiti.pc conjectures
+  page: problems/wowii-leftovers-2.md
+  source: Written on the Wall II
+  found: 'Proofs of 318, 412d and 418b, each proved first by others: 318 on X (18 November 2026), 418b by Ivers on Zenodo (12 December) and 412d on Palomar (15 December), the last two in Lean.'
+  val: '318, 412d, 418b'
+  review: Not contacted
+  first: true
 - kind: Proof
   name: Three OEIS conjectures
   page: problems/oeis-conjectures.md
@@ -259,20 +285,22 @@
   found: Every snark of girth at least 4 to 24 vertices. The published check stopped at 20.
   val: '\(n \le 24\) (published: 20)'
   review: Not contacted
-- kind: Range checked
+- kind: Proof
   name: Divisor sums c(2^n) mod 4
   page: problems/arxiv-2612.14686-c6.12.md
   source: Sarmah and Kalita, 2026
-  found: Holds for every n from 2 to 52. The published check stopped at 30.
+  found: Proved by others in Lean in December 2026 (open-math-agents); our check of every n from 2 to 52 agrees.
   val: '\(2 \le n \le 52\) (published: 30)'
   review: Not contacted
-- kind: Range checked
+  first: true
+- kind: Proof
   name: Restricted overpartition congruences
   page: problems/arxiv-2612.27900-overpartitions.md
   source: Alanazi and Saikia, 2026
-  found: Holds in every case checked, including k = 6 of Conjecture 7.1 and k = 8 of 7.2, which the authors did not check.
+  found: Claimed proved by others on 22 December 2026 (hexagon 2612.05976, unreviewed); our checks, including k = 6 of Conjecture 7.1 and k = 8 of 7.2, agree.
   val: 'new cases \(k = 6\) (7.1), \(k = 8\) (7.2)'
   review: Not contacted
+  first: true
 - kind: Range checked
   name: r-dynamic colourings of planar graphs
   page: "problems/december-2026.md#dynamic-colourings-of-planar-graphs-arxiv-261215099-conjecture-1"

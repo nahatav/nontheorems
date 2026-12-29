@@ -9,6 +9,8 @@ conjecture FB(s, 2^(s−1)) = 2^s − 1.
 
 ## What is known
 
+Checked 28 December 2026: Claimed proved in full by A. L. Zabokritskiy ([arXiv 2611.32557](https://arxiv.org/abs/2611.32557), 24 November 2026), not yet refereed.
+
 As summarised in [arXiv 2607.08630](https://arxiv.org/abs/2607.08630), Theorem 2.4: s ≤ 5; all requests
 equal; all requests outside one hyperplane; the majority family; and, by Kovács, at most s − 2 log₂ s − 1 distinct
 requests. The last bound is below 1 for s = 6 and 7, so it says nothing there.

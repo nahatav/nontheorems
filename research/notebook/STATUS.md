@@ -3,6 +3,24 @@
 The counterexample table below was written on 25 December and corrected on 28 December; the sections further down
 are dated. RESULTS.md and `registry/conjectures.yaml` are the current record and take precedence.
 
+
+## Prior-work recheck, 28 December 2026
+
+Every registry entry was searched again, now also on hexagonmath.org, the Palomar registry, lean4human,
+open-math-agents and 1337isnot1337/solved-conjectures. Changes:
+- Found first by others: Jia–Song (Gebendorfer, Martin Venti) and the median Conjecture 6.4 (Hu), both now marked
+  refuted first by others; Graffiti.pc 318, 412d, 418b proved before us. Ireland found the smallest unimodality
+  counterexamples a day after us.
+- Settled by others and dropped: Strong Target Conjecture (Lundberg, disproved), Jünger–Reinelt–Pulleyblank
+  (disproved for s >= 53868), Seymour's second neighbourhood conjecture (proved), Davila's Conjecture 24, Faught–
+  Kempton–Knudson and Liu–Sun–Das, Kashima, Alanazi–Saikia 7.1/7.2 (claimed), Wang–Wu Question 4.2, Lužar–Soták
+  (claimed, Lean), minimally tough chordal graphs, both Barrett–Evans–Hall–Kempton conjectures, Balister–Győri–Schelp
+  (claimed), Sarmah–Kalita 6.12, Alghafri–Dossou-Olory Conjecture 1, Smith's 4.16 and 4.17 (claimed).
+- Partly settled, still open: perfect restricted bases (Q6, Q11 answered), square energy (only 9.5 open), the
+  survivors report (Fajtlowicz's E >= 2(n - alpha) proved), the theta-sum S(p) > 0 (the larger bounds open), WOWII 84,
+  total colouring and rainbow diamonds at Delta = 6, multiplicative Merino–Welsh with few degree-2 vertices, and
+  e-positivity of caterpillars.
+
 ## Counterexamples
 | Problem | Result | Novelty | Evidence |
 |---|---|---|---|
@@ -11,7 +29,7 @@ are dated. RESULTS.md and `registry/conjectures.yaml` are the current record and
 | Borg's star conjectures for partitions (arXiv 1304.6563) | Already refuted by arXiv 2610.01747. NEW here: first failures are (29,8) for fixed length, apart from (8,3), and n = 57 for any length | no earlier statement found | [notes](../../problems/intersecting-partitions.md), `verify/check_partition_minimality.py` |
 | WOWII 154, 267, 281, 287, 308, 399b, 401b, 422c, 425d | FALSE, found again here by hand | already published by others | [table](../../problems/wowii-rediscovered.md), `verify/wow2_independent.py` (all but 154 and 401b), [154](../../problems/wowii-leftovers.md) with `verify/check_154.py` |
 | AutoGraphForge (arXiv 2609.03478), 158 machine-made statements | FALSE, each with a stored graph | no earlier refutation found, with the caveats listed in the notes; low significance | [notes and tables](../../problems/autographforge.md), `verify/check_agf.py`, `verify/check_agf2.py` |
-| Jia–Song 2018 Conj. 3.8, remoteness plus second distance eigenvalue | FALSE from 5 vertices (bowtie); infinite families; equality case inconsistent with the printed bound | no earlier refutation found; listed as open in a 2023 survey | [notes](../../problems/jia-song-remoteness.md), `src/remoteness/js.c`, `verify/check_jia_song.py` |
+| Jia–Song 2018 Conj. 3.8, remoteness plus second distance eigenvalue | FALSE from 5 vertices (bowtie); infinite families; equality case inconsistent with the printed bound | refuted first by Gebendorfer (Zenodo, 22 Aug 2026) and Martin Venti (Zenodo, 8 Sep 2026), found 28 Dec | [notes](../../problems/jia-song-remoteness.md), `src/remoteness/js.c`, `verify/check_jia_song.py` |
 | Alali, Rani, Mir, Nisar (AIMS Math. 2026) Theorem 3.2, Brouwer-type bound for uniform caterpillars | FALSE: the 10-vertex comb (diameter 6) and combs to diameter 10 | refuted first by Zhang (Zenodo, 30 Nov) and Barlas (2 Dec), found on 28 Dec; authors confirmed; Theorem 5.6 of the same paper also fails (new, 28 Dec) | [notes](../../problems/distance-laplacian-brouwer.md), `src/remoteness/dlb.c`, `verify/check_dl_brouwer.py` |
 | Alhevaz–Baghipur–Ganie–Pirzada 2021, distance signless Laplacian Brouwer-type conjecture | FALSE from 6 vertices (6 graphs, 2 of them trees; 231 at 9 vertices) | refuted first by Barlas (Zenodo, 2 Dec) and Besevic (8 Dec, the same tree), found on 28 Dec; the counts are new | [notes](../../problems/distance-laplacian-brouwer.md), `verify/check_dl_brouwer.py` |
 | Zhou–Wang–Chai 2025, distance Laplacian Brouwer-type conjecture, as quoted by three papers | FALSE as quoted (P4 already); original paper not read, so not counted | refuted first by Huang (arXiv, June 2026) and four Zenodo preprints (Nov-Dec 2026); counted as known | [notes](../../problems/distance-laplacian-brouwer.md) |

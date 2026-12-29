@@ -9,7 +9,7 @@ Generated from `registry/conjectures.yaml` by `python -m nontheorems tables`. Do
 | **Finding** | Counterexample for connected graphs at 7 vertices; for all graphs, the smallest has 8. |
 | **Novelty** | new |
 | **Checked by** | Lean kernel (connected case); nauty and a second program |
-| **Prior-work search** | 2026-12-24: arXiv, web, GitHub code, GitHub issues. Found: Stanton 1987 and arXiv 2602.16355 settle the general case, not the connected case. |
+| **Prior-work search** | 2026-12-28: arXiv, web, GitHub code, GitHub issues, hexagonmath. Found: Stanton 1987 and arXiv 2602.16355 settle the general case, not the connected case. D. Ireland (hexagonmath 2612.07619, 25 Dec 2026, one day after our v0.1.0) independently gives the same smallest counterexamples, 8 vertices and 7 for connected graphs, and traces the [K1, G] form of the question to Goldberg in the 1960s (Vizing 1968). |
 | **Review** | ⏳ Pending |
 | **Objects** | `FEhf?`, `G?zVf_` |
 

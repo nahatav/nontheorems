@@ -58,6 +58,14 @@ Wocjan (Hu, 13 December). Many say they were written with AI models. The citing 
 OpenAlex, found the four Brouwer-type preprints when keyword searches had not, so the prior-work search now includes
 both.
 
+A second pass on 28 December 2026 over every registry entry, adding hexagonmath.org (a preprint server started in
+December 2026), the Palomar registry and GitHub collections such as solved-conjectures, found more. Two refutations we
+had listed as new were on Zenodo months or weeks before ours: Jia and Song's remoteness conjecture (Gebendorfer,
+22 August; Martin Venti, 8 September) and the median eigenvalue Conjecture 6.4 of Acharya, Jiang and Zhang (Hu,
+11 December, also with a connected counterexample). Three of our seven Graffiti.pc proofs had been posted before
+ours, and the Strong Target Conjecture for graph pebbling, which we listed as open, had been disproved by Lundberg on
+a 92-vertex graph. Ireland found our smallest unimodality counterexamples one day after we posted them.
+
 ## Where this framework differs
 
 - Targets. It looks for lightly tested conjectures across the literature (full texts, not just abstracts; sequence databases;

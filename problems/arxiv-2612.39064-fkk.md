@@ -18,6 +18,8 @@ One. The open range is 5 ≤ n ≤ 487.
 
 ## What is known
 
+Checked 28 December 2026: Proved for every n ≥ 5 by X. Meng and Z. Zhang ([arXiv 2612.41195](https://arxiv.org/abs/2612.41195), 24 December 2026), who also find the first two extremal values and the graphs attaining them.
+
 ### Published evidence
 
 Proved for n ≥ 488, with equality exactly for K₁ ∪ K_{s,s} and K₁ ∨ 2K_s (n = 2s+1). Lower bounds 1/(n−1) for all n.

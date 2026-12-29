@@ -1,6 +1,19 @@
 # Changelog
 
 ## Unreleased
+- Two refutations listed as new were found first by others, so they are now marked refuted first by others, with
+  credit on the notes, problem pages, registry, RESULTS.md and the project page: Jia and Song's remoteness conjecture
+  (Gebendorfer, Zenodo, 22 August 2026; Martin Venti, Zenodo, 8 September 2026) and Conjecture 6.4 of Acharya, Jiang
+  and Zhang (Hu, Zenodo, 11 December 2026). Hu also has a connected counterexample on 16 vertices, checked here from its
+  characteristic polynomial; the median note no longer says the connected case is open. Totals: 23 refuted, 6 new.
+- Graffiti.pc 318, 412d and 418b were proved by others before our proofs; they now have their own row, marked proved
+  first by others. Ireland's hexagon preprint 2612.07619 (25 December) found our smallest unimodality counterexamples
+  independently a day later and claims proofs of Conjectures 4.16 and 4.17 of Smith, which are no longer listed as open.
+- A recheck of every open entry against hexagonmath.org, the Palomar registry, lean4human, open-math-agents and
+  solved-conjectures found 14 settled by others since we listed them, among them Seymour's second neighbourhood
+  conjecture (proved) and the Jünger–Reinelt–Pulleyblank conjecture (disproved for s >= 53868). They are dropped, each
+  with the credit on its problem page. Nine more are partly settled; their prior work now says what remains.
+  Registry: 23 refuted, 5 proved, 67 open, 19 dropped.
 - Erdős Problem 149 page: it no longer says no exhaustive small-graph check was published. James-Software/erdos-149
   (November 2026) excludes minimal counterexamples on at most 17 vertices; the page credits it and adds our checks of
   all connected 4-regular graphs on 15, 16 and 17 vertices.

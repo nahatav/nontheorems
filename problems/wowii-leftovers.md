@@ -28,6 +28,10 @@ every size, and none violates the bound. Equality occurs. The recursion agreed w
 
 ## 318: if max dist_even(v) >= |E(complement)| then G is well total dominated
 
+Proved first by others: @JesterInABarrel posted a proof on X on 18 November 2026, collected with a Lean check in
+[1337isnot1337/solved-conjectures](https://github.com/1337isnot1337/solved-conjectures/tree/main/results/graffiti-pc-318)
+(checked 28 December 2026). The proof below is independent.
+
 Let v attain the maximum, n_i = number of vertices at distance i, so dist_even(v) = 1 + n_2 + n_4 + ...
 - If v has eccentricity >= 3: the complement has at least n_2 + n_3 + ... edges at v and n_1*n_3 between layers 1 and 3, and the
   hypothesis gives 1 >= n_3(1 + n_1) >= 2, impossible.

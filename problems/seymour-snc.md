@@ -7,6 +7,10 @@ set of vertices at out-distance exactly 2. Open. Proved for tournaments (Fisher 
 out-degree at most 6 (Kaneko and Locke 2001), so a counterexample has every out-degree at least 7 and so at least 15
 vertices. An exhaustive check to 7 vertices (arXiv 2601.21563) is therefore already covered by that theorem.
 
+## What is known
+
+Checked 28 December 2026: Proved: first by OpenAI (2026), then with a short proof by R. Bourneuf, P. Charbit, S. Coulomb and S. Thomassé ([arXiv 2611.32872](https://arxiv.org/abs/2611.32872), 24 November 2026). Our annealing could not have found a counterexample.
+
 ## What we checked
 
 `src/snc/snc.c`: simulated annealing over oriented graphs (reverse, delete or add an arc), minimising

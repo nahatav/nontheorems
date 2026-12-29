@@ -13,6 +13,8 @@ The authors show it would give the congruence M̄(2^{n+8}) ≡ M̄(2^n) (mod 32)
 
 ## What is known
 
+Checked 28 December 2026: Proved by others in Lean on lefttosolve2/open-math-agents: PR 250700 (opened 10 December 2026, merged 23 December) and PR 357178 (merged 25 December), reviewed in issue 360174.
+
 ### Published evidence
 
 "Verified computationally for all n ≤ 30."

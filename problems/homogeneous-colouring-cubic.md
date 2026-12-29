@@ -13,6 +13,10 @@ B. Lužar and R. Soták ask, as Problems 5.1 and 5.2 of the 33rd Workshop on Cyc
 A cubic graph needing 5 or more colours would answer 5.1 in the negative. Problem 5.2 cannot be settled by a finite
 search, but the list of exceptions by order shows whether they thin out.
 
+## What is known
+
+Checked 28 December 2026: Both problems are claimed proved in Lean in [hexagon 2612.08707](https://hexagonmath.org/abs/2612.08707) (26 December 2026; code at github.com/purritolover/two-homogeneous-cubic). The work is marked as AI-generated, with human review pending, and the finiteness theorem gives no explicit bound.
+
 ## What we checked
 
 `src/colouring/homcol.c` finds the least number of colours by backtracking (colours introduced in order,

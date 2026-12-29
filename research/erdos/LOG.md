@@ -219,3 +219,13 @@ Working files outside the repo: the scratchpad folder `erdos/` (database, Lean s
 - Powerful binomials C(n,k) to 10^16: none for k = 4, 5, 6 (k = 3 has only C(50,3)). k = 7 onward running.
 - Colab: #699 from 10^9 to 10^10 has run 2 h 40 min with no candidate (no part finished yet); F_k climbs for k = 4 and
   k = 5 found no graph above the formula at n = 14; Erdős–Pomerance clean to 10^8, 10^9 running.
+
+## 29 Dec, 03:00 UTC: prior-work recheck of the whole registry
+- An agent searched every entry again (hexagonmath.org, Palomar, lean4human, open-math-agents, solved-conjectures,
+  Zenodo, arXiv, GitHub); each finding was then read at the source before any change. Jia–Song and the median
+  Conjecture 6.4 had been refuted first on Zenodo (Hu's preprint also has a connected 16-vertex counterexample,
+  checked here from its characteristic polynomial (x−5)(x−3)(x−2)^2(x−1)^4(x+2)^8). Fourteen open entries had been
+  settled by others and are dropped; nine are partly settled. Registry now: 23 refuted (6 new), 5 proved, 67 open,
+  19 dropped. The paper's totals now read 17 refuted first by others and 6 new.
+- New target from this: Jünger–Reinelt–Pulleyblank is disproved only for s >= 53868 (solved-conjectures, 27 Dec).
+  A counterexample with small s (5 <= s < 53868) is open; our search covered 3-edge-connected graphs to 10 vertices.

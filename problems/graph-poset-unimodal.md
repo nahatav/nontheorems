@@ -22,6 +22,10 @@ That is: for H <= G, the number of graphs F (up to isomorphism) with H <= F <= G
 - For G^c, a union of cliques is not connected, so that example does not apply. Jacobson, Kezdy and Seif found an 11-vertex rooted tree whose poset of subtrees containing the root is not unimodal,
   but that poset counts vertex subsets, not isomorphism classes, so it is a different object.
 - Web and GitHub (code, issues) searches on 24 December 2026 found no other treatment of Conjecture 5.2. The connected case appears new.
+- On 25 December 2026, one day after our first release, D. Ireland posted [hexagon 2612.07619](https://hexagonmath.org/abs/2612.07619)
+  with the same smallest counterexamples (8 vertices, and 7 for connected graphs), found independently. It traces the question for
+  the intervals [K1, G] to Goldberg in the 1960s (Vizing 1968) and claims proofs of Conjectures 4.16 and 4.17. Its text is marked as
+  AI-generated and not checked by a human.
 
 ## What we checked
 
@@ -50,7 +54,9 @@ induced iff sum b + k - 1 <= a), lists the interval, and computes the Moebius fu
 run on copies of P5 it gives the Catalan numbers, matching Theorem 4.1.
 
 Both conjectures hold in every case checked: 4.16 for all x + y = n <= 9, 4.17 for n <= 8. (The n = 9 run for 4.17 was stopped: the interval-by-interval method used about 6 GB of memory.)
-No later proof or refutation found (web search, 24 December 2026).
+No later proof or refutation found (web search, 24 December 2026). D. Ireland claims proofs of both
+([hexagon 2612.07619](https://hexagonmath.org/abs/2612.07619), 25 December 2026, AI-generated and unreviewed), so they
+are no longer listed as open.
 
 ### Rechecked 25 December 2026
 

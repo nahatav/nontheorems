@@ -33,6 +33,8 @@ Jia and Song (J. Inequal. Appl. 2018, Conjecture 3.8) conjectured a lower bound 
 remoteness plus the second largest distance eigenvalue. The bowtie on 5 vertices violates it by
 $`\sqrt{41}/2 - 3/4 - \sqrt6 \approx 0.0021`$, and joining one vertex to two copies of $`K_k`$ violates it for every
 $`k \ge 2`$, by an amount tending to $`1/6`$. The stated equality case does not match the printed bound.
+Gebendorfer (Zenodo, 22 August 2026) and Martin Venti (Zenodo, 8 September 2026) posted the bowtie first, Gebendorfer
+with the exact minimum for every $`n \ge 9`$; we found their preprints on 28 December.
 [Note](notes/jia-song.md) · [search record](problems/jia-song-remoteness.md)
 
 ### 3. A Brouwer-type theorem for uniform caterpillars
@@ -106,7 +108,8 @@ union of the Petersen graph and the $`4 \times 4`$ rook's graph has 26 vertices,
 eigenvalue $`-2`$ with multiplicity 13, so its lower median is $`-2`$, beyond $`\sqrt{50/13} \approx 1.961`$. The
 conjecture fails for every $`d`$ with $`63/13 \le d < 5`$, and $`a`$ copies of the Petersen graph with $`b`$ copies
 of the rook's graph fail whenever $`a \le b < 5a/4`$. The example is disconnected, as is the paper's own example for
-$`d < 2`$; we found no connected counterexample.
+$`d < 2`$; we found no connected counterexample. Hu (Zenodo, 11 December 2026) posted the same union first, with
+a connected counterexample on 16 vertices; we found his preprint on 28 December.
 [Note](notes/median-eigenvalues.md) · [search record](problems/arxiv-2603.27434-median.md)
 
 ### 11. The largest eigenvalue of a uniform caterpillar
@@ -134,15 +137,13 @@ Pending once the authors have been written to, and Not contacted if nobody has w
 | [**Laplacian spectral radius bounds**](problems/laplacian-radius-bounds.md) | Brankov, Hansen and Stevanović, 2006 | 21 bounds already refuted with 12 or more vertices first fail at 10, the smallest possible. | Smallest counterexamples | ➖ Not contacted |
 | [**Distance Laplacian eigenvalues, Conjecture 5.3**](notes/aouchiche-hansen.md) | Aouchiche and Hansen, 2013 | At 5 vertices a spider ties the path, which was claimed to be the only maximiser. At 4 vertices the star beats the path, so the bound itself fails there, perhaps a misprinted range. | Wrong equality case | ⏳ Pending |
 | [**Remoteness and the least distance eigenvalue**](notes/lin-das-wu-star.md) | Lin, Das and Wu, 2016 | The bound holds, but the star also attains it; the complete graph was said to be the only case. | Wrong equality case | ⏳ Pending |
-| [**Graffiti.pc conjectures**](problems/wowii-leftovers-2.md) | Written on the Wall II | Proofs of 318, 343, 397c, 412b, 412d, 418b and 436c; 343 with computer help. | Proof | ➖ Not contacted |
+| [**Graffiti.pc conjectures**](problems/wowii-leftovers-2.md) | Written on the Wall II | Proofs of 343, 397c, 412b and 436c; 343 with computer help. | Proof | ➖ Not contacted |
 | [**Three OEIS conjectures**](problems/oeis-conjectures.md) | OEIS A072041, A394407, A256386 | A proof of each. | Proof | ➖ Not contacted |
 | [**Semicharacters of finite groups**](problems/semicharacters.md) | Alon, 2011 | The order of the group divides the number of semicharacters for every group of nilpotency class at most 2. | Proof | ➖ Not contacted |
 | [**r-good primes for coloured partitions**](notes/rgood-primes.md) | arXiv 2612.35186, 2026 | Every prime from 61 to 397 is r-good for r = 2 to 5, each with a certificate. The authors' list stops at 59. | Proof | ☑️ Acknowledged by the authors |
 | [**Hamilton paths in vertex-transitive graphs**](problems/dupuis-wagon.md) | Dupuis and Wagon, 2015 | No counterexample among 1,409 graphs up to 306 vertices. The published check stopped at 31. | Range checked | ➖ Not contacted |
 | [**Trees with a vertex of degree 4 are not e-positive**](problems/dsw-trees-e-positivity.md) | Dahlberg, She and van Willigenburg, 2020 | Every tree to 24 vertices. The published check stopped at 12. | Range checked | ➖ Not contacted |
 | [**Locally irregular colourings of snarks**](problems/december-2026.md#locally-irregular-2-colourings-of-snarks-botler-and-lomenha-arxiv-261237965-conjecture-2-no-counterexample-so-far) | Botler and Lomenha, 2026 | Every snark of girth at least 4 to 24 vertices. The published check stopped at 20. | Range checked | ➖ Not contacted |
-| [**Divisor sums c(2^n) mod 4**](problems/arxiv-2612.14686-c6.12.md) | Sarmah and Kalita, 2026 | Holds for every n from 2 to 52. The published check stopped at 30. | Range checked | ➖ Not contacted |
-| [**Restricted overpartition congruences**](problems/arxiv-2612.27900-overpartitions.md) | Alanazi and Saikia, 2026 | Holds in every case checked, including k = 6 of Conjecture 7.1 and k = 8 of 7.2, which the authors did not check. | Range checked | ➖ Not contacted |
 | [**r-dynamic colourings of planar graphs**](problems/december-2026.md#dynamic-colourings-of-planar-graphs-arxiv-261215099-conjecture-1) | Song, Fan, Chen, Sun and Lai, 2014 | Every connected planar graph to 11 vertices, at every r. | Range checked | ➖ Not contacted |
 <!-- findings-table:end -->
 
@@ -157,6 +158,8 @@ from `registry/findings.yaml`.
 |:--|:--|:--|:--|:--|
 | [**Distance Laplacian analog of Brouwer's conjecture**](problems/distance-laplacian-brouwer.md) | Zhou, Wang and Chai, 2025 | Every path on four or more vertices fails, as Huang, Zhang, Eriksson, Barlas and Besevic showed first. We add counts of the failing graphs by order and diameter up to 10 vertices. | Counterexample | ➖ Not contacted |
 | [**Theorem 3.2 on uniform caterpillars**](notes/caterpillar-brouwer.md) | Alali, Rani, Mir and Nisar, 2026 | Zhang and Barlas posted the same combs first. The authors have confirmed the error. | Counterexample | ✅ Confirmed by the authors |
+| [**Remoteness and distance eigenvalues**](notes/jia-song.md) | Jia and Song, 2018 | Gebendorfer and Martin Venti posted the bowtie and the same family first; Gebendorfer also found the exact minimum for every n of at least 9. | Counterexample | ⏳ Pending |
+| [**Median eigenvalues and average degree**](notes/median-eigenvalues.md) | Acharya, Jiang and Zhang, 2026 | Hu posted the same union first, with a connected counterexample on 16 vertices, which we checked. | Counterexample | ⏳ Pending |
 | [**Distance signless Laplacian sums**](notes/distance-brouwer.md) | Alhevaz, Baghipur, Ganie and Pirzada, 2021 | Barlas and Besevic refuted it first, Besevic with the same tree. We add that nothing fails below 6 vertices, and the counts up to 9. | Counterexample | ⏳ Pending |
 | [**Intersecting partitions**](notes/intersecting-partitions.md) | Borg, 2016 | Person and Schweser refuted it first. We add the first failures, at (n, k) = (29, 8) and at n = 57. | Counterexample | ⏳ Pending |
 | [**Eigenvalues between −1 and 0**](notes/wocjan-elphick.md) | Wocjan and Elphick, 2017 | Withdrawn by its authors after a 31-vertex example. We add the smallest counterexample, with 12 vertices. | Counterexample | ⏳ Pending |
@@ -173,8 +176,11 @@ from `registry/findings.yaml`.
 | [**Zombie damage, Conjecture 22**](problems/arxiv-2607.16382-zombie.md) | Davila, 2026 | Refuted by others first. The smallest counterexamples have 9 vertices; there are 151 of them. | Smallest counterexamples | ➖ Not contacted |
 | [**Orders of simple groups are Zumkeller**](problems/oeis-conjectures.md) | OEIS A001034 | Refuted by others at a(175). Among the first 10,000 terms, 148 more fail. | More counterexamples | ➖ Not contacted |
 | [**Eccentricity minus remoteness**](notes/aouchiche-hansen.md) | Aouchiche and Hansen, 2011 | For odd n the path, not the cycle, attains the bound. Yılmaz proved the bound and gave the path first. | Wrong equality case | ⏳ Pending |
+| [**Three more Graffiti.pc conjectures**](problems/wowii-leftovers-2.md) | Written on the Wall II | Proofs of 318, 412d and 418b, each proved first by others: 318 on X (18 November 2026), 418b by Ivers on Zenodo (12 December) and 412d on Palomar (15 December), the last two in Lean. | Proof | ➖ Not contacted |
 | [**Positive and negative eigenvalues against cycles**](problems/signature-cycles.md) | Ma, Yang and Li, 2013 | A full proof written here; another person claimed a proof first. | Proof | ➖ Not contacted |
 | [**Slow colouring of Ferrers rook graphs**](problems/arxiv-2612.32287-slowcolor.md) | Mahoney and Rose, arXiv 2612.32287 | Proved by others in Lean on 24 December 2026; our exact solver agrees on every case checked. | Proof | ➖ Not contacted |
+| [**Divisor sums c(2^n) mod 4**](problems/arxiv-2612.14686-c6.12.md) | Sarmah and Kalita, 2026 | Proved by others in Lean in December 2026 (open-math-agents); our check of every n from 2 to 52 agrees. | Proof | ➖ Not contacted |
+| [**Restricted overpartition congruences**](problems/arxiv-2612.27900-overpartitions.md) | Alanazi and Saikia, 2026 | Claimed proved by others on 22 December 2026 (hexagon 2612.05976, unreviewed); our checks, including k = 6 of Conjecture 7.1 and k = 8 of 7.2, agree. | Proof | ➖ Not contacted |
 <!-- known-table:end -->
 
 ## Searched without success
@@ -184,12 +190,12 @@ Named conjectures, with how far each was taken here.
 | Statement | Range searched |
 |:--|:--|
 | [Brouwer's Laplacian conjecture](problems/brouwer.md) | annealing, 2 hours each at 12 to 40 vertices (others: exhaustive to 11) |
-| [Seymour's second neighbourhood conjecture](problems/seymour-snc.md) | annealing, 1 hour each at 15 to 60 vertices |
+| [Seymour's second neighbourhood conjecture](problems/seymour-snc.md) | annealing, 1 hour each at 15 to 60 vertices; since proved by others (arXiv 2611.32872) |
 | [Sullivan's second neighbourhood conjecture](problems/sullivan-second-neighbourhood.md) | all oriented graphs to 8 vertices |
 | [The 1-2 conjecture](problems/one-two-conjecture.md) | all graphs to 11 vertices |
-| [Total colouring conjecture](problems/total-colouring.md) | all graphs to 10 vertices |
+| [Total colouring conjecture](problems/total-colouring.md) | all graphs to 11 vertices |
 | [Overfull conjecture](problems/overfull.md) | all connected graphs to 11 vertices |
-| [Erdős Problem 149](problems/erdos-149.md) (strong edge colouring), maximum degree 4 | all connected graphs to 13 vertices |
+| [Erdős Problem 149](problems/erdos-149.md) (strong edge colouring), maximum degree 4 | all connected graphs to 14 vertices, 4-regular graphs to 17 (others: minimal counterexamples excluded to 17) |
 | [Erdős Problem 64](problems/erdos-64.md) (Erdős–Gyárfás) | annealing over cubic graphs, 50 to 120 vertices |
 | [Distance antimagic conjecture](problems/aim-problem-lists.md) | all graphs to 11 vertices |
 | [DeLaViña–Waller conjecture](problems/delavina-waller-wiener.md) | all graphs on 7, 9 and 11 vertices, 13 vertices with at most 20 edges, trees to 21; annealing at 13 to 17 |

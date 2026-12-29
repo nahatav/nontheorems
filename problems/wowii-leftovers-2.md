@@ -17,6 +17,11 @@ Statements and "open" status: official register (conjectures.json), read 24 Dece
 integer-programming code (`src/wowii3/val.py`): 228 graphs, all nine slacks and the set H, no mismatch.
 Prior-work check so far: one GitHub code search per number for 232, 325, 397c, 412b, 436c. Not yet done for 412d and 418b.
 
+Checked again 28 December 2026 (GitHub, Zenodo, Palomar): 418b was proved first by L. Ivers
+([doi:10.5281/zenodo.25133514](https://doi.org/10.5281/zenodo.25133514), 12 December 2026, in Lean) and 412d by
+johnny-emp (Palomar registry PALOMAR-2026-12-15-000002, 15 December 2026, in Lean). Our proofs of these two are
+independent but not first. For 343, 397c, 412b and 436c we found no earlier proof.
+
 ## 397c: gamma_2 <= |V - N(P)| + gamma(G^2), P the pendants
 
 Let S = N(P). V - S is 2-dominating except at the set S1 of supports with exactly one neighbour outside S (their pendant). Let D dominate

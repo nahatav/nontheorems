@@ -22,6 +22,12 @@ MathML, so it is exactly as printed.
 
 Searched 25 December 2026 (web, arXiv; the survey and the papers citing the conjecture): nothing earlier.
 
+Searched again 28 December 2026 (Zenodo): the conjecture had already been refuted. J. J. Gebendorfer
+([doi:10.5281/zenodo.22062880](https://doi.org/10.5281/zenodo.22062880), 22 August 2026) gives the bowtie as the
+smallest counterexample and the exact minimum for every n ≥ 9; D. Martin Venti
+([doi:10.5281/zenodo.22661171](https://doi.org/10.5281/zenodo.22661171), 8 September 2026) gives the bowtie and the
+same two families. The first refutation is theirs; we found the bowtie on 25 December 2026.
+
 ## What we checked
 
 Two separate programs. `src/remoteness/js.c` (exhaustive search, BFS distances and Householder–QL

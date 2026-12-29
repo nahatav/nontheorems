@@ -21,6 +21,11 @@ Other work on the problem (arXiv 2502.13139, 2608.09353, and a computer-assisted
 values of d posted on GitHub) treats maximum degree. Searched 27 December 2026 (web, arXiv, GitHub code and issues):
 we found no counterexample to the average-degree version.
 
+Searched again 28 December 2026 (Zenodo): K. Hu ([doi:10.5281/zenodo.25106438](https://doi.org/10.5281/zenodo.25106438),
+11 December 2026) had already disproved Conjecture 6.4 with the same union of the Petersen graph and the rook's graph,
+and with a connected 16-vertex, 39-edge graph (average degree 39/8, lower median −2), which we checked exactly. The
+first refutation is his; we found the union on 27 December 2026.
+
 ## What we checked
 
 ### First checks, 25 December 2026

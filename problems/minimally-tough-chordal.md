@@ -8,6 +8,10 @@ for any t > 1/2 ([arXiv 2210.00383](https://arxiv.org/abs/2210.00383), Conjectur
 1/2 < t ≤ 1. The case t > 1 is open in google-deepmind/formal-conjectures (`Arxiv/2603.05100`, from Gollin, Milanič and
 Ogrin, *Minimal toughness in subclasses of weakly chordal graphs*).
 
+## What is known
+
+Checked 28 December 2026: The remaining case t > 1 was proved by S. Brown (Palomar registry PALOMAR-2026-12-24-000199, December 2026, in Lean); with Katona and Varga's 1/2 < t ≤ 1, the conjecture is settled.
+
 ## What we checked
 
 `src/tough/extchordal.c` generates connected chordal graphs by adding a simplicial vertex (a vertex

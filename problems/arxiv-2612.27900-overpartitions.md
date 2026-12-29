@@ -21,6 +21,8 @@ For all k ≥ 1 and n ≥ 0, P_{7,4}(4·7^k (n+1) − 1) ≡ 0 (mod 7^{1+⌊k/2�
 
 ## What is known
 
+Checked 28 December 2026: Claimed proved in [hexagon 2612.05976](https://hexagonmath.org/abs/2612.05976) (22 December 2026), which also shows that neither exponent can be raised. The text is marked as AI-generated and not checked by a human.
+
 ### Prior work
 
 25 Dec 2026: GitHub code and issues for the paper number; nothing.

@@ -15,6 +15,10 @@ google-deepmind/formal-conjectures (`Arxiv/2201.04225`).
 - *Conjecture 2.* Among graphs G with diameter 3 whose complement also has diameter 3, λ₂(G) + λ₂(Gᶜ) is smallest for
   the dandelion G(0, 1, n − 3) and its complement.
 
+## What is known
+
+Checked 28 December 2026: Both are settled by others: Conjecture 1 by S. Brown (Palomar registry PALOMAR-2026-12-24-000023, December 2026, in Lean), and the conjecture on λ₂(G) + λ₂(Ḡ) by Q. Chen, J.-M. Guo and Z. Wang ([arXiv 2611.40927](https://arxiv.org/abs/2611.40927), 30 November 2026), with all equality cases.
+
 ## What we checked
 
 `src/laplacian/bekh.c`: every connected graph of diameter 3 or 4 for Conjecture 1, and every graph with

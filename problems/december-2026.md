@@ -73,6 +73,8 @@ The e = 4 and 5 runs were stopped at d = 35 for memory. Unreviewed.
 
 ## Spanning trees with prescribed odd vertices under Ore's condition (Wang and Wu, arXiv 2612.41223, Question 4.2): no counterexample
 
+Checked 28 December 2026: Answered yes by others: a proof was posted by the GitHub user ishanpakuwal on 26 December 2026, and another, checked in Lean, in [hexagon 2612.09657](https://hexagonmath.org/abs/2612.09657) (27 December 2026).
+
 Let G have order n and satisfy d(x) + d(y) ≥ n + 1 for every nonadjacent pair. The question asks whether, for every
 nonempty set S ⊆ V(G) of even size, G has a spanning tree in which the vertices of S have degree 1 or 3 and all other
 vertices have degree 2. The paper proves this when the degree-sum bound also holds on the edges inside S (Theorem 1.2),
@@ -240,9 +242,12 @@ control, s = 1 reaches R = 1.99999999729, just below the known value 2.
 
 ## Cubic graphs without connected s-partitions: a 30-vertex graph with no 9-partition (Barát, Blázsik, Máčajová and Mazák, arXiv 2612.40746)
 
+Checked 28 December 2026: Disproved by others on 27 December 2026 for every s ≥ 53868: [1337isnot1337/solved-conjectures](https://github.com/1337isnot1337/solved-conjectures/blob/main/results/connected-edge-partitions/README.md) builds a 3-connected cubic graph with 267s edges and no s-partition, from blocks attached to a non-Hamiltonian cubic bipartite graph, with a Lean proof. So the conjecture is false. Whether it holds for 5 ≤ s < 53868 is open; our search covers only graphs on at most 10 vertices.
+
 An s-partition of a graph splits its edge set into the edge sets of connected subgraphs with s edges each, except that
 one part has the remaining |E| mod s edges when s does not divide |E|. Jünger, Reinelt and Pulleyblank conjectured in
-1985 that every 3-edge-connected graph has an s-partition for every s (Conjecture 1.1 of the paper, still open). Known:
+1985 that every 3-edge-connected graph has an s-partition for every s (Conjecture 1.1 of the paper, open when the paper
+appeared and since disproved for s ≥ 53868, as noted above). Known:
 s = 2 for connected graphs with an even number of edges (Kotzig), s = 3 for 2-edge-connected graphs, s = 4 for
 3-edge-connected graphs, and every s for 4-edge-connected graphs. The paper shows that 2-edge-connectivity is not enough,
 even for simple cubic graphs: for every s ≥ 4 there is a cubic 2-edge-connected graph with s dividing the number of

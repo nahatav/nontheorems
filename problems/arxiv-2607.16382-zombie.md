@@ -10,6 +10,8 @@ n ≥ 10: zdmg = n). All three were produced by an automated conjecturing loop.
 
 ## What is known
 
+Checked 28 December 2026: Proved by others before our search: L. Rudolph, Palomar registry PALOMAR-2026-09-10-000001 (September 2026), in Lean. Every connected bridgeless cubic graph other than K4, K3,3, the triangular prism and the cube has full zombie damage, so Conjecture 24 holds for every n ≥ 10.
+
 ### Prior work
 
 Found *after* our searches (25 December 2026): Conjecture 22 was refuted on 16 December 2026 in

@@ -4,7 +4,8 @@
 eigenvalue of a connected graph. For the bowtie, two triangles sharing a vertex, this sum is
 $`4 - \sqrt{41}/2 \approx 0.7984`$, while the conjectured bound is $`13/4 - \sqrt6 \approx 0.8005`$. The proof is a
 short exact computation. The bowtie is the smallest counterexample, and it belongs to an infinite family that violates
-the bound by an amount tending to $`1/6`$.
+the bound by an amount tending to $`1/6`$. The bowtie and this family had already been posted as counterexamples by
+Gebendorfer [3] on 22 August 2026 and by Martin Venti [4] on 8 September 2026, so the first refutation is theirs.
 
 <p align="center">
   <img src="figures/jia-song-bowtie.png" width="300" alt="The bowtie: two triangles sharing one vertex">
@@ -73,6 +74,14 @@ above it. So the stated equality case does not match the formula, and the author
 bound. The graphs above also lie below $`\tfrac{n}{n-1}`$, the value of the left-hand side at $`K_n`$ minus two
 disjoint edges, so they violate that reading too.
 
+The conjecture had been refuted before this note. Gebendorfer [3] gives the bowtie as the smallest counterexample,
+shows that (1) fails for $`n = 5, 7`$ and every $`n \ge 9`$, and determines the exact minimum of
+$`\rho + \partial_2`$ for every $`n \ge 9`$, attained only by one vertex joined to
+$`K_{\lfloor (n-1)/2 \rfloor}`$ and $`K_{\lceil (n-1)/2 \rceil}`$. Martin Venti [4] gives the bowtie and the same
+two families, and also shows that the graph named in the equality case never attains it. Our exhaustive search, which
+finds counterexamples for $`n = 5, 7, 9, 10`$ and none for $`n = 4, 6, 8`$, agrees with both. We found these preprints
+on 28 December 2026, after this note was written.
+
 ## Appendix A. Verification
 
 The script below needs only Python and numpy. It prints the distance eigenvalues of the bowtie, $`\rho(B)`$, the two
@@ -111,6 +120,10 @@ independent exact code, and the proof above uses only arithmetic that can be che
    Appl. **2018** (2018), Paper No. 69, [doi:10.1186/s13660-018-1663-5](https://doi.org/10.1186/s13660-018-1663-5).
 2. M. Aouchiche and B. A. Rather, *Proximity and remoteness in graphs: a survey*, preprint (2023),
    [arXiv:2310.12777](https://arxiv.org/abs/2310.12777).
+3. J. J. Gebendorfer, *Remoteness plus the second distance eigenvalue: counterexamples and an exact extremal theorem*,
+   preprint (2026), [doi:10.5281/zenodo.22062880](https://doi.org/10.5281/zenodo.22062880).
+4. D. Martin Venti, *A counterexample to a conjecture of Jia and Song on remoteness and the second largest distance
+   eigenvalue*, preprint (2026), [doi:10.5281/zenodo.22661171](https://doi.org/10.5281/zenodo.22661171).
 
 <br>
 

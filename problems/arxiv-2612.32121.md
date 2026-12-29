@@ -11,6 +11,8 @@ The paper proves the odd-order case (minimum 2/(n − 1)). It reports no compute
 
 ## What is known
 
+Checked 28 December 2026: Proved by X. Meng and Z. Zhang ([arXiv 2612.41195](https://arxiv.org/abs/2612.41195), 24 December 2026): for even n ≥ 4, K1 ∨ (K_s ∪ K_{s+1}) is the unique minimiser among connected graphs.
+
 ### Prior work
 
 `priorwork` (arXiv, OEIS, GitHub code and issues), 25 Dec 2026: nothing. Related: arXiv 2612.39064 (our FKK

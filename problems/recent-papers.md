@@ -19,6 +19,8 @@ Notes
 
 ## arXiv 2612.00029, Conjecture 1: fewest connected induced subgraphs with c cut vertices
 
+Checked 28 December 2026: Conjecture 1 was proved by others in Lean on lefttosolve2/open-math-agents (PR 362717, merged 25 December 2026, reviewed in issue 365337), including that the chains are the only minimisers.
+
 Claim: among connected graphs with n vertices and c cut vertices, only the chains Ch(a,c,b) attain the minimum. The authors checked n <= 12 and proved c <= 4 and c >= n-4.
 Result: `src/cutvertex/cacti.cpp` computes the exact minimum over all cactus graphs. It equals the chain value for every c up to n = 34. No counterexample.
 Not covered: graphs with a block that is not an edge or a cycle, and whether the minimiser is unique.

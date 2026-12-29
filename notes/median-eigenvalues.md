@@ -5,7 +5,9 @@ average degree at most $`d`$ are at most $`\sqrt{d-1}`$ in absolute value [1, Co
 the Petersen graph and the $`4 \times 4`$ rook's graph has 26 vertices, average degree $`63/13 \approx 4.846`$ and lower
 median eigenvalue $`-2`$, while $`\sqrt{63/13 - 1} = \sqrt{50/13} \approx 1.961`$. So the conjecture fails for every
 $`d`$ with $`63/13 \le d < 5`$. The proof uses only the two well-known spectra. Unions of copies of the two graphs give
-an infinite family. At $`d = 5`$ the graph meets the bound of Theorem 1.3 of [1] exactly.
+an infinite family. At $`d = 5`$ the graph meets the bound of Theorem 1.3 of [1] exactly. The same graph had already been posted as a
+counterexample by Hu [3] on 11 December 2026, with a connected counterexample on 16 vertices, so the first refutation
+is his.
 
 <p align="center">
   <img src="figures/median-eigenvalues.png" width="560" alt="The Petersen graph next to the 4 by 4 rook's graph, the two components of one graph">
@@ -80,7 +82,8 @@ The conjecture holds on every graph with at most 9 vertices, and on every graph 
 8 vertices. We found $`G`$ by testing unions of components from a library of 124,240 structured graphs, including all
 graphs in the House of Graphs collection with up to 18 vertices. Among unions of up to three copies each of two
 connected graphs from that library with at most 20 vertices, none with fewer than 26 vertices has lower median at most
-$`-2`$ and average degree below 5. We do not know whether 26 is the smallest order of a counterexample.
+$`-2`$ and average degree below 5. The connected counterexample of Hu [3], below, has only 16 vertices, so 26 is not
+the smallest order.
 
 ## 4. Discussion
 
@@ -90,8 +93,15 @@ $`G`$ attains it with average degree only $`63/13`$. So the conclusion of the th
 degrees just below 5: there the bound $`-\sqrt{d-1}`$ is above $`-2`$, and $`G`$ goes below it.
 
 The counterexample is disconnected. Joining the two components by any one of the 160 possible edges moves the lower
-median to about $`-1.597`$, the two-edge joins we tried do no better, and we have no connected counterexample. If (1) is meant for connected graphs only, it remains open. None of
+median to about $`-1.597`$, and the two-edge joins we tried do no better; we found no connected counterexample. None of
 the unions we tested violates the upper half of (1), which is consistent with the theorem of [1] for maximum degree.
+
+The conjecture had been refuted before this note. Hu [3] gives the same union $`P \cup R`$ on the same range of
+$`d`$, and also a connected graph on 16 vertices with 39 edges, built from roots of $`E_8`$, with average degree
+$`39/8`$ and lower median eigenvalue $`-2`$; since $`\sqrt{39/8 - 1} < 2`$, it violates (1) for every $`d`$ with
+$`39/8 \le d < 5`$. We checked his graph from its characteristic polynomial,
+$`(x-5)(x-3)(x-2)^2(x-1)^4(x+2)^8`$. So (1) fails for connected graphs too. The same preprint also claims a proof of
+Mohar's conjecture for maximum degree. We found it on 28 December 2026, after this note was written.
 
 ## Appendix A. Verification
 
@@ -139,6 +149,8 @@ independent exact code, and the proof above uses only arithmetic that can be che
    [arXiv:2603.27434](https://arxiv.org/abs/2603.27434).
 2. B. Mohar, *Median eigenvalues and the HOMO–LUMO index of graphs*, J. Combin. Theory Ser. B **112** (2015), 78–92,
    [doi:10.1016/j.jctb.2014.12.001](https://doi.org/10.1016/j.jctb.2014.12.001).
+3. K. Hu, *Resolution of Mohar's median eigenvalue conjecture, disproof of the average-degree variant, and quantitative
+   spectral gaps*, preprint (2026), [doi:10.5281/zenodo.25106438](https://doi.org/10.5281/zenodo.25106438).
 
 <br>
 
