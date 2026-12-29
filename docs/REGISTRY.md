@@ -4,7 +4,7 @@ Generated from `registry/conjectures.yaml` by `python -m nontheorems tables`. Do
 
 Every entry is unreviewed. "Refuted" means a counterexample passed independent computer checks; "proved" means a proof was written here; neither has been examined by experts.
 
-dropped: 2 · open: 84 · proved: 5 · refuted: 23
+dropped: 3 · open: 83 · proved: 5 · refuted: 23
 
 ## Refuted
 
@@ -64,7 +64,6 @@ dropped: 2 · open: 84 · proved: 5 · refuted: 23
 | [X-rays of permutations](../problems/xrays.md) | arXiv 2606.21532, Conjecture 4.17 | 52.5 million sequences to n = 20 | - |
 | [Stern Hankel determinants](../problems/december-2026.md#stern-hankel-determinants-han-arxiv-261226228-no-counterexample) | arXiv 2612.26228, Conjectures 5.1-5.3 | n <= 8000, shifts to 2^11 | - |
 | [Non-negative eigenvalues of G and its complement](../problems/inertia-product.md) | arXiv 2505.07305, Conjecture 4.3 | complete to 18 vertices | - |
-| [Strong Target Conjecture (graph pebbling)](../problems/pebbling-target.md) | arXiv 2112.09753 | all connected graphs to 8 vertices with 2 pebbles wanted, 7 with 3 or 4 | - |
 | [Expected chromatic number of random subgraphs](../problems/random-subgraph-chromatic.md) | arXiv 1811.02018, Conjecture 2 | edge-critical graphs, k = 4 to 11 vertices, k = 5 to 10, k = 6 to 9 | - |
 | [Edge-magic maximal outerplanar graphs](../problems/edge-magic-outerplanar.md) | arXiv 1207.2977 | all graphs of order 11 and 13, 40 of order 17 | - |
 | [Nordhaus-Gaddum bound for normalized algebraic connectivity (small n)](../problems/arxiv-2612.39064-fkk.md) | arXiv Faught, Kempton, Knudson, Appl. Math. Comput. 480 (2024), Conjecture 1; open for n < 488 after arXiv 2612.39064 | all graphs with n <= 10 (12,005,168 at n = 10); near-extremal graphs to n = 13 | - |
@@ -137,5 +136,6 @@ dropped: 2 · open: 84 · proved: 5 · refuted: 23
 
 | Conjecture | Source | Result | Verified by |
 |---|---|---|---|
+| [Strong Target Conjecture (graph pebbling)](../problems/pebbling-target.md) | arXiv 2112.09753 | Disproved by W. Lundberg (hexagonmath.org/2612.08613, Dec 2026): a 92-vertex graph with a two-vertex target needing at least 2,161 pebbles while 2,159 deliver two pebbles to any one vertex, so even the weak form fails; formalised in Lean 4 (github.com/wlundberg/target-pebbling-lean4). Our search found no counterexample on connected graphs to 8 vertices with 2 pebbles wanted, 7 with 3 or 4. | - |
 | A358354 is squarefree after n = 60 | [OEIS A358354](https://oeis.org/A358354) | A term fails only if its radical was already used; terms grow exponentially (about 10^48 at n = 750), so a repeat is essentially impossible and factoring past the b-file is infeasible. No counterexample is plausible. | - |
 | [Jehn's optimal opening in the two-basket coin game](../problems/formal-conjectures-picks.md) | [OEIS A391791](https://oeis.org/A391791) | False for all large n by a Lean proof in lefttosolve2/open-math-agents (PR 303798, no explicit threshold; exact checks there for n <= 28). Our exact solver confirms the conjecture for 10 <= n <= 23, inside that range. | - |

@@ -1,6 +1,11 @@
 # Changelog
 
 ## Unreleased
+- The Strong Target Conjecture for graph pebbling (arXiv 2112.09753) is no longer listed as open. William Lundberg
+  disproved it in December 2026 with a 92-vertex graph and a Lean 4 proof (hexagonmath.org/2612.08613), as reported in
+  issue 1. The registry entry is now dropped with his result, and the problem page credits him.
+- The Erdős research log records the #699 search to n = 10^9, the exact Erdős–Sárközy SAT checks, the F_k climbs and
+  the #137 search.
 - The paper says which existing tools the framework is built from. The paper's web address now opens the PDF directly.
 - The paper is now the COLM preprint version: the same text in the COLM template, with the framework figure and
   author-year citations (`paper/nontheorems.tex`, `references.bib`, `preprint.sty`, `preprint.bst`, `paper/figures/`).
