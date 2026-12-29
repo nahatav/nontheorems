@@ -7,7 +7,9 @@ $`n = 9`$, $`m = 21`$ and distance energy $`28.6718`$. The bound is $`360/13 \ap
 $`F_n`$ breaks the bound for every $`n`$ from 6 to 10, and the path $`P_5`$ breaks it at $`n = 5`$. The proof is a
 computation in exact arithmetic. A search of all connected graphs with edge counts in the stated range shows that the
 bound fails for some $`m`$ at every order from 5 to 10, always near the lower end of the range, and nowhere else,
-and that it holds for every graph on 11 vertices.
+and that it holds for every graph on 11 vertices. The refutation itself is not new: Omar [4] found the same graphs
+failing at the same twelve pairs $`(n, m)`$ on 7 December 2026. What this note adds is the search of all graphs,
+which shows that those twelve pairs are the only failures up to 11 vertices.
 
 <p align="center">
   <img src="figures/ccf-distance-energy.png" width="520" alt="A six-vertex complete graph, a seventh vertex x joined to four of its vertices, and a path from x through y to z.">
@@ -92,9 +94,16 @@ Conjecture 4 predicts there has larger distance energy than Conjecture 5 allows.
 have been meant to start higher for small $`n`$. As printed, (1) is false. The paper [1] is a GERAD report; we found
 no later version. Its conjecture that a complete multipartite graph with $`r`$ parts of size at least 2 has distance
 energy $`4(n - r)`$ was proved by Stevanović, Milošević, Híc and Pokorný [2]. None of the 28 works that OpenAlex
-lists as citing [1] treats (1), as far as their titles and abstracts show. Searches of arXiv, Zenodo (through DataCite), GitHub, including the project n1stal/conjecture-lab,
-and the 2013 AutoGraphiX survey [3] found nothing on it. As far as we know, the failure of (1) has not been reported
-before.
+lists as citing [1] treats (1), as far as their titles and abstracts show, and the 2013 AutoGraphiX survey [3] only
+lists [1]. The survey of distance spectra by Aouchiche and Hansen [5] restates Conjecture 4 of [1], for the
+path-complete graph, but not (1).
+
+Omar [4] refuted (1) before us, in a GitHub repository dated 7 December 2026. The counterexamples there are the
+path-complete graphs $`PK_{n,m}`$ at twelve pairs $`(n, m)`$ with $`5 \le n \le 10`$. $`F_n`$ is the path-complete
+graph with $`m = (n-2)(n-3)/2`$, and the twelve pairs are those of Table 2. The same work refutes Conjecture 4 of [1]
+for every $`n \ge 12`$ with complete multipartite graphs, and shows that the equality clause of (1) fails at
+$`K_{5,4,3}`$. Our contribution is the exhaustive search of Section 3: no other pair fails up to 10 vertices, and
+(1) holds for every graph on 11 vertices.
 
 ## Appendix A. Verification
 
@@ -139,6 +148,11 @@ independent code, and Proposition 1 is checked in exact arithmetic by the verifi
    multipartite graphs*, MATCH Commun. Math. Comput. Chem. **70** (2013), no. 1, 157–162.
 3. M. Aouchiche, G. Caporossi, and P. Hansen, *Variable neighborhood search for extremal graphs. 28. AutoGraphiX
    after fifteen years*, Les Cahiers du GERAD G-2013-12, 2013.
+4. Omar (GitHub user omar7550), *Refutation and exact diameter-2 phase transition for Aouchiche–Hansen (LAA 2014)
+   Conjecture 8.13 / Caporossi–Chasset–Furtula (2009) Conjectures 4 & 5 on maximal distance energy*, repository
+   ml-optimization-frontiers, folder aouchiche-hansen-laa2014-conj813-distance-energy, 7 December 2026,
+   https://github.com/omar7550/ml-optimization-frontiers.
+5. M. Aouchiche and P. Hansen, *Distance spectra of graphs: a survey*, Linear Algebra Appl. **458** (2014), 301–386.
 
 <br>
 

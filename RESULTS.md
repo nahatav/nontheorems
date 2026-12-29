@@ -170,16 +170,6 @@ the same happens on 48 and 55 vertices. For 10 to 13 vertices the path is still 
 on 10 vertices it is the only minimiser over all 11,716,571 connected graphs.
 [Note](notes/vns19-randic-algebraic-connectivity.md) · [certificate](verify/certificates/vns19-randic-algebraic-connectivity.md)
 
-### 16. Distance energy for many edges
-
-Caporossi, Chasset and Furtula (2009, Conjecture 5) proposed from AutoGraphiX runs that a connected graph with $`n`$
-vertices and $`(n-2)(n-3)/2 \le m \le n(n-3)/2`$ edges has distance energy at most $`4n(n^2-2m-n)/(n^2-2m)`$. A
-clique on six vertices, a seventh vertex joined to four of them and a path of two more has 9 vertices, 21 edges and
-distance energy $`28.67`$, above the bound $`360/13 \approx 27.69`$. The same construction fails for every order from
-6 to 10, and the path does at 5. A search of all graphs in the range to 11 vertices finds failures only at the lowest
-edge counts and none at 11 vertices; from 11 vertices on the construction satisfies the bound.
-[Note](notes/ccf-distance-energy.md) · [certificate](verify/certificates/ccf-distance-energy.md)
-
 ## Other findings
 
 Results that are not counterexamples: smaller and further counterexamples, corrected equality cases, proofs, and
@@ -222,6 +212,7 @@ from `registry/findings.yaml`.
 | [**Distance signless Laplacian sums**](notes/distance-brouwer.md) | Alhevaz, Baghipur, Ganie and Pirzada, 2021 | Barlas and Besevic refuted it first, Besevic with the same tree. We add that nothing fails below 6 vertices, and the counts up to 9. | Counterexample | ⏳ Pending |
 | [**Intersecting partitions**](notes/intersecting-partitions.md) | Borg, 2016 | Person and Schweser refuted it first. We add the first failures, at (n, k) = (29, 8) and at n = 57. | Counterexample | ⏳ Pending |
 | [**Minimum algebraic connectivity**](notes/belhaiza-algebraic-connectivity.md) | Belhaiza, de Abreu, Hansen and Oliveira, 2005 | Results of Shao, Guo and Shan (2008) already imply failures with n + 1 edges from 9 vertices, without linking them to the conjecture. We give the smallest counterexample, with 7 vertices, and the failures with other numbers of edges. | Counterexample | ➖ Not contacted |
+| [**Distance energy for many edges**](notes/ccf-distance-energy.md) | Caporossi, Chasset and Furtula, 2009 | Omar refuted it first, with the same path-complete graphs for 5 to 10 vertices. We add a search of all graphs, which finds no other failure up to 11 vertices. | Counterexample | ➖ Not contacted |
 | [**Signless Laplacian index times proximity**](problems/agx-survey-2013.md#table-9-29-december-2026) | Hansen and Lucas, 2010; AutoGraphiX survey, 2013 | Zixuan He refuted it first, with a kite on 13 vertices. We add the smallest counterexample, on 10 vertices, and check that the bound holds up to 9. | Counterexample | ➖ Not contacted |
 | [**Two kite rows of a signless Laplacian table**](problems/agx-survey-2013.md#table-9-29-december-2026) | Hansen and Lucas, 2010; AutoGraphiX survey, 2013 | The kites named as maximisers of q1/a and of q1 · ρ are not the maximisers; Zixuan He and J. Nistal refuted both first. We add that the maximiser up to 9 vertices is always a kite of another size. | Counterexample | ➖ Not contacted |
 | [**Eigenvalues between −1 and 0**](notes/wocjan-elphick.md) | Wocjan and Elphick, 2017 | Withdrawn by its authors after a 31-vertex example. We add the smallest counterexample, with 12 vertices. | Counterexample | ⏳ Pending |

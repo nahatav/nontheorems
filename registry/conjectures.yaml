@@ -175,8 +175,8 @@
   statement: "For a connected graph on n vertices with (n-2)(n-3)/2 <= m <= n(n-3)/2 edges, ED(G) <= 4n(n^2 - 2m - n)/(n^2 - 2m), tight for complete multipartite graphs."
   objects: graphs
   status: refuted
-  novelty: new
-  result: "False for every n from 5 to 10: F_n (a clique K_{n-3}, a vertex joined to n - 5 of its vertices, and a path of two more) has m = (n-2)(n-3)/2 and exceeds the bound, e.g. F_9 (HCZUmnV): ED = 28.6718 > 360/13 = 27.6923; at n = 5 the path P_5 (16.5764 > 240/17). Exact (root isolation of the integer characteristic polynomial). F_n satisfies the bound for n >= 11."
+  novelty: already-known
+  result: "Refuted first by Omar (GitHub omar7550/ml-optimization-frontiers, 7 Dec 2026), with the path-complete graphs at the same twelve pairs (n, m). False for every n from 5 to 10: F_n (a clique K_{n-3}, a vertex joined to n - 5 of its vertices, and a path of two more) has m = (n-2)(n-3)/2 and exceeds the bound, e.g. F_9 (HCZUmnV): ED = 28.6718 > 360/13 = 27.6923; at n = 5 the path P_5 (16.5764 > 240/17). Exact (root isolation of the integer characteristic polynomial). F_n satisfies the bound for n >= 11."
   checked: "all connected graphs with n vertices and m edges in the range, 5 <= n <= 11: failures only at the lowest one to three m (e.g. n = 10: only m = 28, only F_10); n = 11 holds (17,388,811 graphs, maximiser at m = 36 is F_11); F_n against the bound to 200 vertices"
   notes: notes/ccf-distance-energy.md
   code: [src/agx/ccf_distance_energy.py]
@@ -184,15 +184,7 @@
     - run: [verify/check_ccf_distance_energy.py]
       expect: "OK: CCF Conjecture 5 fails for F_n, 6 <= n <= 10, and at n = 5"
       ci: true
-  prior_work: {date: 2026-12-29, searched: [web, OpenAlex citing works (28), DataCite/Zenodo, GitHub code, conjecture-lab, survey G-2013-12, G-2017-96, priorwork tool], found: "only the complete multipartite conjecture of the same paper is settled (Stevanovic, Milosevic, Hic, Pokorny, MATCH 70 (2013)); nothing on Conjecture 5"}
-  headline:
-    name: Distance energy for many edges
-    anchor: 16-distance-energy-for-many-edges
-    page: notes/ccf-distance-energy.md
-    source: "Caporossi, Chasset and Furtula 2009, Conj. 5"
-    found: "An AutoGraphiX bound on distance energy for dense graphs fails at every order from 5 to 10: a clique with a short tail on 9 vertices and 21 edges has 28.67, above the bound 360/13."
-    checked: "Exact; all graphs in the range to 11 vertices"
-    review: Not contacted
+  prior_work: {date: 2026-12-29, searched: [GitHub repositories omar7550, web, OpenAlex citing works (28), DataCite/Zenodo, GitHub code, conjecture-lab, survey G-2013-12, G-2017-96, priorwork tool], found: "omar7550/ml-optimization-frontiers (7 Dec 2026) refutes Conjecture 5 with PK(n, m) at twelve pairs, 5 <= n <= 10, and Conjecture 4 for n >= 12; the complete multipartite conjecture is proved (Stevanovic, Milosevic, Hic, Pokorny, MATCH 70 (2013)). We add the exhaustive search to 11 vertices."}
 
 - id: agx-q1-over-a
   title: "q1/a is maximum for the kite Ki(n, ceil(n/3) + 1) (AutoGraphiX survey G-2013-12, Table 9, from Hansen and Lucas)"

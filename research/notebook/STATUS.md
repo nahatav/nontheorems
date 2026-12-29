@@ -26,7 +26,8 @@ open-math-agents and 1337isnot1337/solved-conjectures. Changes:
 Conjecture 5 of Caporossi, Chasset and Furtula (GERAD G-2009-64), an upper bound on distance energy for dense graphs,
 is false at every order from 5 to 10 (`notes/ccf-distance-energy.md`): F_9 has 28.67 > 360/13. Exhaustive in the
 range to 10 vertices; the failures sit at the lowest edge counts, and the family satisfies the bound from n = 11.
-Marked new; only the paper's complete multipartite conjecture had been settled (Stevanovic et al. 2013).
+First marked new; on 29 Dec we found that Omar (GitHub omar7550/ml-optimization-frontiers, 7 Dec 2026) had refuted
+it first with the same graphs, so it is now already-known; our search of all graphs to 11 vertices is the addition.
 
 ## Randić index times algebraic connectivity, 29 December 2026
 

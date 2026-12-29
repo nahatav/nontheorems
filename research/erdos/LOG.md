@@ -535,3 +535,22 @@ Working files outside the repo: the scratchpad folder `erdos/` (database, Lean s
   circulants the six reduce to E = DE). A question, not a conjecture; nothing to record.
 - Started: CCF Conjecture 4 (maximisers for m <= (n-2)(n-3)/2 are path-complete) at n = 11, m = 10..35, 3 threads
   (/root/ccf/c4_11_*.txt).
+
+## 29 Dec, 16:40 UTC: distance energy is already known; Colab stopped
+
+- Prior-work recheck: Omar (GitHub omar7550/ml-optimization-frontiers, folder
+  aouchiche-hansen-laa2014-conj813-distance-energy, imported 7 Dec 2026) refutes CCF Conjecture 5 with PK(n, m) at
+  twelve pairs for 5 <= n <= 10 (our F_n are these PK graphs; the twelve pairs are exactly our Table 2), and CCF
+  Conjecture 4 (= Aouchiche-Hansen survey Conjecture 8.12/8.13) for every n >= 12 with complete multipartite graphs.
+  So ccf-distance-energy is now already-known: headline, site row and RESULTS section removed; findings row
+  (first: true) and note credit added. Our exhaustive search to 11 vertices stays as the addition. The n = 11 run of
+  Conjecture 4 is now only a record (and would show whether n = 11 still holds; they show n >= 12 fails).
+- Checked the same author's other repositories (math-open-problems, 57 folders; ml-optimization-frontiers, 116):
+  no other overlap with our results.
+- Aouchiche-Hansen distance spectra survey (GERAD G-2013-81), Section 7, Graffiti conjectures on distance
+  eigenvalues: WOW 404 proved (LAA 2015), WOW 284 refuted (arXiv 2607.27452), WOW 313 refuted (omar7550, Dec 2026),
+  WOW 36 follows from interlacing (a diametral shortest path is an isometric subgraph whose distance matrix has D
+  negative eigenvalues). WOW 32 and 283 hold for all connected graphs to 8 vertices (9 running); also WOW 32 held on
+  the c5-k4 graph arsenal (Kuberwastaken/c5-k4).
+- Colab bridge: status.txt last written 15:25 UTC; the runtime has stopped. Final outputs: tgap1 to n = 27
+  (comet unique), dsr1 Delta = 3 to 29, jrp2 1 of ~30 parts, alg11 and cvt4 nothing. Needs the bridge cell rerun.

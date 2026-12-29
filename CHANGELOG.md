@@ -1,6 +1,9 @@
 # Changelog
 
 ## Unreleased
+- Distance energy (CCF Conjecture 5) is already known: Omar (GitHub omar7550/ml-optimization-frontiers, 7 Dec 2026)
+  refuted it first with the same graphs. Moved from the headline results to the findings, credited in the note; our
+  exhaustive search to 11 vertices stays as a record.
 - A refutation of Conjecture 5 of Caporossi, Chasset and Furtula (distance energy, GERAD G-2009-64): the upper bound
   4n(n^2 - 2m - n)/(n^2 - 2m) for (n-2)(n-3)/2 <= m <= n(n-3)/2 fails at every order from 5 to 10, e.g. a clique K6
   with a vertex joined to four of its vertices and a two-edge tail has ED = 28.67 > 360/13 on 9 vertices and 21

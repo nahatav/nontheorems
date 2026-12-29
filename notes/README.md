@@ -21,10 +21,11 @@ the original statements, in the same order as the results in RESULTS.md.
     connectivity](belhaiza-algebraic-connectivity.md)
 13. [An unbalanced double comet against an AutoGraphiX conjecture on the Randić index times the algebraic
     connectivity](vns19-randic-algebraic-connectivity.md)
-14. [A clique with a short tail against an upper bound on distance energy](ccf-distance-energy.md)
 
 Other findings, written the same way:
 
+14. [A clique with a short tail against an upper bound on distance energy](ccf-distance-energy.md), refuted first by
+    Omar; our addition is the search of all graphs to 11 vertices
 15. [A cubic graph on 30 vertices with no connected 9-partition](cubic-s-partitions.md)
 16. [A 13-vertex graph with cop number 2 and attacking cop number 4](cops-attacking-robbers.md)
 17. [Every prime from 61 to 397 is r-good for r = 2, 3, 4 and 5](rgood-primes.md)

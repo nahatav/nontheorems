@@ -68,6 +68,15 @@
   first: true
   site: false
 - kind: Counterexample
+  name: Distance energy for many edges
+  pic: f9
+  page: notes/ccf-distance-energy.md
+  source: Caporossi, Chasset and Furtula, 2009
+  found: 'Omar refuted it first, with the same path-complete graphs for 5 to 10 vertices. We add a search of all graphs, which finds no other failure up to 11 vertices.'
+  val: '\(ED(F_9) = 28.67 > 360/13\)'
+  review: Not contacted
+  first: true
+- kind: Counterexample
   name: Signless Laplacian index times proximity
   pic: qpi10
   page: problems/agx-survey-2013.md#table-9-29-december-2026
