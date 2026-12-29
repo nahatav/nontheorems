@@ -9,7 +9,7 @@ Generated from `registry/conjectures.yaml` by `python -m nontheorems tables`. Do
 | **Finding** | A second theorem in the same paper fails: the largest eigenvalue is not at most 2.2n. For the 10-vertex comb it is at least 33, against 22. |
 | **Novelty** | new |
 | **Checked by** | Exact transmissions; 666 caterpillars |
-| **Prior-work search** | 2026-12-28: web, arXiv, Zenodo, OpenAlex works citing Zhou-Wang-Chai, the preprints of Zhang, Eriksson, Barlas and Besevic. Nothing earlier found |
+| **Prior-work search** | 2026-12-29: web, arXiv, Zenodo, OpenAlex works citing Zhou-Wang-Chai, the preprints of Zhang, Eriksson, Barlas and Besevic, hexagonmath. Found: A. Kolumum Raja, hexagonmath 2612.10704 (29 Dec 2026, 00:10 UTC), refutes Theorems 3.2 and 5.6 independently, about 15 hours after our note |
 | **Review** | ⏳ Pending |
 
 ## Check it
