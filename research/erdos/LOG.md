@@ -427,3 +427,8 @@ Working files outside the repo: the scratchpad folder `erdos/` (database, Lean s
 - Stevanović–Ilić, local runs finished: Δ = 5 to 25 vertices (37.5 million trees at n = 25) and Δ = 6 to 24, besides
   Δ = 3 to 28 and Δ = 4 to 25. The complete tree is the unique minimiser in every case; the smallest margin to the
   runner-up is 0.179 (Δ = 5).
+- Lost runs: stopping the extra tree loop, I killed its parent process, which was a WSL session process. That ended
+  every WSL job: the three K₃₃ kissat runs (about 4.8 h of 6 h lost each), the trees-versus-C₇/C₉ runs and the
+  AutoGraphiX agent's runner. No results were lost, because none had finished. The three kissat runs restarted with
+  the same CNF files and a 6 h limit (log in /root/be/k33_restart.log), and tc.py restarted at the unfinished sizes
+  (C₇: n = 8, 9; C₉: n = 7, 8). Lesson: stop programs by their own pid only, never a parent found by ppid.
