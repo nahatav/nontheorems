@@ -490,3 +490,22 @@ Working files outside the repo: the scratchpad folder `erdos/` (database, Lean s
   path) is the unique tree minimiser.
 - VNS 17 Theorem 2.3 (lambda1 - beta, even n): as printed (2 pi/(n+1)) attained by no graph; the comb's index uses
   2 pi/(n+2). All connected graphs on 4, 6, 8 vertices: comb is the unique minimiser at the n + 2 value. Same page.
+
+## 29 Dec, 14:00 UTC: Table 9 kite rows; trees for R * a
+
+- R * a over all trees: n = 25 (104,636,890 trees) and 26 (279,793,450): DC(4, 4) and DC(5, 5) are the unique tree
+  minimisers. n = 27 running (3 parts).
+- Table 9 q1/a (max at Ki(n, ceil(n/3)+1), structural open): the maximiser to 9 vertices is always a kite but not that
+  one; at n = 9 Ki(9, 5) beats Ki(9, 4) under both floor and ceiling readings (exact). Already known: Zixuan He,
+  zenodo 25039157, and n1stal/conjecture-lab essay hansen-lucas-spectral-ratio (7-vertex kite, floor reading).
+- Table 9 q1 * rho (max at Ki(n, ceil((n+4)/2))): fails from n = 5; already known (He, zenodo 25039169, Conjecture 23).
+- He has a series of Zenodo records on Table 9 (signless-connectivity gap, clique with one leaf, least signless
+  eigenvalue over chromatic number) and on the Lin-Miao-Guo spread conjecture: treat that table as mined, and check
+  his records (DataCite query "signless") before any further Table 9 claim.
+- Prior work found in n1stal/conjecture-lab (J. Nistal, AI-assisted, Lean): (i) the Jovovic-Koledin-Stanic tree
+  spectral gap conjecture is claimed complete (9 Dec 2026, orders 21..199, with Cai-Chen-Zhang arXiv 2610.02913 for
+  n >= 200): registry entry jks-tree-spectral-gap set to dropped; our run to 26 stays as a uniqueness record. Colab
+  tgap1 (n = 27, 28) is now only a uniqueness extension. (ii) hansen-lucas-spectral-ratio (q1/a) and
+  hansen-lucas-spectral-products (maximiser clauses of Conjectures 22 and 23; the finite-order inequality of 22 is
+  not addressed, so our n = 10 is still the smallest counterexample to it). Nothing there on R * a, VNS 17, Belhaiza,
+  Stanic's double kite or Stevanovic-Ilic. Add conjecture-lab's results-index.md to every prior-work search.

@@ -82,13 +82,29 @@ The kites Ki(n, k), a clique with a path attached, fail from 11 vertices (Ki(11,
 `verify/check_agx_q1_proximity.py` decides both cases exactly, by counting the roots of the characteristic
 polynomial above (2n − 2)/π. Zixuan He refuted the bound first (Zenodo,
 [doi:10.5281/zenodo.25039169](https://doi.org/10.5281/zenodo.25039169), 2026), with the kite Ki(13, 6) and
-q₁ · π ≥ 80/3 > 24 against Conjecture 22 of Hansen and Lucas. We could read only the record's description, not the
-paper, so we do not know whether it also gives the smaller cases. The 10-vertex graph is the smallest counterexample.
+q₁ · π ≥ 80/3 > 24 against the finite-order inequality of Conjecture 22 of Hansen and Lucas (Linear Algebra
+Appl. 432 (2010) 3319–3336). We could read only the record's description, not the paper. The conjecture's other
+clause, that Ki(n, ⌊n/2⌋) is the maximiser from 14 vertices, was refuted by He and by J. Nistal in the GitHub project
+n1stal/conjecture-lab (`hansen-lucas-spectral-products`, with Lean). The 10-vertex graph is the smallest
+counterexample to the inequality.
+
+Two more rows of Table 9 name an extremal graph without a formula (structural open). For q₁/a, with a the algebraic
+connectivity, the maximiser is said to be the kite Ki(n, ⌈n/3⌉ + 1). For q₁ · ρ, with ρ the remoteness, it is
+Ki(n, ⌈(n + 4)/2⌉). `src/agx/sweep_qa_qrho.py` over all connected graphs up to 9 vertices finds a kite as the maximiser
+in every case, but not the printed one. For q₁/a the best clique size is 2, 3, 4, 4, 5 for n = 5 to 9. At n = 9 both
+readings of the formula, ⌈n/3⌉ + 1 and ⌊n/3⌋ + 1, give 4, and Ki(9, 5) has q₁/a ≈ 44.1488 against 42.9837 for
+Ki(9, 4) (`verify/check_agx_q1_over_a.py`, exact). Among kites the printed size is not the best for any n from 14 to
+150; the best clique has about 0.45n vertices. For q₁ · ρ the best clique size is 4, 4, 5, 6, 6 for n = 5 to 9,
+against the printed 5, 5, 6, 6, 7. Conjecture 23 of Hansen and Lucas, the source of this row, names the kite only
+for n ≥ 10; in that range Ki(11, 7) already beats Ki(11, 8), 48.72 against 48.12. Both rows were refuted first. Zixuan He's records on Zenodo cover q₁/a
+([doi:10.5281/zenodo.25039157](https://doi.org/10.5281/zenodo.25039157)) and q₁ · ρ (the record cited above, with
+the kites Ki(100s, 58s)), and Nistal's `hansen-lucas-spectral-products` covers q₁ · ρ at every order 10N, N ≥ 100. The essay `hansen-lucas-spectral-ratio` of the GitHub project n1stal/conjecture-lab gives a
+7-vertex kite for q₁/a under the reading ⌊n/3⌋ + 1. Other records of He treat further rows of the same table.
 
 ## Result
 
 Conjecture 3.3 is false for every δ ≥ 6: two copies of K_{δ+1} joined by an edge exceed the bound by
 (2δ³ − 25δ² + 101δ − 134)/((δ+1)(2δ+1)), which is 4/91 for δ = 6 (l = 25/13 > 171/91 on 14 vertices), and the stated
 extremal graph (b) also exceeds it. The odd-n bound on r/ρ in Table 8 is false for n = 9 (12/7 > 8/5) and for every
-n = 3q with q odd. The odd-n bounds on r − Ra and r/Ra are false for every odd n ≥ 5. The Table 9 bound q₁ · π ≤ 2n − 2, refuted first by Zixuan He, fails first at 10 vertices. Proofs:
+n = 3q with q odd. The odd-n bounds on r − Ra and r/Ra are false for every odd n ≥ 5. The Table 9 bound q₁ · π ≤ 2n − 2, refuted first by Zixuan He, fails first at 10 vertices. The kites named for the maxima of q₁/a and q₁ · ρ in Table 9 are not the maximisers (both found first by others). Proofs:
 [notes/autographix-survey.md](../notes/autographix-survey.md); check: `python verify/check_agx_survey.py`.

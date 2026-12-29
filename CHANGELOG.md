@@ -1,6 +1,12 @@
 # Changelog
 
 ## Unreleased
+- Jovovic-Koledin-Stanic tree spectral gap conjecture: now settled by others (Cai, Chen and Zhang, arXiv 2610.02913,
+  n >= 200; J. Nistal, conjecture-lab, 21 <= n <= 199, unrefereed); our check to 26 vertices stays as a record.
+- Table 9 of the 2013 AutoGraphiX survey: the kites named as maximisers of q1/a and q1 * rho are wrong (Ki(9, 5) beats
+  Ki(9, 4) for q1/a, exact), but Zixuan He and J. Nistal refuted both first; marked already-known. The q1 * pi entry
+  now credits Nistal for the maximiser clause of Hansen-Lucas Conjecture 22; our 10-vertex graph remains the smallest
+  counterexample to its finite-order inequality.
 - A refutation of Conjecture 4 of Aouchiche, Hansen and Zheng (VNS for extremal graphs 19, MATCH 2007), that R * a
   (Randic index times algebraic connectivity) is least for a balanced double comet from 10 vertices. On 37 vertices
   the double comet DC(8, 7) has 0.1221867, below every balanced double comet (best 0.1222091) and the path; also at

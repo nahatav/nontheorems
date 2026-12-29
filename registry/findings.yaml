@@ -77,6 +77,14 @@
   review: Not contacted
   first: true
 - kind: Counterexample
+  name: Two kite rows of a signless Laplacian table
+  page: problems/agx-survey-2013.md#table-9-29-december-2026
+  source: Hansen and Lucas, 2010; AutoGraphiX survey, 2013
+  found: 'The kites named as maximisers of q1/a and of q1 · ρ are not the maximisers; Zixuan He and J. Nistal refuted both first. We add that the maximiser up to 9 vertices is always a kite of another size.'
+  val: '\(q_1/a\): \(Ki(9,5)\) beats \(Ki(9,4)\)'
+  review: Not contacted
+  first: true
+- kind: Counterexample
   name: Eigenvalues between −1 and 0
   page: notes/wocjan-elphick.md
   source: Wocjan and Elphick, 2017

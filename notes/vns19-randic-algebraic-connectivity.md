@@ -83,9 +83,9 @@ also fails for $`10 \le n \le 13`$. That reading is not needed for Proposition 1
 
 Over trees the search goes further. `src/agx/tree_ra.c` runs through every tree on $`n`$ vertices from
 `nauty-gentreeg` and decides, by one inertia count in floating point, whether $`R \cdot a`$ falls below the best path or double comet.
-For every $`n`$ up to 24 (39,299,897 trees at $`n = 24`$) no tree does, and the best path or double comet is the only
-minimiser among trees: the path for $`n \le 13`$, then $`DC(2, 2)`$, $`DC(3, 3)`$ and $`DC(4, 4)`$ from 14, 18 and
-22 vertices. So on trees the conjecture describes the minimiser correctly for $`14 \le n \le 24`$.
+For every $`n`$ up to 26 (279,793,450 trees at $`n = 26`$) no tree does, and the best path or double comet is the only
+minimiser among trees: the path for $`n \le 13`$, then $`DC(2, 2)`$, $`DC(3, 3)`$, $`DC(4, 4)`$ and $`DC(5, 5)`$ from
+14, 18, 22 and 26 vertices. So on trees the conjecture describes the minimiser correctly for $`14 \le n \le 26`$.
 
 <p align="center"><sub>Table 1. R · a for the path, the best balanced double comet with k ≥ 2, and the best double comet with p, q ≥ 2.</sub></p>
 
