@@ -573,3 +573,19 @@ Working files outside the repo: the scratchpad folder `erdos/` (database, Lean s
   unique); registry updated.
 - Colab still down (status.txt 15:25 UTC). Local: 3 kissat (near their 6 h limit), 2 cadical, CCF Conjecture 4 at
   n = 11 on 3 threads (paused twice briefly for the CP-SAT runs, resumed).
+
+## 29 Dec, 18:40 UTC: K33 runs ended; sources for older conjectures
+
+- The three K33 kissat runs (k33_g3_f0k, k33_g4_f1k, k33_g3_f3k) hit their 6 h limit again with no answer
+  (k33_restart.log). Not restarted: two 6 h attempts each; the cases stay undecided.
+- AutoGraphiX VNS 20 (MATCH 58, 2007): its printed Conjectures 1 (R * alpha) and 2 (pineapples maximise
+  lambda_1 - average degree) were already checked to 10 vertices by the agent sweep (hold). The full list of 171
+  open comparisons is not in the paper. VNS 21, 24 and 25 (GERAD G-2006-73, G-2007-33, G-2007-47) and the 2010
+  spectral survey (G-2009-18) have no PDF on GERAD (numeric ids scanned), ScienceDirect blocks us, and the Ghent copy
+  of VNS 21 is not served.
+- Roucairol and Cazenave (arXiv 2409.18626) searched the spectral Graffiti and AutoGraphiX conjectures of the 2010
+  survey but skipped every conjecture whose score needs an NP-hard invariant (colouring, independence,
+  domination). Their repository RoucairolMilo/refutation-COCOON2022 has a copy of Written on the Wall (July 2004,
+  216 pages, Type 3 fonts, no text layer). A research agent is transcribing it from page images into a list of
+  conjectures with their 2004 status, to pick open ones with NP-hard invariants on 20 to 30 vertices.
+- Started: tree spectral gap (JKS) uniqueness at n = 28 (2,023,443,032 trees), 3 threads, /root/tgap_out.
