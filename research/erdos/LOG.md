@@ -263,3 +263,15 @@ Working files outside the repo: the scratchpad folder `erdos/` (database, Lean s
 - 39 C_5-free 4-colourings of K_32 from random seeds have at least four colour-class edge profiles, (256, 128, 64, 48)
   (the Bondy–Erdős blow-up), (240, 128, 80, 48), (224, 124, 82, 66) and (160, 156, 108, 72), so the blow-up is not the
   only extremal colouring. None of the 39 extends to K_33.
+
+## 29 Dec, 04:05 UTC: prior work for our own results, JRP small s
+- AutoGraphForge: 19 of our 158 refutations were posted first by M. Llorens Giménez (Zenodo 10.5281/zenodo.24862411,
+  4-5 Dec), under identifiers computed differently; found by comparing statement text. Credited everywhere. None of
+  our ids appear in the catalogue's own refuted lists, its 16 issues, or the other AutoGraphForge repositories and
+  Zenodo records (991e8e84, 338c86c3, a6cc2f98, fe71fb58, 5ed263d5, 5065dd93 are not ours).
+- WOWII 425e: no earlier refutation on GitHub (repository and code search), Zenodo or Palomar. Kuberwastaken/c5-k4
+  tests it on one 20-vertex graph only (holds there).
+- JRP for 5 ≤ s < 53868: nothing on GitHub, Zenodo or arXiv beyond Davis (s ≥ 53868). Colab job jrp1 (6 workers,
+  6 h): random cubic 3-edge-connected graphs by iterated 3-terminal substitution of cubic 3-edge-connected gadgets on
+  4-10 vertices, 40-127 edges, exact s-partition search (spart -DWIDE) for 5 ≤ s ≤ 22, 30 s per graph. First 700
+  graphs: every s has a partition; timeouts are logged and rise with size.
