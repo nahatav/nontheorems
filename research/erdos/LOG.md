@@ -318,3 +318,7 @@ Working files outside the repo: the scratchpad folder `erdos/` (database, Lean s
 - Local: K_33, 4 colours, Z_4 with 1 fixed point again, now with kissat and a 6-hour limit (cadical timed out at 2 h).
 - Still running: K_33 Z_2 with 1 fixed point, trees against C_7 (n = 8, 9) and C_9 (n = 7, 8), Colab EFGG k = 4
   (n = 16) and k = 5 (n = 15), and the OEIS second-round agent.
+- Also queued, 05:35 UTC: Colab agx3, every connected graph on 11 vertices with minimum degree at least 3 (nauty-geng,
+  32 parts, 4 low-priority workers), largest average distance per minimum degree against Conjecture 3.3 of the
+  AutoGraphiX survey, the open case delta = 3, 4, 5; sanity check at n = 10 first. Local: K_33 4-colour Z_3 with
+  3 fixed points (kissat, 6 h). The OEIS second-round agent was stopped.
