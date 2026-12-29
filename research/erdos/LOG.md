@@ -621,3 +621,17 @@ Working files outside the repo: the scratchpad folder `erdos/` (database, Lean s
   spectra, the smallest adjacency eigenvalue against Even, girth-5 bounds with mean gravity) hold for all connected
   graphs to 9 vertices; 262 is tight (equality), the rest have slack growing with n. Not pursued further: WOW looks
   mined out.
+
+## 29 Dec, 20:20 UTC: Naserasr-Wang conjectures on j-colourable Kneser families
+
+- Jobs: CCF Conjecture 4 at n = 11, part 0 of 3 finished (per-m maxima of distance energy for m = 10..35, with
+  argmax graph6); parts 1 and 2 still running. Tree gap n = 28 (3 threads) running. Colab still down.
+- New source: Naserasr and Wang, arXiv 2612.42004 (25 Dec 2026). Conjecture 1: alpha_j(K(n, k)) is the largest
+  union of j strict weighted majorities; Conjecture 2: structure; Conjecture 3: alpha_j at n = 2k + j - 1;
+  Conjecture 4: alpha_2(K(2k + s, k)) = C(n, k) - min_a H_a(k, s). They verify Conjecture 4 for s = 1 (odd graphs,
+  proved) and s = 2, k <= 12. Prior work: Matthew-Eucaristo/math-problems (kneser-triples proves the Conjecture 3
+  structure for k = 3; kneser-omissions refutes Zhang's Conjecture A, not these). Nothing on Conjecture 4 for s >= 3.
+- Frankl's theorem for the Erdos matching conjecture with no three pairwise disjoint sets gives alpha_2 <= two stars
+  for n >= 3k, so Conjecture 4 (which predicts two stars there for small k) is settled when n >= 3k. The first open
+  cases are n = 2k + s < 3k with s >= 3: K(11, 4) (prediction 204), K(13, 5) and K(14, 5) (825, 1210).
+  CP-SAT on K(11, 4), two colours, started (1 thread, 50 min limit).
