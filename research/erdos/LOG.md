@@ -693,3 +693,12 @@ Working files outside the repo: the scratchpad folder `erdos/` (database, Lean s
   dominating vertices after position i, edges so far; scratch forgotten/tdp.py) reproduces their remark that
   S_{16,m} is first beaten at m = 93 (31938 > 31530), and finds the bound attained and never exceeded for every m in
   the range and every n from 6 to 40. Record only (over connected threshold graphs, the same class the authors used).
+
+## 30 Dec, 00:40 UTC: Wang-So conjecture to 10 vertices, circulants to 26
+
+- Wang-So (no graph has E(G - e) = E(G) for every edge): none among all 9,808,209 connected graphs with minimum
+  degree 2 on 10 vertices (no graph even has equality on its first edge in geng order). Circulants C_n(S), 4 <= n
+  <= 26, all 24,262 connected ones (one edge per length decides): none. 423 graphs from symmetric families
+  (complete multipartite with up to 4 parts of size <= 7, Kneser K(n, k) for n <= 10, hypercubes Q2-Q7, Paley
+  graphs of order 5 to 41, generalized Petersen GP(n, k) for n <= 15, C_a x C_b, Johnson J(n, k) for n <= 8): none.
+  Started n = 11, part 0 of 4 (1 thread; the other parts when the CCF n = 11 run frees its threads).
