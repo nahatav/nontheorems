@@ -432,3 +432,7 @@ Working files outside the repo: the scratchpad folder `erdos/` (database, Lean s
   AutoGraphiX agent's runner. No results were lost, because none had finished. The three kissat runs restarted with
   the same CNF files and a 6 h limit (log in /root/be/k33_restart.log), and tc.py restarted at the unfinished sizes
   (C₇: n = 8, 9; C₉: n = 7, 8). Lesson: stop programs by their own pid only, never a parent found by ppid.
+- Then WSL refused new sessions (Wsl/Service/E_UNEXPECTED). Restarting only the Ubuntu distribution fixed it
+  (`wsl --terminate Ubuntu`); Docker's distribution was untouched. The runs were started a second time. C: has 6.6 GB
+  free (12 GB this morning). The 31.9 GB WSL image is mostly the user's own folders, which were left alone; four old
+  CNF files of ours (about 200 MB) were deleted inside WSL.
