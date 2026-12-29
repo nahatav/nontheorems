@@ -135,9 +135,9 @@
   status: refuted
   novelty: new
   result: "False at n = 37: the double comet DC(8, 7) has R * a = 0.1221867, below every balanced double comet DC(k, k), 1 <= k <= 17 (best DC(7, 7), 0.1222091) and the path (0.1326748); exact, by inertia counts in rational arithmetic and interval arithmetic for R. Also at n = 48 and 55. For 10 <= n <= 13 the path is below every balanced double comet with k >= 2, and at n = 10 the path is the unique minimiser over all connected graphs."
-  checked: "all connected graphs to 10 vertices (11,716,571 at n = 10): the path is the unique minimiser for 4 <= n <= 10; the path and every double comet DC(p, q), p >= q >= 2, for 10 <= n <= 60"
+  checked: "all connected graphs to 10 vertices (11,716,571 at n = 10): the path is the unique minimiser for 4 <= n <= 10; the path and every double comet DC(p, q), p >= q >= 2, for 10 <= n <= 60; all trees to 24 vertices (39,299,897 at n = 24): the best path or double comet is the unique tree minimiser"
   notes: notes/vns19-randic-algebraic-connectivity.md
-  code: [src/agx/sweep_qpi_ra.py, src/agx/double_comets.py]
+  code: [src/agx/sweep_qpi_ra.py, src/agx/double_comets.py, src/agx/tree_ra.c]
   verify:
     - run: [verify/check_vns19_randic.py]
       expect: "OK: VNS 19 Conjecture 4 \\(R\\*a\\) fails"

@@ -81,6 +81,12 @@ $`14 \le n \le 60`$, the best double comet is unbalanced exactly for $`n = 37`$,
 path excluded from the balanced double comets, as the contrast with "a path if $`n \le 9`$" suggests, (2) therefore
 also fails for $`10 \le n \le 13`$. That reading is not needed for Proposition 1.
 
+Over trees the search goes further. `src/agx/tree_ra.c` runs through every tree on $`n`$ vertices from
+`nauty-gentreeg` and decides, by one inertia count in floating point, whether $`R \cdot a`$ falls below the best path or double comet.
+For every $`n`$ up to 24 (39,299,897 trees at $`n = 24`$) no tree does, and the best path or double comet is the only
+minimiser among trees: the path for $`n \le 13`$, then $`DC(2, 2)`$, $`DC(3, 3)`$ and $`DC(4, 4)`$ from 14, 18 and
+22 vertices. So on trees the conjecture describes the minimiser correctly for $`14 \le n \le 24`$.
+
 <p align="center"><sub>Table 1. R · a for the path, the best balanced double comet with k ≥ 2, and the best double comet with p, q ≥ 2.</sub></p>
 
 <table align="center">
@@ -138,7 +144,7 @@ python verify/check_vns19_randic.py
 
 It prints `OK: VNS 19 Conjecture 4 (R*a) fails: at n = 37 no balanced double comet is a minimiser, and for 10 <= n <= 13
 the path beats every balanced double comet`. The search over all graphs on 10 vertices is `src/agx/sweep_qpi_ra.py`
-(numpy, input from `nauty-geng -c 10`), and the family comparison is `src/agx/double_comets.py`.
+(numpy, input from `nauty-geng -c 10`), the family comparison is `src/agx/double_comets.py`, and the search over trees is `src/agx/tree_ra.c`.
 
 <details><summary>Edge list and graph6</summary>
 

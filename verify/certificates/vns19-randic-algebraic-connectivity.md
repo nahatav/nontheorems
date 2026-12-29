@@ -21,4 +21,4 @@ python -m nontheorems verify vns19-randic-algebraic-connectivity      # every st
 - `python verify/check_vns19_randic.py` prints a line matching `OK: VNS 19 Conjecture 4 \(R\*a\) fails`
 
 Proofs and discussion: [RESULTS.md](../../RESULTS.md#15-randić-index-times-algebraic-connectivity); working notes: [notes/vns19-randic-algebraic-connectivity.md](../../notes/vns19-randic-algebraic-connectivity.md).
-Search code: [`src/agx/sweep_qpi_ra.py`](../../src/agx/sweep_qpi_ra.py), [`src/agx/double_comets.py`](../../src/agx/double_comets.py).
+Search code: [`src/agx/sweep_qpi_ra.py`](../../src/agx/sweep_qpi_ra.py), [`src/agx/double_comets.py`](../../src/agx/double_comets.py), [`src/agx/tree_ra.c`](../../src/agx/tree_ra.c).
