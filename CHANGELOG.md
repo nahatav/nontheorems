@@ -1,6 +1,10 @@
 # Changelog
 
 ## Unreleased
+- Gao (MATCH 93, 2025) Conjecture 4.1, on a topological index plus its reciprocal over trees: refuted first by
+  richcfno1 (GitHub formal-math-studies, 20 Dec 2026, Lean). Added as already-known with `problems/gao-reciprocal-index.md`
+  and `verify/check_gao_reciprocal.py`: the ABC index satisfies the hypothesis at every order from 5 to 9 and breaks
+  the conclusion (14/sqrt 3 < 6 sqrt 2 at n = 5).
 - Two AutoGraphiX results are already known: the AI Village project (gitlab.com/ai-village-agents/village/
   graffiti-verification) refuted VNS 19 Conjecture 4 (R * a, double comets; 9 Sep 2026) and the three Table 8 rows
   of the 2013 survey (radius over remoteness, radius and Randic index; thesis Conjectures A.355, A.361, A.363; 15-16

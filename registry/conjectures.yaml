@@ -278,6 +278,22 @@
       ci: true
   prior_work: {date: 2026-12-29, searched: [AI Village graffiti-verification README, web, arXiv, OpenAlex, hexagonmath, GitHub, Palomar, Zenodo, survey arXiv 2310.12777, Hua-Chen-Das 2015, Hua-Das 2014, arXiv 2612.21083, hexagonmath 2612.02797], found: "AI Village graffiti-verification refuted all three rows first (kills 260 to 262, 15-16 Sep 2026), from the 2006 thesis of Aouchiche, with HCOethk, the twinned even cycles and the V-path; earlier we had found nothing on these rows; the proved bound rho - r >= (3-n)/4 for odd n and the claimed proofs of R >= r do not decide them"}
 
+- id: gao-reciprocal-index
+  title: "Sum of a topological index and its reciprocal index on trees (Gao 2025, Conjecture 4.1)"
+  source: {kind: paper, ref: "W. Gao, The sum of a topological index and its reciprocal index, MATCH Commun. Math. Comput. Chem. 93 (2025) 535-547, Conjecture 4.1", url: "https://doi.org/10.46793/match.93-2.535G"}
+  statement: "If TI_f(P_n) <= TI_f(T) <= TI_f(S_n) and RTI_f(S_n) <= RTI_f(T) <= RTI_f(P_n) for every tree T of order n, then TI_f(P_n) + RTI_f(P_n) <= TI_f(T) + RTI_f(T) <= TI_f(S_n) + RTI_f(S_n)."
+  objects: trees
+  status: refuted
+  novelty: already-known
+  result: "Refuted first by richcfno1 (GitHub richcfno1/formal-math-studies, reciprocal-tree-index-sum, 20 Dec 2026, Lean), with a weight built for the purpose. The ABC index, f = sqrt((x+y-2)/(xy)), also refutes it: for 5 <= n <= 9 the hypothesis holds over all trees, but the star minimises and the path maximises ABC + RABC; at n = 5, 14/sqrt 3 < 6 sqrt 2."
+  checked: "all trees of order 5 to 9 (networkx, 50 digits; exact at n = 5); nauty trees to 18 vertices in a scratch check"
+  notes: problems/gao-reciprocal-index.md
+  verify:
+    - run: [verify/check_gao_reciprocal.py]
+      expect: "OK: Gao Conjecture 4.1 fails for the ABC index"
+      ci: true
+  prior_work: {date: 2026-12-29, searched: [OpenAlex citing works (5), Semantic Scholar citations, GitHub code (DOI and title), trureturing issues, DataCite, AI Village graffiti-verification README, web], found: "richcfno1/formal-math-studies, study reciprocal-tree-index-sum (20 Dec 2026): disproof with Lean"}
+
 - id: distance-laplacian-brouwer
   title: Distance Laplacian analog of Brouwer's conjecture (Zhou, Wang and Chai)
   source: {kind: paper, ref: "Y. Zhou, L. Wang, Y. Chai, Comput. Appl. Math. 44 (2025) 138, as quoted in arXiv 2606.06945, Rev. Un. Mat. Argentina 69 (2026) and AIMS Math. 11(5) (2026)", url: "https://doi.org/10.1007/s40314-025-03095-0"}

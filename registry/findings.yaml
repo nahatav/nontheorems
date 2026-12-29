@@ -95,6 +95,14 @@
   review: Not contacted
   first: true
 - kind: Counterexample
+  name: A topological index plus its reciprocal
+  page: problems/gao-reciprocal-index.md
+  source: Gao, 2025
+  found: 'richcfno1 refuted it first, with a weight built for the purpose. We add that the standard ABC index already breaks it at every order from 5 to 9.'
+  val: '\(14/\sqrt3 < 6\sqrt2\)'
+  review: Not contacted
+  first: true
+- kind: Counterexample
   name: Signless Laplacian index times proximity
   pic: qpi10
   page: problems/agx-survey-2013.md#table-9-29-december-2026

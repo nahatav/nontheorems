@@ -21,6 +21,13 @@ open-math-agents and 1337isnot1337/solved-conjectures. Changes:
   total colouring and rainbow diamonds at Delta = 6, multiplicative Merino–Welsh with few degree-2 vertices, and
   e-positivity of caterpillars.
 
+## A topological index plus its reciprocal, 29 December 2026
+
+Gao's Conjecture 4.1 (MATCH 93, 2025) says that if the path and star are the extreme trees for TI_f and, reversed,
+for its reciprocal RTI_f, they are also extreme for TI_f + RTI_f. The ABC index satisfies the hypothesis for
+5 <= n <= 9 and reverses the conclusion (`problems/gao-reciprocal-index.md`). Already known: richcfno1
+(formal-math-studies, 20 Dec 2026) refuted it first with a weight of their own.
+
 ## Distance energy, 29 December 2026
 
 Conjecture 5 of Caporossi, Chasset and Furtula (GERAD G-2009-64), an upper bound on distance energy for dense graphs,

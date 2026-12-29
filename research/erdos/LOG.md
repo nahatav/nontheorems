@@ -667,3 +667,19 @@ Working files outside the repo: the scratchpad folder `erdos/` (database, Lean s
   (bound 30) and Conjecture 6 at K_10 (m = 45). Started the same at n = 11 (5 threads, /root/ccf/c36_11_*.txt).
 - Research agent: open conjectures on topological indices in MATCH and related journals (2022-2026), with prior-work
   checks against the AI Village README, GitHub, arXiv and DataCite.
+- Research agent (MATCH vols 87-98, 467 articles, 355 PDFs read for conjectures): almost every explicit conjecture
+  in MATCH 2025-2027 is already settled, mostly on Zenodo, GitHub and arXiv in Oct-Dec 2026. New prior-work sources:
+  the-omega-institute/trureturing (automated campaign preregistering refutations as GitHub issues; search with
+  gh search issues --repo) and richcfno1/formal-math-studies (Lean studies). Its candidate list is in scratch
+  (match/candidates.md).
+- Gao, MATCH 93 (2025) Conjecture 4.1 (TI_f + RTI_f extreme at path and star if TI_f and RTI_f are): the ABC index
+  satisfies the hypothesis for every n = 5..9 (all trees) and the star minimises, the path maximises ABC + RABC; at
+  n = 5, 14/sqrt 3 < 6 sqrt 2. Checked again independently (networkx trees, 50 digits, sympy; nauty trees to 18).
+  But richcfno1/formal-math-studies (reciprocal-tree-index-sum, 20 Dec 2026, Lean) disproved it first, found by a
+  global gh code search on the DOI. Added as already-known: registry gao-reciprocal-index, problem page, verify
+  script, findings row (first: true).
+- Wang-So (ELA 2015), restated open by Tang-Lin-Li (MATCH 90, 2023): no graph has E(G - e) = E(G) for every edge.
+  Prior work (GitHub, trureturing, richcfno1, AI Village README, DataCite, the 11 citing works): nothing. A
+  counterexample has no cut edge and may be taken connected. All connected graphs with minimum degree 2 to 9
+  vertices: none (filter checked: EQzO on 6 vertices has E(G - e) = E(G) for one edge). n = 10 started
+  (/root/wangso/ws10.txt, 1 thread).
