@@ -9,7 +9,7 @@ are dated. RESULTS.md and `registry/conjectures.yaml` are the current record and
 Every registry entry was searched again, now also on hexagonmath.org, the Palomar registry, lean4human,
 open-math-agents and 1337isnot1337/solved-conjectures. Changes:
 - Found first by others: Jia–Song (Gebendorfer, Martin Venti) and the median Conjecture 6.4 (Hu), both now marked
-  refuted first by others; Graffiti.pc 318, 412d, 418b proved before us. Ireland found the smallest unimodality
+  refuted first by others; Graffiti.pc 318, 343, 397c, 412b, 412d, 418b proved before us (343, 397c, 412b found 29 Dec). Ireland found the smallest unimodality
   counterexamples a day after us.
 - Settled by others and dropped: Strong Target Conjecture (Lundberg, disproved), Jünger–Reinelt–Pulleyblank
   (disproved for s >= 53868), Seymour's second neighbourhood conjecture (proved), Davila's Conjecture 24, Faught–
@@ -55,7 +55,7 @@ q1 - chi <= (3n-8)/2 (He, Jin and Zhang 2013). Small exceptions only: pi - Ra <=
 |---|---|
 | WOWII 40, 189, 199 (84 since proved by others, Palomar, Nov 2026) | all connected graphs, 3 to 11 vertices |
 | Cazenave survivors N2b, C21s, CH (arXiv 2611.03879; N2 is Fajtlowicz's conjecture, proved by others in arXiv 2607.19817) | all connected graphs to 11 vertices: [notes](../../problems/arxiv-2611.03879-survivors.md) |
-| WOWII 232, 325 | all connected graphs, 4 to 10 vertices: [notes](../../problems/wowii-leftovers-2.md) |
+| WOWII 232, 325 | all connected graphs, 4 to 10 vertices; both proved by others in November 2026: [notes](../../problems/wowii-leftovers-2.md) |
 | Ehrhart roots of hypersimplices (arXiv 1304.7587) | all n <= 66, exact: [scan notes](../../problems/arxiv-scan.md) |
 | Averaged matching polynomial real-rooted (arXiv 2612.29742) | all connected graphs, 4 to 9 vertices: [scan notes](../../problems/arxiv-scan.md) |
 | Some missing edge raises the mean subtree order (arXiv 1911.05794) | all connected graphs, 4 to 9 vertices: [scan notes](../../problems/arxiv-scan.md) |
@@ -87,8 +87,8 @@ q1 - chi <= (3n-8)/2 (He, Jin and Zhang 2013). Small exceptions only: pi - Ra <=
 ## Shown true here (not reviewed by anyone else)
 - OEIS A072041 (all conjectural "-1" values are right; complete description of attained counts), A394407, A256386: short proofs in the [notes](../../problems/oeis-conjectures.md), `verify/check_oeis_proved.py`.
 - Signature against cycles mod 4, -c3 <= p - n <= c5 (Ma, Yang, Li 2013): full proof written, unreviewed. Another person claimed a proof first (repository no longer reachable): [notes](../../problems/signature-cycles.md).
-- WOWII 397c, 412b and 436c (hand proofs); 412d and 418b also proved here, but others proved them first (Palomar, Zenodo, Dec 2026): [notes](../../problems/wowii-leftovers-2.md)
-- WOWII 343 (computer-assisted, all trees) and 318 (hand proof; proved first by others on 18 Nov 2026): [notes](../../problems/wowii-leftovers.md)
+- WOWII 436c (hand proof); 397c, 412b, 412d and 418b also proved here, but others proved them first (Gebendorfer, October 2026; Ivers, Zenodo, December 2026): [notes](../../problems/wowii-leftovers-2.md)
+- WOWII 343 (computer-assisted, all trees; proved first by levzzz5154, Lean, 27 Nov 2026) and 318 (hand proof; proved first by others on 18 Nov 2026): [notes](../../problems/wowii-leftovers.md)
 
 ## Next
 Plan from 26 December: aim at conjectures likely to be false. Every counterexample so far came from bounds and

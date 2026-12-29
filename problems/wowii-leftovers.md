@@ -26,6 +26,10 @@ normalised cost vectors 2*cost - n - c. The set of Pareto-maximal states closes 
 every size, and none violates the bound. Equality occurs. The recursion agreed with brute force on 1,302 rooted trees
 (3-11 vertices), and the full statement was checked directly on all trees with 3-13 vertices.
 
+Proved first by others: levzzz5154 gave a Lean proof for trees with n > 2
+([open-problems-lean](https://github.com/levzzz5154/open-problems-lean), `Graffiti343.lean`, 27 November 2026), found on
+29 December 2026. Ours is independent but not first.
+
 ## 318: if max dist_even(v) >= |E(complement)| then G is well total dominated
 
 Proved first by others: @JesterInABarrel posted a proof on X on 18 November 2026, collected with a Lean check in

@@ -111,9 +111,14 @@ and then generalized, and the coefficients $`2\delta^2 - 14\delta + 36`$ and $`1
 quadratics fitted through those three values. For $`\delta = 3, 4, 5`$ we found no counterexample: an exact search over
 graphs built from complete layers, consecutive layers completely joined, never exceeds (2) up to 40 vertices, and an
 exhaustive search of all connected graphs on 10 vertices finds the maximum for $`\delta = 3`$ exactly on the bound.
+On 11 vertices, all 577,076,528 connected graphs with $`\delta \ge 3`$ stay below the bound for $`\delta = 3, 4, 5, 6`$.
 
-We could not read the original paper [3], so we cannot say whether it limited the general bound to small $`\delta`$.
-As printed in [1] and [2], it is stated for every $`\delta \ge 3`$.
+We could not read the original paper [3]. Its abstract (GERAD report G-2008-35) says that AutoGraphiX generated bounds
+for minimum degree at least 2, 3, 4 or 5, that a sharp bound is proved for $`\delta \ge 2`$, that conjectures are
+given "in the remaining three cases", and that two more conjectures treat $`n = (\delta+1)k`$ and
+$`n = (\delta+1)k + 2`$. So the original may state the bound only for $`\delta = 3, 4, 5`$, and may treat
+$`n = 2(\delta + 1)`$, the order of the graph in Proposition 1, separately. What fails is the general form printed in
+[1] and [2], stated there for every $`\delta \ge 3`$.
 
 ## 4. Radius over remoteness
 

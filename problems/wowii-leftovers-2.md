@@ -6,7 +6,7 @@ Statements and "open" status: official register (conjectures.json), read 24 Dece
 |---|---|
 | 397c, 412b, 412d, 418b | TRUE (proofs below) |
 | 436c | TRUE, given alpha_2 <= WP(co-G) + 1 (DeLaVina-Pepper, quoted on the register) |
-| 232, 325 | no counterexample |
+| 232, 325 | no counterexample; both since found proved by others (below) |
 | 415b, 415c | fail on almost half of all graphs as posted, from 5 vertices on: probably a transcription error, not counted |
 | 430c | already refuted (Dobzinski, on the register) |
 | 392b | already settled (formal-conjectures marks it solved) |
@@ -21,6 +21,13 @@ Checked again 28 December 2026 (GitHub, Zenodo, Palomar): 418b was proved first 
 ([doi:10.5281/zenodo.25133514](https://doi.org/10.5281/zenodo.25133514), 12 December 2026, in Lean) and 412d by
 johnny-emp (Palomar registry PALOMAR-2026-12-15-000002, 15 December 2026, in Lean). Our proofs of these two are
 independent but not first. For 343, 397c, 412b and 436c we found no earlier proof.
+
+Checked again 29 December 2026 (formal-conjectures issues and pull requests, GitHub): four more were proved first.
+J. J. Gebendorfer proved 412b (manuscript of 1 September 2026), 397c (14 October) and 412d (31 August, so before
+johnny-emp), filed as google-deepmind/formal-conjectures issues 7233, 7331 and 7226 on 12 to 14 October 2026, with Lean
+certificates in pull requests 7375, 7338 and 7376. levzzz5154 proved 343 in Lean (open-problems-lean, 27 November 2026).
+So of the seven proofs only 436c is new. 232 and 325 were proved by vjdad4m (github.com/vjdad4m/maths, 25 and 26
+November 2026, 325 in Lean), and 232 again by levzzz5154.
 
 ## 397c: gamma_2 <= |V - N(P)| + gamma(G^2), P the pendants
 

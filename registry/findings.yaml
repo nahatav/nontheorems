@@ -213,18 +213,18 @@
   found: The bound holds, but the star also attains it; the complete graph was said to be the only case.
   val: '\(K_{1,n-1}\) also attains the bound'
 - kind: Proof
-  name: Graffiti.pc conjectures
+  name: Graffiti.pc conjecture 436c
   page: problems/wowii-leftovers-2.md
   source: Written on the Wall II
-  found: Proofs of 343, 397c, 412b and 436c; 343 with computer help.
-  val: '343, 397c, 412b, 436c'
+  found: A proof of 436c, using a bound of DeLaVina and Pepper quoted on the register.
+  val: '436c'
   review: Not contacted
 - kind: Proof
-  name: Three more Graffiti.pc conjectures
+  name: Six more Graffiti.pc conjectures
   page: problems/wowii-leftovers-2.md
   source: Written on the Wall II
-  found: 'Proofs of 318, 412d and 418b, each proved first by others: 318 on X (18 November 2026), 418b by Ivers on Zenodo (12 December) and 412d on Palomar (15 December), the last two in Lean.'
-  val: '318, 412d, 418b'
+  found: 'Proofs of 318, 343, 397c, 412b, 412d and 418b, each proved first by others: 318 on X (18 November 2026), 412b, 397c and 412d by Gebendorfer (September and October), 343 by levzzz5154 (27 November) and 418b by Ivers on Zenodo (12 December), all but 318 in Lean.'
+  val: '318, 343, 397c, 412b, 412d, 418b'
   review: Not contacted
   first: true
 - kind: Proof

@@ -1,6 +1,10 @@
 # Changelog
 
 ## Unreleased
+- Graffiti.pc proofs: 343, 397c and 412b were proved first by others (Gebendorfer, filed with formal-conjectures in
+  October 2026; levzzz5154 in November), and 412d was proved first by Gebendorfer, not on Palomar. Of our seven
+  proofs only 436c is new; the rows on the site and in RESULTS.md now say so. 232 and 325 (no counterexample from us)
+  were proved by vjdad4m in November.
 - Two new refutations of conjectures listed as open in the 2013 AutoGraphiX survey (Aouchiche, Caporossi, Hansen and
   Lucas, GERAD G-2013-12), with a note (`notes/autographix-survey.md`), a search record
   (`problems/agx-survey-2013.md`) and a check (`verify/check_agx_survey.py`). Conjecture 3.3, an upper bound on average

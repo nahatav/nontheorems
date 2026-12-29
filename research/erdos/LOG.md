@@ -350,3 +350,21 @@ Working files outside the repo: the scratchpad folder `erdos/` (database, Lean s
   sharing vertices, barbells, lollipops, pineapples, complete splits, Turán graphs, cycle blow-ups, tadpoles, brooms,
   prisms, generalized Petersen graphs). Up to 16 vertices only the known equality cases are tight; 17 to 40 running.
 - Stopped the trees-against-C_9 runs at n = 8 and 9 (5 h and 2.5 h with no SAT round finished) to free two threads.
+
+## 29 Dec, 08:50 UTC: prior-work recheck of the twelve new results, and formal-conjectures as a source
+- An agent searched the twelve results counted as new again; every overlap it reported was then read at the source.
+  Graffiti.pc proofs: 412b, 397c and 412d were proved first by J. J. Gebendorfer (manuscripts of 1 September,
+  14 October and 31 August 2026, filed as google-deepmind/formal-conjectures issues 7233, 7331 and 7226 on 12 to 14
+  October, Lean in pull requests 7375, 7338 and 7376), and 343 by levzzz5154 (open-problems-lean, Lean, 27 November).
+  Of our seven proofs only 436c is new; the registry, problem page, findings, site and RESULTS.md now say so. 232 and
+  325 (no counterexample from us) were proved by vjdad4m in November.
+- AutoGraphiX Conjecture 3.3: the GERAD abstract of the 2008 original (G-2008-35) says conjectures were given for
+  minimum degree 3, 4 and 5, with two more for n = (δ+1)k and n = (δ+1)k + 2. The note and page now say that the
+  refuted statement is the general form printed in the 2013 and 2016 surveys. Nothing else changes: no earlier
+  refutation of either AutoGraphiX result, nor of 425e, Theorem 5.6 (before Raja), the Borg minimality, A403966, the
+  OEIS proofs, the 158 AutoGraphForge refutations, or the Aouchiche-Hansen equality cases.
+- formal-conjectures (Lean statements of open problems, cloned 29 Dec): of its 179 Written on the Wall II files, 21
+  are open; we had not tested 15. The register already lists submitted counterexamples for 392e and 395a and proofs
+  for 111, 137, 177 and 183 (137 has a three-line proof: a connected graph with no induced P_4 is a cograph, whose
+  complement is disconnected). The other nine (180, 182, 384b, 389a and its rounding variants, 399c, 402, 434d,
+  434e) hold on every connected graph to 8 vertices (12,111); 9 vertices running.

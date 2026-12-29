@@ -32,8 +32,10 @@ and clique number, not on radius. For the Randić index, R ≥ r for every conne
 Caporossi and Hansen (2000) and is claimed proved in arXiv 2612.21083 and hexagonmath 2612.02797 (December 2026); it
 does not decide the odd-order rows, which ask for R ≥ r + √2 − 1.
 
-The original 2009 paper on average distance was not available to us, so we could not see whether it limited the
-general bound to small δ. The 2013 and 2016 surveys state it for every δ ≥ 3.
+The original 2009 paper on average distance was not available to us. Its abstract (GERAD G-2008-35, read 29 December)
+says conjectures were given for minimum degree 3, 4 and 5, plus two for n = (δ+1)k and n = (δ+1)k + 2, so the general
+form for every δ ≥ 3 may be the surveys' own. The 2013 and 2016 surveys state it for every δ ≥ 3, and that is the
+statement refuted here.
 
 ## What we checked
 
