@@ -124,6 +124,29 @@ $`\lambda_2/\lambda_1 \to 1`$, also disagrees with computation (the ratio stays 
 that part is not proved.
 [Note](notes/caterpillar-brouwer.md#5-the-largest-eigenvalue) · [search record](problems/distance-laplacian-brouwer.md)
 
+### 12. Average distance and minimum degree
+
+The 2013 survey of the AutoGraphiX system (Aouchiche, Caporossi, Hansen and Lucas, Conjecture 3.3, repeated in 2016)
+lists as open the bound
+$`\bar{l} \le \frac{n+1}{\delta+1} - \frac{2\delta^2 - 14\delta + 36}{n} + \frac{12\delta^2 - 75\delta + 150}{(\delta+1)(n-1)}`$
+on the average distance of a connected graph with minimum degree $`\delta \ge 3`$. Two copies of $`K_{\delta+1}`$
+joined by one edge have average distance $`(4\delta+1)/(2\delta+1)`$, which exceeds the bound by
+$`(2\delta^3 - 25\delta^2 + 101\delta - 134)/((\delta+1)(2\delta+1)) > 0`$ for every $`\delta \ge 6`$; for
+$`\delta = 6`$ it is $`25/13 > 171/91`$ on 14 vertices. The graph the survey names as extremal meets the bound exactly
+for $`\delta = 3, 4, 5`$ and exceeds it from $`\delta = 6`$, so the formula appears to have been fitted to
+$`\delta \le 5`$. For $`\delta \le 5`$ we found no counterexample.
+[Note](notes/autographix-survey.md) · [search record](problems/agx-survey-2013.md)
+
+### 13. Radius over remoteness and the Randić index
+
+Table 8 of the same survey lists as open the bound $`r/\rho \le 2 - 4/(n+1)`$ for odd $`n`$, where $`r`$ is the radius
+and $`\rho`$ the remoteness. The 6-cycle with every other vertex doubled has 9 vertices, $`r = 3`$ and every
+transmission 14, so $`r/\rho = 12/7 > 8/5`$. The cycle $`C_{2q}`$ with every other vertex doubled breaks the bound for
+every odd $`q \ge 3`$. Two rows of the same table, upper bounds on $`r - Ra`$ and $`r/Ra`$ with $`Ra`$ the Randić
+index, fail for every odd $`n \ge 5`$: the path on $`n - 1`$ vertices with a leaf added at its second vertex has
+$`r - Ra \approx -0.270`$ against $`1 - \sqrt2 \approx -0.414`$.
+[Note](notes/autographix-survey.md#4-radius-over-remoteness) · [search record](problems/agx-survey-2013.md)
+
 ## Other findings
 
 Results that are not counterexamples: smaller and further counterexamples, corrected equality cases, proofs, and

@@ -73,6 +73,17 @@ row, ca = [0] * 30 + [1] + [0] * 30, []
 for t in range(10):                                        # rule 137 from one cell (A267514), middle 21 columns shown
     ca += [[x - 20, t] for x, c in enumerate(row) if c and 20 <= x <= 40]
     row = [(137 >> (4 * row[x - 1] + 2 * row[x] + row[(x + 1) % 61])) & 1 for x in range(61)]
+kk7 = nx.disjoint_union(nx.complete_graph(7), nx.complete_graph(7)); kk7.add_edge(0, 7)   # two K7 joined by an edge
+kpos = {**{i: (-1.25 - math.cos(2 * math.pi * i / 7), math.sin(2 * math.pi * i / 7)) for i in range(7)},
+        **{7 + i: (1.25 + math.cos(2 * math.pi * i / 7), math.sin(2 * math.pi * i / 7)) for i in range(7)}}
+c6 = nx.Graph(); cs = [[0, 1], [2], [3, 4], [5], [6, 7], [8]]          # C6 with positions 0, 2, 4 doubled
+for i in range(6):
+    c6.add_edges_from(itertools.combinations(cs[i], 2)); c6.add_edges_from((a, b) for a in cs[i] for b in cs[(i + 1) % 6])
+cpos = {}
+for i in range(6):
+    for j, v in enumerate(cs[i]):
+        t = math.radians(90 - 60 * i) + (0.24 if j else -0.24) * (len(cs[i]) == 2)
+        cpos[v] = (math.cos(t), -math.sin(t))
 skew = [[x, 0] for x in range(6, 15)] + [[x, 1] for x in range(8)]                                 # skew shape (15,8)/(6)
 NAMED = dict(
     bowtie=named(bowtie, {0: (0, 0), 1: (-1, .6), 2: (-1, -.6), 3: (1, .6), 4: (1, -.6)}),
@@ -83,7 +94,7 @@ NAMED = dict(
     p4=named(p4, {i: (i, 0) for i in range(4)}), wow154=named(g6(b"WqC`A?SC__A?@G@C?`?GG?g?AO?CO?CG?@_??S??AO??G_?")),
     wow308=named(g6(b"L~]?Y?@G??a??@")), friend=named(friend, fpos), spider=named(spider, spos), gp92=named(gp, gpos),
     trigrid=tiling("verify/results/triangular/T23_73.txt"), zombie21=named(zomb), ca137=dict(cells=ca), skew=dict(cells=skew),
-    tower=dict(dots=120, cols=20, mark=[18, 78]))
+    tower=dict(dots=120, cols=20, mark=[18, 78]), kk7=named(kk7, kpos), c6dbl=named(c6, cpos))
 with open(os.path.join(ROOT, "site", "data.js"), "w", encoding="utf8", newline="\n") as f:
     f.write("// Written by docs/figures/make_site_data.py\nconst NAMED = " + json.dumps(NAMED, separators=(",", ":")) + ";\n")
 print(", ".join(NAMED))

@@ -1,6 +1,15 @@
 # Changelog
 
 ## Unreleased
+- Two new refutations of conjectures listed as open in the 2013 AutoGraphiX survey (Aouchiche, Caporossi, Hansen and
+  Lucas, GERAD G-2013-12), with a note (`notes/autographix-survey.md`), a search record
+  (`problems/agx-survey-2013.md`) and a check (`verify/check_agx_survey.py`). Conjecture 3.3, an upper bound on average
+  distance in terms of order and minimum degree, fails for every minimum degree from 6: two copies of K7 joined by an
+  edge have average distance 25/13 > 171/91, and the survey's own extremal graph exceeds the bound from degree 6. In
+  Table 8, the odd-order bound r/rho <= 2 - 4/(n+1) fails at 9 vertices (12/7 > 8/5) and for an infinite family, and
+  the odd-order bounds on radius minus and over the Randic index fail for every odd n >= 5. Totals: 25 refuted, 8 new.
+- Theorem 5.6 of Alali, Rani, Mir and Nisar: A. Kolumum Raja (hexagonmath 2612.10704, 29 December) refuted it
+  independently about 15 hours after our note; credited in the note, problem page and registry.
 - AutoGraphForge: 19 of our 158 refuted statements, all from the second round, had been refuted first by M. Llorens
   Giménez (graffiti-counterexamples, Zenodo 10.5281/zenodo.24862411, early December 2026). The earlier search compared
   statement identifiers, which that release computes differently; comparing the statements found them. They are marked

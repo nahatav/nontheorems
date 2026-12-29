@@ -1,0 +1,76 @@
+# Open conjectures of the AutoGraphiX survey (GERAD G-2013-12): average distance, radius and remoteness
+
+## Statement
+
+### Source
+
+M. Aouchiche, G. Caporossi, P. Hansen and C. Lucas, *Variable neighborhood search for extremal graphs 28: AutoGraphiX
+after fifteen years*, Les Cahiers du GERAD G-2013-12 (2013). The average-distance conjectures are repeated in
+G-2016-90 (Aouchiche, Caporossi, Hansen, Mladenović and Lucas, *Finding conjectures in graph theory with AutoGraphiX*)
+as Conjectures 1 and 2. Table 8 of G-2013-12 lists bounds found in the 2006 thesis of Aouchiche.
+
+Conjecture 3.3 (from Aouchiche and Hansen, Graph Theory Notes N. Y. 56, 2009): for a connected graph on n vertices with
+minimum degree δ ≥ 3, the average distance satisfies
+l ≤ (n+1)/(δ+1) − (2δ² − 14δ + 36)/n + (12δ² − 75δ + 150)/((δ+1)(n−1)), reachable only when n = (δ+1)k + 2, k ≥ 2,
+by the graph (b) described in the survey. Conjecture 3.2, for n = (δ+1)k, is
+l ≤ (n+1)/(δ+1) − 4δ/n + (4δ² − δ − 2)/((δ+1)(n−1)), attained by the Kouider–Winkler chain of cliques (graph (a)).
+
+Table 8, status O (open): r/ρ ≤ 2 − 4/(n+1) for odd n (radius over remoteness; printed page 36);
+r − Ra ≤ ⌊n/2⌋ − (n − 3 + 2√2)/2 and r/Ra ≤ 2⌊n/2⌋/(n − 3 + 2√2), with the path as the extremal graph (printed page 37).
+
+## What is known
+
+Searched 29 December 2026: web, arXiv, OpenAlex, hexagonmath.org (title and abstract
+search), GitHub (including google-deepmind/formal-conjectures) and the Palomar registry, plus the survey of
+Aouchiche and Rather on proximity and remoteness (arXiv 2310.12777). Zenodo refused automated searches that day
+(HTTP 403); an earlier pass found nothing. We found no paper that proves or refutes Conjecture 3.3 or these rows of
+Table 8.
+
+Related results that are proved: ρ − r ≥ (3 − n)/4 for odd n (Wu and Zhang; Hua, Chen and Das, DAM 2015), which the
+family below satisfies; Hua and Das (DAM 2014) settled other proximity and remoteness conjectures, on degrees, girth
+and clique number, not on radius. For the Randić index, R ≥ r for every connected graph other than the even paths was conjectured by
+Caporossi and Hansen (2000) and is claimed proved in arXiv 2612.21083 and hexagonmath 2612.02797 (December 2026); it
+does not decide the odd-order rows, which ask for R ≥ r + √2 − 1.
+
+The original 2009 paper on average distance was not available to us, so we could not see whether it limited the
+general bound to small δ. The 2013 and 2016 surveys state it for every δ ≥ 3.
+
+## What we checked
+
+### Average distance and minimum degree, 28–29 December 2026
+
+`src/agx_survey/avgdist_delta.py` builds graphs (a) and (b) for 3 ≤ δ ≤ 12 and 2 ≤ k ≤ 6 and compares their exact
+average distance with both bounds. Graph (a) meets Conjecture 3.2 with equality in every case. For δ ≥ 6 both graphs
+exceed the bound of Conjecture 3.3; for δ = 3, 4, 5 graph (b) meets it exactly and graph (a) stays below.
+`src/agx_survey/layered_dp.py` finds the exact maximum of the Wiener index over graphs made of complete layers with
+consecutive layers completely joined (minimum degree at least δ): for δ = 3, 4, 5 up to 40 vertices it never exceeds the
+bound, and for δ = 6 it exceeds it at many orders, not only those of graphs (a) and (b). `src/agx_survey/avgdeg.c` on all
+connected graphs on 10 vertices (from nauty's geng): the maximum for δ = 3 is the graph `I?`cspoX?`, exactly on the
+bound; for δ = 4 and 5 the maxima are below it. As printed, the statement has no lower bound on n and fails for a few
+tiny graphs: K₅ (δ = 4, l = 1 > 0.9), and some graphs on 6 and 7 vertices with δ = 4 or 5.
+
+### Table 8, 28 December 2026
+
+`src/agx_survey/agx20.c` computes the 20 invariants of the table (radius, remoteness, proximity, Randić index and the
+others) for every connected graph up to 10 vertices (11.7 million at n = 10) and records the extremes of their sums,
+differences, ratios and products; the values agree with networkx on samples. For r/ρ the maximum on 9 vertices is the
+single graph `HCOethk`, the 6-cycle with every other vertex doubled, with 12/7 > 8/5. `src/agx_survey/rrho_blowup.py`
+searches cycles with some positions doubled at every odd n from 9 to 31: all exceed the bound, and the family
+C_{2q} with every other vertex doubled exceeds it for every odd q ≥ 3. `src/agx_survey/anneal_rrho.c` (simulated
+annealing) found nothing larger. For r − Ra and r/Ra, `src/agx_survey/treepr.c` on all trees of odd order up to 19
+(from gentreeg) and the exhaustive run above find the path with one extra leaf at its second vertex as the maximum, with
+r − Ra = 2 − 2/√3 − 1/√6 − 1/√2 ≈ −0.270 against the bound 1 − √2 ≈ −0.414.
+
+The same runs found no counterexample to the other rows of Table 8 that we compared, nor to the distance signless
+Laplacian Conjectures 4.1, 4.2 and 4.5 to 4.7 of the distance-spectra survey up to 10 vertices. The Hansen–Lucas bound
+q₁ − χ ≤ (3n − 8)/2 (Conjecture 4.2 of G-2013-12) fails from 11 vertices, but He, Jin and Zhang had already disproved
+it (arXiv 1209.3214, Linear Algebra Appl. 2013). The bound π − Ra ≤ 1 − √(n − 1) of Table 8 fails for 4 ≤ n ≤ 8 (the
+path P₄ gives 5/6 − √2 > 1 − √3) and holds at 9 and 10 vertices, so those are small exceptions only.
+
+## Result
+
+Conjecture 3.3 is false for every δ ≥ 6: two copies of K_{δ+1} joined by an edge exceed the bound by
+(2δ³ − 25δ² + 101δ − 134)/((δ+1)(2δ+1)), which is 4/91 for δ = 6 (l = 25/13 > 171/91 on 14 vertices), and the stated
+extremal graph (b) also exceeds it. The odd-n bound on r/ρ in Table 8 is false for n = 9 (12/7 > 8/5) and for every
+n = 3q with q odd. The odd-n bounds on r − Ra and r/Ra are false for every odd n ≥ 5. Proofs:
+[notes/autographix-survey.md](../notes/autographix-survey.md); check: `python verify/check_agx_survey.py`.

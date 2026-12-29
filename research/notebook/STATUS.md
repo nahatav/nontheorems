@@ -1,4 +1,4 @@
-# Status (28 Dec 2026)
+# Status (29 Dec 2026)
 
 The counterexample table below was written on 25 December and corrected on 28 December; the sections further down
 are dated. RESULTS.md and `registry/conjectures.yaml` are the current record and take precedence.
@@ -20,6 +20,14 @@ open-math-agents and 1337isnot1337/solved-conjectures. Changes:
   survivors report (Fajtlowicz's E >= 2(n - alpha) proved), the theta-sum S(p) > 0 (the larger bounds open), WOWII 84,
   total colouring and rainbow diamonds at Delta = 6, multiplicative Merino–Welsh with few degree-2 vertices, and
   e-positivity of caterpillars.
+
+## AutoGraphiX survey, 29 December 2026
+
+Two new refutations of statements printed as open in GERAD G-2013-12 (`notes/autographix-survey.md`):
+Conjecture 3.3 on average distance and minimum degree fails for every delta >= 6 (two K_{delta+1} joined by an edge;
+25/13 > 171/91 at delta = 6), and Table 8's odd-n bounds on r/rho (12/7 > 8/5 at n = 9, infinite family) and on
+r - Ra, r/Ra (every odd n >= 5) fail. No earlier refutation found. Already known: the Hansen-Lucas bound
+q1 - chi <= (3n-8)/2 (He, Jin and Zhang 2013). Small exceptions only: pi - Ra <= 1 - sqrt(n-1) for 4 <= n <= 8.
 
 ## Counterexamples
 | Problem | Result | Novelty | Evidence |
@@ -150,6 +158,7 @@ Every search was stopped early on 27 December, for a pause and a review of the p
 - Prior work on Zenodo, found through the works citing Zhou, Wang and Chai (OpenAlex): Zhang, Eriksson, Barlas and
   Besevic had refuted the three Brouwer-type statements for distance Laplacians before us. All three moved to known.
 - Alali, Rani, Mir and Nisar, Theorem 5.6 (λ₁ ≤ cn, c < 2.2): false, since λ₁ ≥ max Tr = n²/4 + n − 2 for combs.
+  Kolumum Raja (hexagonmath 2612.10704, 29 Dec) refuted it independently about 15 hours after our note.
   Theorem 5.8 (λ₂/λ₁ → 1) disagrees with computation (ratio about 0.82 to 384 vertices); not proved. Lemmas 5.2–5.4
   and Theorem 5.5 hold on 666 caterpillars. Table 1 uses (r+2)/3 for C(r+2,3)
   ([notes](../../problems/distance-laplacian-brouwer.md)).

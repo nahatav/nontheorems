@@ -300,3 +300,14 @@ Working files outside the repo: the scratchpad folder `erdos/` (database, Lean s
   n = 16843^4, through the Wolstenholme prime 16843 (snapss-dev, 11 Nov; soux369/math, 27 Nov). Held: A401850 to 7000,
   A392329/A391055/A391269/A392508 to 2·10^8, A392664-A392666, A238977 to 60000, A087178, A108866. Only 5 entries are
   newer than the mirror. Round 2 targets the 1,223 recent conjecture entries that no other project covers.
+
+## 29 Dec, 05:10 UTC: AutoGraphiX survey results added
+- The AutoGraphiX survey agent (GERAD G-2013-12 and G-2016-90) found two new refutations, each rechecked here with a
+  separate exact program (verify/check_agx_survey.py) and read against rendered pages of the survey. Conjecture 3.3
+  (average distance, order and minimum degree) fails for every delta >= 6: two K_{delta+1} joined by an edge exceed the
+  bound by (2d^3 - 25d^2 + 101d - 134)/((d+1)(2d+1)), 25/13 > 171/91 at delta = 6; the survey's extremal graph (b)
+  meets the bound for delta = 3, 4, 5 and exceeds it from 6. Table 8's odd-n bounds on r/rho (12/7 > 8/5 at n = 9,
+  infinite family C_{2q} with every other vertex doubled) and on r - Ra, r/Ra (every odd n >= 5) fail. Prior work:
+  web, arXiv, OpenAlex, hexagonmath, GitHub, Palomar, the 2023 remoteness survey; nothing found (Zenodo returned 403).
+  Not counted: q1 - chi <= (3n-8)/2 (He, Jin and Zhang 2013 first); pi - Ra fails only for 4 <= n <= 8.
+- Totals now 116 entries, 25 refuted, 8 new; the paper's count sentence and PDF are updated.

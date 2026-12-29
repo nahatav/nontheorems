@@ -102,6 +102,56 @@
     found: "A second theorem in the same paper fails: the largest eigenvalue is not at most 2.2n. For the 10-vertex comb it is at least 33, against 22."
     checked: "Exact transmissions; 666 caterpillars"
 
+- id: agx-average-distance-min-degree
+  title: "Average distance, order and minimum degree (AutoGraphiX survey G-2013-12, Conjecture 3.3)"
+  source: {kind: paper, ref: "M. Aouchiche, G. Caporossi, P. Hansen, C. Lucas, Les Cahiers du GERAD G-2013-12 (2013), Conjecture 3.3; G-2016-90, Conjecture 2; from Aouchiche and Hansen, Graph Theory Notes N. Y. 56 (2009)", url: "https://www.gerad.ca/en/papers/G-2013-12"}
+  statement: "For every connected graph on n vertices with minimum degree delta >= 3, the average distance satisfies l <= (n+1)/(delta+1) - (2 delta^2 - 14 delta + 36)/n + (12 delta^2 - 75 delta + 150)/((delta+1)(n-1)), with equality only for n = (delta+1)k + 2 and the graph (b) of the survey."
+  objects: graphs
+  status: refuted
+  novelty: new
+  result: "False for every delta >= 6: two copies of K_{delta+1} joined by an edge have l = (4 delta + 1)/(2 delta + 1), above the bound by (2 delta^3 - 25 delta^2 + 101 delta - 134)/((delta+1)(2 delta+1)); for delta = 6, n = 14, l = 25/13 > 171/91. The survey's own extremal graph (b) also exceeds the bound for 6 <= delta <= 12 and meets it exactly for delta = 3, 4, 5, so the formula fits delta <= 5 only. As printed it also fails for a few tiny graphs such as K_5. Exact."
+  checked: "graphs (a) and (b) for 3 <= delta <= 12, 2 <= k <= 6; layered graphs (exact optimum) to 40 vertices for delta = 3, 4, 5, no failure; all connected graphs on 10 vertices"
+  notes: problems/agx-survey-2013.md
+  code: [src/agx_survey/avgdist_delta.py, src/agx_survey/layered_dp.py, src/agx_survey/avgdeg.c]
+  verify:
+    - run: [verify/check_agx_survey.py]
+      expect: "OK: Conjecture 3.3 fails for two joined copies of K_\\{d\\+1\\}"
+      ci: true
+  prior_work: {date: 2026-12-29, searched: [web, arXiv, OpenAlex, hexagonmath, GitHub, Palomar, survey arXiv 2310.12777], found: "nothing; the 2009 original was not available, and Zenodo refused automated searches on 29 Dec"}
+  headline:
+    name: Average distance and minimum degree
+    anchor: 12-average-distance-and-minimum-degree
+    page: notes/autographix-survey.md
+    source: "Aouchiche, Caporossi, Hansen and Lucas 2013, Conj. 3.3"
+    found: "An AutoGraphiX conjecture on average distance fails for minimum degree 6 and up: two copies of K7 joined by an edge have average distance 25/13, above the bound 171/91."
+    checked: "Exact; every minimum degree from 6 up"
+    review: Not contacted
+
+- id: agx-radius-remoteness-randic
+  title: "Radius over remoteness and radius minus Randic index for odd n (AutoGraphiX survey G-2013-12, Table 8)"
+  source: {kind: paper, ref: "M. Aouchiche, G. Caporossi, P. Hansen, C. Lucas, Les Cahiers du GERAD G-2013-12 (2013), Table 8 (rows r/rho, r - Ra, r/Ra; status O); from the 2006 thesis of Aouchiche", url: "https://www.gerad.ca/en/papers/G-2013-12"}
+  statement: "For connected graphs on an odd number n of vertices: r/rho <= 2 - 4/(n+1) (radius over remoteness); r - Ra <= floor(n/2) - (n-3+2 sqrt 2)/2 and r/Ra <= 2 floor(n/2)/(n-3+2 sqrt 2), attained by the path (Ra the Randic index)."
+  objects: graphs
+  status: refuted
+  novelty: new
+  result: "r/rho: the 6-cycle with every other vertex doubled (n = 9, graph6 HCOethk) has r = 3 and rho = 7/4, so r/rho = 12/7 > 8/5; C_{2q} with every other vertex doubled exceeds the bound for every odd q >= 3 (n = 3q), by u(3u+1)/((3u^2+3u+1)(3u+2)) with q = 2u + 1. r - Ra and r/Ra: the path P_{n-1} with a leaf on its second vertex has r - Ra = 2 - 2/sqrt 3 - 1/sqrt 6 - 1/sqrt 2 = -0.270 > 1 - sqrt 2 for every odd n >= 5. Exact (radicals bounded with margin 0.14)."
+  checked: "all connected graphs to 10 vertices (the 20 invariants of the table); trees of odd order to 19; blown-up cycles at odd n from 9 to 31"
+  notes: problems/agx-survey-2013.md
+  code: [src/agx_survey/agx20.c, src/agx_survey/rrho_blowup.py, src/agx_survey/anneal_rrho.c, src/agx_survey/treepr.c]
+  verify:
+    - run: [verify/check_agx_survey.py]
+      expect: "r/rho and r - Ra exceed the odd-n bounds"
+      ci: true
+  prior_work: {date: 2026-12-29, searched: [web, arXiv, OpenAlex, hexagonmath, GitHub, Palomar, survey arXiv 2310.12777, Hua-Chen-Das 2015, Hua-Das 2014, arXiv 2612.21083, hexagonmath 2612.02797], found: "nothing on these rows; the proved bound rho - r >= (3-n)/4 for odd n and the claimed proofs of R >= r do not decide them"}
+  headline:
+    name: Radius over remoteness
+    anchor: 13-radius-over-remoteness-and-the-randić-index
+    page: notes/autographix-survey.md#4-radius-over-remoteness
+    source: "Aouchiche, Caporossi, Hansen and Lucas 2013, Table 8"
+    found: "Two bounds listed as open in the AutoGraphiX survey fail for odd orders: a 9-vertex graph has radius over remoteness 12/7, above 8/5, and a tree breaks the bound on radius minus the Randic index."
+    checked: "Exact; all graphs to 10 vertices, infinite families"
+    review: Not contacted
+
 - id: distance-laplacian-brouwer
   title: Distance Laplacian analog of Brouwer's conjecture (Zhou, Wang and Chai)
   source: {kind: paper, ref: "Y. Zhou, L. Wang, Y. Chai, Comput. Appl. Math. 44 (2025) 138, as quoted in arXiv 2606.06945, Rev. Un. Mat. Argentina 69 (2026) and AIMS Math. 11(5) (2026)", url: "https://doi.org/10.1007/s40314-025-03095-0"}
