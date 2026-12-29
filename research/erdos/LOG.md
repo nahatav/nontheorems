@@ -389,3 +389,18 @@ Working files outside the repo: the scratchpad folder `erdos/` (database, Lean s
   9-vertex graphs.
 - The claims-check agent recomputed 25 claims from December papers and all held. It extended two published checks:
   arXiv 2612.03860 Conj. 7.1 holds for trees to 20 vertices, and arXiv 2612.43547 holds for cubic graphs to 20 vertices.
+
+## 29 Dec, 11:00 UTC: record extensions, and an AutoGraphiX sweep
+
+- Stevanović–Ilić (2010) conjecture: the complete Δ-ary tree minimises the distance spectral radius among trees with
+  maximum degree Δ. It is proved only for Δ ≥ ⌈n/2⌉ (Luo–Zhou 2015) and for 2Δ+1 ≤ n ≤ Δ²+1 (arXiv 2610.34114). Our
+  search (`src/distspec/dsr_maxdeg.c`, gentreeg parent arrays, power iteration) covered all trees for Δ = 3 to 28
+  vertices (32.9 million at n = 28) and Δ = 4 to 24. The complete tree is the unique minimiser every time, at least
+  0.19 below the runner-up. Δ = 5 and 6 are still running. The first version's stopping test was too strict for
+  floating point (2000 iterations every time); it now stops at a relative change of 4e-15·n (about 15 iterations).
+- Colab alg11: Belhaiza et al. Conjecture 1.1 on all connected 11-vertex graphs, every m (running). Colab cvt6:
+  Erdős–Gyárfás on all cubic Cayley graphs to 5000 vertices (running).
+- Colab efgg_k4b: k = 4, n = 16 hit the 20,000 s limit (n ≤ 15 clean, logged before).
+- GAP: Wilde 19.108 also holds on all 9,310 groups of order 3^7.
+- An agent was started to sweep the "VNS for extremal graphs" series exhaustively to about 10 vertices, the method that
+  found the Belhaiza counterexample.
