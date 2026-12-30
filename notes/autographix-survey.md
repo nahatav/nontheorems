@@ -1,7 +1,7 @@
 <h1 align="center">Two joined cliques against an AutoGraphiX bound on average distance, and a blown-up cycle against a bound on radius over remoteness</h1>
 
 <!-- status:start -->
-*Status.* Not peer reviewed. Checked by a proof that can be checked by hand, and every value again by separately written code. Authors' review: not contacted for one result and pending for the other. Others published part of this first, and the note credits them. Earlier work last searched on 29 December 2026. See [how far to trust these results](../docs/trust.md).
+*Status.* Not peer reviewed. Checked by a proof that can be checked by hand, and every value again by separately written code. Authors' review: pending. Others published part of this first, and the note credits them. Earlier work last searched on 29 December 2026. See [how far to trust these results](../docs/trust.md).
 <!-- status:end -->
 
 *Abstract.* The 2013 survey of the AutoGraphiX system by Aouchiche, Caporossi, Hansen and Lucas [1] lists as open a
