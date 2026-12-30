@@ -290,6 +290,61 @@ number of strongly connected tournaments on 5 vertices.
 The least ratio is 1 up to 7 vertices, attained by trees with every edge doubled, where A = D = B = 2^(n−1). At 8
 vertices those trees need 7 extra edges, more than the limit of 4, and the least ratio found is 1.6875.
 
+## Regular graphs with no good bisection (Shapko, Yurov, Iarochkin, Mamleev and Solganik, arXiv 2612.27709, Question 8.7): no counterexample
+
+Claim asked about: is there a regular graph with no bisection (parts differing in size by at most one) in which every vertex v
+has at least floor((d(v) - 1)/2) neighbours in the other part? No earlier answer found (GitHub, arXiv, 30 Dec 2026).
+`src/dec2026/sweep30/bisect.cpp`, exhaustive backtracking over bisections, on every connected d-regular graph from `nauty-geng`:
+
+| d | Orders | Result |
+|---|---|---|
+| 3 | 12 to 20 (510,489 graphs on 20) | every graph has such a bisection |
+| 4 | 10 to 15 (805,491 on 15) | every graph has one |
+| 5 | 10, 12, 14 (3,459,383 on 14) | every graph has one |
+| 6 | 10 to 13 (367,860 on 13) | every graph has one |
+| 7 | 10, 12 | every graph has one; 14 did not finish |
+| 8 | 10 to 13 (10,786 on 13) | every graph has one |
+
+## Two-quasi-bisections of cubic graphs (arXiv 2612.24444, Conj. 1.6): no counterexample
+
+Claim: every cubic graph has a 2-quasi-bisection, a partition (A, B) with ||A| - |B|| <= 2 in which every vertex has at most one
+neighbour in its own part. No counterexample found in print or on GitHub (30 Dec 2026).
+`src/dec2026/sweep30/qbis.cpp` (backtracking) finds one in every connected cubic graph on at most 22 vertices: 510,489 graphs on 20 and
+7,319,447 on 22. A disconnected cubic graph inherits one by swapping the parts of components as needed.
+
+## Mostar index maximisers (arXiv 2612.45132, Conj. 1.1): no counterexample
+
+Claim: among connected graphs on n vertices the Mostar index, the sum over edges uv of |n_u(v) - n_v(u)|, is largest for K_{n/3}
+joined to an independent set of 2n/3 vertices. No earlier claim found (GitHub, 30 Dec 2026).
+`src/dec2026/sweep30/mostar.cpp` on every connected graph: on 9 vertices the maximum is 90, on 10 vertices (11,716,571 graphs) it is 126,
+each reached only by K_3 joined to an independent set (6 and 7 vertices), as predicted; K_3 joined to b independent vertices has
+Mostar index 3b(b - 1).
+
+## Perfect matchings of 3-connected cubic graphs (arXiv 2612.43547, Conj. 1.2): no counterexample
+
+Claim: a 3-connected cubic graph on 2n vertices has at most L_n + 2 perfect matchings (L_n the Lucas numbers), with equality only
+for the prism (n even) and the Moebius ladder (n odd). No earlier claim found (GitHub, 30 Dec 2026).
+`src/dec2026/sweep30/pmat.cpp` on every 3-connected cubic graph with 2n <= 22 (30,468, 396,150 and 5,909,292 graphs on 18, 20 and 22
+vertices): no violation, and exactly one equality graph on each order. On 18 vertices it is the Moebius ladder (78 matchings) and on
+20 the prism (125); the one on 22 vertices was not identified. The earlier check reached 20 vertices.
+
+## Copies of small trees (arXiv 2612.35997, Conj. 2): no counterexample
+
+Claim: if T is a tree with t edges and H an n-vertex graph of average degree d >= t - 1, then H has at least n (d)_t labelled
+copies of T, where (d)_t = d(d - 1)...(d - t + 1). No earlier claim found (GitHub, 30 Dec 2026).
+`src/dec2026/sweep30/trees.cpp` counts injective homomorphisms of all 24 trees with at most 6 edges into every graph on 8 and 9
+vertices (12,346 and 274,668 graphs): no violation, and the smallest ratio of copies to n (d)_t is exactly 1 for every t,
+reached for example by complete graphs, where the two sides are equal.
+
+## Well-ve-covered graphs of girth 8 (arXiv 2612.08962, Conj. 5.5): no counterexample, dropped
+
+Claim: no connected well-ve-covered graph has minimum degree at least 2 and girth 8. Proved by others before our search:
+I. Mogensen (Zenodo 24965549, 8 Dec 2026), Z. He (Zenodo 10.5281/zenodo.25025204, 9 Dec 2026), and in Lean 4 by
+github.com/sakusakushiitake/well-ve-covered-girth-eight (13 Dec 2026) and github.com/Matthew-Eucaristo/well-ve-covered-girth-eight
+(14 Dec 2026), as collected in lefttosolve2/open-math-agents issue 351777. Our search agrees:
+`src/dec2026/sweep30/wve.cpp` finds no such graph on at most 18 vertices (19, 53, 130 and 407 connected graphs of girth 8 on 15 to
+18 vertices) and reproduces the known well-ve-covered graphs C_6, C_7, C_9 and a 10-vertex graph of girth 6.
+
 ## Skipped
 
 - arXiv 2612.29742, Conj. 6.6 (averaged matching polynomials are real-rooted): a proof candidate has been public since 21 December (the-omega-institute/trureturing issue 46279).

@@ -15,8 +15,8 @@
 This project is an open framework for testing published conjectures beyond the small cases where they were checked. An AI model reads a conjecture and attempts a proof. The step where the proof fails tells an exact computer search what to look for.
 
 The conjectures come from recent arXiv papers, journal articles and surveys, computer-generated conjecture lists such
-as Written on the Wall II, problem lists and the OEIS. So far 129 have been examined: 33 turned out to be false, 5 were
-proved, and 70 are still open, with the range searched recorded for each. Besides counterexamples, the results include
+as Written on the Wall II, problem lists and the OEIS. So far 136 have been examined: 34 turned out to be false, 5 were
+proved, and 75 are still open, with the range searched recorded for each. Besides counterexamples, the results include
 counterexamples smaller than the published ones, equality cases that a published theorem states incorrectly, proofs of
 conjectures, and checks that extend the range in which a conjecture is known to hold. Most of the refutations had
 already been published by others, often only weeks earlier, and those are credited to their authors; for these, our

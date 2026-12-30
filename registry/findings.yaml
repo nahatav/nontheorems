@@ -229,6 +229,15 @@
   val: '\(31^2 \mid 3^{3^n} + 2\), \(n \equiv 18 \pmod{60}\)'
   review: Not contacted
   first: true
+- kind: Counterexample
+  name: Generalized Kriesell conjecture
+  pic: mtough12
+  page: problems/generalized-kriesell.md
+  source: Katona and Varga; Conjecture B of Luo and Wu, 2026
+  found: 'Zheng and Sun refuted it first (2024), and Hasanvand counted the counterexamples up to 11 vertices, as we did. We add three 5-regular minimally 2-tough graphs on 12 vertices, smaller than the 5-regular examples in print.'
+  val: '\(t = 2,\ \delta = 5 > \lceil 2t \rceil\)'
+  review: Not contacted
+  first: true
 - kind: Smaller example
   name: Cops and attacking robbers
   pic: cops13

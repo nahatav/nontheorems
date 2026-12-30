@@ -37,6 +37,7 @@ problems/distance-laplacian-brouwer.md: {basis: [computation]}
 problems/dsw-trees-e-positivity.md: {basis: [computation]}
 problems/dupuis-wagon.md: {basis: [computation, solver], solver: "Part of the range checked"}
 problems/gao-reciprocal-index.md: {basis: [computation]}
+problems/generalized-kriesell.md: {basis: [computation]}
 problems/laplacian-radius-bounds.md: {basis: [computation]}
 problems/oeis-conjectures.md: {basis: [computation]}
 problems/real-roots.md: {basis: [computation]}

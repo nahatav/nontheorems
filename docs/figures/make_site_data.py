@@ -28,6 +28,7 @@ def named(G, pos=None, **extra):
     return dict(n=len(G), edges=sorted(sorted(e) for e in G.edges()), pos=[[round(float(x), 3), round(1 - float(y), 3)] for x, y in P], **extra)
 
 g6 = lambda s: nx.from_graph6_bytes(s)
+mt12 = g6(b"K?opuIu\\fQZG")                                             # 5-regular, minimally 2-tough, 12 vertices
 bowtie = nx.Graph([(0, 1), (0, 2), (1, 2), (0, 3), (0, 4), (3, 4)])
 tree = nx.Graph([(0, 1), (1, 2), (2, 3), (3, 4), (3, 5)])
 comb = nx.Graph([(i, i + 1) for i in range(4)] + [(i, i + 5) for i in range(5)])
@@ -158,7 +159,8 @@ NAMED = dict(
     split85=named(split, splitpos), star5=named(*star(5)), wow7=dict(dots=141, cols=20, mark=[18, 43, 97, 112, 118, 136]),
     oeis2=dict(dots=120, cols=20, mark=[1, 2, 3, 4, 7, 10, 58]), q8=named(q8), rgood=dict(dots=400, cols=25, mark=[p - 1 for p in primes if 61 <= p <= 397]),
     cycles=named(cyc, cpos2), ferrers=dict(cells=ferrers([6, 5, 3, 3, 1])), cube=named(cube, cubepos), deg4=named(deg4, d4pos),
-    petersen=named(pet, ppos), c2n=dict(dots=51, cols=10, mark=list(range(29, 51))), overpart=dict(cells=ferrers([5, 4, 4, 2, 1])), wheel=named(wheel, wpos))
+    petersen=named(pet, ppos), c2n=dict(dots=51, cols=10, mark=list(range(29, 51))), overpart=dict(cells=ferrers([5, 4, 4, 2, 1])), wheel=named(wheel, wpos),
+    mtough12=named(mt12, nx.circular_layout(mt12)))
 with open(os.path.join(ROOT, "site", "data.js"), "w", encoding="utf8", newline="\n") as f:
     f.write("// Written by docs/figures/make_site_data.py\nconst NAMED = " + json.dumps(NAMED, separators=(",", ":")) + ";\n")
 print(", ".join(NAMED))

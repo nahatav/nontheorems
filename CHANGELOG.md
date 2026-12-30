@@ -1,6 +1,12 @@
 # Changelog
 
 ## Unreleased
+- Sweep of 30 Dec 2026 recorded in the registry (136 entries: 34 false, 5 proved, 75 open, 22 dropped). The generalized
+  Kriesell conjecture (Conjecture B of arXiv 2612.38255) is refuted, found first by Zheng and Sun; new page
+  `problems/generalized-kriesell.md`, check `verify/check_generalized_kriesell.py`, and a site row for the three
+  5-regular minimally 2-tough graphs on 12 vertices. Five open entries with their checked ranges (arXiv 2612.27709
+  Question 8.7, 2612.24444 Conj. 1.6, 2612.45132 Conj. 1.1, 2612.43547 Conj. 1.2, 2612.35997 Conj. 2) and one dropped,
+  2612.08962 Conj. 5.5, proved by others. README and paper counts updated.
 - README rewritten in a plain research-repository layout (links, intro, getting started, structure, citation,
   license), without the header image, image buttons or figure; the unused images and their drawing code removed.
 - Site: a drawing for every result row (25 added): the counterexample where there is one, otherwise the object the
