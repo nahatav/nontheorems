@@ -55,7 +55,8 @@ def below(G, x):
 
 def a_interval(G):
     """Rationals lo < a(G) < hi, certified by inertia counts."""
-    L = nx.laplacian_matrix(G).toarray().astype(float)
+    A = nx.to_numpy_array(G, nodelist=sorted(G), dtype=float)  # dense, so scipy is not needed
+    L = np.diag(A.sum(axis=1)) - A
     mu = np.linalg.eigvalsh(L)[1]
     eps = Fraction(1, 10**10)
     lo = Fraction(mu).limit_denominator(10**14) - eps
