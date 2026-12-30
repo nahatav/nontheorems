@@ -888,8 +888,9 @@ Controls: R(5,3) gives N = 7831428, S = 106725798 and largest change -0.009859, 
 with 8 and 10 vertices it agrees with recomputing every G + uv from scratch. About 1 ms per 11-vertex graph.
 
 - Regular graphs, none with largest change below 0.002: n = 11 degrees 6, 8 (266, 6); n = 12 degrees 6 to 10 (7,849,
-  1,547, 94, 9, 1); n = 13 degrees 8, 10 (10,786, 10) and half of degree 6 (176,667 of 367,860). Still running: the other
-  half, and n = 14 degrees 9 to 12. Queued on Colab: n = 14 degrees 5 and 8 (8 parts each).
+  1,547, 94, 9, 1); n = 13 degrees 6, 8, 10 (367,860, 10,786, 10); n = 14 degrees 9 to 12 (88,193, 540, 13, 1).
+  Queued on Colab: n = 14 degrees 5 and 8 (8 parts each), and every connected graph on 11 vertices (16 jobs).
+- Control: the mixed-ring family at n = 15 (369,560 graphs) contains exactly one counterexample, R(5,3).
 - Rings and chains of blocks, generalising R(5,3) (`src/subtree/blocks.py`): identical blocks (any connected graph on up
   to 7 vertices with any entry and exit vertex), rings of k = 2 to 5 and chains of 2 to 4, n <= 14 (50,557 graphs); rings
   of 2 to 4 mixed blocks with at most two missing edges (146,944 graphs). No counterexample. Closest: the rings of two
