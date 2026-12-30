@@ -4,7 +4,8 @@ Each result has a short self-contained note written like a paper: an abstract, t
 counterexample with a proof, and an appendix with a script that checks it. The notes are written for the authors of
 the original statements, in the same order as the results in RESULTS.md.
 
-1. [A twelve-vertex counterexample to Graffiti.pc conjecture 425e on independent domination](wowii-425e.md)
+1. [A twelve-vertex counterexample to Graffiti.pc conjecture 425e on independent domination](wowii-425e.md), found first
+   by the AI Village project
 2. [The bowtie is a counterexample to a conjecture of Jia and Song on remoteness and distance eigenvalues](jia-song.md)
 3. [A ten-vertex counterexample to a Brouwer-type bound for uniform caterpillars](caterpillar-brouwer.md), with a
    second theorem of the same paper in section 5

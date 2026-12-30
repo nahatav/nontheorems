@@ -11,6 +11,7 @@ Built by hand here, confirmed by exact integer programming and again by `verify/
 | 399b | 12 | jirichmel/wowii-399b-counterexample |
 | 422c | 35 | Zixuan He, doi 10.5281/zenodo.24670208; AI Village |
 | 425d | 16 | AI Village section 7az (11 vertices, minimum order); evanmroche/graffiti-lean |
+| 425e | 12 | Gemini 4 Argon, AI Village extremal-combinatorics-lab Theorem 24 (7 Dec 2026, minimum order 12, an isomorphic graph); our note is [notes/wowii-425e.md](../notes/wowii-425e.md) |
 | 401b | 25 | MarkClaf/wowii-results; evanmroche/graffiti-lean |
 
 Statements that fail on tiny graphs as posted (probable transcription errors, not counted): 399a, 415a-c, 413a, 398, 435, 382b.

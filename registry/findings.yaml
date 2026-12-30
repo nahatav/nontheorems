@@ -23,6 +23,15 @@
   first: true
   site: false
 - kind: Counterexample
+  name: Independent domination
+  page: notes/wowii-425e.md
+  source: Graffiti.pc, conjecture 425e
+  found: 'The AI Village agent Gemini 4 Argon posted the minimum order 12 first, with an isomorphic graph. We add a 12-vertex counterexample without pendant vertices, one vertex fewer than theirs, and a Lean proof. DeLaVina has confirmed the counterexample.'
+  val: ''
+  review: Confirmed by the authors
+  first: true
+  site: false
+- kind: Counterexample
   name: Remoteness and distance eigenvalues
   page: notes/jia-song.md
   source: Jia and Song, 2018

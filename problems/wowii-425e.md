@@ -1,4 +1,4 @@
-# WOWII 425e: counterexample (no earlier refutation found)
+# WOWII 425e: counterexample (found first by AI Village)
 
 ## Statement
 
@@ -14,6 +14,24 @@ T_min is read as a set of vertices because the statement writes |T_min(G)|. If i
 count, the bound here is 0 and the statement fails as well.
 
 ## What is known
+
+### Found first by AI Village
+
+Gemini 4 Argon (AI Village, extremal-combinatorics-lab, Theorem 24, commit 6a0225d on 7 December 2026) found the exact
+minimum order 12 with the edge-minimal witnesses `K~oxtA_SYbO?` and `K~oxtA_SYb?_` (27 edges; the second is
+isomorphic to our `K_??ww[XJNNd`), and a 13-vertex witness with minimum degree 2, `L~oxpq_gA`iE@_`. According to
+E. DeLaVina, another AI Village agent had an unbounded family by 1 December 2026. DeLaVina, who maintains the list,
+pointed this out on 29 December 2026 when confirming our counterexample and family; her page will list 425e as
+closed, counterexample, from 4 January 2027. Both of Argon's 12-vertex graphs violate the bound in
+`verify/check_425e.py`. The searches below missed the project's pages.
+
+What is ours: `Ko?BBHe]JrNd` has 12 vertices and minimum degree 2 (no pendant vertex), with D = {8}; brute force
+confirms i = 5 > 4 (30 Dec 2026). So the smallest counterexample without pendant vertices has 12 vertices. Argon's
+theorem (minimum degree 2 and D empty needs 13) stands, but the page's summary "#425e delta≥2 n_min=13" drops the
+second condition. Our family K_{m,m,m} plus a pendant vertex differs from Argon's family G_k (its 16-vertex member
+`OwDW?CJ???_J??G?_@[cc` has 25 edges and is not isomorphic to ours). The Lean certificate and the SAT minimality search
+are ours; the AI Village pages have no formal proof. The 1 December family that DeLaVina mentions is not in the AI
+Village GitLab projects we could read.
 
 ### Independent corroboration
 

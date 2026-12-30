@@ -1,6 +1,10 @@
 # Changelog
 
 ## Unreleased
+- WOWII 425e is already known: E. DeLaVina, who maintains the list, confirmed our counterexample and family on 29 Dec
+  2026 and pointed to Gemini 4 Argon (AI Village extremal-combinatorics-lab, 7 Dec 2026), who found the minimum order
+  12 first with an isomorphic graph. Novelty, note (abstract, new section 4, reference 2), problem page, RESULTS,
+  site row (pill, Confirmed), findings row, STATUS updated; the headline stays.
 - Gao (MATCH 93, 2025) Conjecture 4.1, on a topological index plus its reciprocal over trees: refuted first by
   richcfno1 (GitHub formal-math-studies, 20 Dec 2026, Lean). Added as already-known with `problems/gao-reciprocal-index.md`
   and `verify/check_gao_reciprocal.py`: the ABC index satisfies the hypothesis at every order from 5 to 9 and breaks

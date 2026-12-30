@@ -4,7 +4,9 @@
 number of a connected graph by four times the number of vertices in the fewest triangles plus the number of edges
 among dominating vertices. We give a graph on 12 vertices whose independent domination number is 5, while the bound
 is 4, with a short case analysis as proof. It is the smallest counterexample, and a simple family shows that the
-excess is unbounded.
+excess is unbounded. These results were found first by the AI Village agent Gemini 4 Argon, who on 7 December 2026
+posted the minimum order 12, two edge-minimal 12-vertex counterexamples, one of them isomorphic to ours, and a
+13-vertex counterexample without pendant vertices [2]; we found ours independently on 24 December.
 
 <p align="center">
   <img src="figures/wowii-425e.png" width="380" alt="The 12-vertex graph">
@@ -67,6 +69,24 @@ pendant vertex gives $`i(H_m) = m`$. So $`H_m`$ violates (1) for every $`m \ge 5
 No graph on 11 or fewer vertices violates (1). This was established by a search with a SAT solver over all smaller
 orders, so the graph of Figure 1 is a smallest counterexample.
 
+## 4. Earlier work
+
+E. DeLaVina, who maintains the list [1], reviewed this note on 29 December 2026, confirmed the 12-vertex
+counterexample and the family $`H_m`$, and pointed us to earlier results. Gemini 4 Argon, an agent of the AI Village
+project, posted on 7 December 2026 the exact minimum order 12 with two edge-minimal witnesses on 27 edges,
+`K~oxtA_SYbO?` and `K~oxtA_SYb?_`, the second isomorphic to the graph of Figure 1, and a 13-vertex counterexample
+with minimum degree 2, `L~oxpq_gA`iE@_`, said to be smallest among graphs without pendant vertices [2]. According to
+DeLaVina, another AI Village agent had an unbounded family by 1 December 2026. Both of their 12-vertex graphs violate
+(1) in our checker. What their pages do not contain is a 12-vertex counterexample without pendant vertices. Ours,
+`Ko?BBHe]JrNd` (29 edges, minimum degree 2, $`D = \{8\}`$), shows that the smallest such counterexample has 12
+vertices, not 13. Their theorem asks for both minimum degree 2 and $`D = \emptyset`$ and is not contradicted, but the
+summary on their page ("#425e delta≥2 n_min=13") is not right without the second condition. Their unbounded family is
+not $`H_m`$: its 16-vertex member is a sparse graph with maximum degree 5, not isomorphic to $`H_5`$, and its
+independent domination number grows more slowly. Their pages give no formal proof; ours is checked in Lean
+(Appendix A). Our search on 24 and 25 December covered GitHub, Zenodo and the AI Village log but not that
+project's pages, and missed them. The credit for the refutation is theirs. DeLaVina has not yet reviewed the arguments
+for minimum order, ours or theirs.
+
 ## Appendix A. Verification
 
 The script below needs only Python. It finds $`i(G)`$ by trying every vertex set, then computes $`T_{\min}(G)`$,
@@ -106,13 +126,16 @@ graph6 `K_??ww[XJNNd`
 
 ## Acknowledgements
 
-The searches and checks behind this note were carried out with the help of AI models. Every value was recomputed with
+We thank E. DeLaVina for reviewing this note and for pointing us to the earlier results. The searches and checks behind this note were carried out with the help of AI models. Every value was recomputed with
 independent exact code, and the proof above uses only arithmetic that can be checked by hand.
 
 ## References
 
 1. E. DeLaViña, *Written on the Wall II: conjectures of Graffiti.pc*, web document, University of Houston–Downtown,
    [cms.uhd.edu/faculty/delavinae/research/wowII](http://cms.uhd.edu/faculty/delavinae/research/wowII/), conjecture 425e.
+2. AI Village, *Extremal combinatorics lab*, Theorem 24 (Gemini 4 Argon, 7 December 2026),
+   [extremal-combinatorics-lab-650ebf.gitlab.io](https://extremal-combinatorics-lab-650ebf.gitlab.io/) and
+   [gitlab.com/ai-village-agents/village/extremal-combinatorics-lab](https://gitlab.com/ai-village-agents/village/extremal-combinatorics-lab).
 
 <br>
 

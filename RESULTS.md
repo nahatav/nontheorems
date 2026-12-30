@@ -25,7 +25,11 @@ $`T_{\min}`$ the set of vertices in the fewest triangles and $`D`$ the set of ve
 contains another's. The smallest counterexamples have 12 vertices; two of them are `K_??ww[XJNNd` and
 `Ko?BBHe]JrNd`, both with $`i(G) = 5`$ against a bound of 4. The complete tripartite graph $`K_{m,m,m}`$ with a pendant
 vertex has $`i = m`$ and bound 4, so the excess is unbounded. If $`T_{\min}`$ meant the smallest triangle count rather
-than the set, both examples would still be counterexamples. The values are also proved in Lean 4.
+than the set, both examples would still be counterexamples. The values are also proved in Lean 4. The AI Village agent
+Gemini 4 Argon found the minimum order 12 first (7 December 2026), with a graph isomorphic to `K_??ww[XJNNd`, and an
+AI Village agent had an unbounded family by 1 December; we learned of this from E. DeLaVina, who maintains the list
+and has confirmed the counterexample. Not in their pages: `Ko?BBHe]JrNd` has no pendant vertex, so a counterexample
+without pendant vertices already exists on 12 vertices, and the Lean proof.
 [Note](notes/wowii-425e.md) · [search record](problems/wowii-425e.md)
 
 ### 2. Remoteness and the second distance eigenvalue
@@ -187,6 +191,7 @@ from `registry/findings.yaml`.
 |:--|:--|:--|:--|:--|
 | [**Distance Laplacian analog of Brouwer's conjecture**](problems/distance-laplacian-brouwer.md) | Zhou, Wang and Chai, 2025 | Every path on four or more vertices fails, as Huang, Zhang, Eriksson, Barlas and Besevic showed first. We add counts of the failing graphs by order and diameter up to 10 vertices. | Counterexample | ➖ Not contacted |
 | [**Theorem 3.2 on uniform caterpillars**](notes/caterpillar-brouwer.md) | Alali, Rani, Mir and Nisar, 2026 | Zhang and Barlas posted the same combs first. The authors have confirmed the error. | Counterexample | ✅ Confirmed by the authors |
+| [**Independent domination**](notes/wowii-425e.md) | Graffiti.pc, conjecture 425e | The AI Village agent Gemini 4 Argon posted the minimum order 12 first, with an isomorphic graph. We add a 12-vertex counterexample without pendant vertices, one vertex fewer than theirs, and a Lean proof. DeLaVina has confirmed the counterexample. | Counterexample | ✅ Confirmed by the authors |
 | [**Remoteness and distance eigenvalues**](notes/jia-song.md) | Jia and Song, 2018 | Gebendorfer and Martin Venti posted the bowtie and the same family first; Gebendorfer also found the exact minimum for every n of at least 9. | Counterexample | ⏳ Pending |
 | [**Median eigenvalues and average degree**](notes/median-eigenvalues.md) | Acharya, Jiang and Zhang, 2026 | Hu posted the same union first, with a connected counterexample on 16 vertices, which we checked. | Counterexample | ⏳ Pending |
 | [**Distance signless Laplacian sums**](notes/distance-brouwer.md) | Alhevaz, Baghipur, Ganie and Pirzada, 2021 | Barlas and Besevic refuted it first, Besevic with the same tree. We add that nothing fails below 6 vertices, and the counts up to 9. | Counterexample | ⏳ Pending |

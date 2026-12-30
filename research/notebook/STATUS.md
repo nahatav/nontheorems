@@ -71,7 +71,7 @@ q1 - chi <= (3n-8)/2 (He, Jin and Zhang 2013). Small exceptions only: pi - Ra <=
 ## Counterexamples
 | Problem | Result | Novelty | Evidence |
 |---|---|---|---|
-| WOWII 425e | FALSE: smallest counterexample has 12 vertices (computer-assisted), and an infinite family on which the excess is unbounded | no earlier refutation found | [note and proof](../../problems/wowii-425e.md), `verify/check_425e.py` |
+| WOWII 425e | FALSE: smallest counterexample has 12 vertices (computer-assisted), and an infinite family on which the excess is unbounded | found first by Gemini 4 Argon (AI Village, 7 Dec 2026); confirmed by DeLaVina, 29 Dec | [note and proof](../../problems/wowii-425e.md), `verify/check_425e.py` |
 | Eigenvalues in (-1,0) and n-(G)+n-(co-G), arXiv 1709.04009 | Conjectures already withdrawn by their authors (counterexample on 31 vertices). NEW here: smallest counterexample has 12 vertices, and no constant below the trivial one can work | no earlier source found for either statement; proof not reviewed | [note and proof](../../problems/inertia-interval.md), `verify/check_inertia_small.py`, `verify/check_planes.py` |
 | Borg's star conjectures for partitions (arXiv 1304.6563) | Already refuted by arXiv 2610.01747. NEW here: first failures are (29,8) for fixed length, apart from (8,3), and n = 57 for any length | no earlier statement found | [notes](../../problems/intersecting-partitions.md), `verify/check_partition_minimality.py` |
 | WOWII 154, 267, 281, 287, 308, 399b, 401b, 422c, 425d | FALSE, found again here by hand | already published by others | [table](../../problems/wowii-rediscovered.md), `verify/wow2_independent.py` (all but 154 and 401b), [154](../../problems/wowii-leftovers.md) with `verify/check_154.py` |

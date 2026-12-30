@@ -6,10 +6,10 @@ Generated from `registry/conjectures.yaml` by `python -m nontheorems tables`. Do
 |:--|:--|
 | **Conjecture** | For a connected graph G, i(G) <= 4|Tmin(G)| + |E(G[D])|, where D is the set of neighbour dominators. |
 | **Source** | [WOWII 425e](http://cms.uhd.edu/faculty/delavinae/research/wowII/) |
-| **Finding** | Counterexample with 12 vertices, the smallest possible; the bound can fail by any amount. |
-| **Novelty** | new |
+| **Finding** | Counterexample with 12 vertices, the smallest possible; the bound can fail by any amount. Found first by AI Village (7 Dec 2026). |
+| **Novelty** | already-known |
 | **Checked by** | Lean kernel; SAT for minimality |
-| **Prior-work search** | 2026-12-24: WOWII page, arXiv, web, GitHub code, GitHub issues, Zenodo, AI Village log. Nothing earlier found |
+| **Prior-work search** | 2026-12-30: WOWII page, arXiv, web, GitHub code, GitHub issues, Zenodo, AI Village log, AI Village GitLab. Found: Gemini 4 Argon, AI Village extremal-combinatorics-lab (gitlab.com/ai-village-agents/village/extremal-combinatorics-lab, Theorem 24, commit 6a0225d, 7 Dec 2026), pointed out by E. DeLaVina on 29 Dec 2026 |
 | **Review** | ⏳ Pending |
 | **Objects** | `K_??ww[XJNNd`, `Ko?BBHe]JrNd` |
 

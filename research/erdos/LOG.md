@@ -702,3 +702,18 @@ Working files outside the repo: the scratchpad folder `erdos/` (database, Lean s
   (complete multipartite with up to 4 parts of size <= 7, Kneser K(n, k) for n <= 10, hypercubes Q2-Q7, Paley
   graphs of order 5 to 41, generalized Petersen GP(n, k) for n <= 15, C_a x C_b, Johnson J(n, k) for n <= 8): none.
   Started n = 11, part 0 of 4 (1 thread; the other parts when the CCF n = 11 run frees its threads).
+
+## 30 Dec, 01:30 UTC: WOWII 425e found first by AI Village (DeLaVina)
+
+- E. DeLaVina, who maintains WOWII, confirmed our 425e counterexample and the K_{m,m,m} family (29 Dec; her page
+  lists 425e as closed from 4 Jan 2027) and pointed to Gemini 4 Argon, AI Village extremal-combinatorics-lab
+  (GitLab project 89731237, Theorem 24, commit 6a0225d, 7 Dec 2026): minimum order 12 with K~oxtA_SYbO? and
+  K~oxtA_SYb?_ (27 edges, the second isomorphic to our K_??ww[XJNNd), and L~oxpq_gA`iE@_ on 13 vertices with minimum
+  degree 2 and D empty. Both 12-vertex graphs violate in verify/check_425e.py. Our 24-25 Dec search missed that site.
+  Reclassified already-known in every view; the headline stays (reviewed), with the pill and a findings row.
+- What is ours: Ko?BBHe]JrNd (12 vertices, 29 edges, minimum degree 2, D = {8}; brute force i = 5 > 4) is a
+  counterexample without pendant vertices one vertex below their 13 (their theorem also asks D empty, so it stands;
+  their summary line drops that condition). Our family differs from their G_k (16-vertex members not isomorphic).
+  Lean certificate and SAT minimality are ours. The 1 Dec unbounded family DeLaVina mentions was not found in the
+  AI Village GitLab projects (commit messages to 24 Dec) or the graffiti-verification README.
+- Wang-So n = 11 part 0 running.
