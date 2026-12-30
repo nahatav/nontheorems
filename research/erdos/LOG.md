@@ -897,3 +897,28 @@ with 8 and 10 vertices it agrees with recomputing every G + uv from scratch. Abo
   near-complete blocks, R(6,2), K6-e with K7-e, and R(7,2), with largest changes +0.0044, +0.0035 and +0.0028.
 - Simulated annealing by edge toggles (dense starts, 12 to 14 vertices): best +0.0075 within minutes, then stuck; with
   degrees held in [3, 5] it stalled near +0.03 and did not rediscover R(5,3) at 15 vertices, so it was stopped.
+
+## 30 Dec, 10:00 UTC: WOWII, every graph on 11 vertices; leaves-and-core search for 392e, 392f and 395a
+
+Prior work, four searches on 30 Dec (DeLaViña's register JSON at uhd.edu, formal-conjectures, Palomar, Zenodo, GitHub,
+AI Village GitLab): almost every WOWII entry still marked open has a public resolution. Proved by others: 111, 137, 144,
+177, 182, 183, 213 (complement reading), 298, 372, 384b, 392b, 392d, 434d, 434e. Refuted by others: 180 (81 vertices),
+389a floor reading (11), 392e (14), 392f (31), 395a (15), 399c (11), 402 (11), 422a (32). 398 and 435 fail on 5 and 4
+vertices as printed. Only 389a under the ceiling reading (and 4 | n) is open, and the least orders of 392e (12 to 14),
+392f, 395a and 422a are unknown.
+
+- `src/wowii/wow14.cpp`: exact slacks of 111, 177, 180, 182, 183, 384b, 392e, 392f, 395a, 399c, 402, 434d and 434e (subset
+  dynamic programming for the domination numbers, independence and induced bipartite sets; `val14.py` recomputes them
+  with networkx, 0 mismatches on 141 graphs). On all 1,006,700,565 connected graphs with 11 vertices (the count of OEIS
+  A001349): 402 fails on exactly 555 graphs, the count reported by others; 399c on two, `J?AAD?c{Ds?` (AI Village's) and
+  `J?bMT]nneZ_`; every other slack has minimum 0. So 392e, 392f and 395a have no counterexample on 11 vertices.
+- `src/wowii/cmcore.cpp`: a graph with leaves is a core H (the graph without its leaves) with leaves attached. Leaves lie
+  in every 2-dominating set, so gamma_2(G) = l + f(H, t), where t(v) = min(leaves at v, 2), and the right-hand sides of
+  392e, 392f and 395a are at least l + mu(H). A core is skipped when f(H, t_min) <= mu(H). Every core on at most 10
+  vertices (11,716,571 at 10), extended to at most 14 vertices (15 for cores on at most 9): no counterexample to 392e or
+  392f; for 395a one 15-vertex graph, `N?bB`po_C?O?_?_?O??`, the order of the smallest published one.
+- Running: 389a on all 11-vertex graphs under both readings (`src/wowii/p389.cpp`; it finds all five published
+  floor-reading counterexamples and agrees with the general program on 323,614 graphs); every 11-vertex core with one
+  leaf, which covers all 12-vertex graphs with a leaf (392f with minimum degree at least 2 is proved, Palomar
+  PALOMAR-2026-12-12-000003); and an independent check of that case, `src/wowii/ind392f.cpp`, which removes one leaf
+  instead (it agrees with `wow14` on all 217,170 graphs with 10 vertices and a leaf).
