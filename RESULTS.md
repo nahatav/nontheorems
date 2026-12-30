@@ -165,7 +165,7 @@ Pending once the authors have been written to, and Not contacted if nobody has w
 <!-- findings-table:start -->
 | Statement | Source | What we found | Kind | Review |
 |:--|:--|:--|:--|:--|
-| [**Mean subtree order under edge addition**](notes/cameron-mol-necklace.md) | Cameron and Mol, 2021 | A 4-regular graph on 15 vertices, three copies of K5 minus an edge joined in a ring, in which every added edge lowers the mean subtree order. Nistal disproved the conjecture first with a 22-vertex graph. Rings of the same kind give counterexamples of degrees 3 to 6. | Smaller example | ➖ Not contacted |
+| [**Mean subtree order under edge addition**](notes/cameron-mol-necklace.md) | Cameron and Mol, 2021 | A 4-regular graph on 15 vertices, three copies of K5 minus an edge joined in a ring, in which every added edge lowers the mean subtree order. Nistal disproved the conjecture first with a 22-vertex graph. Rings of the same kind give counterexamples of degrees 3 to 6. | Smaller example | ⏳ Pending |
 | [**Cubic graphs without connected 9-partitions**](notes/cubic-s-partitions.md) | Barát, Blázsik, Máčajová and Mazák, 2026 | A cubic 2-edge-connected graph on 30 vertices whose 45 edges cannot be split into five connected 9-edge pieces, a ring of three of the authors' own blocks. Their construction for 9 has at least 198 vertices. | Smaller example | ⏳ Pending |
 | [**Laplacian spectral radius bounds**](problems/laplacian-radius-bounds.md) | Brankov, Hansen and Stevanović, 2006 | 21 bounds already refuted with 12 or more vertices first fail at 10, the smallest possible. | Smallest counterexamples | ⏳ Pending |
 | [**Distance Laplacian eigenvalues, Conjecture 5.3**](notes/aouchiche-hansen.md) | Aouchiche and Hansen, 2013 | At 5 vertices a spider ties the path, which was claimed to be the only maximiser. At 4 vertices the star beats the path, so the bound itself fails there, perhaps a misprinted range. | Wrong equality case | ⏳ Pending |
@@ -175,7 +175,7 @@ Pending once the authors have been written to, and Not contacted if nobody has w
 | [**r-good primes for coloured partitions**](notes/rgood-primes.md) | arXiv 2612.35186, 2026 | Every prime from 61 to 397 is r-good for r = 2 to 5, each with a certificate. The authors' list stops at 59. | Proof | ☑️ Acknowledged by the authors |
 | [**Hamilton paths in vertex-transitive graphs**](problems/dupuis-wagon.md) | Dupuis and Wagon, 2015 | No counterexample among 1,409 graphs up to 306 vertices. The published check stopped at 31. | Range checked | ➖ Not contacted |
 | [**Trees with a vertex of degree 4 are not e-positive**](problems/dsw-trees-e-positivity.md) | Dahlberg, She and van Willigenburg, 2020 | Every tree to 24 vertices. The published check stopped at 21 (Li, 2025). | Range checked | ➖ Not contacted |
-| [**Locally irregular colourings of snarks**](problems/snarks-local-irregularity.md) | Botler and Lomenha, 2026 | Every snark of girth at least 4 to 24 vertices. The published check stopped at 20. | Range checked | ➖ Not contacted |
+| [**Locally irregular colourings of snarks**](problems/snarks-local-irregularity.md) | Botler and Lomenha, 2026 | Every snark of girth at least 4 to 24 vertices. The published check stopped at 20. | Range checked | ⏳ Pending |
 | [**r-dynamic colourings of planar graphs**](problems/december-2026.md#dynamic-colourings-of-planar-graphs-arxiv-261215099-conjecture-1) | Song, Fan, Chen, Sun and Lai, 2014 | Every connected planar graph to 11 vertices, at every r. | Range checked | ➖ Not contacted |
 <!-- findings-table:end -->
 

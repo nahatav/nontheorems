@@ -858,3 +858,5 @@ Working files outside the repo: the scratchpad folder `erdos/` (database, Lean s
   can link to it; the old heading stays on the December page. Emails sent 30 Dec 04:38–04:42 UTC (Caporossi,
   Stevanović, Belhaiza, the cops follow-up): those results are now Pending. The hourly timer was stopped at the
   user's request.
+- Emails sent 30 Dec 04:49 and 04:53 UTC: Botler (snark page) and Cameron and Mol (the 15-vertex ring); links
+  checked. Both now Pending. DeLaVina thanked for confirming 425e (UCSD).

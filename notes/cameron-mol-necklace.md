@@ -1,7 +1,7 @@
 <h1 align="center">A 15-vertex graph in which every added edge lowers the mean subtree order</h1>
 
 <!-- status:start -->
-*Status.* Not peer reviewed. Checked by an exact computation, and every value again by separately written code. Authors' review: not contacted. We found no earlier publication of this result. See [how far to trust these results](../docs/trust.md).
+*Status.* Not peer reviewed. Checked by an exact computation, and every value again by separately written code. Authors' review: pending. We found no earlier publication of this result. See [how far to trust these results](../docs/trust.md).
 <!-- status:end -->
 
 *Abstract.* Cameron and Mol [1] conjectured that every connected graph that is not complete has a missing edge whose

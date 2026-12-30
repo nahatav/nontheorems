@@ -240,7 +240,7 @@
   source: Cameron and Mol, 2021
   found: 'A 4-regular graph on 15 vertices, three copies of K5 minus an edge joined in a ring, in which every added edge lowers the mean subtree order. Nistal disproved the conjecture first with a 22-vertex graph. Rings of the same kind give counterexamples of degrees 3 to 6.'
   val: '\(n = 15\), against \(n = 22\)'
-  review: Not contacted
+  review: Pending
 - kind: Smaller example
   name: Cubic graphs without connected 9-partitions
   page: notes/cubic-s-partitions.md
@@ -372,7 +372,7 @@
   source: Botler and Lomenha, 2026
   found: Every snark of girth at least 4 to 24 vertices. The published check stopped at 20.
   val: '\(n \le 24\) (published: 20)'
-  review: Not contacted
+  review: Pending
 - kind: Proof
   name: Divisor sums c(2^n) mod 4
   page: problems/arxiv-2612.14686-c6.12.md
