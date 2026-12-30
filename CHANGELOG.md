@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- Paper: counts updated to 129 conjectures examined, 32 false, 26 of them refuted first by others.
 - WOWII 425e is already known: E. DeLaVina, who maintains the list, confirmed our counterexample and family on 29 Dec
   2026 and pointed to Gemini 4 Argon (AI Village extremal-combinatorics-lab, 7 Dec 2026), who found the minimum order
   12 first with an isomorphic graph. Novelty, note (abstract, new section 4, reference 2), problem page, RESULTS,
