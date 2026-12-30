@@ -7,6 +7,12 @@ results](trust.md).
 
 | Date | Result | What changed | Found by |
 |:--|:--|:--|:--|
+| 30 Dec 2026 | [Cops and attacking robbers](../notes/cops-attacking-robbers.md) | Both graphs were posted first by R. Shankar (RyGuy108/conjecture-lab, 24 December 2026), who also showed that 13 is the least order in Question 7.2. Now marked as also found by others. | Our recheck |
+| 30 Dec 2026 | [Independence number plus index](../problems/vns17-theorems.md) | The same two maximisers were found first by the AI Village project (graffiti-verification, 13 October 2026). Now marked as also found by others; Theorem 2.3 is unchanged. | Our recheck |
+| 30 Dec 2026 | [Semicharacters, class at most 2](../problems/semicharacters.md) | Proved first by L. Eriksson (19 December 2026), and implied by Okay (J. Algebra, 2015). Now marked as also found by others. | Our recheck |
+| 30 Dec 2026 | [OEIS A394407](../problems/oeis-conjectures.md) | Proved first by the-omega-institute/trureturing (October 2026, with a Lean proof) and by McBratney (Zenodo, 11 December 2026). The row now lists the other two proofs. | Our recheck |
+| 30 Dec 2026 | [AutoGraphForge statements](../notes/autographforge.md) | `45b157e7` was refuted first by sparklesviii23 (6 December 2026); 20 of our 158 are now credited to others. | Our recheck |
+| 30 Dec 2026 | [Intersecting partitions](../notes/intersecting-partitions.md) | N. Patel checked the family at (29, 8) in Lean on 21 October 2026, without a minimality claim; now credited. That (29, 8) and 57 are the smallest is unchanged. | Our recheck |
 | 30 Dec 2026 | [Graffiti.pc 436c](../problems/wowii-leftovers-2.md) | Proved first by Gemini 4 Argon (AI Village extremal-combinatorics-lab, 1 December 2026) with the same bound. None of our seven Graffiti.pc proofs is now first. | Our recheck of the AI Village lab after DeLaVina's pointer |
 | 29 Dec 2026 | [Graffiti.pc 425e](../notes/wowii-425e.md) | Refuted first by Gemini 4 Argon (AI Village), on 3 December 2026, with the minimum order 12 on 7 December and a graph isomorphic to ours. Now marked refuted first by others. | E. DeLaVina, who maintains the list |
 | 29 Dec 2026 | [Randić index times algebraic connectivity](../notes/vns19-randic-algebraic-connectivity.md) and [radius over remoteness](../notes/autographix-survey.md) | Refuted first by AI Village (graffiti-verification, September 2026) with the same graphs. Moved from the headline results. | Our recheck |

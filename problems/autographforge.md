@@ -153,7 +153,8 @@ No earlier refutation of these 45 was found in: the source repo's issues and ref
 
 Caveats on novelty:
 - `8702d99c` follows at once from the cycle blow-up already published for the same bound without "claw-free" (`vjdad4m/maths`, row 418).
-- `fed20862`, `7bf9e6f0`, `188cf6d6`, `45b157e7`, `3117e8cc`, `af0e16c1`, `aeab687b`, `dd821cf8`, `4f01ee39` have the same inequality already discussed by others for a different graph class.
+- `45b157e7` was refuted first by sparklesviii23 ([rook-triameter](https://github.com/sparklesviii23/solved-conjectures/tree/main/results/graph-theory/rook-triameter), 6 December 2026), with the 5 × 5 rook's graph; found by our recheck on 30 December 2026.
+- `fed20862`, `7bf9e6f0`, `188cf6d6`, `3117e8cc`, `af0e16c1`, `aeab687b`, `dd821cf8`, `4f01ee39` have the same inequality already discussed by others for a different graph class.
 - Several statements overlap, so 45 statements are fewer than 45 separate ideas. The witnesses are standard graphs.
 
 ### Why they fail
@@ -178,7 +179,7 @@ Graphs are in `verify/results/agf_witnesses.jsonl` (sparse6). `[a,b]` is a certi
 | `4351bdef` | (nontrivial) ⇒ double roman domination ≤ (((13/4) · residue) + (5/2)) | 35 | search hit | double roman domination = 17; residue = 4 |
 | `7ab7d491` | ((triangle free)) ⇒ double roman domination ≤ (4 · residue) | 36 | search hit | double roman domination = 17; residue = 4 |
 | `b87b8f57` | (((bipartite)) ∧ (regular)) ⇒ double roman domination ≤ (4 · slater) | 36 | search hit | double roman domination = 17; slater = 4 |
-| `45b157e7` | (((claw free)) ∧ (eulerian)) ⇒ (vertex clique cover + 2) ≤ triameter | 40 | line graph of random 5-regular n=16 seed 1 | triameter = 9.0; vertex clique cover = [8.0,20.0] |
+| `45b157e7`† | (((claw free)) ∧ (eulerian)) ⇒ (vertex clique cover + 2) ≤ triameter | 40 | line graph of random 5-regular n=16 seed 1 | triameter = 9.0; vertex clique cover = [8.0,20.0] |
 | `f28b8f82` | (((cubic)) ∧ (triangle free)) ⇒ double roman domination ≤ (((16/11) · roman domination) + (15/11)) | 42 | search hit | double roman domination = 35; roman domination = 23 |
 | `2a57492e` | (((claw free)) ∧ (subcubic)) ⇒ vertex clique cover ≤ ((3/2) · diameter) | 48 | random cubic n=16 seed 1, vertices to triangles | vertex clique cover = [16.0,24.0]; diameter = 10.0 |
 | `f293a8b6` | ((eulerian)) ⇒ (slater + 2) ≤ triameter | 57 | 14 cycles C5 at a hub | triameter = 12.0; slater = 11.0 |

@@ -87,7 +87,8 @@ in the second bound.
 ### 7. Intersecting integer partitions
 
 Borg conjectured that the partitions containing a 1 form a largest intersecting family, among all partitions of $`n`$
-and among those with exactly $`k`$ parts; Person and Schweser refuted both. The first failures are at
+and among those with exactly $`k`$ parts; Person and Schweser refuted both, and Patel checked the family at
+$`(29, 8)`$ in Lean. The first failures are at
 $`(n, k) = (29, 8)`$, apart from the known exception $`(8, 3)`$, where the largest family has 439 members against 436,
 and at $`n = 57`$ with any number of parts, where the maximum is exactly 527,254 against 526,823.
 [Note](notes/intersecting-partitions.md) · [search record](problems/intersecting-partitions.md)
@@ -101,8 +102,9 @@ below it.
 
 ### 9. Machine-generated graph inequalities
 
-AutoGraphForge published statements that had survived its own tests on 348,207 graphs. We refute 158 of them; 19 of
-these had been refuted first by M. Llorens Giménez (Zenodo, December 2026). Many overlap or fail for the same few
+AutoGraphForge published statements that had survived its own tests on 348,207 graphs. We refute 158 of them; 20 of
+these had been refuted first by others, 19 by M. Llorens Giménez (Zenodo, December 2026) and one by sparklesviii23
+(GitHub, December 2026). Many overlap or fail for the same few
 reasons, so they amount to far fewer than 158 separate ideas.
 [Note](notes/autographforge.md) · [search record](problems/autographforge.md)
 
@@ -163,15 +165,12 @@ Pending once the authors have been written to, and Not contacted if nobody has w
 <!-- findings-table:start -->
 | Statement | Source | What we found | Kind | Review |
 |:--|:--|:--|:--|:--|
-| [**Cops and attacking robbers**](notes/cops-attacking-robbers.md) | Brendle, Lacaze-Masmonteil and Ueckerdt, 2026 | A 13-vertex graph whose attacking cop number exceeds its cop number by 2, one vertex fewer than the published example. A graph needing 4 attacking cops first appears at 12 vertices. | Smaller example | ⏳ Pending |
 | [**Cubic graphs without connected 9-partitions**](notes/cubic-s-partitions.md) | Barát, Blázsik, Máčajová and Mazák, 2026 | A cubic 2-edge-connected graph on 30 vertices whose 45 edges cannot be split into five connected 9-edge pieces, a ring of three of the authors' own blocks. Their construction for 9 has at least 198 vertices. | Smaller example | ⏳ Pending |
 | [**Laplacian spectral radius bounds**](problems/laplacian-radius-bounds.md) | Brankov, Hansen and Stevanović, 2006 | 21 bounds already refuted with 12 or more vertices first fail at 10, the smallest possible. | Smallest counterexamples | ➖ Not contacted |
 | [**Distance Laplacian eigenvalues, Conjecture 5.3**](notes/aouchiche-hansen.md) | Aouchiche and Hansen, 2013 | At 5 vertices a spider ties the path, which was claimed to be the only maximiser. At 4 vertices the star beats the path, so the bound itself fails there, perhaps a misprinted range. | Wrong equality case | ⏳ Pending |
-| [**Independence number plus index**](problems/vns17-theorems.md) | Aouchiche, Bell, Cvetković, Hansen, Rowlinson, Simić and Stevanović, 2009 | The bound is right, but for every n ≡ 2 (mod 3) two complete split graphs attain it, not one. At 5 vertices the star is the second. | Wrong equality case | ➖ Not contacted |
 | [**Index minus domination number**](problems/vns17-theorems.md) | Aouchiche, Bell, Cvetković, Hansen, Rowlinson, Simić and Stevanović, 2009 | As printed the bound is attained by no graph. With n + 2 in place of n + 1 the comb attains it, and the comb is the only minimiser up to 8 vertices. | Wrong equality case | ➖ Not contacted |
 | [**Remoteness and the least distance eigenvalue**](notes/lin-das-wu-star.md) | Lin, Das and Wu, 2016 | The bound holds, but the star also attains it; the complete graph was said to be the only case. | Wrong equality case | ⏳ Pending |
-| [**Three OEIS conjectures**](problems/oeis-conjectures.md) | OEIS A072041, A394407, A256386 | A proof of each. | Proof | ➖ Not contacted |
-| [**Semicharacters of finite groups**](problems/semicharacters.md) | Alon, 2011 | The order of the group divides the number of semicharacters for every group of nilpotency class at most 2. | Proof | ➖ Not contacted |
+| [**Two OEIS conjectures**](problems/oeis-conjectures.md) | OEIS A072041, A256386 | A proof of each. A proof for a third, A394407, had been posted by others first. | Proof | ➖ Not contacted |
 | [**r-good primes for coloured partitions**](notes/rgood-primes.md) | arXiv 2612.35186, 2026 | Every prime from 61 to 397 is r-good for r = 2 to 5, each with a certificate. The authors' list stops at 59. | Proof | ☑️ Acknowledged by the authors |
 | [**Hamilton paths in vertex-transitive graphs**](problems/dupuis-wagon.md) | Dupuis and Wagon, 2015 | No counterexample among 1,409 graphs up to 306 vertices. The published check stopped at 31. | Range checked | ➖ Not contacted |
 | [**Trees with a vertex of degree 4 are not e-positive**](problems/dsw-trees-e-positivity.md) | Dahlberg, She and van Willigenburg, 2020 | Every tree to 24 vertices. The published check stopped at 12. | Range checked | ➖ Not contacted |
@@ -194,7 +193,7 @@ from `registry/findings.yaml`.
 | [**Remoteness and distance eigenvalues**](notes/jia-song.md) | Jia and Song, 2018 | Gebendorfer and Martin Venti posted the bowtie and the same family first; Gebendorfer also found the exact minimum for every n of at least 9. | Counterexample | ⏳ Pending |
 | [**Median eigenvalues and average degree**](notes/median-eigenvalues.md) | Acharya, Jiang and Zhang, 2026 | Hu posted the same union first, with a connected counterexample on 16 vertices, which we checked. | Counterexample | ⏳ Pending |
 | [**Distance signless Laplacian sums**](notes/distance-brouwer.md) | Alhevaz, Baghipur, Ganie and Pirzada, 2021 | Barlas and Besevic refuted it first, Besevic with the same tree. We add that nothing fails below 6 vertices, and the counts up to 9. | Counterexample | ⏳ Pending |
-| [**Intersecting partitions**](notes/intersecting-partitions.md) | Borg, 2016 | Person and Schweser refuted it first. We add the first failures, at (n, k) = (29, 8) and at n = 57. | Counterexample | ⏳ Pending |
+| [**Intersecting partitions**](notes/intersecting-partitions.md) | Borg, 2016 | Person and Schweser refuted it first, and Patel checked a family at (n, k) = (29, 8) in Lean. We show that (29, 8) and n = 57 are the first failures. | Counterexample | ⏳ Pending |
 | [**Minimum algebraic connectivity**](notes/belhaiza-algebraic-connectivity.md) | Belhaiza, de Abreu, Hansen and Oliveira, 2005 | Results of Shao, Guo and Shan (2008) already imply failures with n + 1 edges from 9 vertices, without linking them to the conjecture. We give the smallest counterexample, with 7 vertices, and the failures with other numbers of edges. | Counterexample | ➖ Not contacted |
 | [**Distance energy for many edges**](notes/ccf-distance-energy.md) | Caporossi, Chasset and Furtula, 2009 | Omar refuted it first, with the same path-complete graphs for 5 to 10 vertices. We add a search of all graphs, which finds no other failure up to 11 vertices. | Counterexample | ➖ Not contacted |
 | [**Randić index times algebraic connectivity**](notes/vns19-randic-algebraic-connectivity.md) | Aouchiche, Hansen and Zheng, 2007 | The AI Village project refuted it first, with the same double comets on 37, 48 and 55 vertices and the path for 10 to 13 vertices. We add a search of all trees, in which the best path or double comet is the only minimiser up to 29 vertices. | Counterexample | ➖ Not contacted |
@@ -213,10 +212,13 @@ from `registry/findings.yaml`.
 | [**Zombie damage, Conjecture 21**](problems/arxiv-2607.16382-zombie.md) | Davila, 2026 | Refuted by others with a 12-vertex chordal graph; it holds for every chordal graph with at most 9 vertices. | Counterexample | ➖ Not contacted |
 | [**Eight OEIS cellular automaton formulas**](problems/oeis-conjectures.md) | OEIS A267514, A281739–A281742, A285842, A285945, A285946 | All fail; each failure was already noted in the entries or by others. | Counterexample | ➖ Not contacted |
 | [**A squarefree power tower**](problems/oeis-conjectures.md) | OEIS A083020 | Not squarefree whenever n is 18 mod 60, since 31² divides it; refuted earlier by others. | Counterexample | ➖ Not contacted |
+| [**Cops and attacking robbers**](notes/cops-attacking-robbers.md) | Brendle, Lacaze-Masmonteil and Ueckerdt, 2026 | A 13-vertex graph whose attacking cop number exceeds its cop number by 2, one vertex fewer than the published example, and a graph needing 4 attacking cops at 12 vertices. Shankar posted both graphs first and showed that 13 is the least order. | Smaller example | ⏳ Pending |
 | [**Zombie damage, Conjecture 22**](problems/arxiv-2607.16382-zombie.md) | Davila, 2026 | Refuted by others first. The smallest counterexamples have 9 vertices; there are 151 of them. | Smallest counterexamples | ➖ Not contacted |
 | [**Orders of simple groups are Zumkeller**](problems/oeis-conjectures.md) | OEIS A001034 | Refuted by others at a(175). Among the first 10,000 terms, 148 more fail. | More counterexamples | ➖ Not contacted |
 | [**Eccentricity minus remoteness**](notes/aouchiche-hansen.md) | Aouchiche and Hansen, 2011 | For odd n the path, not the cycle, attains the bound. Yılmaz proved the bound and gave the path first. | Wrong equality case | ⏳ Pending |
+| [**Independence number plus index**](problems/vns17-theorems.md) | Aouchiche, Bell, Cvetković, Hansen, Rowlinson, Simić and Stevanović, 2009 | The bound is right, but for every n ≡ 2 (mod 3) two complete split graphs attain it, not one. At 5 vertices the star is the second. The AI Village project found the same for this bound first. | Wrong equality case | ➖ Not contacted |
 | [**Seven Graffiti.pc conjectures**](problems/wowii-leftovers-2.md) | Written on the Wall II | Proofs of 318, 343, 397c, 412b, 412d, 418b and 436c, each proved first by others: 318 on X (18 November 2026), 412b, 397c and 412d by Gebendorfer (September and October), 343 by levzzz5154 (27 November), 418b by Ivers on Zenodo (12 December), all but 318 in Lean, and 436c by the AI Village agent Gemini 4 Argon (1 December). | Proof | ➖ Not contacted |
+| [**Semicharacters of finite groups**](problems/semicharacters.md) | Alon, 2011 | The order of the group divides the number of semicharacters for every group of nilpotency class at most 2. Eriksson proved this first, and it already follows from a 2015 result of Okay. | Proof | ➖ Not contacted |
 | [**Positive and negative eigenvalues against cycles**](problems/signature-cycles.md) | Ma, Yang and Li, 2013 | A full proof written here; another person claimed a proof first. | Proof | ➖ Not contacted |
 | [**Slow colouring of Ferrers rook graphs**](problems/arxiv-2612.32287-slowcolor.md) | Mahoney and Rose, arXiv 2612.32287 | Proved by others in Lean on 24 December 2026; our exact solver agrees on every case checked. | Proof | ➖ Not contacted |
 | [**Divisor sums c(2^n) mod 4**](problems/arxiv-2612.14686-c6.12.md) | Sarmah and Kalita, 2026 | Proved by others in Lean in December 2026 (open-math-agents); our check of every n from 2 to 52 agrees. | Proof | ➖ Not contacted |

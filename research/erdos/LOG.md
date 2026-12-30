@@ -807,3 +807,18 @@ Working files outside the repo: the scratchpad folder `erdos/` (database, Lean s
   Discrete Math. 18(1), 2023), two cops confine the robber on P5-free graphs and on planar graphs to 19 vertices.
   Next: Haynes–Henning on cubic and quartic graphs to about 20 vertices and on gluings of K_{3,3}.
 
+## 30 Dec, 02:30 UTC
+
+- Prior-work audit (agent run; every source then opened and dated here). Earlier sources, now credited everywhere:
+  cops and attacking robbers (R. Shankar, RyGuy108/conjecture-lab, 24 Dec 03:09 UTC, same two graphs, and 13 shown
+  least); VNS17 Theorem 2.2 equality case (AI Village graffiti-verification, kill #394, commit b91fed50, 13 Oct);
+  semicharacters of class at most 2 (L. Eriksson, 19 Dec; implied by Okay, J. Algebra 443 (2015), Prop. 2.3);
+  OEIS A394407 (trureturing issues 15161 and 18591 and Lean PR 19940, Oct; McBratney, Zenodo 25084620, 11 Dec);
+  AutoGraphForge 45b157e7 (sparklesviii23 rook-triameter, 6 Dec; now 20 of 158 credited to others); the (29, 8)
+  partition family in Lean (N. Patel, 21 Oct; no minimality claim, so our smallest-case results stand).
+- Also cited: Gebendorfer's claimed proofs of BHS bounds 44 and 46 (formal-conjectures 7282, 7808; the entry stays
+  open until checked), Shmalo's claimed r = 3 dynamic-colouring bound (Zenodo 25159873), Hughes's census to 15
+  vertices for Dupuis–Wagon. No earlier source was found for Alali Theorem 5.6, Belhaiza, Smith, Wocjan–Elphick at 12
+  vertices, A403966, the other 138 AutoGraphForge statements, VNS17 Theorem 2.3, A072041, A256386, r-good primes,
+  Dupuis–Wagon beyond 31, DSW trees, snarks, cubic 9-partitions or Lin–Das–Wu.
+

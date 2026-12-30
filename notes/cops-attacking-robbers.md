@@ -1,7 +1,7 @@
 <h1 align="center">A 13-vertex graph with cop number 2 and attacking cop number 4</h1>
 
 <!-- status:start -->
-*Status.* Not peer reviewed. Checked by an exact computation, and every value again by separately written code. Authors' review: pending. We found no earlier publication of this result. See [how far to trust these results](../docs/trust.md).
+*Status.* Not peer reviewed. Checked by an exact computation, and every value again by separately written code. Authors' review: pending. Others published this first, and the note credits them. See [how far to trust these results](../docs/trust.md).
 <!-- status:end -->
 
 *Abstract.* In Cops and Attacking Robbers the robber may capture a cop by moving onto it. Question 7.2 of Brendle,
@@ -10,7 +10,8 @@ cop number by at least 2; their example has 14 vertices. This note gives a graph
 attacking cop number 4, and a cubic graph on 12 vertices with attacking cop number 4. Both games were solved exactly by
 two separately written programs, and an exhaustive search shows that no graph on 11 or fewer vertices has attacking cop
 number 4. So the least order of a connected graph with attacking cop number 4 is 12, and the least order asked for in
-Question 7.2 is 12 or 13.
+Question 7.2 is 12 or 13. R. Shankar [2] posted both graphs two days before this note and showed that the least order
+in Question 7.2 is 13.
 
 <p align="center">
   <img src="figures/cops-attacking-robbers.png" width="380" alt="The 13-vertex graph G13">
@@ -123,6 +124,8 @@ independent code.
 
 1. F. Brendle, A. Lacaze-Masmonteil and T. Ueckerdt, *The game of Cops and Attacking Robbers: when the cops need
    backup*, preprint (2026), [arXiv:2612.35905](https://arxiv.org/abs/2612.35905).
+2. R. Shankar, *Least order of a graph needing four cops against an attacking robber*, conjecture-lab (24 December
+   2026), [github.com/RyGuy108/conjecture-lab](https://github.com/RyGuy108/conjecture-lab/tree/main/problems/attacking_robber_small).
 
 <br>
 

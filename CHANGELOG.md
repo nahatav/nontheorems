@@ -1,6 +1,9 @@
 # Changelog
 
 ## Unreleased
+- Credit corrections from a prior-work audit (see docs/corrections.md): cops and attacking robbers, the VNS17 α + λ₁
+  equality case, semicharacters of class at most 2, the OEIS A394407 proof, AutoGraphForge 45b157e7 and the (29, 8)
+  partition family. Earlier claims cited on the BHS bounds 44 and 46, 3-dynamic colouring and Dupuis–Wagon pages.
 - Site: byline with the author and affiliation; buttons Code, Dataset (Hugging Face), Paper (in progress) and
   Contribute; the paper's abstract below the figure; the captions at the ends of sections and the lead paragraph removed.
 - The registry is also a Hugging Face dataset, vnahata/open-search-counterexamples (129 conjectures with status,

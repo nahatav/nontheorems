@@ -62,7 +62,7 @@
   name: Intersecting partitions
   page: notes/intersecting-partitions.md
   source: Borg, 2016
-  found: 'Person and Schweser refuted it first. We add the first failures, at (n, k) = (29, 8) and at n = 57.'
+  found: 'Person and Schweser refuted it first, and Patel checked a family at (n, k) = (29, 8) in Lean. We show that (29, 8) and n = 57 are the first failures.'
   val: ''
   review: Pending
   first: true
@@ -231,8 +231,9 @@
   name: Cops and attacking robbers
   page: notes/cops-attacking-robbers.md
   source: Brendle, Lacaze-Masmonteil and Ueckerdt, 2026
-  found: A 13-vertex graph whose attacking cop number exceeds its cop number by 2, one vertex fewer than the published example. A graph needing 4 attacking cops first appears at 12 vertices.
+  found: 'A 13-vertex graph whose attacking cop number exceeds its cop number by 2, one vertex fewer than the published example, and a graph needing 4 attacking cops at 12 vertices. Shankar posted both graphs first and showed that 13 is the least order.'
   val: '\(cc(G) - c(G) = 2\) at \(n = 13\)'
+  first: true
 - kind: Smaller example
   name: Cubic graphs without connected 9-partitions
   page: notes/cubic-s-partitions.md
@@ -280,9 +281,10 @@
   name: Independence number plus index
   page: problems/vns17-theorems.md
   source: Aouchiche, Bell, Cvetković, Hansen, Rowlinson, Simić and Stevanović, 2009
-  found: 'The bound is right, but for every n ≡ 2 (mod 3) two complete split graphs attain it, not one. At 5 vertices the star is the second.'
+  found: 'The bound is right, but for every n ≡ 2 (mod 3) two complete split graphs attain it, not one. At 5 vertices the star is the second. The AI Village project found the same for this bound first.'
   val: '\(\alpha + \lambda_1 = 4k + 2\) twice for \(n = 3k + 2\)'
   review: Not contacted
+  first: true
 - kind: Wrong equality case
   name: Index minus domination number
   page: problems/vns17-theorems.md
@@ -305,20 +307,21 @@
   review: Not contacted
   first: true
 - kind: Proof
-  name: Three OEIS conjectures
+  name: Two OEIS conjectures
   page: problems/oeis-conjectures.md
-  source: OEIS A072041, A394407, A256386
-  found: A proof of each.
-  val: 'all three proved'
+  source: OEIS A072041, A256386
+  found: 'A proof of each. A proof for a third, A394407, had been posted by others first.'
+  val: 'both proved'
   basis: [hand]
   review: Not contacted
 - kind: Proof
   name: Semicharacters of finite groups
   page: problems/semicharacters.md
   source: Alon, 2011
-  found: The order of the group divides the number of semicharacters for every group of nilpotency class at most 2.
+  found: 'The order of the group divides the number of semicharacters for every group of nilpotency class at most 2. Eriksson proved this first, and it already follows from a 2015 result of Okay.'
   val: '\(\lvert G\rvert \mid s(G)\) for class \(\le 2\)'
   review: Not contacted
+  first: true
 - kind: Proof
   name: r-good primes for coloured partitions
   page: notes/rgood-primes.md

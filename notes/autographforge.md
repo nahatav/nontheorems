@@ -9,8 +9,9 @@ each of which held on all 348,207 graphs in its test set. We show that 158 of th
 graph whose invariants are computed by two independent programs. As an example, statement `94a61388` asserts that a
 $`K_4`$-free claw-free graph has connected zero forcing number at most twice its independence number; a graph on 12
 vertices has connected zero forcing number 9 and independence number 4. We give a short proof of this case.
-Nineteen of the 158 had already been refuted by M. Llorens Giménez [2], by paths, cycles and complete bipartite
-graphs; they are marked † in Table 1. We know of no earlier refutation of the other 139.
+Twenty of the 158 had already been refuted: nineteen by M. Llorens Giménez [2], by paths, cycles and complete
+bipartite graphs, and one by sparklesviii23 [3], with the rook's graph; they are marked † in Table 1. We know of no
+earlier refutation of the other 138.
 
 <p align="center">
   <img src="figures/autographforge.png" width="380" alt="A triangle with a triangle hanging from each corner">
@@ -68,7 +69,9 @@ between 12 and 900 vertices.
 After this note first appeared we found that 19 of the statements in Table 1, all from the second round of searching,
 had been refuted earlier by Llorens Giménez [2], who posted 265 refuted AutoGraphForge statements in early December
 2026. The statement identifiers there are computed differently, so the overlap was found by comparing the statements
-themselves. Those 19 are credited to [2] and marked †.
+themselves. Those 19 are credited to [2] and marked †. A later recheck found that `45b157e7` had been refuted on
+6 December 2026 by sparklesviii23 [3], with the 5 × 5 rook's graph and an unbounded family; it is credited to [3] and
+also marked †.
 
 ## Appendix A. Verification
 
@@ -121,7 +124,7 @@ graph6 `KJ?GY?B?[?o@`
 
 ## Appendix B. The 158 statements that fail
 
-<details open><summary>Table 1. Every statement that fails, with the order of the counterexample and the two values on it († refuted earlier in [2])</summary>
+<details open><summary>Table 1. Every statement that fails, with the order of the counterexample and the two values on it († refuted earlier, in [2] or [3])</summary>
 
 | ID | Statement | Vertices | Values on the graph found |
 |---|---|---|---|
@@ -135,7 +138,7 @@ graph6 `KJ?GY?B?[?o@`
 | `4351bdef` | If G is nontrivial, then double Roman domination ≤ 13/4 · residue + 5/2. | 35 | double Roman domination = 17; residue = 4 |
 | `7ab7d491` | If G is triangle-free, then double Roman domination ≤ 4 · residue. | 36 | double Roman domination = 17; residue = 4 |
 | `b87b8f57` | If G is bipartite and regular, then double Roman domination ≤ 4 · slater. | 36 | double Roman domination = 17; slater = 4 |
-| `45b157e7` | If G is claw-free and Eulerian, then vertex clique cover + 2 ≤ triameter. | 40 | triameter = 9; vertex clique cover = [8, 20] |
+| `45b157e7`† | If G is claw-free and Eulerian, then vertex clique cover + 2 ≤ triameter. | 40 | triameter = 9; vertex clique cover = [8, 20] |
 | `f28b8f82` | If G is cubic and triangle-free, then double Roman domination ≤ 16/11 · Roman domination + 15/11. | 42 | double Roman domination = 35; Roman domination = 23 |
 | `2a57492e` | If G is claw-free and subcubic, then vertex clique cover ≤ 3/2 · diameter. | 48 | vertex clique cover = [16, 24]; diameter = 10 |
 | `f293a8b6` | If G is Eulerian, then slater + 2 ≤ triameter. | 57 | triameter = 12; slater = 11 |
@@ -297,6 +300,8 @@ independent exact code, and the proof above uses only arithmetic that can be che
    [arXiv:2609.03478](https://arxiv.org/abs/2609.03478).
 2. M. Llorens Giménez, *graffiti-counterexamples: CPU search and Lean 4 certificates for graph theory conjectures*,
    v1.0.0 (December 2026), [doi:10.5281/zenodo.24862411](https://doi.org/10.5281/zenodo.24862411).
+3. sparklesviii23, *Rook's triameter: a counterexample*, solved-conjectures (6 December 2026),
+   [github.com/sparklesviii23/solved-conjectures](https://github.com/sparklesviii23/solved-conjectures/tree/main/results/graph-theory/rook-triameter).
 
 <br>
 

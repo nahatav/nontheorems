@@ -26,6 +26,11 @@ a theorem; the question is only the equality clause. The same holds for Theorem 
 
 The proof in the paper shows that for fixed α the index is largest exactly for S_{n,α}, and then maximises
 f(a) = a + λ₁(S_{n,a}) over a. So equality holds exactly for the complete split graphs S_{n,a} at which f is largest.
+Earlier work: the AI Village project found the same defect in this bound first ([graffiti-verification](https://gitlab.com/ai-village-agents/village/graffiti-verification), README
+section A.11.5, "kill #394", 13 October 2026), as Conjecture A.598 of the 2006 AutoGraphiX thesis, whose caption names
+the complete split graph with 2n/3 vertices in the stable set. It does not cover Theorem 2.3. Found by our recheck on
+30 December 2026.
+
 Prior work, 29 December 2026: OpenAlex lists 19 works citing the paper, none of them about α + λ₁ by its title, the 2013 survey
 repeats it unchanged, and J. J. Gebendorfer's AutoGraphiX audit (Zenodo,
 [doi:10.5281/zenodo.21843723](https://doi.org/10.5281/zenodo.21843723)) covers only the open rows of Table 1 of the

@@ -8,7 +8,8 @@
 $`k`$ parts, those that contain a part equal to 1 form a largest intersecting family. Person and Schweser [2]
 recently refuted this, with examples at $`(n, k) = (31, 8)`$ and at $`n = 57`$. We determine the smallest
 counterexamples: the conjecture first fails at $`(n, k) = (29, 8)`$, where an explicit intersecting family has 439
-members against 436, and at $`n = 57`$ when the number of parts is free. The first of these has a short counting proof.
+members against 436, and at $`n = 57`$ when the number of parts is free. The first of these has a short counting proof. N. Patel [3] had
+checked the family at $`(29, 8)`$ in Lean before us, without showing that it is the smallest.
 
 <p align="center">
   <img src="figures/intersecting-partitions.png" width="560" alt="The 30 partitions of 29 into 8 parts that contain 2, 3 and 4 but no 1">
@@ -124,6 +125,8 @@ independent exact code, and the proof above uses only arithmetic that can be che
    [arXiv:1304.6563](https://arxiv.org/abs/1304.6563).
 2. Y. Person and T. Schweser, *Intersecting integer partitions: star bounds and counterexamples at every scale*,
    preprint (2026), [arXiv:2610.01747](https://arxiv.org/abs/2610.01747).
+3. N. Patel, *BorgIntersectingPartitions.lean*, proofs (21 October 2026),
+   [github.com/thatnealpatel/proofs](https://github.com/thatnealpatel/proofs/blob/main/Proofs/Combinatorics/BorgIntersectingPartitions.lean).
 
 <br>
 

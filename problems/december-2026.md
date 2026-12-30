@@ -161,8 +161,9 @@ index 4 then bridgeless): 3,835 triangle-free cubic graphs of class 2, of which 
 In Cops and Attacking Robbers the robber may move onto an adjacent cop and remove it. The least number of cops that always
 win is cc(G), and c(G) ≤ cc(G) ≤ min(γ(G), 2c(G)), where γ is the domination number. The paper (Brendle, Lacaze-Masmonteil
 and Ueckerdt) gives a 14-vertex graph with c = 2 and cc = 4. Question 7.2 asks for the least order of a connected graph with
-cc − c ≥ 2, and the text after it asks for the least order of a connected graph with cc = 4. No computation of either
-found (the paper, arXiv 2408.02225, and Brendle's 2025 thesis).
+cc − c ≥ 2, and the text after it asks for the least order of a connected graph with cc = 4. R. Shankar answered both first
+([RyGuy108/conjecture-lab](https://github.com/RyGuy108/conjecture-lab/tree/main/problems/attacking_robber_small), 24 December 2026, two days before this section), with the same
+two graphs, and also showed that 13 is the least order for cc − c ≥ 2. Found by our recheck on 30 December 2026.
 
 `src/cops/cops.c` solves both games exactly by retrograde analysis over all cop positions (cops may pass; cops place first,
 then the robber, who may not attack on placement). `src/cops/cops_check.py` is a separate implementation by an attractor
@@ -201,7 +202,7 @@ vertex joined to 0, 5, 6 and 9, and the edge 10–11 added.
 An r-dynamic (or r-hued) colouring is a proper colouring in which every vertex v sees at least min(r, d(v)) colours on its
 neighbours; χ_r(G) is the least number of colours. Song, Fan, Chen, Sun and Lai (Discrete Math. 2014) conjectured that
 every planar graph has χ_r ≤ r + 3 for r ≤ 2, χ_r ≤ r + 5 for 3 ≤ r ≤ 7, and χ_r ≤ ⌊3r/2⌋ + 1 for r ≥ 8. The cases r ≤ 2
-are proved. For r = 3 the best general bound is 9, and for r ≥ 8 it is about 2r. Gutiérrez and Ugarte (the paper above)
+are proved. For r = 3 the best published bound is 9 (Y. Shmalo claims 8, Zenodo [doi:10.5281/zenodo.25159873](https://doi.org/10.5281/zenodo.25159873), 13 December 2026, not reviewed), and for r ≥ 8 it is about 2r. Gutiérrez and Ugarte (the paper above)
 give planar 3-trees with χ_r = ⌊(3r − 1)/2⌋, meeting the bound for r = 4, 5, 6, 7, 9, and report no computer search.
 
 `src/dec2026/rdyn.c` decides by exact backtracking whether a graph has an r-dynamic colouring with the conjectured number

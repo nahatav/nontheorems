@@ -9,7 +9,7 @@ A **semicharacter** of a finite group G is a function f: G -> C* with f(gh) = f(
 ## What is known
 
 The paper proves it for symmetric and alternating groups, GL(2,q), and unitriangular groups U(n,q) with p > n, and checks all groups of order up to 255 by computer.
-No later proof or counterexample was found (web and GitHub search, 24 December 2026).
+The class-2 case proved below was proved first by L. Eriksson ([alon-semicharacters-nilpotent](https://github.com/lluiseriksson/alon-semicharacters-nilpotent), Theorem 1.1, 19 December 2026), who notes that it already follows from C. Okay, *Colimits of abelian groups*, J. Algebra 443 (2015), [arXiv:1404.3781](https://arxiv.org/abs/1404.3781), Proposition 2.3. Found by our recheck on 30 December 2026. No counterexample is known.
 Outcome here: no counterexample. A proof for all groups of nilpotency class at most 2 (not reviewed by anyone else).
 
 ### Why it looked breakable

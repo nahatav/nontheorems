@@ -46,6 +46,8 @@ Checked by brute force: k < 10^7 gives exactly 67, 68, 521, 641, 664, 668 as cou
 
 Suppose m < p and phi(m)/tau(m) = (p-1)/2. If tau(m) >= 3 then phi(m) >= 3(p-1)/2 >= p for p >= 3, impossible. If tau(m) = 2 then m is prime and m = p. If tau(m) = 1 then m = 1 and p = 3. For p = 2 the only m is 1, and 1 != 1/2.
 
+Proved earlier by others: the-omega-institute/trureturing (issue [18591](https://github.com/the-omega-institute/trureturing/issues/18591), with a Lean proof merged in PR [19940](https://github.com/the-omega-institute/trureturing/pull/19940), October 2026) and M. McBratney (Zenodo, [doi:10.5281/zenodo.25084620](https://doi.org/10.5281/zenodo.25084620), 11 December 2026). Found by our recheck on 30 December 2026.
+
 ### A256386: "all terms > 8 are primes"
 
 x*y + x + y with x, y > 1 means m + 1 is a product of two factors >= 3. The numbers without such a product are 1, 2, 4, 8, primes and doubled primes. So m > 8 is a term exactly when m-1, m, m+2, m+3 are each prime or twice a prime (or 8 = m-1, but 9 is not a term).
