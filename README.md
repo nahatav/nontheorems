@@ -2,16 +2,26 @@
 
 # An Open Search for Counterexamples with AI
 
-[**Paper**](https://nahatav.github.io/nontheorems/paper/) &nbsp;|&nbsp;
-[**Results**](https://nahatav.github.io/nontheorems/#results) &nbsp;|&nbsp;
-[**Dataset**](https://huggingface.co/datasets/vnahata/open-search-counterexamples)
+[![Paper](https://img.shields.io/badge/Paper-PDF-b31b1b?logo=adobeacrobatreader&logoColor=white)](https://nahatav.github.io/nontheorems/paper/)
+[![Project page](https://img.shields.io/badge/Project-Page-1a73e8?logo=googlechrome&logoColor=white)](https://nahatav.github.io/nontheorems/)
+[![Dataset](https://img.shields.io/badge/%F0%9F%A4%97%20Dataset-Hugging%20Face-ffd21e)](https://huggingface.co/datasets/vnahata/open-search-counterexamples)
+[![Notes](https://img.shields.io/badge/Notes-one%20per%20result-34a853?logo=readthedocs&logoColor=white)](notes/README.md)
+[![Lean 4](https://img.shields.io/badge/Lean-4-5e81ac)](verify/README.md)
+[![Code license](https://img.shields.io/badge/Code-Apache%202.0-blue)](LICENSE)
+[![Docs license](https://img.shields.io/badge/Docs-CC%20BY%204.0-lightgrey)](LICENSE-docs)
 
 </div>
 
 This project is an open framework for testing published conjectures beyond the small cases where they were checked. An AI model reads a conjecture and attempts a proof. The step where the proof fails tells an exact computer search what to look for.
 
-Each result has a short [note](notes/README.md) with a script that rechecks it. The results are computer-checked
-and not yet peer reviewed. Results that others published first are credited to them, as recorded in the
+The conjectures come from recent arXiv papers, journal articles and surveys, computer-generated conjecture lists such
+as Written on the Wall II, problem lists and the OEIS. So far 129 have been examined: 33 turned out to be false, 5 were
+proved, and 70 are still open, with the range searched recorded for each. Most of the refutations had already been
+published by others, often only weeks earlier, and those are credited to their authors. Each result has a short
+[note](notes/README.md) written for the authors of the original statement, with the counterexample, a proof that can be
+checked by hand where the result allows one, and a script that rechecks it in seconds. The authors are then asked to
+review it, and the [project page](https://nahatav.github.io/nontheorems/#results) shows where each review stands.
+The results are computer-checked and not yet peer reviewed; every change of credit is recorded in the
 [corrections list](docs/corrections.md).
 
 ## Getting started
