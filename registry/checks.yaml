@@ -10,6 +10,7 @@ notes/aouchiche-hansen.md: {basis: [hand]}
 notes/autographforge.md: {basis: [hand, computation], earlier: part}
 notes/autographix-survey.md: {basis: [hand]}
 notes/belhaiza-algebraic-connectivity.md: {basis: [hand]}
+notes/cameron-mol-necklace.md: {basis: [computation]}
 notes/caterpillar-brouwer.md: {basis: [hand]}
 notes/ccf-distance-energy.md: {basis: [computation]}
 notes/cops-attacking-robbers.md: {basis: [computation]}
@@ -31,6 +32,7 @@ problems/arxiv-2612.14686-c6.12.md: {basis: [computation]}
 problems/arxiv-2612.27900-overpartitions.md: {basis: [computation]}
 problems/arxiv-2612.32287-slowcolor.md: {basis: [computation]}
 problems/december-2026.md: {basis: [computation]}
+problems/snarks-local-irregularity.md: {basis: [computation]}
 problems/distance-laplacian-brouwer.md: {basis: [computation]}
 problems/dsw-trees-e-positivity.md: {basis: [computation]}
 problems/dupuis-wagon.md: {basis: [computation, solver], solver: "Part of the range checked"}

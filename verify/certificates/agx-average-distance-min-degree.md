@@ -10,7 +10,7 @@ Generated from `registry/conjectures.yaml` by `python -m nontheorems tables`. Do
 | **Novelty** | new |
 | **Checked by** | Exact; every minimum degree from 6 up |
 | **Prior-work search** | 2026-12-29: web, arXiv, OpenAlex, hexagonmath, GitHub, Palomar, Zenodo, survey arXiv 2310.12777. Found: nothing; the 2009 original was not available |
-| **Review** | ➖ Not contacted |
+| **Review** | ⏳ Pending |
 
 ## Check it
 

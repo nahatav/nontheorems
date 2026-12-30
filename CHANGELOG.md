@@ -1,6 +1,11 @@
 # Changelog
 
 ## Unreleased
+- Cameron and Mol's Conjecture 1.2 (arXiv 1911.05794): a 4-regular counterexample on 15 vertices, three copies of K_5
+  minus an edge joined in a ring, against 22 for Nistal's square of the 22-cycle. New note
+  `notes/cameron-mol-necklace.md` and check `verify/check_cameron_mol_necklace.py` (two exact methods); rings of K_m
+  minus an edge are counterexamples of degrees 3 to 6, and the squares of cycles for every n from 22 to 70
+  (`src/subtree/frontier.py`). The entry is refuted again, as the smallest known.
 - Dahlberg–She–van Willigenburg trees: the published check went to 21 vertices (Li, 2025), not 12; corrected
   everywhere. VNS 17 Theorem 2.3: a 2023 paper writes the comb index with the n + 2 value, now cited.
 - Credit corrections from a prior-work audit (see docs/corrections.md): cops and attacking robbers, the VNS17 α + λ₁

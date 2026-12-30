@@ -835,3 +835,26 @@ Working files outside the repo: the scratchpad folder `erdos/` (database, Lean s
   vertices, so ours (24) is three beyond the published range, not twelve. Updated everywhere.
 - VNS 17 Theorem 2.3: Hu, Lou and Huang (arXiv 2307.15605, 2023) write the comb index with the n + 2 value, without
   noting the misprint; cited on the page.
+
+## 30 Dec, 06:30 UTC
+
+- Cameron–Mol (arXiv 1911.05794, Conj. 1.2): the 4-regular scan on 15 vertices (805,491 graphs, OEIS A006820(15), four
+  parts) found one counterexample, N?`CQGoa``TOPSTOED?, the ring R(5,3) of three copies of K_5 minus an edge. Confirmed
+  exactly by the new frontier program (src/subtree/frontier.py, checked against brute force) and by integer Kirchhoff
+  over the six orbits of missing edges (verify/check_cameron_mol_necklace.py): N = 7,831,428, S = 106,725,798, all
+  75 added edges lower the mean, least drop 0.00986 (edge 0–12). Prior work: Nistal's 22-vertex square of a cycle is
+  the only published counterexample; Schubr checks to 9 vertices; Chen, Wei and Lian (JGT 2023) settle a different
+  conjecture. New note notes/cameron-mol-necklace.md.
+- Rings R(m,k): counterexamples for m = 4, k = 5..10; m = 5, k = 3..8; m = 6, k = 3..6; m = 7, k = 3..5; never k = 2.
+  Mixed rings with blocks 3..8 to 16 vertices (68): only R(5,3).
+- Squares of cycles: the frontier program matches the Colab matrix-tree values for n = 23..28 exactly (N, S and every
+  chord's D); every C_n^2 with 22 <= n <= 70 is a counterexample.
+- Vertex-transitive graphs (Royle–Holt census, Zenodo 4010122) to 21 vertices: none is a counterexample (n = 22 running).
+  Cubic graphs n = 18: 41,301, none. Colab: cubic n = 20 (510,489 graphs, 8 parts) running; it should find R(4,5).
+  5-regular n = 12: 7,848 graphs, none.
+- Wang–So (ELA 2015), a graph with E(G - e) = E(G) for every edge: all 902,884,343 connected graphs on 11 vertices
+  without pendant vertices (= OEIS A004108(11)) checked on Colab, no survivor.
+- Snarks (Botler–Lomenha): the section moved to its own page, problems/snarks-local-irregularity.md, so the author email
+  can link to it; the old heading stays on the December page. Emails sent 30 Dec 04:38–04:42 UTC (Caporossi,
+  Stevanović, Belhaiza, the cops follow-up): those results are now Pending. The hourly timer was stopped at the
+  user's request.

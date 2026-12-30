@@ -73,7 +73,7 @@
   source: Belhaiza, de Abreu, Hansen and Oliveira, 2005
   found: 'Results of Shao, Guo and Shan (2008) already imply failures with n + 1 edges from 9 vertices, without linking them to the conjecture. We give the smallest counterexample, with 7 vertices, and the failures with other numbers of edges.'
   val: ''
-  review: Not contacted
+  review: Pending
   first: true
   site: false
 - kind: Counterexample
@@ -101,7 +101,7 @@
   source: AutoGraphiX survey, 2013
   found: 'The AI Village project refuted all three bounds first, from the 2006 thesis of Aouchiche, with the same 9-vertex graph, the same doubled cycles and the same tree.'
   val: '\(r/\rho = 12/7 > 8/5\)'
-  review: Not contacted
+  review: Pending
   first: true
 - kind: Counterexample
   name: A topological index plus its reciprocal
@@ -235,6 +235,13 @@
   val: '\(cc(G) - c(G) = 2\) at \(n = 13\)'
   first: true
 - kind: Smaller example
+  name: Mean subtree order under edge addition
+  page: notes/cameron-mol-necklace.md
+  source: Cameron and Mol, 2021
+  found: 'A 4-regular graph on 15 vertices, three copies of K5 minus an edge joined in a ring, in which every added edge lowers the mean subtree order. Nistal disproved the conjecture first with a 22-vertex graph. Rings of the same kind give counterexamples of degrees 3 to 6.'
+  val: '\(n = 15\), against \(n = 22\)'
+  review: Not contacted
+- kind: Smaller example
   name: Cubic graphs without connected 9-partitions
   page: notes/cubic-s-partitions.md
   source: Barát, Blázsik, Máčajová and Mazák, 2026
@@ -246,7 +253,7 @@
   source: Brankov, Hansen and Stevanović, 2006
   found: 21 bounds already refuted with 12 or more vertices first fail at 10, the smallest possible.
   val: '21 bounds first fail at \(n = 10\)'
-  review: Not contacted
+  review: Pending
 - kind: Smallest counterexamples
   name: Zombie damage, Conjecture 22
   page: problems/arxiv-2607.16382-zombie.md
@@ -291,7 +298,7 @@
   source: Aouchiche, Bell, Cvetković, Hansen, Rowlinson, Simić and Stevanović, 2009
   found: 'As printed the bound is attained by no graph. With n + 2 in place of n + 1 the comb attains it, and the comb is the only minimiser up to 8 vertices.'
   val: '\(2\pi/(n+2)\), not \(2\pi/(n+1)\)'
-  review: Not contacted
+  review: Pending
 - kind: Wrong equality case
   name: Remoteness and the least distance eigenvalue
   page: notes/lin-das-wu-star.md
@@ -361,7 +368,7 @@
   review: Not contacted
 - kind: Range checked
   name: Locally irregular colourings of snarks
-  page: "problems/december-2026.md#locally-irregular-2-colourings-of-snarks-botler-and-lomenha-arxiv-261237965-conjecture-2-no-counterexample-so-far"
+  page: problems/snarks-local-irregularity.md
   source: Botler and Lomenha, 2026
   found: Every snark of girth at least 4 to 24 vertices. The published check stopped at 20.
   val: '\(n \le 24\) (published: 20)'

@@ -33,6 +33,8 @@ Other findings, written the same way:
 17. [Every prime from 61 to 397 is r-good for r = 2, 3, 4 and 5](rgood-primes.md)
 18. [The path attains two bounds of Aouchiche and Hansen said to be attained only by other graphs](aouchiche-hansen.md)
 19. [The star attains the bound of Theorem 3.2 of Lin, Das and Wu](lin-das-wu-star.md)
+20. [A 15-vertex graph in which every added edge lowers the mean subtree order](cameron-mol-necklace.md), a smaller
+    counterexample to the conjecture of Cameron and Mol, which Nistal disproved first
 
 The notes have not been peer reviewed. The status line at the top of each note says what it rests on and what the
 authors have said; [how far to trust these results](../docs/trust.md) explains it.

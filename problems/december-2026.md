@@ -135,26 +135,8 @@ search.
 
 ## Locally irregular 2-colourings of snarks (Botler and Lomenha, arXiv 2612.37965, Conjecture 2): no counterexample so far
 
-A colouring of the edges is locally irregular if in each colour class adjacent vertices have different degrees. The
-conjecture says that every snark of girth at least 4 has such a colouring with 2 colours. The paper checks every snark
-with at most 20 vertices; a snark here is a bridgeless cubic graph that is not 3-edge-colourable. No later check found.
-
-For a cubic graph, a red/blue colouring is locally irregular exactly when every edge joins two vertices with different red
-degrees, since the blue degree is 3 minus the red degree. `src/snarks/snirr.c` reads connected cubic graphs from nauty's
-geng, keeps the bridgeless ones without a Tait colouring, and searches for such a red set edge by edge. Each colouring
-found is checked again. It reproduces the paper's Table 1 exactly for every order from 10 to 20: at order 20, all 510,489
-connected cubic graphs give 1,388 snarks, 1,295 with a 2-colouring and 93 without, all 93 of girth 3.
-
-| Order | Graphs generated | Snarks of girth ≥ 4 | With a locally irregular 2-colouring |
-|---|---|---|---|
-| 10 to 20 (all girths) | 556,463 cubic | 199 (167 at order 20) | all |
-| 22 (girth ≥ 4) | 1,435,720 triangle-free cubic (the known count) | 1,448 | all |
-| 24 (girth ≥ 4) | 23,780,814 triangle-free cubic (the known count) | 14,059 (1,109 of girth 5) | all |
-
-So Conjecture 2 holds for every snark of girth at least 4 with at most 24 vertices.
-
-The 22-vertex count was redone a second way, with nauty's own filters (`geng -t | pickg -NN4 | pickg -GG2:`, chromatic
-index 4 then bridgeless): 3,835 triangle-free cubic graphs of class 2, of which 1,448 are bridgeless, the same 1,448 snarks.
+Moved to [its own page](snarks-local-irregularity.md): every snark of girth at least 4 with at most 24 vertices has a
+locally irregular 2-colouring.
 
 ## Cops and attacking robbers: a 13-vertex graph with cc − c = 2, and cc = 4 first at 12 vertices (arXiv 2612.35905, Question 7.2)
 

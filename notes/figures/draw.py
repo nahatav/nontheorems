@@ -109,4 +109,17 @@ draw(T, {0: (0, 0), 1: (1, 0), 2: (2, 0), 3: (3, 0), 4: (4, 0), 5: (3, -0.9)}, "
 # Jia-Song: the bowtie, two triangles sharing vertex 0.
 B = nx.Graph([(0, 1), (0, 2), (1, 2), (0, 3), (0, 4), (3, 4)])
 draw(B, {0: (0, 0), 1: (-1, 0.6), 2: (-1, -0.6), 3: (1, 0.6), 4: (1, -0.6)}, "jia-song-bowtie.png", colors={0: INK}, size=(3.4, 2.1))
+# Cameron-Mol: the necklace R(5, 3), three copies of K_5 minus the edge {5i, 5i+1}, with 5i+1 joined to 5(i+1).
+R = nx.Graph()
+for i in range(3):
+    R.add_edges_from(e for e in itertools.combinations(range(5 * i, 5 * i + 5), 2) if e != (5 * i, 5 * i + 1))
+    R.add_edge(5 * i + 1, 5 * ((i + 1) % 3))
+assert nx.is_isomorphic(R, nx.from_graph6_bytes(b"N?`CQGoa``TOPSTOED?"))
+pos = {}
+for i in range(3):
+    c = math.radians(90 - 120 * i); u = (math.cos(c), math.sin(c)); w = (-u[1], u[0])
+    pt = lambda r, s: (r * u[0] + s * w[0], r * u[1] + s * w[1])
+    pos[5 * i] = pt(0.95, 0.55); pos[5 * i + 1] = pt(0.95, -0.55)            # the two ends, of degree 3
+    pos[5 * i + 2] = pt(1.55, 0.42); pos[5 * i + 3] = pt(1.55, -0.42); pos[5 * i + 4] = pt(2.15, 0)
+draw(R, pos, "cameron-mol-necklace.png", colors={v: INK for i in range(3) for v in (5 * i, 5 * i + 1)}, size=(4.2, 4.2))
 print("drawn")

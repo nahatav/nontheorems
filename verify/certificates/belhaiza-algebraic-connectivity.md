@@ -10,7 +10,7 @@ Generated from `registry/conjectures.yaml` by `python -m nontheorems tables`. Do
 | **Novelty** | smallest-known |
 | **Checked by** | Exact; all graphs to 10 vertices |
 | **Prior-work search** | 2026-12-29: web, arXiv, OpenAlex citing works, hexagonmath, GitHub, Zenodo, priorwork tool, Li-Guo-Shiu 2010, Abdi-Ghorbani arXiv 2609.26699. Found: Shao-Guo-Shan 2008 and Li-Guo-Shiu 2010 (EJC 17 R162, Thm 3.1) imply failure at m = n + 1, n >= 9 without citing the conjecture; Biyikoglu-Leydold 2012 still call it a conjecture; no explicit refutation |
-| **Review** | ➖ Not contacted |
+| **Review** | ⏳ Pending |
 
 ## Check it
 
