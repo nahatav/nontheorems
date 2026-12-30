@@ -766,3 +766,11 @@ Working files outside the repo: the scratchpad folder `erdos/` (database, Lean s
   counterexample. Running: circulants on 22 vertices, 4-regular graphs on 13 and 14, cubic graphs 12 to 18.
 - The project figure redesign was stopped at the user's request; the site and paper keep the current figure.
 
+## 30 Dec, 02:30 UTC
+
+- With the user's approval the registry was published as a Hugging Face dataset,
+  huggingface.co/datasets/vnahata/open-search-counterexamples (129 rows, one `test` split, CC BY 4.0): statement,
+  source, status, result and credit, the searched range, witnesses where one object settles a row (11), the check
+  commands (38), page links and the prior-work record. Built by `hf-dataset/build.py` outside the repository; the
+  card repeats the limitations of docs/trust.md and asks users to hold out `result` and `witnesses` when testing.
+

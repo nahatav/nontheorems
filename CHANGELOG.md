@@ -1,6 +1,8 @@
 # Changelog
 
 ## Unreleased
+- The registry is also a Hugging Face dataset, vnahata/open-search-counterexamples (129 conjectures with status,
+  credit, searched ranges, witnesses and check commands).
 - Cameron and Mol's conjecture (arXiv 1911.05794, Conjecture 1.2, open here) was disproved by J. Nistal on 29 Dec 2026:
   in the square of the 22-cycle every added edge lowers the mean subtree order. A separately written matrix-tree count
   (`src/subtree/cycle_square.cpp`) reproduces every count in that note; no circulant to 18 vertices is a
