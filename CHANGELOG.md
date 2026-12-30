@@ -2,7 +2,7 @@
 
 ## Unreleased
 - Site: byline with the author and affiliation; buttons Code, Dataset (Hugging Face), Paper (in progress) and
-  Contribute; the paper's abstract below the figure; the captions at the ends of sections removed.
+  Contribute; the paper's abstract below the figure; the captions at the ends of sections and the lead paragraph removed.
 - The registry is also a Hugging Face dataset, vnahata/open-search-counterexamples (129 conjectures with status,
   credit, searched ranges, witnesses and check commands).
 - Cameron and Mol's conjecture (arXiv 1911.05794, Conjecture 1.2, open here) was disproved by J. Nistal on 29 Dec 2026:
