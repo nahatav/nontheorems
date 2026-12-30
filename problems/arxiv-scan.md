@@ -32,6 +32,10 @@ Equality forces q = (n+1)/2 for odd n, and q = n/2 or n/2 + 1 for even n. Exhaus
 
 Untested, uncovered and finite: 2202.05897 (Rudin-Shapiro autocorrelations), 1012.2928 (uncoverings by spanning trees),
 2612.18870 (bonsai trees), 1609.09684 (planar triangulations), 1602.00935 (tournaments), 1308.6139 (self-complementary graphs), 1712.08666 (Euler numbers mod q).
+Others are working on two of these (GitHub, 30 Dec 2026): 2202.05897 in github.com/VladimirReshetnikov/ProveIt
+(a report on Rudin-Shapiro autocorrelation maximizers), and 1712.08666 in the same repository (secant-number periodicity),
+in github.com/njallskarp/math_source_code_open (euler_preperiod) and in Zenodo 10.5281/zenodo.24636719 (shorter shifts for
+Kurkov's Euler divisor conjecture).
 
 ## Note on 1504.07322
 

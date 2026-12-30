@@ -32,7 +32,18 @@ the signless Laplacian $`Q(G) = D + A`$.
 The case $`k = 1`$ of Conjecture 1.5 follows from a theorem of Fan, Wu and Wang (Proposition 7.4). The bound cannot be
 improved: joining a simplex of $`r - 1`$ vertices to a graph that attains Brouwer's bound, such as a clique $`A`$ of
 $`k`$ vertices joined to an independent set, gives equality (Proposition 7.3). Conjecture 7.1 was proposed after
-computer experiments on small graphs; the paper does not say how far they went. Both are open as far as we know.
+computer experiments on small graphs; the paper does not say how far they went.
+
+D. Garman (Zenodo [10.5281/zenodo.24672171](https://doi.org/10.5281/zenodo.24672171), from 30 November 2026;
+github.com/BeaconLight-Research/alan-lew-conjecture-1-5) claims Conjecture 1.5 for $`r \in \{2, 3, 4, 5\}`$ and every
+$`k`$, and for $`k \le 4`$ in every dimension, with the reductions formalised in Lean 4 and exact certificates for the
+rest; it is not peer reviewed. This covers our checks of Conjecture 1.5 below, which are for $`r = 2, 3`$. Garman also
+disproves the signless analogue of Conjecture 1.5 for complexes (in every dimension $`r \ge 2`$, from a complex with 10
+triangles on 10 vertices at $`k = 2`$; github.com/BeaconLight-Research/spectral-graph-and-simplicial-theorems). For
+graphs, Yuan and Zhang ([arXiv 2609.31355](https://arxiv.org/abs/2609.31355), September 2026) prove the signless
+Brouwer-type bound $`\sum_{i \le k} \lambda_i(Q(G)) \le |E| + \binom{k+1}{2}`$ of Ashraf, Omidi and Tayfeh-Rezaie,
+which is not the signless form of Conjecture 7.1 tested below. Conjecture 7.1 and its signless form are open as far as
+we know (searched 30 December 2026).
 
 ## What we checked
 
