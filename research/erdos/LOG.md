@@ -922,3 +922,49 @@ vertices as printed. Only 389a under the ceiling reading (and 4 | n) is open, an
   leaf, which covers all 12-vertex graphs with a leaf (392f with minimum degree at least 2 is proved, Palomar
   PALOMAR-2026-12-12-000003); and an independent check of that case, `src/wowii/ind392f.cpp`, which removes one leaf
   instead (it agrees with `wow14` on all 217,170 graphs with 10 vertices and a leaf).
+
+## 30 Dec, 18:00 UTC: seven-hour sweep of December arXiv graph conjectures, and the WOWII runs finished
+
+Programs in `src/dec2026/sweep30/` (see its README), run on this machine and on the Colab worker. Every count below is
+the number of graphs `nauty-geng` produced, and the totals match the known counts (for example 1,006,700,565 connected
+graphs on 11 vertices and 7,319,447 connected cubic graphs on 22). Four local loops first ran with an empty order
+because of a quoting mistake and checked nothing; they were rerun and the figures below are from the reruns.
+
+- Kriesell and generalized Kriesell (arXiv 2612.38255, Conjectures A and B; B is already refuted, Zheng and Sun 2024,
+  Cheng, Li and Liu arXiv 2412.12659, Hasanvand arXiv 2505.08131; A is refuted by 2612.38255 itself with graphs of order
+  about 10^36). `tough.cpp` computes exact toughness over all vertex sets and tests every edge deletion;
+  `tough_check.py` is an independent brute force with exact fractions and confirms all 48 graphs in `kriesell_hits.g6`.
+  All connected graphs on at most 11 vertices: no counterexample to A; for B exactly one on 10 vertices (4-regular,
+  t = 4/3) and three on 11 (two 4-regular with t = 3/2, one with minimum degree 6 and t = 5/2). These are the counts
+  Hasanvand reports, so this part is a reproduction. Regular graphs: none for cubic graphs on 10 to 18 vertices; for
+  4-regular graphs 0, 1, 2, 2 and 39 on 9 to 13 vertices (on 13: one with t = 7/5, the Cheng, Li and Liu graph, and 38
+  with t = 3/2); for 5-regular graphs none on 10 and three on 12, all minimally 2-tough (`K?qdV`U}A{Ek`, `K?opvBXrTkMo`,
+  `K?opuIu\fQZG`, the last vertex-transitive). The smallest 5-regular example we found in print has 14 vertices
+  (Hasanvand, Theorem 3.2 and Figure 5); we found no 12-vertex census in the papers read. Sparse ranges with minimum
+  degree at least 3, all with no counterexample: 12 vertices and 18 to 21 edges (967,918 graphs), 13 and 20 to 23
+  (19,110,264), 14 and 21 to 23 (2,142,214), 15 and 23 to 24 (1,752,357), 16 and 24 to 25 (926,407). Stopped at the
+  five-hour limit, partial: 14 vertices with 24 to 25 edges, and cubic graphs on 20 vertices.
+- arXiv 2612.27709, Question 8.7 (a regular graph with no bisection in which every vertex has at least
+  floor((d-1)/2) neighbours in the other class): none among connected d-regular graphs for d = 3 on 12 to 20 vertices,
+  d = 4 on 10 to 15, d = 5 on 10, 12 and 14, d = 6 on 10 to 13, d = 7 on 10 and 12, and d = 8 on 10 to 13. The case
+  d = 7 on 14 vertices did not finish.
+- arXiv 2612.24444, Conjecture 1.6 (every cubic graph has a 2-quasi-bisection): holds for every connected cubic graph on
+  at most 22 vertices (510,489 on 20, 7,319,447 on 22).
+- arXiv 2612.08962, Conjecture 5.5 (no connected well-ve-covered graph with minimum degree at least 2 and girth 8):
+  none on at most 18 vertices (19, 53, 130 and 407 graphs of girth 8 on 15 to 18 vertices). Orders 19 and 20 were
+  still running on the Colab worker at 18:00 UTC.
+- arXiv 2612.45132, Conjecture 1.1 (K_{n/3} joined to an independent set of 2n/3 maximises the Mostar index): on all
+  11,716,571 connected graphs with 10 vertices the largest Mostar index is 126, reached only by K_3 joined to 7
+  independent vertices, as predicted.
+- arXiv 2612.43547, Conjecture 1.2 (a 3-connected cubic graph on 2n vertices has at most L_n + 2 perfect matchings):
+  holds on 2n = 18, 20 and 22 (30,468, 396,150 and 5,909,292 graphs), extending the earlier check to 20. Exactly one
+  equality graph per order: the Moebius ladder on 18 vertices (78) and the prism on 20 (125), as predicted; the one on
+  22 was not identified.
+- arXiv 2612.35997, Conjecture 2 (N_H(T) >= n (d)_t for trees T with t edges and average degree d >= t - 1): holds for
+  all 24 trees with at most 6 edges on every graph with 8 or 9 vertices (12,346 and 274,668), smallest ratio exactly 1.
+- Not reached in the window: the Mostar index on 11 vertices, perfect matchings on 24 vertices, and the primality of
+  the terms of OEIS A402414. A402918 was dropped as a repeat of `src/oeis/a402918.py`.
+- WOWII, the runs listed above as running: 389a under the ceiling reading has no counterexample on 11 vertices; 392f has
+  no counterexample on 12 vertices (all 11-vertex cores with one leaf, with `cmcore.cpp`, together with the proved case
+  of minimum degree at least 2; the independent check `ind392f.cpp` was stopped before it finished); 422a has no
+  counterexample on 11 vertices (`src/wowii/p422.cpp`, all 2000 parts; the smallest published one has 32).

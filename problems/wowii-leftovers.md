@@ -5,7 +5,7 @@
 | 343 | TRUE for all trees (computer-assisted proof below) |
 | 318 | TRUE (hand proof below) |
 | 392d | No counterexample; a sufficient local condition holds for every core with 2-9 vertices (`src/local/w392d.cpp`) |
-| 389a | Floor-quartile version already refuted by others (11 vertices); ceiling version looks true from a counting estimate, not proved |
+| 389a | Floor-quartile version already refuted by others (11 vertices); ceiling version has no counterexample on 11 vertices (`src/wowii/p389.cpp`) and looks true from a counting estimate, not proved |
 | 401a, 448b | Already refuted in the AI Village log |
 | 413b | Fails on P3 and on K_{3,3} minus an edge as posted: probably a transcription error, not counted |
 | 154 | FALSE, already refuted by others: a 15-vertex graph (takumayellow/math-autoresearch p0010; Palomar entry of 28 November 2026; linked from formal-conjectures). Found again here by hand with 24 vertices, see below |
