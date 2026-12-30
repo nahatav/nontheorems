@@ -757,3 +757,12 @@ Working files outside the repo: the scratchpad folder `erdos/` (database, Lean s
 - Colab: Wang–So at 11 vertices (minimum degree 2) moved there, 8 parts; the local 4-thread run was stopped.
 - Project page: pill now "Also found by others"; the basis tags under row names are gone.
 
+## 30 Dec, 01:40 UTC
+
+- Cameron–Mol, smaller counterexample: none among all connected graphs on 10 vertices (11,716,570 non-complete; repo
+  scanner with exit at margin 0.01, so the "bad" count is exact), none among circulants on 19, 20 and 21 vertices
+  (58, 313, 194 classes), none among 4-regular graphs to 12 vertices (`src/subtree/any_graph.cpp`, new). The
+  circulant search finds C_22^2 again at 22 vertices, so the square of the 22-cycle is the smallest circulant
+  counterexample. Running: circulants on 22 vertices, 4-regular graphs on 13 and 14, cubic graphs 12 to 18.
+- The project figure redesign was stopped at the user's request; the site and paper keep the current figure.
+
