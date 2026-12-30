@@ -44,7 +44,8 @@ figure,.code{margin:16px 0 0}
 figcaption{margin-top:10px;font-size:14px;line-height:1.5;color:var(--soft)}
 .links{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-top:16px}
 .links a{display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 16px;border-radius:99px;background:#242424;color:#fff;font-size:15px}
-.links a:hover{background:#000;text-decoration:none}.btn-svg{width:16px;height:16px}
+.links a:hover{background:#000;text-decoration:none}.hf-icon{font-size:15px;line-height:1}
+.byline{margin:14px 0 0;text-align:center;font-size:18px;line-height:1.5;color:var(--ink)}.byline .affil{display:block;font-size:16px;color:var(--soft)}.btn-svg{width:16px;height:16px}
 .fw-img{display:block;width:100%;height:auto}
 table{width:100%;border-collapse:collapse;font-size:16px;line-height:1.4}
 th{padding:0 20px 10px 0;text-align:left;font-size:14px;font-weight:500;color:var(--soft);border-bottom:1px solid #dadce0}
@@ -104,15 +105,20 @@ main{padding-bottom:72px}
 <main>
 <div class="top">
   <h1>An Open Search for Counterexamples with AI</h1>
+  <p class="byline"><span class="author">Valmik Nahata</span><span class="affil">University of California, San Diego</span></p>
   <p class="lead">Most published conjectures have only been checked on small cases. We test them further. An AI model tries to prove each one, and where the proof breaks down, it shows what a counterexample would have to look like. An exact computer search then looks for one. Some results have been confirmed by their authors, and the rest are awaiting review. We welcome checks of our work and suggestions of conjectures to try.</p>
-  <nav class="links"><a href="https://github.com/nahatav/nontheorems"><svg class="btn-svg" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg>Code</a><a href="paper/nontheorems.pdf"><svg class="btn-svg" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6 2h8l6 6v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4c0-1.1.9-2 2-2zm7 1.5V9h5.5zM8 13v2h8v-2zm0 4v2h8v-2z"/></svg>Paper</a><a href="https://github.com/nahatav/nontheorems/blob/main/.github/CONTRIBUTING.md"><svg class="btn-svg" viewBox="0 0 16 16" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M8 2.5v11M2.5 8h11"/></svg>Contribute</a></nav>
+  <nav class="links"><a href="https://github.com/nahatav/nontheorems"><svg class="btn-svg" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg>Code</a><a href="https://huggingface.co/datasets/vnahata/open-search-counterexamples"><span class="hf-icon" aria-hidden="true">&#129303;</span>Dataset</a><a href="paper/nontheorems.pdf"><svg class="btn-svg" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6 2h8l6 6v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4c0-1.1.9-2 2-2zm7 1.5V9h5.5zM8 13v2h8v-2zm0 4v2h8v-2z"/></svg>Paper (in progress)</a><a href="https://github.com/nahatav/nontheorems/blob/main/.github/CONTRIBUTING.md"><svg class="btn-svg" viewBox="0 0 16 16" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M8 2.5v11M2.5 8h11"/></svg>Contribute</a></nav>
 </div>
 
 <section id="about">
   <figure>
     <img class="fw-img" src="framework.png" width="1004" height="542" alt="How it works: conjectures are collected; proof, estimate and search steer each other; a candidate is verified by a separate program and recorded.">
-    <figcaption>How a conjecture moves through the project, from collection to a confirmed result. The <a href="https://github.com/nahatav/nontheorems/blob/main/docs/methods.md">methods</a> describe each step.</figcaption>
   </figure>
+</section>
+
+<section id="abstract">
+  <h2>Abstract</h2>
+  <p>Counterexamples have overturned conjectures that stood for centuries, yet finding them still depends largely on individual insight or on exhaustive computation, which is feasible only for small cases. Here we introduce a method that uses language models to guide the search. A model attempts to prove a conjecture, and the step that it cannot justify identifies a restricted class of candidates, which is then explored by exact computation at sizes far beyond the reach of enumeration. Because counterexamples are verified independently, the results do not depend on the correctness of the model. Combined with exhaustive search and applied to published conjectures across several areas of mathematics, the method has refuted statements that, to our knowledge, were not known to be false, and has extended the verified range of many others. These results suggest that language models can contribute to mathematical discovery even when their proofs fail, by revealing where a conjecture is most vulnerable.</p>
 </section>
 
 <section id="results">
@@ -180,7 +186,6 @@ main{padding-bottom:72px}
         <tr class="slot" data-k="any"><td class="pic"><svg viewBox="0 0 150 110" aria-hidden="true"><path d="M75 12L118 43"/><path d="M118 43L102 95"/><path d="M102 95L48 95"/><path d="M48 95L32 43"/><path d="M32 43L75 12"/><circle cx="75" cy="12" r="5"/><circle cx="118" cy="43" r="5"/><circle cx="102" cy="95" r="5"/><circle cx="48" cy="95" r="5"/><circle cx="32" cy="43" r="5"/><path class="plus" d="M75 46v22M64 57h22"/></svg></td><td class="name"><a href="https://github.com/nahatav/nontheorems/blob/main/.github/CONTRIBUTING.md">Find the next one</a></td><td class="src" colspan="3">Suggest a conjecture or test one yourself</td></tr>
       </tbody>
     </table>
-    <figcaption>Each result is confirmed by <a href="https://github.com/nahatav/nontheorems/blob/main/docs/verify.md">separately written code</a> but not yet peer reviewed, and some were also found by others, who are credited as soon as we learn of it. Names link to the statements, definitions and proofs, and <a href="https://github.com/nahatav/nontheorems/blob/main/RESULTS.md">RESULTS.md</a> has the full list.</figcaption>
   </figure>
 </section>
 
@@ -202,7 +207,6 @@ main{padding-bottom:72px}
       <li><a href="https://github.com/nahatav/nontheorems/blob/main/problems/sullivan-second-neighbourhood.md">Sullivan’s second neighbourhood conjecture</a><div class="bar"><i style="width:46.8%"></i>8 vertices</div></li>
       <li class="more"><a href="https://github.com/nahatav/nontheorems/blob/main/docs/REGISTRY.md">and 60 more open conjectures</a><div class="bar"></div></li>
     </ul>
-    <figcaption>No counterexample has been found up to the size shown. The dotted part is still to be searched, and the <a href="https://github.com/nahatav/nontheorems/blob/main/docs/REGISTRY.md">registry</a> lists every conjecture we track.</figcaption>
   </figure>
 </section>
 
@@ -213,7 +217,6 @@ main{padding-bottom:72px}
 cd nontheorems
 pip install -r requirements.txt
 python -m nontheorems verify --ci</pre>
-    <figcaption>These commands rerun every check. To help, <a href="https://github.com/nahatav/nontheorems/blob/main/.github/CONTRIBUTING.md">suggest a conjecture</a> that one finite object could refute, take an open one further with the <a href="https://github.com/nahatav/nontheorems/tree/main/docs/playbooks">playbooks</a>, or <a href="https://github.com/nahatav/nontheorems/tree/main/notes">review a proof</a>.</figcaption>
   </figure>
 </section>
 
