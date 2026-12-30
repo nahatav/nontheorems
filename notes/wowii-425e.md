@@ -1,5 +1,9 @@
 <h1 align="center">A twelve-vertex counterexample to Graffiti.pc conjecture 425e on independent domination</h1>
 
+<!-- status:start -->
+*Status.* Not peer reviewed. Checked by the Lean proof assistant and a proof that can be checked by hand, and every value again by separately written code. That no counterexample has fewer than 12 vertices rests on a solver whose answers were not independently certified. Authors' review: confirmed. Others published this first, and the note credits them. Earlier work last searched on 30 December 2026. See [how far to trust these results](../docs/trust.md).
+<!-- status:end -->
+
 *Abstract.* Conjecture 425e of the Graffiti.pc list *Written on the Wall II* [1] bounds the independent domination
 number of a connected graph by four times the number of vertices in the fewest triangles plus the number of edges
 among dominating vertices. We give a graph on 12 vertices whose independent domination number is 5, while the bound

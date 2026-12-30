@@ -1,6 +1,13 @@
 # Changelog
 
 ## Unreleased
+- How far to trust the results, shown everywhere: a new page `docs/trust.md` (what the checks cover, what they cannot
+  rule out, how corrections work) and a public `docs/corrections.md` listing every change of credit with its date and
+  who pointed it out. Each result on the project page now has a tag saying what it rests on (Lean, hand proof,
+  computation, or an uncertified solver), from the new `registry/checks.yaml`; each note opens with a generated status
+  line (review, what it rests on, earlier work and when it was last searched). The project page has a new section,
+  the README and the notes index link to the page, and the paper's closing section says that the checking code was
+  written with AI help, that most refutations proved to have been published first, and that corrections are public.
 - Paper: counts updated to 129 conjectures examined, 32 false, 26 of them refuted first by others.
 - WOWII 425e is already known: E. DeLaVina, who maintains the list, confirmed our counterexample and family on 29 Dec
   2026 and pointed to Gemini 4 Argon (AI Village extremal-combinatorics-lab, 7 Dec 2026), who found the minimum order

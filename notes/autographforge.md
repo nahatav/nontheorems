@@ -1,5 +1,9 @@
 <h1 align="center">Counterexamples to 158 AutoGraphForge statements about graph invariants</h1>
 
+<!-- status:start -->
+*Status.* Not peer reviewed. Checked by a proof that can be checked by hand and an exact computation, and every value again by separately written code. Authors' review: pending. Others published part of this first, and the note credits them. Earlier work last searched on 28 December 2026. See [how far to trust these results](../docs/trust.md).
+<!-- status:end -->
+
 *Abstract.* AutoGraphForge [1] publishes machine-generated inequalities and implications between graph invariants,
 each of which held on all 348,207 graphs in its test set. We show that 158 of them are false, each by an explicit
 graph whose invariants are computed by two independent programs. As an example, statement `94a61388` asserts that a

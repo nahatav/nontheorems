@@ -1,5 +1,9 @@
 <h1 align="center">The smallest counterexamples to Borg's conjecture on intersecting partitions</h1>
 
+<!-- status:start -->
+*Status.* Not peer reviewed. Checked by a proof that can be checked by hand and an exact computation, and every value again by separately written code. Authors' review: pending. Others published part of this first, and the note credits them. Earlier work last searched on 24 December 2026. See [how far to trust these results](../docs/trust.md).
+<!-- status:end -->
+
 *Abstract.* Borg [1] conjectured that among the partitions of $`n`$, and among the partitions of $`n`$ into exactly
 $`k`$ parts, those that contain a part equal to 1 form a largest intersecting family. Person and Schweser [2]
 recently refuted this, with examples at $`(n, k) = (31, 8)`$ and at $`n = 57`$. We determine the smallest

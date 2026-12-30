@@ -1,5 +1,9 @@
 <h1 align="center">The star attains the bound of Theorem 3.2 of Lin, Das and Wu</h1>
 
+<!-- status:start -->
+*Status.* Not peer reviewed. Checked by a proof that can be checked by hand, and every value again by separately written code. Authors' review: pending. We found no earlier publication of this result. See [how far to trust these results](../docs/trust.md).
+<!-- status:end -->
+
 *Abstract.* Theorem 3.2 of Lin, Das and Wu [1] bounds the remoteness plus the least distance eigenvalue of a connected
 graph by $`-(d^2 - d)/(2(n-1))`$, where $`d`$ is the diameter, with equality only for the complete graph. This note shows
 that the star $`K_{1,n-1}`$ also attains the bound, for every $`n \ge 3`$: its remoteness plus least distance eigenvalue

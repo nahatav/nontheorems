@@ -1,5 +1,9 @@
 <h1 align="center">An unbalanced double comet against an AutoGraphiX conjecture on the Randić index times the algebraic connectivity</h1>
 
+<!-- status:start -->
+*Status.* Not peer reviewed. Checked by an exact computation, and every value again by separately written code. Authors' review: not contacted. Others published this first, and the note credits them. Earlier work last searched on 29 December 2026. See [how far to trust these results](../docs/trust.md).
+<!-- status:end -->
+
 *Abstract.* Aouchiche, Hansen and Zheng [1, Conjecture 4] conjectured that the product $`R \cdot a`$ of the Randić
 index and the algebraic connectivity, over connected graphs on $`n`$ vertices, is least for the path when
 $`n \le 9`$ and for a balanced double comet, two equal stars joined by a path, when $`n \ge 10`$. On 37 vertices the

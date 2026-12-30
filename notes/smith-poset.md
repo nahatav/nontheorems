@@ -1,5 +1,9 @@
 <h1 align="center">A seven-vertex counterexample to Smith's unimodality conjecture for connected graphs</h1>
 
+<!-- status:start -->
+*Status.* Not peer reviewed. Checked by the Lean proof assistant and a proof that can be checked by hand, and every value again by separately written code. Authors' review: pending. We found no earlier publication of this result. Earlier work last searched on 28 December 2026. See [how far to trust these results](../docs/trust.md).
+<!-- status:end -->
+
 *Abstract.* Conjecture 5.2 of Smith [1] states that every interval in the poset of graphs ordered by induced
 containment, and in its subposet of connected graphs, has a unimodal rank sequence. For all graphs this was already
 known to fail. We show that it fails for connected graphs too: below a graph on 7 vertices, the interval has rank

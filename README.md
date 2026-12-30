@@ -35,7 +35,9 @@ the papers that cite the source, but refutations now often appear first as prepr
 the same week as ours, and a search can miss them. When earlier work turns up, the result is credited to its authors
 and moved to the failures published first by others. This has happened to several results, including the first one,
 conjecture 425e, whose earlier refutation was pointed out by the maintainer of the list. If you know of earlier work on anything here,
-please [open an issue](https://github.com/nahatav/nontheorems/issues).
+please [open an issue](https://github.com/nahatav/nontheorems/issues). [How far to trust these results](docs/trust.md)
+says what the checks cover and what they cannot rule out, and the [corrections list](docs/corrections.md) records
+every change of credit.
 
 ## Check a result
 

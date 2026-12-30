@@ -1,5 +1,9 @@
 <h1 align="center">A twelve-vertex counterexample to the conjectures of Wocjan and Elphick on eigenvalues in (−1, 0)</h1>
 
+<!-- status:start -->
+*Status.* Not peer reviewed. Checked by a proof that can be checked by hand and an exact computation, and every value again by separately written code. Authors' review: pending. Others published part of this first, and the note credits them. Earlier work last searched on 24 December 2026. See [how far to trust these results](../docs/trust.md).
+<!-- status:end -->
+
 *Abstract.* Wocjan and Elphick [1] conjectured that a graph on $`n`$ vertices has at most $`(n-1)/2`$ adjacency
 eigenvalues in the open interval $`(-1, 0)`$, and stated a companion bound for the negative eigenvalues of a graph and
 its complement. They withdrew the note after finding a circulant counterexample on 31 vertices. We give a graph on

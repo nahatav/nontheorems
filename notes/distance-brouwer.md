@@ -1,5 +1,9 @@
 <h1 align="center">A six-vertex tree violating a Brouwer-type bound for the distance signless Laplacian</h1>
 
+<!-- status:start -->
+*Status.* Not peer reviewed. Checked by a proof that can be checked by hand, and every value again by separately written code. Authors' review: pending. Others published this first, and the note credits them. Earlier work last searched on 28 December 2026. See [how far to trust these results](../docs/trust.md).
+<!-- status:end -->
+
 *Abstract.* Alhevaz, Baghipur, Ganie and Pirzada [1] conjectured that the sum of the $`k`$ largest eigenvalues of the
 distance signless Laplacian of a connected graph, other than a path, is at most its Wiener index plus
 $`\binom{k+2}{3}`$. A tree on 6 vertices violates this at $`k = 3`$: the sum exceeds 42.5, while the bound is 42. The

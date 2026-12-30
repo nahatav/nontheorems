@@ -721,3 +721,6 @@ Working files outside the repo: the scratchpad folder `erdos/` (database, Lean s
   order 7 Dec; views corrected. None of the 44 twelve-vertex graph6 strings on their page and none in
   verify_wow2_counterexamples.py is isomorphic to Ko?BBHe]JrNd. Their Theorem 24 (3) says leaf-free means delta >= 2
   and D empty, so our pendant-free 12-vertex graph (D = {8}) does not contradict it.
+- Disclaimers made visible (user request): docs/trust.md, docs/corrections.md, registry/checks.yaml (basis tags on
+  every project-page row, generated status line at the top of every note), a site section, README and notes links,
+  and three sentences in the paper (still 4 pages).

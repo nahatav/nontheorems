@@ -1,5 +1,9 @@
 <h1 align="center">A clique with a short tail against an upper bound on distance energy</h1>
 
+<!-- status:start -->
+*Status.* Not peer reviewed. Checked by an exact computation, and every value again by separately written code. Authors' review: not contacted. Others published this first, and the note credits them. Earlier work last searched on 29 December 2026. See [how far to trust these results](../docs/trust.md).
+<!-- status:end -->
+
 *Abstract.* Caporossi, Chasset and Furtula [1, Conjecture 5] proposed an upper bound on the distance energy of a
 connected graph with $`n`$ vertices and $`m`$ edges, for $`(n-2)(n-3)/2 \le m \le n(n-3)/2`$. The graph
 $`F_9`$, a clique on six vertices with a seventh vertex joined to four of them and a path of two more vertices, has

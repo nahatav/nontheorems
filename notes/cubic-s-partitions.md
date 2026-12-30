@@ -1,5 +1,9 @@
 <h1 align="center">A cubic graph on 30 vertices with no connected 9-partition</h1>
 
+<!-- status:start -->
+*Status.* Not peer reviewed. Checked by an exact computation, and every value again by separately written code. Authors' review: pending. We found no earlier publication of this result. See [how far to trust these results](../docs/trust.md).
+<!-- status:end -->
+
 *Abstract.* An $`s`$-partition of a graph splits its edge set into connected pieces of $`s`$ edges each. Barát,
 Blázsik, Máčajová and Mazák [1] proved that for every $`s \ge 4`$ some simple cubic 2-edge-connected graph whose
 number of edges is divisible by $`s`$ has no $`s`$-partition. For $`s = 9`$ their ring construction has at least 198

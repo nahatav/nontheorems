@@ -34,6 +34,7 @@ Other findings, written the same way:
 18. [The path attains two bounds of Aouchiche and Hansen said to be attained only by other graphs](aouchiche-hansen.md)
 19. [The star attains the bound of Theorem 3.2 of Lin, Das and Wu](lin-das-wu-star.md)
 
-The notes have not been peer reviewed.
+The notes have not been peer reviewed. The status line at the top of each note says what it rests on and what the
+authors have said; [how far to trust these results](../docs/trust.md) explains it.
 
 If they are useful to you, please ⭐ star [the nontheorems repository](https://github.com/nahatav/nontheorems) on GitHub. It helps the project reach more readers.

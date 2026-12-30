@@ -1,5 +1,9 @@
 <h1 align="center">Two triangles and a middle vertex against the path-complete conjecture for minimum algebraic connectivity</h1>
 
+<!-- status:start -->
+*Status.* Not peer reviewed. Checked by a proof that can be checked by hand, and every value again by separately written code. Authors' review: not contacted. Others published part of this first, and the note credits them. Earlier work last searched on 29 December 2026. See [how far to trust these results](../docs/trust.md).
+<!-- status:end -->
+
 *Abstract.* Belhaiza, de Abreu, Hansen and Oliveira [1] used the AutoGraphiX system to find, for $`3 \le n \le 11`$
 and every number of edges $`m`$, the connected graphs other than $`K_n`$ with least algebraic connectivity. They
 conjectured that these graphs are all path-complete graphs [1, Conjecture 1.1]. For $`n = 7`$ and $`m = 8`$ the graph made of

@@ -1,5 +1,9 @@
 <h1 align="center">The path attains two bounds of Aouchiche and Hansen said to be attained only by other graphs</h1>
 
+<!-- status:start -->
+*Status.* Not peer reviewed. Checked by a proof that can be checked by hand, and every value again by separately written code. Authors' review: pending. Others published part of this first, and the note credits them. See [how far to trust these results](../docs/trust.md).
+<!-- status:end -->
+
 *Abstract.* Aouchiche and Hansen conjectured an upper bound on the average eccentricity minus the remoteness of a
 connected graph, attained only by the cycle [1], and that the path is the only graph maximising the second largest
 distance Laplacian eigenvalue for $`n \ne 7`$ [2]. This note shows that for every odd $`n \ge 3`$ the first bound is

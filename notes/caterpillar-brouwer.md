@@ -1,5 +1,9 @@
 <h1 align="center">A ten-vertex counterexample to a Brouwer-type bound for uniform caterpillars</h1>
 
+<!-- status:start -->
+*Status.* Not peer reviewed. Checked by a proof that can be checked by hand, and every value again by separately written code. Authors' review: confirmed for one result and pending for the other. Others published part of this first, and the note credits them. Earlier work last searched on 29 December 2026. See [how far to trust these results](../docs/trust.md).
+<!-- status:end -->
+
 *Abstract.* Theorem 3.2 of Alali, Rani, Mir and Nisar [1] bounds the sum of the $`r`$ largest distance Laplacian
 eigenvalues of a uniform caterpillar by its Wiener index plus $`\binom{r+2}{3}`$. The comb on ten vertices violates
 this bound: its six largest eigenvalues sum to more than 187, while the bound is 181. The proof uses only the

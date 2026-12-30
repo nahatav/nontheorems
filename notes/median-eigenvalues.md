@@ -1,5 +1,9 @@
 <h1 align="center">A 26-vertex counterexample to a conjecture of Acharya, Jiang and Zhang on median eigenvalues and average degree</h1>
 
+<!-- status:start -->
+*Status.* Not peer reviewed. Checked by a proof that can be checked by hand, and every value again by separately written code. Authors' review: pending. Others published this first, and the note credits them. Earlier work last searched on 28 December 2026. See [how far to trust these results](../docs/trust.md).
+<!-- status:end -->
+
 *Abstract.* Acharya, Jiang and Zhang conjectured that for every real $`d \ge 2`$, the median eigenvalues of a graph of
 average degree at most $`d`$ are at most $`\sqrt{d-1}`$ in absolute value [1, Conjecture 6.4]. The disjoint union of
 the Petersen graph and the $`4 \times 4`$ rook's graph has 26 vertices, average degree $`63/13 \approx 4.846`$ and lower

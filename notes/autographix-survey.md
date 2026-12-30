@@ -1,5 +1,9 @@
 <h1 align="center">Two joined cliques against an AutoGraphiX bound on average distance, and a blown-up cycle against a bound on radius over remoteness</h1>
 
+<!-- status:start -->
+*Status.* Not peer reviewed. Checked by a proof that can be checked by hand, and every value again by separately written code. Authors' review: not contacted. Others published part of this first, and the note credits them. Earlier work last searched on 29 December 2026. See [how far to trust these results](../docs/trust.md).
+<!-- status:end -->
+
 *Abstract.* The 2013 survey of the AutoGraphiX system by Aouchiche, Caporossi, Hansen and Lucas [1] lists as open a
 conjecture that every connected graph of order $`n`$ and minimum degree $`\delta \ge 3`$ has average distance at most
 $`\frac{n+1}{\delta+1} - \frac{2\delta^2 - 14\delta + 36}{n} + \frac{12\delta^2 - 75\delta + 150}{(\delta+1)(n-1)}`$

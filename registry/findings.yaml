@@ -317,6 +317,7 @@
   source: OEIS A072041, A394407, A256386
   found: A proof of each.
   val: 'all three proved'
+  basis: [hand]
   review: Not contacted
 - kind: Proof
   name: Semicharacters of finite groups

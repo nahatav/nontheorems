@@ -1,5 +1,9 @@
 <h1 align="center">The bowtie is a counterexample to a conjecture of Jia and Song on remoteness and distance eigenvalues</h1>
 
+<!-- status:start -->
+*Status.* Not peer reviewed. Checked by a proof that can be checked by hand, and every value again by separately written code. Authors' review: pending. Others published this first, and the note credits them. Earlier work last searched on 28 December 2026. See [how far to trust these results](../docs/trust.md).
+<!-- status:end -->
+
 *Abstract.* Conjecture 3.8 of Jia and Song [1] gives a lower bound for the remoteness plus the second largest distance
 eigenvalue of a connected graph. For the bowtie, two triangles sharing a vertex, this sum is
 $`4 - \sqrt{41}/2 \approx 0.7984`$, while the conjectured bound is $`13/4 - \sqrt6 \approx 0.8005`$. The proof is a

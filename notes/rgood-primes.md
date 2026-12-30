@@ -1,5 +1,9 @@
 <h1 align="center">Every prime from 61 to 397 is r-good for r = 2, 3, 4 and 5</h1>
 
+<!-- status:start -->
+*Status.* Not peer reviewed. Checked by an exact computation, and every value again by separately written code. Authors' review: acknowledged. We found no earlier publication of this result. See [how far to trust these results](../docs/trust.md).
+<!-- status:end -->
+
 *Abstract.* For the $`r`$-coloured partition function $`p_r`$, Chahal, Maji and Patel [1] call a prime $`m \ge 5`$
 $`r`$-good if the values $`p_r(N)`$ with $`24N \equiv r \pmod m`$ take every residue modulo $`m`$. They list the pairs
 $`(r, m)`$ with $`m \le 59`$ that are not $`r`$-good, conjecture that for each $`r`$ only finitely many primes fail, and

@@ -1,5 +1,9 @@
 <h1 align="center">A 13-vertex graph with cop number 2 and attacking cop number 4</h1>
 
+<!-- status:start -->
+*Status.* Not peer reviewed. Checked by an exact computation, and every value again by separately written code. Authors' review: pending. We found no earlier publication of this result. See [how far to trust these results](../docs/trust.md).
+<!-- status:end -->
+
 *Abstract.* In Cops and Attacking Robbers the robber may capture a cop by moving onto it. Question 7.2 of Brendle,
 Lacaze-Masmonteil and Ueckerdt [1] asks for the least order of a connected graph whose attacking cop number exceeds its
 cop number by at least 2; their example has 14 vertices. This note gives a graph on 13 vertices with cop number 2 and

@@ -1,0 +1,49 @@
+# What each result on the project page rests on, keyed by the page its row links to. The tables command shows these
+# as tags on the project page and in the status line at the top of each note (docs/trust.md explains them).
+#   lean: a proof checked by the Lean kernel
+#   hand: a proof a reader can check by hand
+#   computation: a computer proof or search in exact arithmetic (or certified intervals), rechecked by separate code
+#   solver: some claim rests on a SAT or integer-programming solver whose answers were not independently certified;
+#           `solver:` says which claim
+# earlier: part, all or none overrides what the registry says about earlier work, for the status line of a note
+notes/aouchiche-hansen.md: {basis: [hand]}
+notes/autographforge.md: {basis: [hand, computation], earlier: part}
+notes/autographix-survey.md: {basis: [hand]}
+notes/belhaiza-algebraic-connectivity.md: {basis: [hand]}
+notes/caterpillar-brouwer.md: {basis: [hand]}
+notes/ccf-distance-energy.md: {basis: [computation]}
+notes/cops-attacking-robbers.md: {basis: [computation]}
+notes/cubic-s-partitions.md: {basis: [computation]}
+notes/distance-brouwer.md: {basis: [hand]}
+notes/intersecting-partitions.md: {basis: [hand, computation]}
+notes/jia-song.md: {basis: [hand]}
+notes/lin-das-wu-star.md: {basis: [hand]}
+notes/median-eigenvalues.md: {basis: [hand]}
+notes/oeis-a403966.md: {basis: [computation]}
+notes/rgood-primes.md: {basis: [computation]}
+notes/smith-poset.md: {basis: [lean, hand]}
+notes/vns19-randic-algebraic-connectivity.md: {basis: [computation]}
+notes/wocjan-elphick.md: {basis: [hand, computation]}
+notes/wowii-425e.md: {basis: [lean, hand, solver], solver: "That no counterexample has fewer than 12 vertices"}
+problems/agx-survey-2013.md: {basis: [computation]}
+problems/arxiv-2607.16382-zombie.md: {basis: [computation]}
+problems/arxiv-2612.14686-c6.12.md: {basis: [computation]}
+problems/arxiv-2612.27900-overpartitions.md: {basis: [computation]}
+problems/arxiv-2612.32287-slowcolor.md: {basis: [computation]}
+problems/december-2026.md: {basis: [computation]}
+problems/distance-laplacian-brouwer.md: {basis: [computation]}
+problems/dsw-trees-e-positivity.md: {basis: [computation]}
+problems/dupuis-wagon.md: {basis: [computation, solver], solver: "Part of the range checked"}
+problems/gao-reciprocal-index.md: {basis: [computation]}
+problems/laplacian-radius-bounds.md: {basis: [computation]}
+problems/oeis-conjectures.md: {basis: [computation]}
+problems/real-roots.md: {basis: [computation]}
+problems/semicharacters.md: {basis: [hand]}
+problems/signature-cycles.md: {basis: [hand]}
+problems/tree-ordering.md: {basis: [computation]}
+problems/triangular-acquisition.md: {basis: [computation]}
+problems/txgraffiti-2507.17780.md: {basis: [computation]}
+problems/vns17-theorems.md: {basis: [computation]}
+problems/wowii-leftovers-2.md: {basis: [hand]}
+problems/wowii-leftovers.md: {basis: [computation]}
+problems/wowii-rediscovered.md: {basis: [computation]}

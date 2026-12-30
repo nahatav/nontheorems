@@ -1,12 +1,19 @@
 """Build human-readable views from the registry: the results tables in RESULTS.md and site/index.html (each between
 markers), docs/REGISTRY.md and the certificate pages."""
 import html
+import re
 import yaml
 from .registry import ROOT
 
 FSTART, FEND = "<!-- findings-table:start -->", "<!-- findings-table:end -->"
 KSTART, KEND = "<!-- known-table:start -->", "<!-- known-table:end -->"
 FINDINGS = ROOT / "registry" / "findings.yaml"
+CHECKS = ROOT / "registry" / "checks.yaml"
+SSTART, SEND = "<!-- status:start -->", "<!-- status:end -->"
+BASIS = {"lean": "Lean", "hand": "Hand proof", "computation": "Computation", "solver": "Solver"}
+BASIS_PROSE = {"lean": "the Lean proof assistant", "hand": "a proof that can be checked by hand",
+               "computation": "an exact computation", "solver": None}
+MONTHS = "January February March April May June July August September October November December".split()
 SITE_BASE = "https://github.com/nahatav/nontheorems/blob/main/"
 
 def findings(path=FINDINGS):
@@ -18,6 +25,8 @@ def findings(path=FINDINGS):
             raise SystemExit(f"{path.name}: row {r.get('name', '?')} lacks {', '.join(sorted(missing))}")
         if not (ROOT / r["page"].split("#")[0]).exists():
             raise SystemExit(f"{path.name}: {r['page']} does not exist")
+        if set(r.get("basis", [])) - set(BASIS):
+            raise SystemExit(f"{path.name}: row {r['name']} has a basis outside {', '.join(BASIS)}")
     return rows
 
 def findings_table(rows):
@@ -77,7 +86,10 @@ def findings_html(rows):
             raise SystemExit(f"findings.yaml: kind {r['kind']!r} has no tab on the project page")
     def pills(r):
         out = "" if r["kind"] == "Counterexample" else f'<span class="pill">{e(r["kind"])}</span>'
-        return out + (f'<span class="pill">{first_pill(r)}</span>' if r.get("first") else "")
+        out += f'<span class="pill">{first_pill(r)}</span>' if r.get("first") else ""
+        if r.get("basis"):  # a row whose basis differs from the rest of its page
+            out += f'<span class="basis" data-fixed="1" title="What the result rests on">{" · ".join(BASIS[b] for b in r["basis"])}</span>'
+        return out
     def pic(r):
         if r.get("pic"):
             return f'<svg viewBox="0 0 150 110" data-g="{e(r["pic"])}" aria-hidden="true"></svg>'
@@ -96,6 +108,80 @@ def tabs_html(rows, site_text):
     return "".join(f'<button class="chip{" on" if k == "Counterexamples" else ""}" data-k="{k}" '
                    f'aria-pressed="{str(k == "Counterexamples").lower()}">{k} <b>{n}</b></button>' for k, n in counts.items())
 
+def checks(path=CHECKS):
+    with open(path, encoding="utf8") as f:
+        data = yaml.safe_load(f) or {}
+    for page, c in data.items():
+        bad = set(c.get("basis", [])) - set(BASIS)
+        if bad or not c.get("basis"):
+            raise SystemExit(f"{path.name}: {page} needs basis from {', '.join(BASIS)}")
+        if ("solver" in c["basis"]) != bool(c.get("solver")):
+            raise SystemExit(f"{path.name}: {page} lists the solver basis without saying which claim, or the reverse")
+        if not (ROOT / page).exists():
+            raise SystemExit(f"{path.name}: {page} does not exist")
+    return data
+
+ROW_NAME = re.compile(r'(<td class="name"><a href="' + re.escape(SITE_BASE) + r'([^"#]+)[^"]*">[^<]*</a>(?:<span class="pill">[^<]*</span>)*)'
+                      r'(?:<span class="basis"[^>]*>[^<]*</span>)?</td>')
+# a findings row may carry its own basis (registry/findings.yaml `basis:`), kept as it is
+
+def tag_rows(text, data, name):
+    """Add, to every result row of the project page, a tag saying what the result rests on."""
+    def tag(m):
+        page = m.group(2)
+        if page.startswith(".github/") or "data-fixed" in m.group(0): return m.group(0)  # the "find the next one" slot, not a result
+        if page not in data:
+            raise SystemExit(f"{name}: no entry for {page} in registry/checks.yaml")
+        label = " · ".join(BASIS[b] for b in data[page]["basis"])
+        return f'{m.group(1)}<span class="basis" title="What the result rests on">{label}</span></td>'
+    return ROW_NAME.sub(tag, text)
+
+def _date(d):
+    d = str(d); y, m, day = d.split("-")
+    return f"{int(day)} {MONTHS[int(m) - 1]} {y}"
+
+def note_status(page, data, entries, rows, site_text):
+    """The status line at the top of a note, from the registry, the findings, the checks and the page's review cells."""
+    c = data[page]; b = [x for x in c["basis"] if BASIS_PROSE[x]]
+    by = b[0] if len(b) == 1 else ", ".join(BASIS_PROSE[x] for x in b[:-1]) + " and " + BASIS_PROSE[b[-1]]
+    by = BASIS_PROSE.get(by, by)
+    parts = ["*Status.* Not peer reviewed.", f"Checked by {by}, and every value again by separately written code."]
+    if c.get("solver"):
+        parts.append(f"{c['solver']} rests on a solver whose answers were not independently certified.")
+    revs = []
+    for m in re.finditer(r'<tr data-k[^>]*>.*?href="' + re.escape(SITE_BASE + page) + r'[^"]*".*?<td class="rev [a-z]+" title="([^"]+)"', site_text):
+        short = _status({"review": html.unescape(m.group(1))})[1][1].lower()
+        if short not in revs: revs.append(short)
+    if revs:
+        parts.append("Authors' review: " + (revs[0] if len(revs) == 1 else
+                     f"{revs[0]} for one result and {revs[1]} for the other" if len(revs) == 2 else "; ".join(revs)) + ".")
+    mine = [e for e in entries if page in str(e)]  # every registry entry that refers to the note
+    novelty = {e.get("novelty") for e in mine}
+    flags = {bool(r.get("first")) for r in rows if r["page"].split("#")[0] == page}
+    earlier = (True in flags) or bool(novelty & {"already-known", "smallest-known"})
+    ours = (False in flags) or bool(novelty & {"new", "smallest-known"})
+    if c.get("earlier"):  # set by hand where the registry cannot tell (part of a long list found first by others)
+        earlier, ours = c["earlier"] in ("part", "all"), c["earlier"] in ("part", "none")
+    if earlier and ours:
+        parts.append("Others published part of this first, and the note credits them.")
+    elif earlier:
+        parts.append("Others published this first, and the note credits them.")
+    else:
+        parts.append("We found no earlier publication of this result.")
+    dates = [e["prior_work"]["date"] for e in mine if e.get("prior_work", {}).get("date")]
+    if dates:
+        parts.append(f"Earlier work last searched on {_date(max(dates))}.")
+    parts.append("See [how far to trust these results](../docs/trust.md).")
+    return " ".join(parts)
+
+def with_status(text, line, name):
+    """Put the status line, between markers, right after the note's title."""
+    block = f"{SSTART}\n{line}\n{SEND}"
+    if SSTART in text:
+        return _replace(text, SSTART, SEND, line, name)
+    first, rest = text.split("\n", 1)
+    return first + "\n\n" + block + "\n" + rest
+
 def _replace(text, start, end, body, name):
     if start not in text or end not in text:
         raise SystemExit(f"{name}: markers {start} ... {end} not found")
@@ -108,9 +194,16 @@ def views(entries):
     res = ROOT / "RESULTS.md"
     t = _replace(res.read_text(encoding="utf8"), FSTART, FEND, findings_table([r for r in rows if not r.get("first")]), res.name)
     out[res] = _replace(t, KSTART, KEND, findings_table([r for r in rows if r.get("first")]), res.name)
-    site = ROOT / "site" / "index.html"
+    site = ROOT / "site" / "index.html"; data = checks()
     t = _replace(site.read_text(encoding="utf8"), FSTART, FEND, findings_html(rows), site.name)
-    out[site] = _replace(t, TSTART, TEND, tabs_html(rows, t), site.name)
+    t = tag_rows(t, data, site.name)
+    out[site] = t = _replace(t, TSTART, TEND, tabs_html(rows, t), site.name)
+    for note in sorted((ROOT / "notes").glob("*.md")):
+        page = f"notes/{note.name}"
+        if note.name == "README.md": continue
+        if page not in data:
+            raise SystemExit(f"registry/checks.yaml: no entry for {page}")
+        out[note] = with_status(note.read_text(encoding="utf8"), note_status(page, data, entries, rows, t), note.name)
     return out
 
 def update_readme(entries):
