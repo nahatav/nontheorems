@@ -85,8 +85,7 @@ def findings_html(rows):
         if r["kind"] not in TABS:
             raise SystemExit(f"findings.yaml: kind {r['kind']!r} has no tab on the project page")
     def pills(r):
-        out = "" if r["kind"] == "Counterexample" else f'<span class="pill">{e(r["kind"])}</span>'
-        out += f'<span class="pill">{first_pill(r)}</span>' if r.get("first") else ""
+        out = f'<span class="pill">{first_pill(r)}</span>' if r.get("first") else ""  # the tab already gives the kind
         return out
     def pic(r):
         if r.get("pic"):
