@@ -766,11 +766,26 @@ Working files outside the repo: the scratchpad folder `erdos/` (database, Lean s
   counterexample. Running: circulants on 22 vertices, 4-regular graphs on 13 and 14, cubic graphs 12 to 18.
 - The project figure redesign was stopped at the user's request; the site and paper keep the current figure.
 
-## 30 Dec, 02:30 UTC
+## 30 Dec, 01:10 UTC
 
 - With the user's approval the registry was published as a Hugging Face dataset,
   huggingface.co/datasets/vnahata/open-search-counterexamples (129 rows, one `test` split, CC BY 4.0): statement,
   source, status, result and credit, the searched range, witnesses where one object settles a row (11), the check
   commands (38), page links and the prior-work record. Built by `hf-dataset/build.py` outside the repository; the
   card repeats the limitations of docs/trust.md and asks users to hold out `result` and `witnesses` when testing.
+
+## 30 Dec, 01:45 UTC
+
+- Cameron–Mol (arXiv 1911.05794, Conj. 1.2), searches finished: circulants on 22 vertices (406 classes, long double
+  margins) give one counterexample, the square of the 22-cycle; 4-regular graphs on 13 and 14 vertices (10,778 and
+  88,168) and cubic graphs on 12, 14 and 16 vertices give none. Running: cubic graphs on 18 vertices; 4-regular graphs
+  on 15 vertices in four parts (`nauty-geng -cq -d4 -D4 15 i/4 | any_graph`).
+- Prior work re-checked: arXiv 2308.12808 (Cambie, Chen, Hao, Tokar) proves Cameron and Mol's other two conjectures
+  (k added edges; K_m + nK_1 against K_{m,n}); arXiv 2508.20593 settles the extremes of the mean subtree order;
+  GitHub JorikJooken/averageSubtreeOrderOfGraphs (2024) studies maximal matchings added to dumbbells. None searches
+  for a counterexample to Conj. 1.2. GitHub code search for "mean subtree order" finds nothing new; OpenAlex now
+  refuses keyless searches.
+- Colab: Wang–So at 11 vertices (minimum degree 2, 8 parts) has run 50 minutes with no output yet; SAT jobs
+  w_7_8 and w_9_8 still running locally.
+- The log entry for the Hugging Face dataset was stamped 02:30; it was 01:10.
 
