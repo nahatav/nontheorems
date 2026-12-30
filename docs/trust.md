@@ -9,8 +9,8 @@ page says what the checks cover, what they cannot rule out, and how mistakes are
 
 Every counterexample is confirmed by a checking program that shares no code with the search that found it, and the
 registry records the output each check must print ([verify it yourself](verify.md)). Where values are close, they are
-compared in exact arithmetic or with certified intervals rather than floating point. Each result on the project page
-carries a tag saying what it rests on:
+compared in exact arithmetic or with certified intervals rather than floating point. The status line at the top of each
+note says what the result rests on:
 
 - Lean: a proof checked by the kernel of the Lean proof assistant, using only its core library.
 - Hand proof: a proof in the note that a reader can follow with pen and paper.
@@ -43,7 +43,7 @@ literature as a whole.
 
 ## How mistakes are corrected
 
-When earlier work turns up, the result is credited to its authors in every place it appears, marked "Refuted first by
-others" on the project page, and moved to the results found first by others in [RESULTS.md](../RESULTS.md). The
+When earlier work turns up, the result is credited to its authors in every place it appears, marked "Also found
+by others" on the project page, and moved to the results found first by others in [RESULTS.md](../RESULTS.md). The
 [corrections list](corrections.md) records each of these changes with its date and who pointed it out. If you find a
 mistake or earlier work, please [open an issue](https://github.com/nahatav/nontheorems/issues).

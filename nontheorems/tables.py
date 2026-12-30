@@ -73,8 +73,8 @@ def review_html(item):
     return f'<td class="rev {cls}" title="{html.escape(r)}">{REVIEW_SVG[cls]}{html.escape(short)}</td>'
 
 def first_pill(r):
-    """The label for a result that others published first."""
-    return {"Proof": "Proved first by others", "Wrong equality case": "Found first by others"}.get(r["kind"], "Refuted first by others")
+    """The label, on the project page, for a result that others also published (they are credited in its note)."""
+    return "Also found by others"
 
 def on_site(rows):
     return [r for r in rows if r.get("site", True)]
@@ -87,8 +87,6 @@ def findings_html(rows):
     def pills(r):
         out = "" if r["kind"] == "Counterexample" else f'<span class="pill">{e(r["kind"])}</span>'
         out += f'<span class="pill">{first_pill(r)}</span>' if r.get("first") else ""
-        if r.get("basis"):  # a row whose basis differs from the rest of its page
-            out += f'<span class="basis" data-fixed="1" title="What the result rests on">{" · ".join(BASIS[b] for b in r["basis"])}</span>'
         return out
     def pic(r):
         if r.get("pic"):
@@ -123,17 +121,14 @@ def checks(path=CHECKS):
 
 ROW_NAME = re.compile(r'(<td class="name"><a href="' + re.escape(SITE_BASE) + r'([^"#]+)[^"]*">[^<]*</a>(?:<span class="pill">[^<]*</span>)*)'
                       r'(?:<span class="basis"[^>]*>[^<]*</span>)?</td>')
-# a findings row may carry its own basis (registry/findings.yaml `basis:`), kept as it is
 
 def tag_rows(text, data, name):
-    """Add, to every result row of the project page, a tag saying what the result rests on."""
+    """Check that every result row of the project page has an entry in registry/checks.yaml (the page shows no tag)."""
     def tag(m):
         page = m.group(2)
-        if page.startswith(".github/") or "data-fixed" in m.group(0): return m.group(0)  # the "find the next one" slot, not a result
-        if page not in data:
+        if not page.startswith(".github/") and page not in data:  # the "find the next one" slot is not a result
             raise SystemExit(f"{name}: no entry for {page} in registry/checks.yaml")
-        label = " · ".join(BASIS[b] for b in data[page]["basis"])
-        return f'{m.group(1)}<span class="basis" title="What the result rests on">{label}</span></td>'
+        return f'{m.group(1)}</td>'
     return ROW_NAME.sub(tag, text)
 
 def _date(d):

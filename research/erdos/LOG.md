@@ -738,3 +738,22 @@ Working files outside the repo: the scratchpad folder `erdos/` (database, Lean s
   there by Gemini 4 Argon (Theorem #436c-dc, commit ddc2ca9, 1 Dec 2026), with the same Dissociation-Welsh-Powell
   bound; our proof of 24 Dec only works out the last case in more detail. wowii-proved is now already-known in every
   view (registry, findings row merged, problem page, STATUS, corrections list).
+
+## 30 Dec, 01:20 UTC
+
+- Cameron–Mol (arXiv 1911.05794, Conjecture 1.2), open here since 24 Dec: a prior-work search on the conjecture found
+  J. Nistal's note (n1stal/conjecture-lab, papers/cameron-mol-refutation, commit cf3a1ecf, 29 Dec 2026 15:32 UTC,
+  AI-assisted): in C_22^2 every added chord lowers the mean subtree order. Conjecture Lab (Addes4, 17 Dec) still
+  called it open, and Schubr's Zenodo editions prove special cases only, so Nistal is first. Our own check sums
+  Kirchhoff cofactors over all vertex subsets (`src/subtree/cycle_square.cpp`; agrees with brute force over edge sets
+  on C_8^2 and C_9^2) and reproduces all their numbers exactly: N(C_22^2) = 40,370,596,618, S = 815,417,356,732, the
+  closest chord d = 3 with D = -2,688,972,506,040,533,020; C_21^2 is not a counterexample (d = 3 raises, as they say).
+  Entry dropped as settled by others.
+- Looking for a smaller counterexample (Nistal makes no minimality claim): every circulant to 18 vertices has an
+  improving chord (`src/subtree/circulants.cpp`). A first version rounded tree counts to 64-bit integers, which
+  overflow on dense circulants from about 18 vertices (K_20 has 20^18 trees) and gave 49 false hits at 20 vertices;
+  the counts are now kept in long double. Running: circulants 19 to 22 (4 threads), all connected graphs on 10
+  vertices (2 threads), and on Colab C_n^2 for n = 23 to 28.
+- Colab: Wang–So at 11 vertices (minimum degree 2) moved there, 8 parts; the local 4-thread run was stopped.
+- Project page: pill now "Also found by others"; the basis tags under row names are gone.
+

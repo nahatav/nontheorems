@@ -97,7 +97,6 @@ q1 - chi <= (3n-8)/2 (He, Jin and Zhang 2013). Small exceptions only: pi - Ra <=
 | WOWII 232, 325 | all connected graphs, 4 to 10 vertices; both proved by others in November 2026: [notes](../../problems/wowii-leftovers-2.md) |
 | Ehrhart roots of hypersimplices (arXiv 1304.7587) | all n <= 66, exact: [scan notes](../../problems/arxiv-scan.md) |
 | Averaged matching polynomial real-rooted (arXiv 2612.29742) | all connected graphs, 4 to 9 vertices: [scan notes](../../problems/arxiv-scan.md) |
-| Some missing edge raises the mean subtree order (arXiv 1911.05794) | all connected graphs, 4 to 9 vertices: [scan notes](../../problems/arxiv-scan.md) |
 | Small counterexample to Zaker's greedy colouring conjecture (refuted by others for large degree) | 154 million clique blow-ups, plane graphs, cages: [notes](../../problems/grundy-c4-free.md) |
 | Number of semicharacters divisible by the group order (arXiv 1112.6125) | about 13,000 random p-groups and 43,000 glued cases; proved here for class at most 2: [notes](../../problems/semicharacters.md) |
 | Even perfect numbers as sums of three cubes (arXiv 1504.07322) | exponents 3 to 31, complete; half of all exponents proved, already known: [scan notes](../../problems/arxiv-scan.md) |

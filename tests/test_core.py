@@ -39,7 +39,7 @@ def test_registry_valid_and_tables():
     e = registry.load()
     assert registry.validate(e) == []
     v = {p.name: t for p, t in tables.views(e).items()}
-    assert "Refuted first by others" in v["index.html"] and "Not contacted" in v["RESULTS.md"]
+    assert "Also found by others" in v["index.html"] and "Not contacted" in v["RESULTS.md"]
     assert "Unimodal" in tables.certificate_pages(e)["README.md"]
 
 def test_verify_detects_failure():

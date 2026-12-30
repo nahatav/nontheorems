@@ -4,7 +4,7 @@ Generated from `registry/conjectures.yaml` by `python -m nontheorems tables`. Do
 
 Every entry is unreviewed. "Refuted" means a counterexample passed independent computer checks; "proved" means a proof was written here, or by others first where the novelty is already-known; neither has been examined by experts.
 
-dropped: 21 · open: 71 · proved: 5 · refuted: 32
+dropped: 22 · open: 70 · proved: 5 · refuted: 32
 
 ## Refuted
 
@@ -63,7 +63,6 @@ dropped: 21 · open: 71 · proved: 5 · refuted: 32
 | [WOWII 133](../problems/wowii.md) | WOWII 133 | all connected C4-free graphs, 4 to 15 vertices | - |
 | [Ehrhart roots of hypersimplices](../problems/arxiv-scan.md) | arXiv 1304.7587 | all n <= 66, exact | - |
 | [Averaged matching polynomial real-rooted](../problems/arxiv-scan.md) | arXiv 2612.29742 | all connected graphs, 4 to 9 vertices | - |
-| [Adding an edge raises the mean subtree order](../problems/arxiv-scan.md) | arXiv 1911.05794 | all connected graphs, 4 to 9 vertices; K_n minus a sparse graph (11 families) to 16 vertices | - |
 | [Small counterexample to Zaker's greedy colouring conjecture](../problems/grundy-c4-free.md) | Zaker | 154 million clique blow-ups, plane graphs, cages | - |
 | [Semicharacters divisible by the group order](../problems/semicharacters.md) | arXiv 1112.6125 | about 13,000 random p-groups and 43,000 glued cases; proved for class at most 2 | - |
 | [Even perfect numbers as sums of three cubes](../problems/arxiv-scan.md) | arXiv 1504.07322 | exponents 3 to 31 | - |
@@ -133,6 +132,7 @@ dropped: 21 · open: 71 · proved: 5 · refuted: 32
 
 | Conjecture | Source | Result | Verified by |
 |---|---|---|---|
+| [Adding an edge raises the mean subtree order](../problems/arxiv-scan.md) | arXiv 1911.05794 | Disproved by J. Nistal (github.com/n1stal/conjecture-lab, papers/cameron-mol-refutation, 29 Dec 2026; AI-assisted, not peer reviewed): in the square of the 22-cycle every added edge lowers the mean subtree order. Our separately written matrix-tree count reproduces all of its subtree counts exactly, and confirms that the square of the 21-cycle is not a counterexample. Our search found no counterexample on connected graphs to 9 vertices or on circulants to 18 vertices. | - |
 | [Moebius values on path intervals (Schroder numbers)](../problems/graph-poset-unimodal.md) | arXiv 1806.01821, Conjecture 4.16 | Claimed proved by D. Ireland (hexagon 2612.07619, 25 Dec 2026; text marked as AI-generated and not checked by a human). Our check found no counterexample. | - |
 | [Moebius values on house intervals (Catalan numbers)](../problems/graph-poset-unimodal.md) | arXiv 1806.01821, Conjecture 4.17 | Claimed proved by D. Ireland (hexagon 2612.07619, 25 Dec 2026; text marked as AI-generated and not checked by a human). Our check found no counterexample. | - |
 | [Fewest connected induced subgraphs with c cut vertices](../problems/recent-papers.md) | arXiv 2612.00029 | Conjecture 1 proved in Lean on lefttosolve2/open-math-agents (PR 362717, merged 25 Dec 2026, reviewed in issue 365337), with the chains as the only minimisers. | - |

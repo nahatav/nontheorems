@@ -182,7 +182,7 @@ Pending once the authors have been written to, and Not contacted if nobody has w
 ## Found first by others
 
 These had already been refuted or proved by others when we found them, and the credit is theirs. Where a row adds
-something, it says what. The project page lists them too, marked as found first by others. The table is generated
+something, it says what. The project page lists them too, marked "Also found by others". The table is generated
 from `registry/findings.yaml`.
 
 <!-- known-table:start -->

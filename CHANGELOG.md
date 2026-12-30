@@ -1,6 +1,12 @@
 # Changelog
 
 ## Unreleased
+- Cameron and Mol's conjecture (arXiv 1911.05794, Conjecture 1.2, open here) was disproved by J. Nistal on 29 Dec 2026:
+  in the square of the 22-cycle every added edge lowers the mean subtree order. A separately written matrix-tree count
+  (`src/subtree/cycle_square.cpp`) reproduces every count in that note; no circulant to 18 vertices is a
+  counterexample (`src/subtree/circulants.cpp`). The entry is now dropped as settled by others.
+- Project page: results that others also published are marked "Also found by others", and the rows no longer carry
+  the tag saying what each result rests on (the status line of each note still says it).
 - Graffiti.pc 436c was proved first by Gemini 4 Argon (AI Village extremal-combinatorics-lab, 1 Dec 2026), found by
   rechecking that site after DeLaVina's pointer; now marked proved first by others, so none of our seven Graffiti.pc
   proofs is first. CCF Conjectures 3 and 6 hold on all 1,006,700,565 connected graphs with 11 vertices (log).
