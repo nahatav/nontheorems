@@ -356,8 +356,8 @@
   name: Trees with a vertex of degree 4 are not e-positive
   page: problems/dsw-trees-e-positivity.md
   source: Dahlberg, She and van Willigenburg, 2020
-  found: Every tree to 24 vertices. The published check stopped at 12.
-  val: '\(n \le 24\) (published: 12)'
+  found: Every tree to 24 vertices. The published check stopped at 21 (Li, 2025).
+  val: '\(n \le 24\) (published: 21)'
   review: Not contacted
 - kind: Range checked
   name: Locally irregular colourings of snarks

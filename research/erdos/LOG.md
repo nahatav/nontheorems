@@ -822,3 +822,16 @@ Working files outside the repo: the scratchpad folder `erdos/` (database, Lean s
   vertices, A403966, the other 138 AutoGraphForge statements, VNS17 Theorem 2.3, A072041, A256386, r-good primes,
   Dupuis–Wagon beyond 31, DSW trees, snarks, cubic 9-partitions or Lin–Das–Wu.
 
+
+## 30 Dec, 05:40 UTC
+
+- Prior-work recheck of every result in the next batch of author emails (GitHub code search, AI Village README,
+  arXiv, Zenodo, Crossref and OpenCitations citing works). Belhaiza (path-complete), the 2013 survey bound on average
+  distance (Conjecture 3.3, recomputed exactly for delta = 3 to 11), the BHS bounds failing at 10 vertices and VNS 17
+  Theorem 2.3: no earlier report. 5124053z-pixel/graph-conjectures (July 2026) worked on the same 68 bounds but searched
+  only to 7 vertices and trees to 18. The corpus in Kuberwastaken/c5-k4 marks the path-complete conjecture "proved",
+  with no source that does so; the 7-vertex counterexample was recomputed against every connected (7, 8) graph.
+- Correction: Li (arXiv 2503.09484, 2025) checked the Dahlberg–She–van Willigenburg conjecture on every tree to 21
+  vertices, so ours (24) is three beyond the published range, not twelve. Updated everywhere.
+- VNS 17 Theorem 2.3: Hu, Lou and Huang (arXiv 2307.15605, 2023) write the comb index with the n + 2 value, without
+  noting the misprint; cited on the page.

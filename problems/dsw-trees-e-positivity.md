@@ -5,7 +5,8 @@
 Conjecture of S. Dahlberg, A. She and S. van Willigenburg, *Schur and e-positivity of trees and cut
 vertices*, Electron. J. Combin. 27 (2020) P1.2 ([arXiv 1901.02468](https://arxiv.org/abs/1901.02468)): the chromatic
 symmetric function of a tree with maximum degree at least 4 is not e-positive. They checked every tree with at most 12
-vertices.
+vertices. E. Y. H. Li later checked every tree with at most 21 vertices ([arXiv 2503.09484](https://arxiv.org/abs/2503.09484),
+Section 1, with SageMath; found on our recheck of 30 December 2026).
 
 ## What is known
 
@@ -32,6 +33,7 @@ nauty's `gentreeg -D4` (maximum degree at most 4).
 | n | trees with maximum degree 4 | open class | e-positive |
 |---|---|---|---|
 | ≤ 12 | (all trees; as in 2020) | | none with maximum degree ≥ 4 |
+| ≤ 21 | (all trees; Li, 2025) | | none with maximum degree ≥ 4 |
 | 14 | 1,306 | 1,129 | none |
 | 16 | 7,949 | 6,653 | none |
 | 17 | 19,796 | 16,246 | none |

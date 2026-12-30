@@ -7,6 +7,7 @@ results](trust.md).
 
 | Date | Result | What changed | Found by |
 |:--|:--|:--|:--|
+| 30 Dec 2026 | [Trees with a vertex of degree 4](../problems/dsw-trees-e-positivity.md) | The published check went to 21 vertices (E. Y. H. Li, arXiv 2503.09484, 2025), not 12. Our search to 24 is three beyond it. | Our recheck |
 | 30 Dec 2026 | [Cops and attacking robbers](../notes/cops-attacking-robbers.md) | Both graphs were posted first by R. Shankar (RyGuy108/conjecture-lab, 24 December 2026), who also showed that 13 is the least order in Question 7.2. Now marked as also found by others. | Our recheck |
 | 30 Dec 2026 | [Independence number plus index](../problems/vns17-theorems.md) | The same two maximisers were found first by the AI Village project (graffiti-verification, 13 October 2026). Now marked as also found by others; Theorem 2.3 is unchanged. | Our recheck |
 | 30 Dec 2026 | [Semicharacters, class at most 2](../problems/semicharacters.md) | Proved first by L. Eriksson (19 December 2026), and implied by Okay (J. Algebra, 2015). Now marked as also found by others. | Our recheck |

@@ -34,7 +34,9 @@ the complete split graph with 2n/3 vertices in the stable set. It does not cover
 Prior work, 29 December 2026: OpenAlex lists 19 works citing the paper, none of them about α + λ₁ by its title, the 2013 survey
 repeats it unchanged, and J. J. Gebendorfer's AutoGraphiX audit (Zenodo,
 [doi:10.5281/zenodo.21843723](https://doi.org/10.5281/zenodo.21843723)) covers only the open rows of Table 1 of the
-paper. No correction was found.
+paper. No correction was found. Rechecked 30 December 2026: Hu, Lou and Huang (Linear Algebra Appl., 2023,
+[arXiv 2307.15605](https://arxiv.org/abs/2307.15605), in the proof of Lemma 3.1) write the index of the comb on 2k vertices as
+cos(2π/(2k + 2)) + √(cos²(2π/(2k + 2)) + 1), which for k = n/2 is the n + 2 value, without noting the misprint.
 
 ## What we checked
 

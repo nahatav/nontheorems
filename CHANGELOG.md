@@ -1,6 +1,8 @@
 # Changelog
 
 ## Unreleased
+- Dahlberg–She–van Willigenburg trees: the published check went to 21 vertices (Li, 2025), not 12; corrected
+  everywhere. VNS 17 Theorem 2.3: a 2023 paper writes the comb index with the n + 2 value, now cited.
 - Credit corrections from a prior-work audit (see docs/corrections.md): cops and attacking robbers, the VNS17 α + λ₁
   equality case, semicharacters of class at most 2, the OEIS A394407 proof, AutoGraphForge 45b157e7 and the (29, 8)
   partition family. Earlier claims cited on the BHS bounds 44 and 46, 3-dynamic colouring and Dupuis–Wagon pages.
