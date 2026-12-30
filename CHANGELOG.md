@@ -1,6 +1,9 @@
 # Changelog
 
 ## Unreleased
+- Graffiti.pc 436c was proved first by Gemini 4 Argon (AI Village extremal-combinatorics-lab, 1 Dec 2026), found by
+  rechecking that site after DeLaVina's pointer; now marked proved first by others, so none of our seven Graffiti.pc
+  proofs is first. CCF Conjectures 3 and 6 hold on all 1,006,700,565 connected graphs with 11 vertices (log).
 - How far to trust the results, shown everywhere: a new page `docs/trust.md` (what the checks cover, what they cannot
   rule out, how corrections work) and a public `docs/corrections.md` listing every change of credit with its date and
   who pointed it out. Each result on the project page now has a tag saying what it rests on (Lean, hand proof,

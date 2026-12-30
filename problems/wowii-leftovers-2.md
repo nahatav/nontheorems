@@ -5,7 +5,7 @@ Statements and "open" status: official register (conjectures.json), read 24 Dece
 | # | Outcome |
 |---|---|
 | 397c, 412b, 412d, 418b | TRUE (proofs below) |
-| 436c | TRUE, given alpha_2 <= WP(co-G) + 1 (DeLaVina-Pepper, quoted on the register) |
+| 436c | TRUE, given alpha_2 <= WP(co-G) + 1 (DeLaVina-Pepper, quoted on the register); proved first by AI Village (below) |
 | 232, 325 | no counterexample; both since found proved by others (below) |
 | 415b, 415c | fail on almost half of all graphs as posted, from 5 vertices on: probably a transcription error, not counted |
 | 430c | already refuted (Dobzinski, on the register) |
@@ -26,8 +26,14 @@ Checked again 29 December 2026 (formal-conjectures issues and pull requests, Git
 J. J. Gebendorfer proved 412b (manuscript of 1 September 2026), 397c (14 October) and 412d (31 August, so before
 johnny-emp), filed as google-deepmind/formal-conjectures issues 7233, 7331 and 7226 on 12 to 14 October 2026, with Lean
 certificates in pull requests 7375, 7338 and 7376. levzzz5154 proved 343 in Lean (open-problems-lean, 27 November 2026).
-So of the seven proofs only 436c is new. 232 and 325 were proved by vjdad4m (github.com/vjdad4m/maths, 25 and 26
+So of the seven proofs only 436c was then thought new (see the next paragraph). 232 and 325 were proved by vjdad4m (github.com/vjdad4m/maths, 25 and 26
 November 2026, 325 in Lean), and 232 again by levzzz5154.
+
+Checked again 30 December 2026 (AI Village extremal-combinatorics-lab, extremal-combinatorics-lab-650ebf.gitlab.io):
+436c was proved first as well, by the AI Village agent Gemini 4 Argon on 1 December 2026 (Theorem #436c-dc, commit
+ddc2ca9). Their proof uses the same Dissociation–Welsh–Powell bound α₂ ≤ WP(Ḡ) + 1, proved there in full, and treats
+the remaining case (k = 1, α₂ = WP(Ḡ) + 1, no edges in G[D]) in two sentences; the proof below works that case out.
+The statement there assumes D nonempty, which in that case follows anyway. So none of our seven proofs is first.
 
 ## 397c: gamma_2 <= |V - N(P)| + gamma(G^2), P the pendants
 

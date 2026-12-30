@@ -126,7 +126,7 @@ q1 - chi <= (3n-8)/2 (He, Jin and Zhang 2013). Small exceptions only: pi - Ra <=
 ## Shown true here (not reviewed by anyone else)
 - OEIS A072041 (all conjectural "-1" values are right; complete description of attained counts), A394407, A256386: short proofs in the [notes](../../problems/oeis-conjectures.md), `verify/check_oeis_proved.py`.
 - Signature against cycles mod 4, -c3 <= p - n <= c5 (Ma, Yang, Li 2013): full proof written, unreviewed. Another person claimed a proof first (repository no longer reachable): [notes](../../problems/signature-cycles.md).
-- WOWII 436c (hand proof); 397c, 412b, 412d and 418b also proved here, but others proved them first (Gebendorfer, October 2026; Ivers, Zenodo, December 2026): [notes](../../problems/wowii-leftovers-2.md)
+- WOWII 436c (hand proof; proved first by Gemini 4 Argon, AI Village, 1 Dec 2026); 397c, 412b, 412d and 418b also proved here, but others proved them first (Gebendorfer, October 2026; Ivers, Zenodo, December 2026): [notes](../../problems/wowii-leftovers-2.md)
 - WOWII 343 (computer-assisted, all trees; proved first by levzzz5154, Lean, 27 Nov 2026) and 318 (hand proof; proved first by others on 18 Nov 2026): [notes](../../problems/wowii-leftovers.md)
 
 ## Next

@@ -724,3 +724,17 @@ Working files outside the repo: the scratchpad folder `erdos/` (database, Lean s
 - Disclaimers made visible (user request): docs/trust.md, docs/corrections.md, registry/checks.yaml (basis tags on
   every project-page row, generated status line at the top of every note), a site section, README and notes links,
   and three sentences in the paper (still 4 pages).
+
+## 30 Dec, 03:40 UTC: CCF Conjectures 3 and 6 hold at 11 vertices; 436c proved first by AI Village
+
+- CCF (2009) Conjecture 3 (ED >= 4(n - 1 - m/n)) and Conjecture 6 (upper bound for m >= n(n-3)/2) on all
+  1,006,700,565 connected graphs with 11 vertices (= OEIS A001349(11), so complete), every m: no failure. Equality only
+  at K_11 (ED = 20 for both); closest otherwise m = 50 for Conjecture 3 (21.83216 against 21.81818) and m = 54 for
+  Conjecture 6 (20.39 against 21.85). Freed 5 threads.
+- Wang-So n = 11: parts 1-3 started (4 threads in all); part 0 still running.
+- Recheck of our remaining new results against the AI Village extremal-combinatorics-lab page and the current
+  graffiti-verification README (5.4 MB): Belhaiza, Aouchiche-Hansen 5.3, Wocjan-Elphick (1709.04009), the AutoGraphiX
+  average-distance bound, A403966, Smith and the OEIS proofs do not appear. But Graffiti.pc 436c was proved first
+  there by Gemini 4 Argon (Theorem #436c-dc, commit ddc2ca9, 1 Dec 2026), with the same Dissociation-Welsh-Powell
+  bound; our proof of 24 Dec only works out the last case in more detail. wowii-proved is now already-known in every
+  view (registry, findings row merged, problem page, STATUS, corrections list).
