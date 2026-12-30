@@ -872,3 +872,9 @@ Working files outside the repo: the scratchpad folder `erdos/` (database, Lean s
 - VT census, Cameron–Mol: no counterexample to n = 21; n = 22 still running locally. Colab cubic n = 20 still running.
 - README rewritten; a drawing for all 25 site rows that had a symbol only. No author replies in Gmail.
 
+
+## 30 Dec, 10:00 UTC: Cameron–Mol, vertex-transitive graphs on 22 vertices
+
+- All 806 connected vertex-transitive graphs on 22 vertices (Royle–Holt census) tested with `cmvt` (exact long-double
+  gains for every non-edge orbit): one counterexample, `Uts?GKE@OD?I?I?D??G?C?Ac?D`?@I??pG?PK?G_`, which is isomorphic to
+  the square of the 22-cycle (Nistal's example), so the census to 22 holds no other. Colab cubic n = 20 still running.
