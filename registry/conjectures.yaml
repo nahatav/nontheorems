@@ -125,7 +125,7 @@
     source: "Belhaiza, de Abreu, Hansen and Oliveira 2005, Conj. 1.1"
     found: "An AutoGraphiX conjecture says the graphs of least algebraic connectivity for given order and size are path-complete. For 7 vertices and 8 edges two triangles joined through a middle vertex have 2 - sqrt 3, below the only path-complete graph."
     checked: "Exact; all graphs to 10 vertices"
-    review: Acknowledged by the authors
+    review: Confirmed by the authors
 
 - id: vns19-randic-algebraic-connectivity
   title: "R * a is least for the path if n <= 9 and for a balanced double comet if n >= 10 (Aouchiche, Hansen and Zheng 2007, VNS 19, Conjecture 4)"

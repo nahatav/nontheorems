@@ -1,7 +1,7 @@
 <h1 align="center">Every prime from 61 to 397 is r-good for r = 2, 3, 4 and 5</h1>
 
 <!-- status:start -->
-*Status.* Not peer reviewed. Checked by an exact computation, and every value again by separately written code. Authors' review: acknowledged. We found no earlier publication of this result. See [how far to trust these results](../docs/trust.md).
+*Status.* Not peer reviewed. Checked by an exact computation, and every value again by separately written code. Authors' review: confirmed. We found no earlier publication of this result. See [how far to trust these results](../docs/trust.md).
 <!-- status:end -->
 
 *Abstract.* For the $`r`$-coloured partition function $`p_r`$, Chahal, Maji and Patel [1] call a prime $`m \ge 5`$

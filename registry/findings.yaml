@@ -73,7 +73,7 @@
   source: Belhaiza, de Abreu, Hansen and Oliveira, 2005
   found: 'Results of Shao, Guo and Shan (2008) already imply failures with n + 1 edges from 9 vertices, without linking them to the conjecture. We give the smallest counterexample, with 7 vertices, and the failures with other numbers of edges.'
   val: ''
-  review: Acknowledged by the authors
+  review: Confirmed by the authors
   first: true
   site: false
 - kind: Counterexample
@@ -352,7 +352,7 @@
   source: arXiv 2612.35186, 2026
   found: Every prime from 61 to 397 is r-good for r = 2 to 5, each with a certificate. The authors' list stops at 59.
   val: '\(61 \le p \le 397\), \(r = 2, \dots, 5\)'
-  review: Acknowledged by the authors
+  review: Confirmed by the authors
 - kind: Proof
   name: Positive and negative eigenvalues against cycles
   pic: cycles
