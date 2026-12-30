@@ -98,6 +98,51 @@ f9 = nx.complete_graph(6); f9.add_edges_from([(6, 0), (6, 1), (6, 2), (6, 3), (6
 f9pos = {**{v: (math.cos(math.pi / 3 * k + math.pi / 6), math.sin(math.pi / 3 * k + math.pi / 6)) for k, v in enumerate([0, 1, 4, 5, 2, 3])},
          6: (1.9, 0), 7: (2.8, 0), 8: (3.7, 0)}
 skew = [[x, 0] for x in range(6, 15)] + [[x, 1] for x in range(8)]                                 # skew shape (15,8)/(6)
+
+# Pictures for the remaining rows: the counterexample where there is one, otherwise the object the result is about
+def side(*Gs, gap=1.2):
+    """Several drawn graphs side by side: (graph, positions) pairs, shifted apart, relabelled in order."""
+    H, P, x0 = nx.Graph(), {}, 0
+    for G, pos in Gs:
+        off = len(H); H.add_nodes_from(range(off, off + len(G))); H.add_edges_from((off + u, off + v) for u, v in G.edges())
+        lo = min(pos[v][0] for v in G); P.update({off + v: (pos[v][0] - lo + x0, pos[v][1]) for v in G})
+        x0 = max(P.values())[0] + gap
+    return H, P
+star = lambda k: (nx.star_graph(k), {0: (0, 0), **{i: (math.cos(2 * math.pi * i / k + math.pi / 2), math.sin(2 * math.pi * i / k + math.pi / 2)) for i in range(1, k + 1)}})
+line = lambda k: (nx.path_graph(k), {i: (0.8 * i, 0) for i in range(k)})
+gao, gaopos = side(star(4), line(5))                                        # S_5 and P_5, where ABC + RABC reverses
+kite = nx.complete_graph(5); kite.add_edges_from([(4, 5), (5, 6), (6, 7), (7, 8)])   # Ki(9, 5)
+kitepos = {**{i: (math.cos(2 * math.pi * i / 5), math.sin(2 * math.pi * i / 5)) for i in range(5)}, **{5 + j: (1.9 + 0.9 * j, 0) for j in range(4)}}
+neck = nx.Graph(); npos = {}                                                 # R(5, 3) of the Cameron-Mol note
+for i in range(3):
+    neck.add_edges_from(e for e in itertools.combinations(range(5 * i, 5 * i + 5), 2) if e != (5 * i, 5 * i + 1))
+    neck.add_edge(5 * i + 1, 5 * ((i + 1) % 3))
+    c = math.radians(90 - 120 * i); u = (math.cos(c), math.sin(c)); w = (-u[1], u[0])
+    for v, (r, s) in zip(range(5 * i, 5 * i + 5), [(0.95, 0.55), (0.95, -0.55), (1.55, 0.42), (1.55, -0.42), (2.15, 0)]):
+        npos[v] = (r * u[0] + s * w[0], -(r * u[1] + s * w[1]))
+assert nx.is_isomorphic(neck, g6(b"N?`CQGoa``TOPSTOED?"))
+k13, p4b = side(star(3), line(4))                                           # K_{1,3} and P_4, Conjecture 5.3
+split = nx.Graph([(a, b) for a in range(3) for b in range(a + 1, 8)])       # S_{8,5}: a triangle joined to 5 vertices
+splitpos = {0: (-0.9, 0.9), 1: (0, 1.2), 2: (0.9, 0.9), **{3 + j: (-1.6 + 0.8 * j, -0.8) for j in range(5)}}
+odd7 = line(7)
+q8 = nx.Graph(); Q8 = ["1", "i", "j", "k", "-1", "-i", "-j", "-k"]           # Cayley graph of Q8 on i and j
+mul = {("i", "i"): "-1", ("i", "j"): "k", ("j", "i"): "-k", ("j", "j"): "-1", ("k", "i"): "j", ("k", "j"): "-i"}
+def qm(a, b):
+    s = a.startswith("-"); a = a.lstrip("-")
+    r = b if a == "1" else mul[(a, b)]
+    return ("-" + r).replace("--", "") if s else r
+for a in Q8:
+    for b in "ij": q8.add_edge(Q8.index(a), Q8.index(qm(a, b)))
+cyc, cpos2 = side((nx.cycle_graph(3), {i: (math.cos(2 * math.pi * i / 3 + math.pi / 2), math.sin(2 * math.pi * i / 3 + math.pi / 2)) for i in range(3)}),
+                  (nx.cycle_graph(5), {i: (1.15 * math.cos(2 * math.pi * i / 5 + math.pi / 2), 1.15 * math.sin(2 * math.pi * i / 5 + math.pi / 2)) for i in range(5)}))
+wheel = nx.wheel_graph(7); wpos = {0: (0, 0), **{i: (math.cos(math.pi * i / 3), math.sin(math.pi * i / 3)) for i in range(1, 7)}}
+deg4 = nx.Graph(arms(3, 3, 2, 4)); d4pos = {0: (0, 0), 1: (1, 0), 2: (2, 0), 3: (0, 1), 4: (0, 2), 5: (-1, 0), 6: (0, -1), 7: (0, -2), 8: (0, -3)}
+pet = nx.petersen_graph(); ppos = {k: (math.cos(math.radians(90 + 72 * k)), math.sin(math.radians(90 + 72 * k))) for k in range(5)}
+ppos.update({k + 5: (0.5 * math.cos(math.radians(90 + 72 * k)), 0.5 * math.sin(math.radians(90 + 72 * k))) for k in range(5)})
+cube = nx.hypercube_graph(3); cube = nx.convert_node_labels_to_integers(cube, ordering="sorted")
+cubepos = {v: (b[0] + 0.45 * b[2], b[1] + 0.35 * b[2]) for v, b in enumerate(sorted(itertools.product((0, 1), repeat=3)))}
+ferrers = lambda shape: [[x, y] for y, r in enumerate(shape) for x in range(r)]
+primes = [p for p in range(2, 400) if all(p % q for q in range(2, int(p ** 0.5) + 1))]
 NAMED = dict(
     bowtie=named(bowtie, {0: (0, 0), 1: (-1, .6), 2: (-1, -.6), 3: (1, .6), 4: (1, -.6)}),
     tree=named(tree, {0: (0, 0), 1: (1, 0), 2: (2, 0), 3: (3, 0), 4: (3.8, .7), 5: (3.8, -.7)}),
@@ -107,7 +152,13 @@ NAMED = dict(
     p4=named(p4, {i: (i, 0) for i in range(4)}), wow154=named(g6(b"WqC`A?SC__A?@G@C?`?GG?g?AO?CO?CG?@_??S??AO??G_?")),
     wow308=named(g6(b"L~]?Y?@G??a??@")), friend=named(friend, fpos), spider=named(spider, spos), gp92=named(gp, gpos),
     trigrid=tiling("verify/results/triangular/T23_73.txt"), zombie21=named(zomb), ca137=dict(cells=ca), skew=dict(cells=skew),
-    tower=dict(dots=120, cols=20, mark=[18, 78]), kk7=named(kk7, kpos), c6dbl=named(c6, cpos), tt7=named(tt7, tpos), qpi10=named(qpi10, qpos), dc87=named(dc87, dpos), f9=named(f9, f9pos))
+    tower=dict(dots=120, cols=20, mark=[18, 78]), kk7=named(kk7, kpos), c6dbl=named(c6, cpos), tt7=named(tt7, tpos), qpi10=named(qpi10, qpos), dc87=named(dc87, dpos), f9=named(f9, f9pos), gao=named(gao, gaopos), kite=named(kite, kitepos), cops13=named(g6(b"L?ABEagE`gH``c")), necklace=named(neck, npos),
+    cubic30=named(g6(b"]^??W]GP?????B?B_??????K??w?p??G_?????????@_??F????????????W???F???W_?_?P?")), lap10=named(g6(b"I??E@_Ki?")),
+    zombie22=named(g6(b"H?bB@`S")), zumk=dict(dots=730, cols=40, mark=[174, 457, 599, 720]), path7=named(*odd7), k13p4=named(k13, p4b),
+    split85=named(split, splitpos), star5=named(*star(5)), wow7=dict(dots=141, cols=20, mark=[18, 43, 97, 112, 118, 136]),
+    oeis2=dict(dots=120, cols=20, mark=[1, 2, 3, 4, 7, 10, 58]), q8=named(q8), rgood=dict(dots=400, cols=25, mark=[p - 1 for p in primes if 61 <= p <= 397]),
+    cycles=named(cyc, cpos2), ferrers=dict(cells=ferrers([6, 5, 3, 3, 1])), cube=named(cube, cubepos), deg4=named(deg4, d4pos),
+    petersen=named(pet, ppos), c2n=dict(dots=51, cols=10, mark=list(range(29, 51))), overpart=dict(cells=ferrers([5, 4, 4, 2, 1])), wheel=named(wheel, wpos))
 with open(os.path.join(ROOT, "site", "data.js"), "w", encoding="utf8", newline="\n") as f:
     f.write("// Written by docs/figures/make_site_data.py\nconst NAMED = " + json.dumps(NAMED, separators=(",", ":")) + ";\n")
 print(", ".join(NAMED))

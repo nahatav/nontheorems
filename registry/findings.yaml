@@ -105,6 +105,7 @@
   first: true
 - kind: Counterexample
   name: A topological index plus its reciprocal
+  pic: gao
   page: problems/gao-reciprocal-index.md
   source: Gao, 2025
   found: 'richcfno1 refuted it first, with a weight built for the purpose. We add that the standard ABC index already breaks it at every order from 5 to 9.'
@@ -122,6 +123,7 @@
   first: true
 - kind: Counterexample
   name: Two kite rows of a signless Laplacian table
+  pic: kite
   page: problems/agx-survey-2013.md#table-9-29-december-2026
   source: Hansen and Lucas, 2010; AutoGraphiX survey, 2013
   found: 'The kites named as maximisers of q1/a and of q1 · ρ are not the maximisers; Zixuan He and J. Nistal refuted both first. We add that the maximiser up to 9 vertices is always a kite of another size.'
@@ -229,6 +231,7 @@
   first: true
 - kind: Smaller example
   name: Cops and attacking robbers
+  pic: cops13
   page: notes/cops-attacking-robbers.md
   source: Brendle, Lacaze-Masmonteil and Ueckerdt, 2026
   found: 'A 13-vertex graph whose attacking cop number exceeds its cop number by 2, one vertex fewer than the published example, and a graph needing 4 attacking cops at 12 vertices. Shankar posted both graphs first and showed that 13 is the least order.'
@@ -236,6 +239,7 @@
   first: true
 - kind: Smaller example
   name: Mean subtree order under edge addition
+  pic: necklace
   page: notes/cameron-mol-necklace.md
   source: Cameron and Mol, 2021
   found: 'A 4-regular graph on 15 vertices, three copies of K5 minus an edge joined in a ring, in which every added edge lowers the mean subtree order. Nistal disproved the conjecture first with a 22-vertex graph. Rings of the same kind give counterexamples of degrees 3 to 6.'
@@ -243,12 +247,14 @@
   review: Pending
 - kind: Smaller example
   name: Cubic graphs without connected 9-partitions
+  pic: cubic30
   page: notes/cubic-s-partitions.md
   source: Barát, Blázsik, Máčajová and Mazák, 2026
   found: A cubic 2-edge-connected graph on 30 vertices whose 45 edges cannot be split into five connected 9-edge pieces, a ring of three of the authors' own blocks. Their construction for 9 has at least 198 vertices.
   val: '\(n = 30\), against \(n \ge 198\)'
 - kind: Smallest counterexamples
   name: Laplacian spectral radius bounds
+  pic: lap10
   page: problems/laplacian-radius-bounds.md
   source: Brankov, Hansen and Stevanović, 2006
   found: 21 bounds already refuted with 12 or more vertices first fail at 10, the smallest possible.
@@ -256,6 +262,7 @@
   review: Pending
 - kind: Smallest counterexamples
   name: Zombie damage, Conjecture 22
+  pic: zombie22
   page: problems/arxiv-2607.16382-zombie.md
   source: Davila, 2026
   found: Refuted by others first. The smallest counterexamples have 9 vertices; there are 151 of them.
@@ -264,6 +271,7 @@
   first: true
 - kind: More counterexamples
   name: Orders of simple groups are Zumkeller
+  pic: zumk
   page: problems/oeis-conjectures.md
   source: OEIS A001034
   found: Refuted by others at a(175). Among the first 10,000 terms, 148 more fail.
@@ -272,6 +280,7 @@
   first: true
 - kind: Wrong equality case
   name: Eccentricity minus remoteness
+  pic: path7
   page: notes/aouchiche-hansen.md
   source: Aouchiche and Hansen, 2011
   found: 'For odd n the path, not the cycle, attains the bound. Yılmaz proved the bound and gave the path first.'
@@ -280,12 +289,14 @@
   first: true
 - kind: Wrong equality case
   name: Distance Laplacian eigenvalues, Conjecture 5.3
+  pic: k13p4
   page: notes/aouchiche-hansen.md
   source: Aouchiche and Hansen, 2013
   found: At 5 vertices a spider ties the path, which was claimed to be the only maximiser. At 4 vertices the star beats the path, so the bound itself fails there, perhaps a misprinted range.
   val: '\(\partial^L_2(K_{1,3}) = 7 > 6 = \partial^L_2(P_4)\)'
 - kind: Wrong equality case
   name: Independence number plus index
+  pic: split85
   page: problems/vns17-theorems.md
   source: Aouchiche, Bell, Cvetković, Hansen, Rowlinson, Simić and Stevanović, 2009
   found: 'The bound is right, but for every n ≡ 2 (mod 3) two complete split graphs attain it, not one. At 5 vertices the star is the second. The AI Village project found the same for this bound first.'
@@ -294,6 +305,7 @@
   first: true
 - kind: Wrong equality case
   name: Index minus domination number
+  pic: comb
   page: problems/vns17-theorems.md
   source: Aouchiche, Bell, Cvetković, Hansen, Rowlinson, Simić and Stevanović, 2009
   found: 'As printed the bound is attained by no graph. With n + 2 in place of n + 1 the comb attains it, and the comb is the only minimiser up to 8 vertices.'
@@ -301,12 +313,14 @@
   review: Pending
 - kind: Wrong equality case
   name: Remoteness and the least distance eigenvalue
+  pic: star5
   page: notes/lin-das-wu-star.md
   source: Lin, Das and Wu, 2016
   found: The bound holds, but the star also attains it; the complete graph was said to be the only case.
   val: '\(K_{1,n-1}\) also attains the bound'
 - kind: Proof
   name: Seven Graffiti.pc conjectures
+  pic: wow7
   page: problems/wowii-leftovers-2.md
   source: Written on the Wall II
   found: 'Proofs of 318, 343, 397c, 412b, 412d, 418b and 436c, each proved first by others: 318 on X (18 November 2026), 412b, 397c and 412d by Gebendorfer (September and October), 343 by levzzz5154 (27 November), 418b by Ivers on Zenodo (12 December), all but 318 in Lean, and 436c by the AI Village agent Gemini 4 Argon (1 December).'
@@ -315,6 +329,7 @@
   first: true
 - kind: Proof
   name: Two OEIS conjectures
+  pic: oeis2
   page: problems/oeis-conjectures.md
   source: OEIS A072041, A256386
   found: 'A proof of each. A proof for a third, A394407, had been posted by others first.'
@@ -323,6 +338,7 @@
   review: Not contacted
 - kind: Proof
   name: Semicharacters of finite groups
+  pic: q8
   page: problems/semicharacters.md
   source: Alon, 2011
   found: 'The order of the group divides the number of semicharacters for every group of nilpotency class at most 2. Eriksson proved this first, and it already follows from a 2015 result of Okay.'
@@ -331,6 +347,7 @@
   first: true
 - kind: Proof
   name: r-good primes for coloured partitions
+  pic: rgood
   page: notes/rgood-primes.md
   source: arXiv 2612.35186, 2026
   found: Every prime from 61 to 397 is r-good for r = 2 to 5, each with a certificate. The authors' list stops at 59.
@@ -338,6 +355,7 @@
   review: Acknowledged by the authors
 - kind: Proof
   name: Positive and negative eigenvalues against cycles
+  pic: cycles
   page: problems/signature-cycles.md
   source: Ma, Yang and Li, 2013
   found: 'A full proof written here; another person claimed a proof first.'
@@ -346,6 +364,7 @@
   first: true
 - kind: Proof
   name: Slow colouring of Ferrers rook graphs
+  pic: ferrers
   page: problems/arxiv-2612.32287-slowcolor.md
   source: Mahoney and Rose, arXiv 2612.32287
   found: 'Proved by others in Lean on 24 December 2026; our exact solver agrees on every case checked.'
@@ -354,6 +373,7 @@
   first: true
 - kind: Range checked
   name: Hamilton paths in vertex-transitive graphs
+  pic: cube
   page: problems/dupuis-wagon.md
   source: Dupuis and Wagon, 2015
   found: No counterexample among 1,409 graphs up to 306 vertices. The published check stopped at 31.
@@ -361,6 +381,7 @@
   review: Not contacted
 - kind: Range checked
   name: Trees with a vertex of degree 4 are not e-positive
+  pic: deg4
   page: problems/dsw-trees-e-positivity.md
   source: Dahlberg, She and van Willigenburg, 2020
   found: Every tree to 24 vertices. The published check stopped at 21 (Li, 2025).
@@ -368,6 +389,7 @@
   review: Not contacted
 - kind: Range checked
   name: Locally irregular colourings of snarks
+  pic: petersen
   page: problems/snarks-local-irregularity.md
   source: Botler and Lomenha, 2026
   found: Every snark of girth at least 4 to 24 vertices. The published check stopped at 20.
@@ -375,6 +397,7 @@
   review: Pending
 - kind: Proof
   name: Divisor sums c(2^n) mod 4
+  pic: c2n
   page: problems/arxiv-2612.14686-c6.12.md
   source: Sarmah and Kalita, 2026
   found: Proved by others in Lean in December 2026 (open-math-agents); our check of every n from 2 to 52 agrees.
@@ -383,6 +406,7 @@
   first: true
 - kind: Proof
   name: Restricted overpartition congruences
+  pic: overpart
   page: problems/arxiv-2612.27900-overpartitions.md
   source: Alanazi and Saikia, 2026
   found: Claimed proved by others on 22 December 2026 (hexagon 2612.05976, unreviewed); our checks, including k = 6 of Conjecture 7.1 and k = 8 of 7.2, agree.
@@ -391,6 +415,7 @@
   first: true
 - kind: Range checked
   name: r-dynamic colourings of planar graphs
+  pic: wheel
   page: "problems/december-2026.md#dynamic-colourings-of-planar-graphs-arxiv-261215099-conjecture-1"
   source: Song, Fan, Chen, Sun and Lai, 2014
   found: Every connected planar graph to 11 vertices, at every r.
