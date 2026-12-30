@@ -8,7 +8,7 @@
 - Project page: results that others also published are marked "Also found by others", and the rows no longer carry
   the tag saying what each result rests on (the status line of each note still says it).
 - Project page rows carry no type labels (proof, smaller example, wrong equality case, range checked and the rest);
-  the tabs already sort them. The only label left is "Also found by others".
+  the tabs already sort them. Left: "Also found by others", "Partly implied by other work" and "Withdrawn by its authors".
 - Project page wording: the caption and the trust section now say that some results were also found by others, who
   are credited wherever the result appears, instead of saying who was first.
 - Graffiti.pc 436c was proved first by Gemini 4 Argon (AI Village extremal-combinatorics-lab, 1 Dec 2026), found by
