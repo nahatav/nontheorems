@@ -789,3 +789,21 @@ Working files outside the repo: the scratchpad folder `erdos/` (database, Lean s
   w_7_8 and w_9_8 still running locally.
 - The log entry for the Hugging Face dataset was stamped 02:30; it was 01:10.
 
+## 30 Dec, 02:00 UTC
+
+- Fresh-conjecture hunt (one agent run, unreviewed). Two counterexamples found, both published earlier by others:
+  the chromatic pairs conjecture (Asgarli, Krehbiel, Levinson, Russell, arXiv 2401.12883, Conj. 6.1) fails for the
+  8-vertex pairs G?AFMk / G?ouPg and GCdfn{ / GCf\vw (refuted first by MacLean, arXiv 2505.05807; a Lean disproof is in
+  lefttosolve2/open-math-agents), and Li and Guo (Filomat 39(13), 2025) fail at the 5-cycle (already on Zenodo
+  10.5281/zenodo.24687924 and in trureturing). Checked here: each pair is non-isomorphic with different chromatic
+  polynomials, and 5 + sqrt 5 > 4 + sqrt 10.
+- Twelve of the fourteen 2024–2026 candidates it checked were already proved, refuted or being worked on by other
+  groups (open-math-agents, left-to-solve-dossiers, formal-conjectures, open-math-swarm, trureturing, project-lemma).
+  Untouched ground is mostly journal-only papers without an arXiv copy, found by harvesting Crossref abstracts.
+- Candidates with no prior work found: Haynes and Henning (Opuscula 45(2), 2025), at most n/6 added edges make a graph
+  of minimum degree 3 split into a total dominating set and an independent dominating set, holds for all 5.2 million
+  such graphs to 10 vertices (each non-splittable one needs one edge); Borowiecki and Patil (Opuscula 37(4), 2017,
+  Conj. 5.4) on (k-r,k)-trees, no mismatch in 1,650 random trees over 11 open (k, r) cases; Masjoody (Contrib.
+  Discrete Math. 18(1), 2023), two cops confine the robber on P5-free graphs and on planar graphs to 19 vertices.
+  Next: Haynes–Henning on cubic and quartic graphs to about 20 vertices and on gluings of K_{3,3}.
+
