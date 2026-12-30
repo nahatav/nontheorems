@@ -861,7 +861,7 @@ Working files outside the repo: the scratchpad folder `erdos/` (database, Lean s
 - Emails sent 30 Dec 04:49 and 04:53 UTC: Botler (snark page) and Cameron and Mol (the 15-vertex ring); links
   checked. Both now Pending. DeLaVina thanked for confirming 425e (UCSD).
 
-## 30 Dec, 08:30 UTC: cleanup pass
+## 30 Dec, 06:20 UTC: cleanup pass
 
 - Two hand-written site rows (Caporossi survey, Belhaiza) still said Not contacted after the 30 Dec emails; now Pending,
   and the two note status lines follow.
@@ -873,8 +873,26 @@ Working files outside the repo: the scratchpad folder `erdos/` (database, Lean s
 - README rewritten; a drawing for all 25 site rows that had a symbol only. No author replies in Gmail.
 
 
-## 30 Dec, 10:00 UTC: Cameron–Mol, vertex-transitive graphs on 22 vertices
+## 30 Dec, 06:50 UTC: Cameron–Mol, vertex-transitive graphs on 22 vertices
 
 - All 806 connected vertex-transitive graphs on 22 vertices (Royle–Holt census) tested with `cmvt` (exact long-double
   gains for every non-edge orbit): one counterexample, `Uts?GKE@OD?I?I?D??G?C?Ac?D`?@I??pG?PK?G_`, which is isomorphic to
   the square of the 22-cycle (Nistal's example), so the census to 22 holds no other. Colab cubic n = 20 still running.
+
+## 30 Dec, 07:40 UTC: Cameron–Mol, searching 11 to 14 vertices for a smaller counterexample
+
+The least order of a counterexample is between 11 and 15. New evaluator `src/subtree/cmfast.cpp`: one pass over the
+vertex sets gives N, S and, for every non-edge uv at once, the subtrees of G + uv through uv (tau(G[X]) times the
+effective resistance R_X(u, v) when G[X] is connected; tau(C1) tau(C2) when G[X] has two components, one on each side).
+Controls: R(5,3) gives N = 7831428, S = 106725798 and largest change -0.009859, as `frontier.py`; on 400 random graphs
+with 8 and 10 vertices it agrees with recomputing every G + uv from scratch. About 1 ms per 11-vertex graph.
+
+- Regular graphs, none with largest change below 0.002: n = 11 degrees 6, 8 (266, 6); n = 12 degrees 6 to 10 (7,849,
+  1,547, 94, 9, 1); n = 13 degrees 8, 10 (10,786, 10) and half of degree 6 (176,667 of 367,860). Still running: the other
+  half, and n = 14 degrees 9 to 12. Queued on Colab: n = 14 degrees 5 and 8 (8 parts each).
+- Rings and chains of blocks, generalising R(5,3) (`src/subtree/blocks.py`): identical blocks (any connected graph on up
+  to 7 vertices with any entry and exit vertex), rings of k = 2 to 5 and chains of 2 to 4, n <= 14 (50,557 graphs); rings
+  of 2 to 4 mixed blocks with at most two missing edges (146,944 graphs). No counterexample. Closest: the rings of two
+  near-complete blocks, R(6,2), K6-e with K7-e, and R(7,2), with largest changes +0.0044, +0.0035 and +0.0028.
+- Simulated annealing by edge toggles (dense starts, 12 to 14 vertices): best +0.0075 within minutes, then stuck; with
+  degrees held in [3, 5] it stalled near +0.03 and did not rediscover R(5,3) at 15 vertices, so it was stopped.
