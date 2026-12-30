@@ -208,7 +208,9 @@ vector h with entries summing to 1, put R_h(P) = ∏ p_ii^{h_i(h_i−1)/2} ∏_{
 Conjecture 1.6 says R_h(P) ≤ 2^{d(h)} for every Lorentzian P with positive entries. By their Proposition 1.7 it is
 equivalent to C(u_s) = 2^s for every s ≥ 1, where u_s has s + 1 entries 1 and s entries −1 and C(u_s) is the supremum
 of R over positive Lorentzian matrices of order 2s + 1. They prove 2^s ≤ C(u_s) < (4√3)^s and report no computer
-search. Prior work (26 December): GitHub code and issues for the paper number show only a listing.
+search. Prior work (30 December): GitHub code for the paper number shows a Lean formalisation of the definitions
+(rainwangphy/aftd) without a proof or counterexample, and desenyon/SolvedMath paper 42, which answers a question of Jung
+about the polygon construction of Proposition 5.4, not Conjecture 1.6.
 
 `src/lorentzian/search.py` climbs in log-entry space from the all-ones matrix, keeping only moves that leave at most one
 positive eigenvalue. R is unchanged by scaling P and by P → DPD, and the diagonal entries at +1 positions do not occur
@@ -222,6 +224,30 @@ control, s = 1 reaches R = 1.99999999729, just below the known value 2.
 | 2 | 5 | 400 restarts | 3.66726211606 | 4 |
 | 3, 4 | 7, 9 | 400 restarts each, stopped at the 3-hour limit with no result saved | | |
 | 5 | 11 | not run | | |
+
+Proposition 4.3 of the paper describes the extremal matrices through Euclidean points, which removes the eigenvalue
+constraint: with a₁, …, a_s, b₁, …, b_s ∈ ℝ^d and q₁, …, q_s > 0, C(u_s) = 2^s · sup F_s, where
+F_s = ∏_{i<k} |a_i − a_k|² · ∏_{j<l} (|b_j − b_l|² + q_j + q_l) · ∏_j q_j / ∏_{i,j} (|a_i − b_j|² + q_j), so the
+conjecture says F_s ≤ 1. `src/lorentzian/euclidean_search.py` maximises log F_s with exact gradients and L-BFGS-B, and
+maps a point back to a matrix P_κ (equations 4.7 and 4.8 of the paper). We checked that map independently on random
+points: P_κ has positive entries and exactly one positive eigenvalue, and R(P_κ) → 2^s F_s as κ → 0, so a point with
+F_s > 1 would give a counterexample. A run with F_s > 1 + 10⁻⁹ is sent to the exact check of `search.py`; none was.
+`src/lorentzian/euclidean_table.py` runs the whole table with fixed seeds, 1,230 restarts in all (log in
+`src/lorentzian/euclidean_table.log`):
+
+| s | order | dimensions d | restarts | max F_s | best R | 2^s |
+|---|---|---|---|---|---|---|
+| 1 | 3 | 1 | 10 | 1.00000000000000 | 2.00000000000 | 2 |
+| 2 | 5 | 1, 2, 4 | 200 | 1.00000000000001 | 4.00000000000 | 4 |
+| 3 | 7 | 1, 2, 3, 6 | 330 | 0.99999999999991 | 8.00000000000 | 8 |
+| 4 | 9 | 1, 2, 4, 8 | 300 | 0.99999999999893 | 16.0000000000 | 16 |
+| 5 | 11 | 2, 5 | 160 | 0.99999999993617 | 31.9999999980 | 32 |
+| 6 | 13 | 2, 6 | 120 | 0.99999999985970 | 63.9999999910 | 64 |
+| 8 | 17 | 3, 8 | 80 | 0.99999999864951 | 255.999999654 | 256 |
+| 10 | 21 | 4 | 30 | 0.99999965794152 | 1023.99964973 | 1024 |
+
+Every s reaches F_s = 1, the conjectured supremum, to within rounding (at s = 2 the excess is 10⁻¹⁴, floating-point
+error), and none goes beyond it. This is a local search, not a proof for any s.
 
 ## Cubic graphs without connected s-partitions: a 30-vertex graph with no 9-partition (Barát, Blázsik, Máčajová and Mazák, arXiv 2612.40746)
 
@@ -285,10 +311,16 @@ number of strongly connected tournaments on 5 vertices.
 |---|---|---|
 | 2 to 6 | multiplicities at most 4, at most 6 extra edges: 579,184 | 1 |
 | 7 | multiplicities at most 4, at most 7 extra edges: 42,032,567 | 1 |
-| 8 | multiplicities at most 3, at most 4 extra edges: 28,052,769 in 3 of 4 parts (the fourth was not run) | 1.6875 |
+| 8 | multiplicities at most 3, at most 4 extra edges: 35,101,299 over all 11,117 connected graphs (4 parts; the fourth, 7,048,530, run 30 December) | 1.6875 |
 
 The least ratio is 1 up to 7 vertices, attained by trees with every edge doubled, where A = D = B = 2^(n−1). At 8
 vertices those trees need 7 extra edges, more than the limit of 4, and the least ratio found is 1.6875.
+
+Chen's theorem leaves open the multigraphs with at least three vertices of degree 2. `src/merinowelsh/unicyclic8.py`
+takes every 8-vertex multigraph of this kind whose simple graph is unicyclic and which has 5 or 6 extra edges, beyond
+the cap above: 2,807 up to isomorphism (774 with 5 extra edges, 2,033 with 6), from all 89 unicyclic graphs. It counts
+acyclic and strongly connected orientations directly. No violation; the least ratio is 4/3, for a triangle of single
+edges with the other five edges doubled (A = 6 · 2⁵ = 192, D = 2 · 2⁵ = 64, B = 3 · 2⁵ = 96).
 
 ## Regular graphs with no good bisection (Shapko, Yurov, Iarochkin, Mamleev and Solganik, arXiv 2612.27709, Question 8.7): no counterexample
 

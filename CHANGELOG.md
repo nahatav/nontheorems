@@ -1,6 +1,18 @@
 # Changelog
 
 ## Unreleased
+- Registry at 138 entries (35 false, 5 proved, 76 open, 22 dropped). New refutation: Theorem 5.8 of Alali, Rani, Mir
+  and Nisar (AIMS Math. 2026), λ₂/λ₁ → 1 for uniform caterpillars, is false: λ₂/λ₁ < 95/98 for every P_m ∘ K̄_ℓ with
+  m ≥ 5 and ℓ ≥ 1 (section 6 of `notes/caterpillar-brouwer.md`, `verify/recheck_caterpillar_58.py`, section 7 of
+  `verify/check_dl_brouwer.py`, RESULTS.md section 14, a site row). Nothing earlier found.
+- New open entry: the Bailey–Stevens conjecture on uncoverings by spanning trees (arXiv 1012.2928) holds for every
+  graph with λ ≥ 2 on at most 7 vertices and for the Petersen, cube and Wagner graphs (`src/ubb/search.py`).
+- Tang–Wang Conjecture 1.6: 1,230 seeded restarts through the Euclidean form of Proposition 4.3 for s ≤ 10, no
+  violation (`src/lorentzian/euclidean_search.py`, `euclidean_table.py` and its log).
+- Multiplicative Merino–Welsh: the 8-vertex run is complete (35,101,299 multigraphs), and 2,807 unicyclic-based
+  8-vertex multigraphs outside Chen's theorem with 5 or 6 extra edges hold (`src/merinowelsh/unicyclic8.py`).
+- Credits: others' work on A245211 and A245212 (`problems/oeis-conjectures.md`); the table row of arXiv 1009.5970 in
+  `problems/arxiv-scan.md` no longer runs into the proof below it.
 - Sweep of 30 Dec 2026 recorded in the registry (136 entries: 34 false, 5 proved, 75 open, 22 dropped). The generalized
   Kriesell conjecture (Conjecture B of arXiv 2612.38255) is refuted, found first by Zheng and Sun; new page
   `problems/generalized-kriesell.md`, check `verify/check_generalized_kriesell.py`, and a site row for the three

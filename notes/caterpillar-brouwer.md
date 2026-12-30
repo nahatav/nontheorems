@@ -1,7 +1,7 @@
 <h1 align="center">A ten-vertex counterexample to a Brouwer-type bound for uniform caterpillars</h1>
 
 <!-- status:start -->
-*Status.* Not peer reviewed. Checked by a proof that can be checked by hand, and every value again by separately written code. Authors' review: confirmed for one result and pending for the other. Others published part of this first, and the note credits them. Earlier work last searched on 29 December 2026. See [how far to trust these results](../docs/trust.md).
+*Status.* Not peer reviewed. Checked by a proof that can be checked by hand, and every value again by separately written code. Authors' review: confirmed; pending; not contacted. Others published part of this first, and the note credits them. Earlier work last searched on 30 December 2026. See [how far to trust these results](../docs/trust.md).
 <!-- status:end -->
 
 *Abstract.* Theorem 3.2 of Alali, Rani, Mir and Nisar [1] bounds the sum of the $`r`$ largest distance Laplacian
@@ -9,7 +9,9 @@ eigenvalues of a uniform caterpillar by its Wiener index plus $`\binom{r+2}{3}`$
 this bound: its six largest eigenvalues sum to more than 187, while the bound is 181. The proof uses only the
 characteristic polynomial and a few sign changes. Every comb whose spine has five to nine vertices is also a
 counterexample. Theorem 5.6 of the same paper, a linear bound on the largest eigenvalue, also fails, already for
-this comb. The comb was posted as a counterexample to Theorem 3.2 by Zhang [4] and Barlas [5] before this note.
+this comb, and Theorem 5.8, which claims $`\lambda_2/\lambda_1 \to 1`$, fails for the whole family: the ratio stays
+below $`95/98`$ on every uniform caterpillar with $`\ell \ge 1`$ leaves at each spine vertex and diameter at least
+six. The comb was posted as a counterexample to Theorem 3.2 by Zhang [4] and Barlas [5] before this note.
 
 <p align="center">
   <img src="figures/caterpillar-comb.png" width="460" alt="The comb on 10 vertices: a spine of five vertices with one leaf at each">
@@ -132,11 +134,122 @@ above 4. The paper's own Table 1 lists $`\lambda_1 = 66.37`$ for a caterpillar o
 $`2.2 \cdot 15 = 33`$. The proof of Theorem 3.2 also uses the estimate $`\max_v \mathrm{Tr}(v) \le cn`$ with
 $`c < 2`$, which fails for the same reason.
 
-Theorem 5.8 of [1] states that $`\lambda_2/\lambda_1 \to 1`$. Our computations disagree but are not a proof: the ratio
-stays between 0.80 and 0.84 for combs with up to 320 vertices, for spines of six vertices with up to 50 leaves each,
-and for three leaves per spine vertex with up to 384 vertices. Finally, the last column of Table 1 of [1] appears to
-use $`(r+2)/3`$ in place of $`\binom{r+2}{3}`$; for example the entry for $`r = 2`$ is $`320 + 4/3`$ rather than
-$`320 + 4`$.
+The last column of Table 1 of [1] also appears to use $`(r+2)/3`$ in place of $`\binom{r+2}{3}`$; for example the
+entry for $`r = 2`$ is $`320 + 4/3`$ rather than $`320 + 4`$.
+
+## 6. The ratio of the two largest eigenvalues
+
+Theorem 5.8 of [1] states: "Let $`G`$ be a uniform caterpillar graph on $`n`$ vertices with diameter
+$`\mathrm{diam}(G) \ge 6`$. Then, the spectral gap satisfies $`\lambda_1 - \lambda_2 = O(\lambda_1 / n^2)`$, as
+$`n \to \infty`$. Equivalently, $`\lambda_2 / \lambda_1 \to 1`$ as $`n \to \infty`$." We found no earlier refutation
+of this statement.
+
+For $`m \ge 5`$ and $`\ell \ge 1`$, write $`G = P_m \circ \overline{K}_\ell`$ for the uniform caterpillar with spine
+$`1, \dots, m`$ and $`\ell`$ leaves at every spine vertex, so that $`n = m(\ell + 1)`$ and
+$`\mathrm{diam}(G) = m + 1 \ge 6`$. This is the convention of Table 1 of [1] (where $`m = 5`$ and $`\ell = 2`$ give
+$`n = 15`$ and $`W = 320`$), and for $`\ell = 1`$ it is the comb $`C_m`$ under any convention on the spine ends.
+
+**Proposition 3.** *For every uniform caterpillar* $`G = P_m \circ \overline{K}_\ell`$ *with* $`m \ge 5`$ *and*
+$`\ell \ge 1`$*,*
+
+```math
+\frac{\lambda_2(G)}{\lambda_1(G)} \;<\; \frac{95}{98} \;<\; 1, \qquad\text{so}\qquad \lambda_1(G) - \lambda_2(G) \;>\; \frac{3}{98}\,\lambda_1(G).
+```
+
+*In particular,* $`\lambda_2(G)/\lambda_1(G)`$ *does not tend to* $`1`$ *along any sequence with*
+$`n = m(\ell + 1) \to \infty`$*. For each fixed* $`\ell \ge 1`$*, which includes the combs* $`C_m`$*, also*
+
+```math
+\limsup_{m \to \infty} \frac{\lambda_2(G)}{\lambda_1(G)} \;\le\; \frac{5(\pi^2 + 1)}{6\pi^2} \;<\; 0.918.
+```
+
+*Proof.* On any tree $`T = (V, E)`$, the distance $`d(u, v)`$ is the number of edges separating $`u`$ from $`v`$.
+Write $`V = A_e \sqcup B_e`$ for the two components of $`T - e`$. For every $`x \in \mathbb{R}^V`$ orthogonal to the
+all-ones vector $`\mathbf{1}`$ we have $`\sum_{v \in B_e} x_v = -\sum_{u \in A_e} x_u`$, so
+$`\sum_{u,v} d(u, v)\,x_u x_v = -2\sum_{e \in E} (\sum_{u \in A_e} x_u)^2`$ and
+
+```math
+x^{\mathsf T} L x \;=\; \sum_{v \in V} \mathrm{Tr}(v)\,x_v^2 \;+\; 2 \sum_{e \in E} \left(\sum_{u \in A_e} x_u\right)^2. \qquad\qquad (2)
+```
+
+Let cluster $`i`$ consist of spine vertex $`i`$ and its $`\ell`$ leaves. Spine vertex $`i`$ has transmission
+
+```math
+\mathrm{Tr}(i) \;=\; (\ell + 1)\sum_{r=1}^{m} |i - r| + \ell m \;=\; \frac{\ell + 1}{2}\bigl(i(i - 1) + (m - i)(m - i + 1)\bigr) + \ell m,
+```
+
+and each leaf in cluster $`i`$ has transmission $`\mathrm{Tr}(i) + n - 2`$. Because $`i(i - 1) + (m - i)(m - i + 1)`$
+is convex in $`i`$ and symmetric under $`i \leftrightarrow m + 1 - i`$, the maximum transmission occurs at the end
+leaves ($`i = 1, m`$):
+
+```math
+\mathrm{Tr}_{\max} \;=\; \frac{\ell + 1}{2}\,m(m - 1) + \ell m + m(\ell + 1) - 2 \;=\; \frac{\ell + 1}{2}\,m^2 + \frac{3\ell + 1}{2}\,m - 2.
+```
+
+To bound $`\lambda_2(G)`$ from above, put $`y_i = (\ell + 1)^{-1/2}\sum_{u \in \text{cluster } i} x_u`$ and
+$`s_j = \sum_{i=1}^j y_i`$ ($`0 \le j \le m`$). For $`x \perp \mathbf{1}`$ we have $`s_0 = s_m = 0`$, and
+$`\|y\|^2 \le \|x\|^2`$ by Cauchy–Schwarz on each cluster. In (2), the $`m\ell`$ leaf edges contribute
+$`2\sum_{\text{leaves } u} x_u^2 \le 2\|x\|^2`$ and the $`j`$-th spine edge contributes $`2(\ell + 1)s_j^2`$, so
+
+```math
+x^{\mathsf T} L x \;\le\; (\mathrm{Tr}_{\max} + 2)\,\|x\|^2 \;+\; 2(\ell + 1)\sum_{j=1}^{m-1} s_j^2.
+```
+
+Let $`W = \{x \perp \mathbf{1} : \sum_{j=1}^{m-1} s_j \sin(j\pi/m) = 0\}`$. On sequences $`(s_j)`$ with
+$`s_0 = s_m = 0`$, the quadratic form $`\|y\|^2 = \sum_{i=1}^m (s_i - s_{i-1})^2`$ has eigenvalues
+$`4\sin^2(k\pi/(2m))`$ and orthogonal eigenvectors $`(\sin(jk\pi/m))_{j=1}^{m-1}`$ for $`1 \le k \le m - 1`$. On
+$`W`$, the $`k = 1`$ mode vanishes, so $`\|y\|^2 \ge 4\sin^2(\pi/m)\sum_{j=1}^{m-1} s_j^2`$. Because
+$`U = W \oplus \mathbb{R}\mathbf{1}`$ has dimension at least $`n - 1`$ and $`L\mathbf{1} = 0`$, Courant–Fischer gives
+
+```math
+\lambda_2(G) \;\le\; \max_{u \in U \setminus \{0\}} \frac{u^{\mathsf T} L u}{\|u\|^2} \;\le\; \mathrm{Tr}_{\max} + 2 + \frac{\ell + 1}{2\sin^2(\pi/m)} \;=\; \frac{\ell + 1}{2}\left(m^2 + \frac{1}{\sin^2(\pi/m)}\right) + \frac{3\ell + 1}{2}\,m. \qquad\qquad (3)
+```
+
+Since $`t \mapsto (\sin t)/t`$ decreases on $`(0, \pi/2]`$, $`m\sin(\pi/m)`$ increases with $`m \ge 2`$. At $`m = 5`$,
+$`\sin^2(\pi/5) = (5 - \sqrt{5})/8`$, and $`3(5 - \sqrt{5}) > 8`$ since $`(15 - 8)^2 = 49 > 45 = (3\sqrt{5})^2`$.
+Hence $`m^2\sin^2(\pi/m) > 25/3`$ for all $`m \ge 5`$, so $`1/\sin^2(\pi/m) < 3m^2/25`$ and
+
+```math
+\lambda_2(G) \;<\; U(m, \ell) \;:=\; \frac{14(\ell + 1)}{25}\,m^2 + \frac{3\ell + 1}{2}\,m.
+```
+
+To bound $`\lambda_1(G)`$ from below, define $`z_u = t_i := m + 1 - 2i`$ for every vertex $`u`$ in cluster $`i`$. Then
+$`z \perp \mathbf{1}`$, $`\|z\|^2 = (\ell + 1)\sum_{i=1}^m t_i^2 = (\ell + 1)m(m^2 - 1)/3`$, and across the $`j`$-th
+spine edge $`\sum_{i=1}^j t_i = j(m - j)`$, giving
+$`2(\ell + 1)^2\sum_{j=1}^{m-1} j^2(m - j)^2 = (\ell + 1)^2 m(m^2 - 1)(m^2 + 1)/15`$. Using
+$`i(i - 1) + (m - i)(m - i + 1) = (m^2 - 1 + t_i^2)/2`$ and $`\sum_{i=1}^m t_i^4 = m(m^2 - 1)(3m^2 - 7)/15`$ in (2),
+the $`\pm 2\ell/(\ell + 1)`$ terms cancel and the Rayleigh quotient evaluates to
+
+```math
+\lambda_1(G) \;\ge\; \frac{z^{\mathsf T} L z}{\|z\|^2} \;=\; \frac{3(\ell + 1)}{5}\,m^2 + 2\ell m - \frac{2(\ell + 1)}{5} \;=:\; L(m, \ell).
+```
+
+Substitute $`m = x + 5`$ and $`\ell = y + 1`$ with $`x, y \ge 0`$:
+
+```math
+95\,L(m, \ell) - 98\,U(m, \ell) \;=\; \frac{53}{25}\,x^2 y + \frac{106}{25}\,x^2 + \frac{321}{5}\,xy + \frac{182}{5}\,x + 230y \;\ge\; 0.
+```
+
+Therefore $`98\,\lambda_2(G) < 98\,U(m, \ell) \le 95\,L(m, \ell) \le 95\,\lambda_1(G)`$. Dividing (3) by
+$`L(m, \ell)`$ as $`m \to \infty`$ for fixed $`\ell`$ gives the limit bound $`5(\pi^2 + 1)/(6\pi^2)`$. $`\blacksquare`$
+
+Definition 2.3 of [1] fixes the number of leaves only at the internal vertices of the spine and leaves the two ends
+free, so $`P_m \circ \overline{K}_\ell`$ is a uniform caterpillar in the sense of [1], and Proposition 3 refutes
+Theorem 5.8 as stated. The other common choice puts one leaf at each end of the spine and $`\ell`$ at the internal
+vertices. Proposition 3 does not cover it for $`\ell \ge 2`$, and there we have only computations, not a proof. For
+$`1 \le \ell \le 5`$ and $`5 \le m \le 80`$ the ratio $`\lambda_2/\lambda_1`$ lies between 0.823 and 0.921 (the
+largest at $`m = 5`$, $`\ell = 5`$), and at $`m = 80`$ it is between 0.823 and 0.833. For fixed $`m`$ and growing
+$`\ell`$ the ratio does approach 1 (0.997 at $`m = 5`$, $`\ell = 256`$), but for $`m = 5`$ the gap
+$`\lambda_1 - \lambda_2`$ is above 7 at every $`\ell \le 64`$ and at $`\ell = 128, 256`$, while $`\lambda_1/n^2`$
+tends to 0. So the first claim of Theorem 5.8, $`\lambda_1 - \lambda_2 = O(\lambda_1/n^2)`$, fails numerically there
+too.
+
+The proof of Theorem 5.8 in [1] fails in three places: it states that the path has
+$`\lambda_1(P_m) - \lambda_2(P_m) = O(1/m^2)`$ (numerically both eigenvalues and their gap grow like $`m^2`$), treats
+attaching leaves as an $`O(1)`$ low-rank perturbation of $`D^L(P_m)`$ although each leaf enlarges the matrix and shifts
+every transmission, and invokes the false linear bound $`\lambda_1 \le cn`$ of Theorem 5.6. (For the path itself,
+$`\lambda_1/m^2 \to 0.610`$ and $`\lambda_2/m^2 \to 1/2`$ numerically, so the gap is near $`0.11\,m^2`$ at
+$`m = 160`$.)
 
 ## Appendix A. Verification
 
@@ -157,12 +270,14 @@ for r in (5, 6, 7):
     print(r, round(ev[:r].sum(), 3), bound, round(ev[:r].sum() - bound, 3))
 ```
 
-The repository's check computes each integer characteristic polynomial exactly and isolates every root in a rational
-interval, which certifies all the values above. It also checks Proposition 2 for combs with up to 40 spine vertices.
+The repository's checks compute each integer characteristic polynomial exactly, isolate roots in rational intervals,
+and verify Proposition 2 for combs with up to 40 spine vertices and Proposition 3 symbolically and by primitive-integer
+Sturm sequences.
 
 ```
 git clone https://github.com/nahatav/nontheorems && cd nontheorems && pip install -r requirements.txt
 python verify/check_dl_brouwer.py
+python verify/recheck_caterpillar_58.py
 ```
 
 <details><summary>The comb as an edge list and in graph6</summary>

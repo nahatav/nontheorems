@@ -79,3 +79,33 @@ for k, l in [(5, 1), (5, 6), (6, 2)] + [(k, 1) for k in range(7, 41)]:
         print(f"Theorem 5.6, caterpillar k = {k}, l = {l} (n = {n}): lambda_1 = {lam1:.4f} >= max Tr = {tr} > 2.2n = {2.2*n:.1f}")
 print("combs with 7 to 40 spine vertices: max Tr = n^2/4 + n - 2 > 2.2n, so lambda_1/n is unbounded")
 print("OK: Theorem 5.6 of Alali et al. fails for the 10-vertex comb, for l = 6, and for long combs")
+
+# 7. Theorem 5.8 of Alali, Rani, Mir and Nisar: for a uniform caterpillar of order n and diameter >= 6,
+#    lambda_1 - lambda_2 = O(lambda_1 / n^2), equivalently lambda_2 / lambda_1 -> 1 as n -> infinity.
+#    For P_m o K_l^c (m >= 5, l >= 1), exact symbolic proof that lambda_1 >= L(m,l), lambda_2 < U(m,l), and U/L <= 95/98.
+m_s, l_s, i_s, j_s = sp.symbols('m l i j', integer=True, positive=True)
+d_sp = sp.Rational(1, 2) * (i_s * (i_s - 1) + (m_s - i_s) * (m_s - i_s + 1))
+Tr_sp = (l_s + 1) * d_sp + l_s * m_s
+Tr_lf = Tr_sp + m_s * (l_s + 1) - 2
+z_s = m_s + 1 - 2 * i_s
+norm2_s = sp.simplify((l_s + 1) * sp.summation(z_s**2, (i_s, 1, m_s)))
+S_j = sp.simplify((l_s + 1) * sp.summation(z_s, (i_s, 1, j_s)))
+L_sym = sp.simplify((sp.summation((Tr_sp + l_s * Tr_lf) * z_s**2, (i_s, 1, m_s))
+                     + 2 * l_s * sp.summation(z_s**2, (i_s, 1, m_s))
+                     + 2 * sp.summation(S_j**2, (j_s, 1, m_s - 1))) / norm2_s)
+# m*sin(pi/m) is strictly increasing for m >= 2, so m^2 sin^2(pi/m) >= 25 * (5 - sqrt(5))/8 > 25/3 (as 49 > 45), giving 1/sin^2(pi/m) < 3*m^2/25.
+assert sp.simplify(25 * (5 - sp.sqrt(5)) / 8 - sp.Rational(25, 3)) > 0
+U_sym = sp.expand(Tr_lf.subs(i_s, 1) + 2 + sp.Rational(3, 50) * (l_s + 1) * m_s**2)
+xs, ys = sp.symbols('x y', nonnegative=True)
+gap_poly = sp.Poly(sp.expand((95 * L_sym - 98 * U_sym).subs({m_s: xs + 5, l_s: ys + 1})), xs, ys)
+assert all(c > 0 for c in gap_poly.coeffs()), gap_poly
+# Certify explicit root intervals on combs (m = 5, 6, 7) and Table 1 caterpillars (m = 5, 6, l = 2):
+for mv, lv in [(5, 1), (6, 1), (7, 1), (5, 2), (6, 2)]:
+    G = caterpillar(mv, lv)
+    D = np.array(nx.floyd_warshall_numpy(G)).astype(int)
+    P = sp.Poly(sp.Matrix(np.diag(D.sum(1)) - D).charpoly(x).as_expr(), x)
+    iv = sorted(P.intervals(eps=sp.Rational(1, 10**6)), key=lambda t: t[0][0], reverse=True)
+    r_lo = [lo for (lo, hi), mult in iv for _ in range(mult)]
+    r_hi = [hi for (lo, hi), mult in iv for _ in range(mult)]
+    assert r_hi[1] * 98 < r_lo[0] * 95
+print("OK: Theorem 5.8 of Alali et al. fails: lambda_2/lambda_1 < 95/98 for all corona caterpillars of diameter >= 6")

@@ -65,8 +65,8 @@ diag(Tr) + D.
     brooms, lollipops and the double star DS(2, 2); also the signless version, with the 6-vertex broom B₆, which is
     the tree `E?qo` below.
 - So all three failures below were found first by others, and the credit is theirs. What is new here: the counts by
-  order and diameter, that no graph on 5 or fewer vertices fails the signless version, and the failure of Theorem 5.6
-  of Alali et al. (below), which none of these preprints mention.
+  order and diameter, that no graph on 5 or fewer vertices fails the signless version, and the failures of Theorems
+  5.6 and 5.8 of Alali et al. (below), which none of these preprints mention.
 
 ## What we checked
 
@@ -132,9 +132,20 @@ own Table 1 gives λ₁ = 66.37 for a caterpillar on 15 vertices, above 2.2 · 1
 uses max Tr(v) ≤ cn with c < 2, which fails in the same way. Checked 28 December 2026: A. Kolumum Raja (hexagonmath 2612.10704, posted 29 December 00:10 UTC, about 15 hours after our note) refutes Theorems 3.2 and 5.6 independently, with combs and internal-spine caterpillars and a Lean check. `verify/check_dl_brouwer.py` checks the transmission
 formula for combs with 5 to 40 spine vertices and λ₁ ≥ Tr_max for those up to 40 vertices.
 
-Theorem 5.8 states λ₁ − λ₂ = O(λ₁/n²), so λ₂/λ₁ → 1. Numerically the ratio does not approach 1: it is 0.828, 0.831,
-0.829, 0.826, 0.823 and 0.822 for combs on 10, 20, 40, 80, 160 and 320 vertices, 0.809 for a spine of six vertices
-with 50 leaves each, and 0.820 with three leaves per spine vertex on 384 vertices. This is evidence, not a proof.
+Theorem 5.8 states λ₁ − λ₂ = O(λ₁/n²), equivalently λ₂/λ₁ → 1 as n → ∞, for uniform caterpillars of diameter at
+least six. This is also false (Proposition 3 of [notes/caterpillar-brouwer.md](../notes/caterpillar-brouwer.md)).
+For G = P_m ∘ K̄_ℓ with m ≥ 5 spine vertices and ℓ ≥ 1 leaves at each spine vertex (n = m(ℓ + 1), diameter m + 1 ≥ 6),
+bounding λ₂ from above on the subspace orthogonal to the first Dirichlet mode of the spine and λ₁ from below by the
+Rayleigh quotient of z_u = m + 1 − 2i gives λ₂(G) < 14(ℓ + 1)m²/25 + (3ℓ + 1)m/2 and
+λ₁(G) ≥ 3(ℓ + 1)m²/5 + 2ℓm − 2(ℓ + 1)/5, whence λ₂(G)/λ₁(G) < 95/98 < 1 for every m ≥ 5 and ℓ ≥ 1. For fixed ℓ ≥ 1
+as m → ∞ (including all combs C_m), limsup λ₂/λ₁ ≤ 5(π² + 1)/(6π²) < 0.918 (numerically the comb ratio tends to
+about 0.821). Definition 2.3 of the paper fixes leaves only at internal spine vertices, so P_m ∘ K̄_ℓ qualifies. With one
+leaf at each spine end instead, the ratio is at most 0.921 for 1 ≤ ℓ ≤ 5 and 5 ≤ m ≤ 80 in our computations (not
+proved). Checked symbolically and by rational root isolation in
+`verify/check_dl_brouwer.py`, and independently in pure integer/rational arithmetic by Faddeev–LeVerrier and Sturm
+sequences in `verify/recheck_caterpillar_58.py`. Prior-work recheck on 30 December 2026 (arXiv, Zenodo, GitHub code,
+the preprints of Zhang (v4), Barlas (v3), Eriksson and Kolumum Raja, which treat Theorems 3.2 and 5.6 only):
+nothing earlier found on Theorem 5.8.
 
 Lemmas 5.2 to 5.4 and Theorem 5.5 held on all 666 caterpillars. In Table 1 of the paper the eigenvalue sums are
 correct (we recomputed them for ℓ = 2 with spines of 5 and 6 vertices, W = 320 and 519), but the last column adds
@@ -152,6 +163,6 @@ vertex: W = 32, and M₃ − W − C(5, 3) > 1.52. The six 6-vertex failures are
 ### Still to do
 
 Read Zhou, Wang and Chai's exact statement if the paper becomes available; it no longer changes what is counted here,
-since the failures were published first by others. A proof, or a counterexample, for Theorem 5.8.
+since the failures were published first by others.
 
 Unreviewed.

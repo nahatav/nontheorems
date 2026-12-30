@@ -21,6 +21,22 @@ open-math-agents and 1337isnot1337/solved-conjectures. Changes:
   total colouring and rainbow diamonds at Delta = 6, multiplicative Merino–Welsh with few degree-2 vertices, and
   e-positivity of caterpillars.
 
+## Theorem 5.8 of Alali et al., Lorentzian ratios, Merino–Welsh, 30 December 2026
+
+- Theorem 5.8 of Alali, Rani, Mir and Nisar (λ₂/λ₁ → 1 for uniform caterpillars) is false, with a hand proof:
+  λ₂/λ₁ < 95/98 for every P_m ∘ K̄_ℓ with m ≥ 5, ℓ ≥ 1 (section 6 of `notes/caterpillar-brouwer.md`,
+  `verify/recheck_caterpillar_58.py`, section 7 of `verify/check_dl_brouwer.py`). The proof was read line by line and
+  its identities rechecked symbolically; the proof of Theorem 5.8 in the paper was read in the published PDF. Nothing
+  earlier found (Zhang v4, Barlas v3, Eriksson and Kolumum Raja treat other theorems). Authors not yet written to.
+- Tang–Wang Conjecture 1.6: through the Euclidean form of Proposition 4.3, 1,230 seeded L-BFGS-B restarts for s ≤ 10
+  (`src/lorentzian/euclidean_table.py` and its log) reach F_s = 1 to within rounding, never more. The map back to a
+  Lorentzian matrix was checked on random points.
+- Multiplicative Merino–Welsh: the fourth part of the 8-vertex run (7,048,530 multigraphs) finished, so 8 vertices with
+  at most 4 extra edges is complete (35,101,299, least ratio 1.6875); and 2,807 unicyclic-based 8-vertex multigraphs
+  outside Chen's theorem with 5 or 6 extra edges hold, least ratio 4/3 (`src/merinowelsh/unicyclic8.py`).
+- Prior work found: Garman's Lean work on Lew's Conjecture 1.5; others' work on 2202.05897, 1712.08666, A245211 and
+  A245212.
+
 ## A topological index plus its reciprocal, 29 December 2026
 
 Gao's Conjecture 4.1 (MATCH 93, 2025) says that if the path and star are the extreme trees for TI_f and, reversed,

@@ -126,9 +126,8 @@ Theorem 5.6 of Alali, Rani, Mir and Nisar (AIMS Math. 2026) states that a unifor
 diameter at least six has $`\lambda_1 \le cn`$ for some $`c < 2.2`$, where $`\lambda_1`$ is the largest distance
 Laplacian eigenvalue. Since $`\lambda_1`$ is at least every transmission, the comb with $`n = 2k`$ vertices has
 $`\lambda_1 \ge n^2/4 + n - 2`$, which is 33 against 22 for the 10-vertex comb, and $`\lambda_1/n`$ is unbounded.
-The paper's own Table 1 lists $`\lambda_1 = 66.37`$ for a caterpillar on 15 vertices. Theorem 5.8 of the paper,
-$`\lambda_2/\lambda_1 \to 1`$, also disagrees with computation (the ratio stays near 0.82 up to 384 vertices), but
-that part is not proved.
+The paper's own Table 1 lists $`\lambda_1 = 66.37`$ for a caterpillar on 15 vertices. Theorem 5.8 of the paper is
+false as well (section 14).
 [Note](notes/caterpillar-brouwer.md#5-the-largest-eigenvalue) · [search record](problems/distance-laplacian-brouwer.md)
 
 ### 12. Average distance and minimum degree
@@ -155,6 +154,19 @@ vertices the minimiser is not path-complete for 10 pairs $`(n, m)`$, and ties wi
 Shan (2008), who did not connect it to the conjecture. We add the smallest counterexample and the failures with other
 numbers of edges.
 [Note](notes/belhaiza-algebraic-connectivity.md) · [search record](problems/belhaiza-algebraic-connectivity.md)
+
+### 14. Spectral gap of a uniform caterpillar
+
+Theorem 5.8 of Alali, Rani, Mir and Nisar (AIMS Math. 2026) states that a uniform caterpillar on $`n`$ vertices of
+diameter at least six satisfies $`\lambda_1 - \lambda_2 = O(\lambda_1/n^2)`$ as $`n \to \infty`$, equivalently
+$`\lambda_2/\lambda_1 \to 1`$, for its distance Laplacian eigenvalues. For every uniform caterpillar
+$`G = P_m \circ \overline{K}_\ell`$ with $`m \ge 5`$ spine vertices and $`\ell \ge 1`$ leaves at each spine vertex
+($`n = m(\ell + 1)`$, diameter $`m + 1 \ge 6`$), Courant–Fischer on the subspace orthogonal to the first Dirichlet mode
+of the spine and a linear Rayleigh quotient give $`\lambda_2(G)/\lambda_1(G) < 95/98`$, so
+$`\lambda_1 - \lambda_2 > \tfrac{3}{98}\lambda_1`$ along every sequence with $`n \to \infty`$. For fixed $`\ell`$ as
+$`m \to \infty`$, $`\limsup \lambda_2/\lambda_1 \le 5(\pi^2 + 1)/(6\pi^2) < 0.918`$ (numerically about $`0.82`$ for
+combs). The proof takes half a page and is checked symbolically and by exact Sturm sequences.
+[Note](notes/caterpillar-brouwer.md#6-the-ratio-of-the-two-largest-eigenvalues) · [search record](problems/distance-laplacian-brouwer.md)
 
 ## Other findings
 

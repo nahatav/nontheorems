@@ -110,7 +110,7 @@ Short argument, unreviewed. For odd k the condition reads L_k * L_{2j} = +-2 (mo
 ## Next
 
 All uncovered entries kept by the filter have now been read. What is left of the shortlist:
-- A245211 ("21 is the only n with sum of d*tau(d) over proper divisors equal to n") and A245212 ("a(n) = sigma(n) only for powers of 2"): not tested.
+- A245211 ("21 is the only n with sum of d*tau(d) over proper divisors equal to n") and A245212 ("a(n) = sigma(n) only for powers of 2"): others are working on both (checked 30 December 2026): Lean reductions and partial proofs in lefttosolve2/open-math-agents, partial results with Lean proofs in google-deepmind/formal-conjectures issues 8382 and 8962, DomTheDeveloper/math issue 121, blakestone-x/math, and pre-registered proof attempts in the-omega-institute/trureturing issues 7594 and 7595; not tested here.
 - A261307 ("values after a zero are prime"): reductions already exist in lefttosolve2/open-math-agents. Low priority.
 - A166944: one web search on 24 December found no proof and no counterexample. A166945 already lists records up to 94,014,363,763, so a plain simulation adds nothing.
 - Dropped, proved by others in December 2026: A403328 (McBratney; also isaack31/oeis-lean-proofs) and A403329 (Celeste; uniqueness by Shih).
