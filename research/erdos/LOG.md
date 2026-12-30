@@ -860,3 +860,15 @@ Working files outside the repo: the scratchpad folder `erdos/` (database, Lean s
   user's request.
 - Emails sent 30 Dec 04:49 and 04:53 UTC: Botler (snark page) and Cameron and Mol (the 15-vertex ring); links
   checked. Both now Pending. DeLaVina thanked for confirming 425e (UCSD).
+
+## 30 Dec, 08:30 UTC: cleanup pass
+
+- Two hand-written site rows (Caporossi survey, Belhaiza) still said Not contacted after the 30 Dec emails; now Pending,
+  and the two note status lines follow.
+- Paper counts 33 false / 27 first by others; PDF rebuilt and the site copy synced (a test caught the stale copy).
+- Rings with at most 21 vertices: the matrix-tree program (`gen`) and `src/subtree/frontier.py` agree on the mean and the
+  largest change for R(6,3) 16.695852423, -1.015e-2; R(5,4) 18.333761575, -2.186e-2; R(4,5) 17.873381253, -4.461e-3;
+  R(7,3) 19.723767601, -4.445e-3. Larger rings and C_n^2 for n > 28 rest on the frontier program alone; the note says so.
+- VT census, Cameron–Mol: no counterexample to n = 21; n = 22 still running locally. Colab cubic n = 20 still running.
+- README rewritten; a drawing for all 25 site rows that had a symbol only. No author replies in Gmail.
+

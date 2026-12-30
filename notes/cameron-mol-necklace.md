@@ -165,8 +165,9 @@ Edges of $`R(5,3)`$, 30 in all: 0–2, 0–3, 0–4, 1–2, 1–3, 1–4, 2–3,
 
 ## Acknowledgements
 
-The searches and checks behind this note were carried out with the help of AI models. Every value was recomputed with
-independent exact code.
+The searches and checks behind this note were carried out with the help of AI models. Every value for $`R(5,3)`$ and for
+the rings with at most 21 vertices was recomputed with independent exact code; the larger rings of Table 2 and the squares
+of cycles beyond 28 vertices were computed by the second program alone.
 
 ## References
 

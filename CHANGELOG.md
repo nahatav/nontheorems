@@ -1,6 +1,13 @@
 # Changelog
 
 ## Unreleased
+- README rewritten in a plain research-repository layout (links, intro, getting started, structure, citation,
+  license), without the header image, image buttons or figure; the unused images and their drawing code removed.
+- Site: a drawing for every result row (25 added): the counterexample where there is one, otherwise the object the
+  result is about. The Caporossi and Belhaiza rows now show Pending, as the registry already did.
+- Paper: 33 conjectures false, 27 of them refuted first by others.
+- Cameron–Mol note: the rings R(6,3), R(5,4), R(4,5) and R(7,3) rechecked by the separate matrix-tree program, which
+  agrees exactly; the acknowledgement now says which values rest on one program.
 - Cameron and Mol's Conjecture 1.2 (arXiv 1911.05794): a 4-regular counterexample on 15 vertices, three copies of K_5
   minus an edge joined in a ring, against 22 for Nistal's square of the 22-cycle. New note
   `notes/cameron-mol-necklace.md` and check `verify/check_cameron_mol_necklace.py` (two exact methods); rings of K_m
