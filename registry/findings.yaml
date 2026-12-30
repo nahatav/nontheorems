@@ -143,7 +143,7 @@
   page: problems/wowii-leftovers.md
   source: Graffiti.pc, conjecture 154
   found: 'Found again by hand with 24 vertices; others had one with 15 first.'
-  val: '\(n = 24\); earlier example has 15'
+  val: '\(n = 24\); a known example has 15'
   review: Not contacted
   first: true
 - kind: Counterexample
