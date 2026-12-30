@@ -16,13 +16,18 @@ This project is an open framework for testing published conjectures beyond the s
 
 The conjectures come from recent arXiv papers, journal articles and surveys, computer-generated conjecture lists such
 as Written on the Wall II, problem lists and the OEIS. So far 129 have been examined: 33 turned out to be false, 5 were
-proved, and 70 are still open, with the range searched recorded for each. Most of the refutations had already been
-published by others, often only weeks earlier, and those are credited to their authors. Each result has a short
-[note](notes/README.md) written for the authors of the original statement, with the counterexample, a proof that can be
-checked by hand where the result allows one, and a script that rechecks it in seconds. The authors are then asked to
-review it, and the [project page](https://nahatav.github.io/nontheorems/#results) shows where each review stands.
-The results are computer-checked and not yet peer reviewed; every change of credit is recorded in the
-[corrections list](docs/corrections.md).
+proved, and 70 are still open, with the range searched recorded for each. Besides counterexamples, the results include
+counterexamples smaller than the published ones, equality cases that a published theorem states incorrectly, proofs of
+conjectures, and checks that extend the range in which a conjecture is known to hold. Most of the refutations had
+already been published by others, often only weeks earlier, and those are credited to their authors; for these, our
+contribution is an independent check with separately written code and, where possible, an extension such as a smaller
+example, a count of all counterexamples up to a given size, or an infinite family. Each result has a short note with
+the counterexample, a proof that can be checked by hand where the result allows one, and a script that rechecks it in
+seconds. The results are computer-checked and not yet peer reviewed, and the authors of each original statement are
+asked to review them.
+
+We are grateful to everyone who has helped with this project, including the authors of several of the original
+conjectures, who took the time to check our results.
 
 ## Getting started
 
