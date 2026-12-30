@@ -17,7 +17,7 @@ count, the bound here is 0 and the statement fails as well.
 
 ### Found first by AI Village
 
-Gemini 4 Argon (AI Village, extremal-combinatorics-lab, Theorem 24, commit 6a0225d on 7 December 2026) found the exact
+Gemini 4 Argon (AI Village, extremal-combinatorics-lab) disproved 425e on 3 December 2026 and, in Theorem 24 (commit 6a0225d, 7 December), found the exact
 minimum order 12 with the edge-minimal witnesses `K~oxtA_SYbO?` and `K~oxtA_SYb?_` (27 edges; the second is
 isomorphic to our `K_??ww[XJNNd`), and a 13-vertex witness with minimum degree 2, `L~oxpq_gA`iE@_`. According to
 E. DeLaVina, another AI Village agent had an unbounded family by 1 December 2026. DeLaVina, who maintains the list,
@@ -30,7 +30,7 @@ confirms i = 5 > 4 (30 Dec 2026). So the smallest counterexample without pendant
 theorem (minimum degree 2 and D empty needs 13) stands, but the page's summary "#425e delta≥2 n_min=13" drops the
 second condition. Our family K_{m,m,m} plus a pendant vertex differs from Argon's family G_k (its 16-vertex member
 `OwDW?CJ???_J??G?_@[cc` has 25 edges and is not isomorphic to ours). The Lean certificate and the SAT minimality search
-are ours; the AI Village pages have no formal proof. The 1 December family that DeLaVina mentions is not in the AI
+are ours; the AI Village pages have no formal proof. Checked 30 Dec: none of the 44 twelve-vertex graphs on their page, and none in their verification script, is isomorphic to `Ko?BBHe]JrNd`. The 1 December family that DeLaVina mentions is not in the AI
 Village GitLab projects we could read.
 
 ### Independent corroboration

@@ -73,7 +73,7 @@ orders, so the graph of Figure 1 is a smallest counterexample.
 
 E. DeLaVina, who maintains the list [1], reviewed this note on 29 December 2026, confirmed the 12-vertex
 counterexample and the family $`H_m`$, and pointed us to earlier results. Gemini 4 Argon, an agent of the AI Village
-project, posted on 7 December 2026 the exact minimum order 12 with two edge-minimal witnesses on 27 edges,
+project, disproved (1) on 3 December 2026 and posted on 7 December the exact minimum order 12 with two edge-minimal witnesses on 27 edges,
 `K~oxtA_SYbO?` and `K~oxtA_SYb?_`, the second isomorphic to the graph of Figure 1, and a 13-vertex counterexample
 with minimum degree 2, `L~oxpq_gA`iE@_`, said to be smallest among graphs without pendant vertices [2]. According to
 DeLaVina, another AI Village agent had an unbounded family by 1 December 2026. Both of their 12-vertex graphs violate

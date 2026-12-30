@@ -717,3 +717,7 @@ Working files outside the repo: the scratchpad folder `erdos/` (database, Lean s
   Lean certificate and SAT minimality are ours. The 1 Dec unbounded family DeLaVina mentions was not found in the
   AI Village GitLab projects (commit messages to 24 Dec) or the graffiti-verification README.
 - Wang-So n = 11 part 0 running.
+- 425e recheck before replying to DeLaVina: Argon's first disproof was 3 Dec (commit "Resolve ... #425e"), the minimum
+  order 7 Dec; views corrected. None of the 44 twelve-vertex graph6 strings on their page and none in
+  verify_wow2_counterexamples.py is isomorphic to Ko?BBHe]JrNd. Their Theorem 24 (3) says leaf-free means delta >= 2
+  and D empty, so our pendant-free 12-vertex graph (D = {8}) does not contradict it.
