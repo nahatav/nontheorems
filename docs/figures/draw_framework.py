@@ -58,13 +58,14 @@ navy='#0F4D92'; sky='#83A9CF'; mint='#008876'; pink='#d52b76';gold='#d49a12'
 def arrow(d,c,dash,w):path(d,c,w,True,dash)
 def diagram():
     start()
+    o.append('<g transform="translate(0,-42)">')
     stages=[(3,183,'Collect'),(209,410,'Try a proof'),(436,708,'Estimate'),(734,1010,'Search'),(1036,1202,'Verify'),(1228,1387,'Record')]
     for i,(a,b,title0) in enumerate(stages):
         rect(a,50,b-a,264,'white',7,'#AFB6BC')
         text((a+b)/2,86,title0,21,ink,500)
         if i<5:arrow(f'M{b+4} 202H{b+22}',gray,'',1.8)
-    arrow('M872 50V40Q872 28 860 28H322Q310 28 310 40V47',gray,'',1.55)
-    text(591,18,'What do the tested cases have in common?',17,gray,400)
+    arrow('M872 314V324Q872 336 860 336H322Q310 336 310 324V317',gray,'',1.55)
+    text(591,360,'What the tested cases share becomes a candidate lemma',17,gray,400)
     for j,s in enumerate(['arXiv','Papers','Problem lists','WOW II','OEIS','Other sources']):
         v=119+34*j
         if j in [0,1]:
@@ -189,7 +190,8 @@ def diagram():
         text(1053,v+6,s,17.5,ink,400,'start')
     o.append('</g>')
     o.append('</g>')
-    export('framework',318)
+    o.append('</g>')
+    export('framework',326)
 with sync_playwright() as p:
     browser=p.chromium.launch(channel='msedge',headless=True)
     diagram();browser.close()
