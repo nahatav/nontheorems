@@ -1,101 +1,203 @@
-"""Draws the framework figure in a light and a dark version.
-usage: python docs/figures/draw_framework.py <temporary folder> [names to redraw]      needs numpy, pillow and Microsoft Edge (used to render text)
-The dot field uses the real scan counts; everything else in the figure is schematic."""
-import sys,subprocess,math,os;ONLY=sys.argv[2:]
+"""Draws the method figure (Figure 1 of the paper and the site's Method figure) as framework.svg, .png and .pdf next to
+this file. The palette draws on Chen Liu's figures4papers. The earlier, detailed figure is drawn by
+draw_framework_detailed.py.
+usage: python docs/figures/draw_framework.py      needs numpy, playwright, Microsoft Edge and Google Sans
+"""
+from pathlib import Path
 import numpy as np
-from concurrent.futures import ThreadPoolExecutor
-TMP=os.path.abspath(sys.argv[1]);EDGE=r'C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe'
-THEME={'light':dict(ink='#202124',grey='#5f6368',mute='#dadce0',edge='#bdc1c6',blue='#1a73e8',pale='#8ab4f8',red='#d93025',zone='#f8f9fa',bg='#ffffff',border='#dadce0'),
-       'dark':dict(ink='#e8eaed',grey='#9aa0a6',mute='#3c4043',edge='#5f6368',blue='#8ab4f8',pale='#4a78bd',red='#f28b82',zone='#161b22',bg='#0d1117',border='#3c4043')}
-FONT="font-family=\"'Google Sans',Roboto,Arial,sans-serif\""
-def framework(c):
-    o=[]
-    def T(x,y,s,z=14.5,f='grey',w=400,a='start'):o.append(f'<text x="{x}" y="{y}" font-size="{z}" fill="{c[f]}" font-weight="{w}" text-anchor="{a}" {FONT}>{s}</text>')
-    def H(x,y,s):T(x,y,s,19,'ink',500)
-    def L(d,f='edge',w=1.4,e=''):o.append(f'<path d="{d}" fill="none" stroke="{c[f]}" stroke-width="{w}" stroke-linecap="round" stroke-linejoin="round" {e}/>')
-    def arrow(d,f='grey',e=''):L(d,f,1.6,f'marker-end="url(#{f})" '+e)
-    def D(x,y,r,f,s=None,w=1.3):o.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{r}" fill="{c[f]}" '+(f'stroke="{c[s]}" stroke-width="{w}"' if s else '')+'/>')
-    # collect: one dot for ten abstracts, scattered at random
-    H(0,22,'Collect');n,a,b=2588,286,188;P=np.random.default_rng(7).permutation(n)
-    for i in range(n):k=P[i];D(3+5.05*(i%40),50+5.05*(i//40),1.75 if k>=a else 2.1,'mute' if k>=a else 'blue' if k<b else 'pale')
-    for k,(f,m,s) in enumerate((('mute','25,875','arXiv abstracts'),('pale','2,861','state a conjecture'),('blue','1,884','not on public lists'))):
-        D(5,407+26*k,5,f);T(18,412+26*k,m,15,'ink',500);T(71,412+26*k,s)
-    T(0,494,'Prior work searched first;');T(0,512,'kept if a finite example could');T(0,530,'refute it and it is still open')
-    arrow('M212 212 H252')
-    o.append(f'<rect x="266" y="0" width="482" height="540" rx="20" fill="{c["zone"]}"/>')
-    def chain(x0,y,dx,labs,lab_dy=27,vertical=False):
-        P=[(x0+dx*i,y) if not vertical else (x0,y+dx*i) for i in range(len(labs))]
-        for i in range(len(P)-1):
-            (ax,ay),(bx,by)=P[i],P[i+1]
-            if i==3:
-                mx,my=(ax+bx)/2,(ay+by)/2
-                if vertical:L(f'M{ax} {ay+9} V{my-8} M{ax} {my+8} V{by-9}','red',1.8);L(f'M{mx-6} {my-6} L{mx+6} {my+6} M{mx+6} {my-6} L{mx-6} {my+6}','red',2.2)
-                else:L(f'M{ax+11} {ay} H{mx-9} M{mx+9} {ay} H{bx-11}','red',1.8);L(f'M{mx-6} {my-6} L{mx+6} {my+6} M{mx+6} {my-6} L{mx-6} {my+6}','red',2.2)
-            elif vertical:L(f'M{ax} {ay+9} V{by-9}','grey' if i<3 else 'edge',1.6,'' if i<3 else 'stroke-dasharray="2 5"')
-            else:L(f'M{ax+9} {ay} H{bx-9}','grey' if i<3 else 'edge',1.6,'' if i<3 else 'stroke-dasharray="2 5"')
-        for i,((px,py),t) in enumerate(zip(P,labs)):
-            D(px,py,7,'grey' if i<4 else 'zone','grey' if i<4 else 'edge',1.6)
-            if vertical:T(px+18,py+5,t,13.5,'red' if t=='fails here' else 'grey',500 if t=='fails here' else 400)
-            else:T(px,py+lab_dy,t,13.5,'grey',400,'middle')
-        return P
-    def chart(x0,x1,y0,y1,labels=True):
-        gx=lambda u:x0+(x1-x0)*u;gy=lambda v:y1-v*(y1-y0)*.56;fn=lambda u:1.62*u**1.25;t=(1/1.62)**.8
-        L(f'M{x0} {y0} V{y1} H{x1}','edge');L(f'M{x0} {gy(1):.1f} H{x1}','edge',1.2,'stroke-dasharray="3 4"')
-        L('M'+' L'.join(f'{gx(u):.1f} {gy(fn(u)):.1f}' for u in np.linspace(0,1,60)),'ink',2);L(f'M{gx(t):.1f} {y1} V{gy(1):.1f}','blue',1.2,'stroke-dasharray="3 4"');D(gx(t),gy(1),5.5,'blue')
-        if labels:T(x0+8,y0+12,'expected failures',13);T(x1,gy(1)-7,'one',13,'grey',400,'end');T(x0,y1+19,'size',13);T(gx(t),y1+19,'search to here',13.5,'blue',500,'middle')
-        return gx(t)
-    def tri(cx,cy,s=10):
-        for r in range(6):
-            for k in range(r+1):hit=(r,k)==(5,3);D(cx+(k-r/2)*s,cy+s*1.05*(r-2.5),4 if hit else 2.9*s/10,'blue' if hit else 'edge')
-    def graphs(cx,cy,s=1):
-        for mm,dx,dy,r in ((3,-20,0,8),(4,-5,18,10),(6,16,-15,14)):
-            x,y,r=cx+dx*s,cy+dy*s,r*s;pt=[(x+r*math.sin(2*math.pi*v/mm),y-r*math.cos(2*math.pi*v/mm)) for v in range(mm)];f='blue' if mm==6 else 'edge'
-            for i in range(mm):
-                for j in range(i):L(f'M{pt[i][0]:.1f} {pt[i][1]:.1f} L{pt[j][0]:.1f} {pt[j][1]:.1f}',f,.9)
-            for v in pt:D(*v,2,f)
-    def descent(x0,cy,w=54):
-        q=lambda u:(x0+w*u,cy-13*math.cos(2*math.pi*(1.9*u+.02))-24*(1-u)+16*u);L('M'+' L'.join('%.1f %.1f'%q(u) for u in np.linspace(0,1,60)),'edge',1.8)
-        low=max(np.linspace(0,1,400),key=lambda u:q(u)[1]);D(*q(low),5,'blue')
-        for u in (.02,.13,.27):D(*q(u),2.7,'grey')
-    LE=290
-    H(LE,36,'Prove');chain(298,86,80,('claim','step','step','step','','proved'));T(338+80*3-40+40,68,'fails here',13.5,'red',500,'middle')
-    T(LE,152,'What kind of object makes this step fail?',15.5,'ink',500);T(LE,174,'Its properties describe a possible counterexample.',14)
-    arrow('M496 200 V276','blue');arrow('M520 276 V200','blue')
-    for k,t in enumerate(('shape of a','counterexample')):T(484,234+17*k,t,13.5,'blue',500,'end')
-    for k,t in enumerate(('patterns in','small cases')):T(532,234+17*k,t,13.5,'blue',500)
-    L('M290 296 H724','mute',1)
-    H(LE,330,'Estimate');xt=chart(LE,470,356,478)
-    arrow('M486 404 H516','blue');arrow('M516 428 H486','blue');T(501,394,'how far',12.5,'blue',500,'middle');T(501,446,'rate',12.5,'blue',500,'middle')
-    H(532,330,'Search');tri(562,382);graphs(628,382);descent(668,382)
-    for cx,lab in ((562,('every','small case')),(628,('growing','families')),(695,('guided','descent'))):
-        for k,l in enumerate(lab):T(cx,436+16*k,l,13,'ink',400,'middle')
-    T(532,497,'SAT, integer programming,',13);T(532,514,'exact solvers, annealing',13)
-    arrow('M754 212 H792')
-    # verify: two separate programs, then the literature
-    H(806,22,'Verify');C=905
-    T(C,58,'candidate',15,'ink',500,'middle')
-    for x,lab in ((853,('search','program')),(957,('separate','program'))):
-        L(f'M{C+(x-C)*.25:.1f} 68 L{x} 96','grey',1.5);L(f'M{x} 146 L{C+(x-C)*.3:.1f} 174','grey',1.5)
-        for k,l in enumerate(lab):T(x,116+18*k,l,14.5,'ink',400,'middle')
-    D(C,188,13,'bg','grey',1.5);L(f'M{C-6} 185 H{C+6} M{C-6} 191 H{C+6}','grey',1.7)
-    T(C,222,'must agree exactly',14.5,'grey',400,'middle');arrow(f'M{C} 230 V246')
-    T(C,264,'Lean, minimality proofs',14.5,'ink',400,'middle');arrow(f'M{C} 274 V290')
-    T(C,308,'literature searched again',14.5,'ink',400,'middle');arrow(f'M{C} 318 V336')
-    H(806,360,'Record')
-    for k,(f,s,t) in enumerate((('red','Refuted','certificate page'),('blue','Proved','proof written'),('grey','Still open','range stated'),('edge','Already known','source credited'))):
-        D(812,384+40*k,5,f);T(826,389+40*k,s,15,'ink',500);T(826,407+40*k,t,14)
-    mk=''.join(f'<marker id="{f}" viewBox="0 0 8 8" refX="6.5" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M1.5 1 L6.5 4 L1.5 7" fill="none" stroke="{c[f]}" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></marker>' for f in('grey','blue'))
-    return 1004,542,f'<defs>{mk}</defs>'+''.join(o)
-ITEMS=[('framework-v2',framework)]
-def render(t):                        # all graphics of one theme on one page, one screenshot, then cut apart
-    from PIL import Image
-    y=0;b='';cut=[]
-    for name,fn in ITEMS:
-        if ONLY and name not in ONLY:continue
-        w,h,body=fn(THEME[t]);b+=f'<svg style="position:absolute;left:0;top:{y}px" width="{w}" height="{h}" viewBox="0 0 {w} {h}">{body}</svg>';cut.append((name,y,w,h));y+=h+10
-    f=f'{TMP}/{t}.html';raw=f'{TMP}/{t}.png';open(f,'w',encoding='utf8').write(f'<!DOCTYPE html><meta charset=utf8><body style="margin:0">{b}')
-    if os.path.exists(raw):os.remove(raw)
-    subprocess.run([EDGE,'--headless','--disable-gpu',f'--user-data-dir={TMP}/edge-{t}','--hide-scrollbars','--default-background-color=00000000','--force-device-scale-factor=2',f'--window-size=1004,{y}',f'--screenshot={raw}','file:///'+f.replace('\\','/')],capture_output=True,timeout=40)
-    im=Image.open(raw)
-    for name,y,w,h in cut:im.crop((0,2*y,2*w,2*y+2*h)).save(f'docs/figures/{name}-{t}.png')
-with ThreadPoolExecutor(2) as ex:list(ex.map(render,THEME))
+from math import sin,cos,pi
+from playwright.sync_api import sync_playwright
+out=Path(__file__).resolve().parent
+ink='#272727';gray='#4D4D4D';muted='#CFCECE';blue='#3775BA';red='#B64342';green='#32704A'
+def start():
+ global o,rng
+ 
+ o=['''<defs>
+
+ </defs>''']
+ for c in (ink,gray,red,blue,green):
+  o.append(f'<defs><marker id="a{c[1:]}" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path fill="{c}" d="M0 0L8 4L0 8L2 4Z"/></marker></defs>')
+def text(x,y,s,z=17,c=ink,w=400,anchor='middle',italic=False):
+ o.append(f'<text x="{x}" y="{y}" font-family="Google Sans,Arial,sans-serif" font-size="{z}" font-weight="{w}" text-anchor="{anchor}" fill="{c}" font-style="{"italic" if italic else "normal"}">{s}</text>')
+def head(x,y,s):text(x,y,s,21,ink,500)
+def path(d,c=ink,w=1.6,arr=False,dash='',fill='none'):
+ end=f' marker-end="url(#a{c[1:]})"' if arr else ''
+ o.append(f'<path d="{d}" fill="{fill}" stroke="{c}" stroke-width="{w}" stroke-dasharray="{dash or "none"}" stroke-linecap="round" stroke-linejoin="round"{end}/>')
+def dot(x,y,r,c,edge='none',w=1.4):
+ o.append(f'<circle cx="{x:.2f}" cy="{y:.2f}" r="{r}" fill="{c}" stroke="{edge}" stroke-width="{w}"/>')
+def export(name,h):
+ svg=f'<svg xmlns="http://www.w3.org/2000/svg" width="1390" height="{h}" viewBox="0 0 1390 {h}">'+''.join(o)+'</svg>'
+ (out/(name+'.svg')).write_text(svg,encoding='utf8')
+ page=browser.new_page(viewport=dict(width=1390,height=h),device_scale_factor=3)
+ page.set_content(f'<style>@page{{size:1390px {h}px;margin:0}}body{{margin:0}}svg{{display:block}}</style>'+svg)
+ page.evaluate('document.fonts.ready')
+ boxes=page.evaluate("Array.from(document.querySelectorAll('text'),t=>{let r=t.getBBox();r=t.getBoundingClientRect();return [t.textContent,r.left,r.top,r.right,r.bottom]})")
+ for i,(label,x,y,r,b) in enumerate(boxes):
+  if x<0 or r>1390 or y<0 or b>h: print('overflow',label)
+  for other,u,v,a,d in boxes[:i]:
+   if min(r,a)>max(x,u)+1 and min(b,d)>max(y,v)+2:print('spacing',label,other)
+ page.screenshot(path=str(out/(name+'.png')))
+ page.pdf(path=str(out/(name+'.pdf')),prefer_css_page_size=True,print_background=True)
+ page.close()
+def label(x,y,s,c=gray):text(x,y,s,18,c)
+def title(x,y,s,c=ink):text(x,y,s,22,c,500)
+def flow(d,c=gray,dash=''):path(d,c,1.9,True,dash)
+def poly(p,c,edge='none',w=1):
+ path('M'+' L'.join(f'{x:.2f} {y:.2f}' for x,y in p)+'Z',edge,w,fill=c)
+def rect(x,y,w,h,c,r=0,edge='none'):
+ o.append(f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="{r}" fill="{c}" stroke="{edge}"/>')
+def net(x,y,cols,dx,dy,line,node,r=4,w=1,outline='none'):
+ pts=[[(x+(i-(len(cols)-1)/2)*dx,y+(j-(n-1)/2)*dy) for j in range(n)] for i,n in enumerate(cols)]
+ for a,b in zip(pts,pts[1:]):
+  for u,v in a:
+   for h,k in b:path(f'M{u} {v}L{h} {k}',line,w)
+ for col in pts:
+  for u,v in col:dot(u,v,r,node,outline,1.2)
+navy='#0F4D92'; sky='#83A9CF'; mint='#008876'; pink='#d52b76';gold='#d49a12'
+# Color roles adapted from Chen Liu's figures4papers reference palette.
+def arrow(d,c,dash,w):path(d,c,w,True,dash)
+def diagram():
+    start()
+    stages=[(3,183,'Collect'),(209,410,'Try a proof'),(436,708,'Estimate'),(734,1010,'Search'),(1036,1202,'Verify'),(1228,1387,'Record')]
+    for i,(a,b,title0) in enumerate(stages):
+        rect(a,50,b-a,264,'white',7,'#AFB6BC')
+        text((a+b)/2,86,title0,21,ink,500)
+        if i<5:arrow(f'M{b+4} 202H{b+22}',gray,'',1.8)
+    arrow('M872 50V40Q872 28 860 28H322Q310 28 310 40V47',gray,'',1.55)
+    text(591,18,'What do the tested cases have in common?',17,gray,400)
+    for j,s in enumerate(['arXiv','Papers','Problem lists','WOW II','OEIS','Other sources']):
+        v=119+34*j
+        if j in [0,1]:
+            rect(23,v-12,17,21,'white',1,sky)
+            rect(27,v-9,17,21,'white',1,navy)
+            if j==0:
+                path(f'M31 {v-4}l9 11M40 {v-4}L31 {v+7}',navy,1.65)
+            else:
+                for row,w in enumerate([9,7,9,6]):rect(31,v-5+4*row,w,1.5,navy)
+        if j==2:
+            rect(24,v-10,20,21,'white',1,navy)
+            for row in range(3):
+                dot(29,v-5+5.5*row,1.15,navy)
+                rect(32,v-5.8+5.5*row,8,1.5,navy,.5)
+        if j==3:
+            for a,b in [(0,-10),(-9,7),(9,7)]:
+                path(f'M34 {v}L{34+a} {v+b}',blue,1.6)
+                dot(34+a,v+b,3.1,blue)
+            dot(34,v,3.5,navy)
+        if j==4:
+            for k,h in enumerate([5,9,14,20]):rect(23+k*6,v+10-h,4.2,h,[sky,blue,navy,navy][k],.6)
+        if j==5:
+            for k in range(3):dot(26+k*8,v,2.35,navy)
+        text(57,v+5.7,s,16.4,ink,400,'start')
+    # The first unsupported assumption can occur at any point.
+    net(309,133,[3,4,4,3],22,15,'#95b7d8',navy,4.6,1.4,'white')
+    path('M245 187V224','#aac6e4',1.7)
+    for y,lengths in [(187,[34,43,29]),(223,[46,19,44])]:
+        dot(245,y,9,'#d9eaff')
+        dot(245,y,4.2,navy)
+        x=267
+        for w in lengths:
+            rect(x,y-7,w,5,blue,1.6)
+            x+=w+4
+        rect(267,y+3,73 if y==187 else 91,4.5,sky,1.6)
+    for y in (242,250,258):dot(245,y,2.2,blue)
+    dot(245,282,12,'#ffdf9c')
+    text(245,288,'?',18,'#874300',700)
+    rect(264,267,123,30,'#ffedc7',4)
+    text(325.5,288,'Assumption',17,'#874300',500)
+    # Schematic cumulative expectations on a single pair of axes.
+    o.append('<g transform="translate(460,196) rotate(-90)">')
+    text(0,0,'Expected failures',15.1,ink,400)
+    o.append('</g>')
+    path('M479 114V268H684','#72859a',1.75)
+    text(581,295,'Max case size',16,ink)
+    cobalt='#1565c0'
+    path('M481 266C510 257 537 221 563 193S623 146 651 131',cobalt,4.4)
+    path('M481 266C510 257 528 232 558 227S618 224 651 224',mint,4.4,False,'8 6')
+    dot(670,124,19,cobalt)
+    dot(668,122,7.4,'none','white',2.5)
+    path('M673 127l7 7','white',3)
+    dot(670,224,19,mint)
+    path('M662 213H674L679 218V235H662Z','white',1.8)
+    path('M674 213V218H679M666 222H675M666 226H675M666 230H672','white',1.55)
+    o.append('<g transform="translate(150,0)">')
+    # docs/playbooks/5-search.md lists these eight alternative methods.
+    def method(x,y,k,a,b=''):
+        if k==0:
+            for i in range(4):
+                for j in range(i+1):
+                    dot(x+(j-i/2)*6.4,y+5.8*(i-1.5),2.2,blue if i==3 else sky)
+        elif k==1:
+            for n,h,v,r,c in [(3,x-7,y+3,5,sky),(5,x+5,y-2,7.5,navy)]:
+                pp=[(h+r*sin(2*pi*j/n),v-r*cos(2*pi*j/n)) for j in range(n)]
+                for j,(u,z) in enumerate(pp):
+                    for w,q in pp[:j]:path(f'M{u} {z}L{w} {q}',c,1)
+                    dot(u,z,1.9,c)
+        elif k==2:
+            for i in range(3):
+                for j in range(3):
+                    rect(x-10+j*7,y-10+i*7,5.2,5.2,navy if i==j or i+j==1 else 'white',.4,blue)
+        elif k==3:
+            for i in range(3):
+                v=y+8-i*6
+                path(f'M{x-11} {v} Q{x} {v-13} {x+11} {v}',[sky,blue,navy][i],1.65)
+        elif k==4:
+            path(f'M{x-11} {y-10}v20h22M{x-11} {y-1}l12 -8 10 14',blue,1.25)
+            for i in range(4):
+                for j in range([2,3,3,1][i]):dot(x-7+i*5,y+6-j*5,1.7,navy)
+        elif k==5:
+            path(f'M{x-13} {y-7}c4 0 4 8 7 8s3 -6 6 -6 4 13 8 13q3 0 5 -6',blue,1.7)
+            for i,j in [(-13,-7),(-6,1),(0,-5),(8,8)]:dot(x+i,y+j,2.5,navy)
+        elif k==6:
+            for i,j in enumerate([2,0,1]):
+                path(f'M{x-9} {y-9+i*9}L{x+9} {y-9+j*9}',blue,1.5)
+            for u in [-9,9]:
+                for v in [-9,0,9]:dot(x+u,y+v,2.6,navy if u<0 else sky)
+        elif k==7:
+            dot(x,y,9,'none',sky,1.2)
+            for j in range(8):dot(x+9*sin(pi*j/4),y-9*cos(pi*j/4),2.2,navy if j%2==0 else sky)
+            dot(x,y,2.3,blue)
+        text(x+20,y+5-(8 if b else 0),a,15,ink,400,'start')
+        if b:text(x+20,y+14,b,15,ink,400,'start')
+    for k,(a,b) in enumerate([('All small','cases'),('Graph','families'),('SAT solver',''),('Algebraic','families'),('Integer','programs'),('Annealing',''),('Matching','and flow'),('Divisibility','tests')]):
+        method(614+131*(k%2),124+44*(k//2),k,a,b)
+    for j in range(3):dot(659+j*7,289,1.95,blue)
+    text(683,294,'Other methods',14.5,gray,400,'start')
+    o.append('<g transform="translate(84,0)">')
+    # The two independent computations converge at the equality test.
+    o.append('<g transform="translate(0,24)">')
+    text(884,96,'Search code',16,ink,400)
+    text(884,270,'Separate code',16,ink,400)
+    for k,c in [(-1,blue),(1,navy)]:
+        v=178+k*49
+        path(f'M820 178C849 178 836 {v} 871 {v}H899C927 {v} 916 178 940 178',blue,2)
+        dot(881,v,22,c)
+        path(f'M875 {v-8}l-8 8 8 8M887 {v-8}l8 8 -8 8M884 {v-10}l-6 20','white',2)
+    dot(820,178,5,navy)
+    dot(940,178,14,'white',navy,1.8)
+    path('M933 175h14M933 181h14',navy,2)
+    o.append('</g>')
+    for i,(s,c,fill) in enumerate([('Refuted',red,'#F6CFCB'),('Proved',green,'#DDF3DE'),('Open',navy,'#DFEAF6'),('Dropped',gray,'#EAEAEA')]):
+        v=128+50*i
+        dot(1027,v,14,fill)
+        if i==0:path(f'M1022 {v-5}l10 10m-10 0l10 -10',c,2.3)
+        if i==1:path(f'M1020 {v}l5 5 9 -10',c,2.3)
+        if i==2:
+            dot(1027,v,7.6,'none',c,1.7)
+            path(f'M1027 {v-5}v6l4 2',c,1.9)
+        if i==3:path(f'M1021 {v}h12',c,2.2)
+        text(1053,v+6,s,17.5,ink,400,'start')
+    o.append('</g>')
+    o.append('</g>')
+    export('framework',318)
+with sync_playwright() as p:
+    browser=p.chromium.launch(channel='msedge',headless=True)
+    diagram();browser.close()
+
+
+
+
+
+
+
+

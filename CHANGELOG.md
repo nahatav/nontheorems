@@ -1,6 +1,10 @@
 # Changelog
 
 ## Unreleased
+- Paper and site: a new method figure (Figure 1, `docs/figures/framework.svg`, drawn by `docs/figures/draw_framework.py`; the
+  palette draws on Chen Liu's figures4papers) with a new caption, replacing the detailed figure, which is kept as
+  `docs/figures/framework-detailed-light.png` and `-dark.png` (`draw_framework_detailed.py`). The paper's header follows the
+  COLM author block, with Code, Dataset and Website lines below it.
 - Citation: the project page carries Google Scholar `citation_*` tags (title, author, affiliation, date, PDF) and
   serves as the paper's landing page; `/paper/` stays a redirect to the PDF. `CITATION.cff` gives `@misc` in GitHub's
   "Cite this repository", matching the README. Every citation (README, site, CITATION.cff, the dataset card) now

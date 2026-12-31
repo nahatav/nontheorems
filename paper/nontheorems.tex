@@ -25,21 +25,21 @@
 
 \title{An Open Search for Counterexamples with AI}
 
-\author{%
-    Valmik Nahata\\[6pt]
-    {\small\normalfont University of California San Diego}%
+\newcommand{\linkicon}[1]{\raisebox{-.1em}{\includegraphics[height=.8em]{figures/links/#1.png}}}
+\author{Valmik Nahata\\
+University of California San Diego
 }
 
 \raggedbottom
 \begin{document}
 
 \maketitle
-\vspace{-1.65em}
-{\centering\small
-\href{https://github.com/nahatav/nontheorems}{\raisebox{-.25em}{\includegraphics[height=1.15em]{figures/links/github.png}}\,Code}\qquad\qquad
-\href{https://huggingface.co/datasets/vnahata/open-search-counterexamples}{\raisebox{-.25em}{\includegraphics[height=1.15em]{figures/links/huggingface.png}}\,Dataset}\qquad\qquad
-\href{https://nahatav.github.io/nontheorems/}{\raisebox{-.25em}{\includegraphics[height=1.15em]{figures/links/nontheorems.png}}\,nahatav.github.io/nontheorems}\par}
-\vspace{.65em}
+\vspace{-4.2ex}
+\begin{quote}
+\linkicon{github} Code: \href{https://github.com/nahatav/nontheorems}{\texttt{github.com/nahatav/nontheorems}}\\[4pt]
+\linkicon{huggingface} Dataset: \href{https://huggingface.co/datasets/vnahata/open-search-counterexamples}{\texttt{hf.co/datasets/vnahata/open-search-counterexamples}}\\[4pt]
+\linkicon{nontheorems} Website: \href{https://nahatav.github.io/nontheorems/}{\texttt{nahatav.github.io/nontheorems}}
+\end{quote}
 
 \begin{abstract}
 Counterexamples have overturned conjectures that stood for centuries, yet finding them still depends largely on individual insight or on exhaustive
@@ -82,8 +82,11 @@ made precise.
 
 \begin{figure}[t]
     \centering
-    \includegraphics[width=\linewidth]{figures/framework.png}
-    \caption{\textbf{Overview of the proof-guided counterexample search pipeline.} Conjectures are collected from the literature and filtered for finite refutability; a language model attempts a proof and isolates the step where it fails to characterize candidate counterexamples, alternating with exact search and expected-failure estimation. Every candidate is independently recomputed by a separate program (and selected results verified in Lean) before being recorded.}
+    \includegraphics[width=\linewidth]{figures/framework.pdf}
+    \caption{A language model attempts to prove each collected conjecture and isolates the assumption that it cannot establish. The search
+    examines the cases in which that assumption fails, as far as the expected number of counterexamples warrants, and when it finds nothing,
+    what the tested cases have in common guides the next attempt. A counterexample is accepted only when a second, separately written program
+    confirms it.}
     \label{fig:framework}
 \end{figure}
 
