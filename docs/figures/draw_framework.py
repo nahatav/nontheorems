@@ -61,7 +61,7 @@ def diagram():
     o.append('<g transform="translate(0,-42)">')
     stages=[(3,183,'Collect'),(209,410,'Try a proof'),(436,708,'Estimate'),(734,1010,'Search'),(1036,1202,'Verify'),(1228,1387,'Record')]
     for i,(a,b,title0) in enumerate(stages):
-        rect(a,50,b-a,264,'white',7,'#AFB6BC')
+        rect(a,50,b-a,264,'#F8F9FA',7,'#AFB6BC')
         text((a+b)/2,86,title0,21,ink,500)
         if i<5:arrow(f'M{b+4} 202H{b+22}',gray,'',1.8)
     arrow('M872 314V324Q872 336 860 336H322Q310 336 310 324V317',gray,'',1.55)
