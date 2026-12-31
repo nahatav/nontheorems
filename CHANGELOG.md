@@ -1,6 +1,9 @@
 # Changelog
 
 ## Unreleased
+- Citation: the project page carries Google Scholar `citation_*` tags (title, author, affiliation, date, PDF) and
+  serves as the paper's landing page; `/paper/` stays a redirect to the PDF. `CITATION.cff` gives `@misc` in GitHub's
+  "Cite this repository", matching the README; package version 0.2.0 as in `pyproject.toml`.
 - Registry at 138 entries (35 false, 5 proved, 76 open, 22 dropped). New refutation: Theorem 5.8 of Alali, Rani, Mir
   and Nisar (AIMS Math. 2026), λ₂/λ₁ → 1 for uniform caterpillars, is false: λ₂/λ₁ < 95/98 for every P_m ∘ K̄_ℓ with
   m ≥ 5 and ℓ ≥ 1 (section 6 of `notes/caterpillar-brouwer.md`, `verify/recheck_caterpillar_58.py`, section 7 of
