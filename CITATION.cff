@@ -6,13 +6,14 @@ type: software
 authors:
   - family-names: "Nahata"
     given-names: "Valmik"
+    affiliation: "University of California San Diego"
 repository-code: "https://github.com/nahatav/nontheorems"
 version: 0.2.0
 date-released: "2026-12-25"
 license: Apache-2.0
 keywords: [counterexamples, conjectures, combinatorics, graph theory, number theory]
 preferred-citation:
-  type: article
+  type: generic
   title: "An Open Search for Counterexamples with AI"
   authors:
     - family-names: "Nahata"
