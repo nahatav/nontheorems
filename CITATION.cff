@@ -8,6 +8,7 @@ authors:
     given-names: "Valmik"
     affiliation: "University of California San Diego"
 repository-code: "https://github.com/nahatav/nontheorems"
+url: "https://nahatav.github.io/nontheorems/"
 version: 0.2.0
 date-released: "2026-12-25"
 license: Apache-2.0
@@ -21,4 +22,4 @@ preferred-citation:
       affiliation: "University of California San Diego"
   year: 2026
   month: 12
-  url: "https://nahatav.github.io/nontheorems/paper/"
+  url: "https://nahatav.github.io/nontheorems/"

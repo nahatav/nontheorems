@@ -56,7 +56,7 @@ docs/        methods, playbooks and related work
   title  = {An Open Search for Counterexamples with AI},
   author = {Nahata, Valmik},
   year   = {2026},
-  url    = {https://nahatav.github.io/nontheorems/paper/}
+  url    = {https://nahatav.github.io/nontheorems/}
 }
 ```
 
