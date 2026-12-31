@@ -65,7 +65,7 @@ def diagram():
         text((a+b)/2,86,title0,21,ink,500)
         if i<5:arrow(f'M{b+4} 202H{b+22}',gray,'',1.8)
     arrow('M872 314V324Q872 336 860 336H322Q310 336 310 324V317',gray,'',1.55)
-    text(591,360,'Patterns in the tested cases guide the next proof',17,gray,400)
+    text(591,360,'Patterns guide the next proof',17,gray,400)
     for j,s in enumerate(['arXiv','Papers','Problem lists','WOW II','OEIS','Other sources']):
         v=119+34*j
         if j in [0,1]:
