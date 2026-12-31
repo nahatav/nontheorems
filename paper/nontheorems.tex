@@ -114,10 +114,7 @@ explicit object whose properties can be recomputed from the original definitions
 Exact arithmetic is used wherever possible, since rounding can make a true inequality appear to fail when its two sides nearly agree. Selected
 results have been verified in the proof assistant Lean~\citep{lean}, where correctness rests on a small trusted kernel.
 
-The framework is assembled almost entirely from existing tools. Conjectures are taken from the literature and the OEIS, exhaustive
-generation relies on nauty, finite cases are handed to standard satisfiability and integer-programming solvers, heuristic searches follow
-the score-based methods described above, proofs are checked in Lean, and the proof attempts are made by general-purpose language models.
-What the framework adds is the way these parts are connected: a failed proof decides where the established search methods are applied.
+Apart from the proof attempts, every part of the framework is an established tool; what is new is the way the parts are connected.
 
 \section{Results and outlook}
 
@@ -126,7 +123,7 @@ are credited, and for the remaining seven we found no earlier refutation. Severa
 more have been proved. Some of the counterexamples are small enough to be reached by enumeration. Others lie
 beyond it, and were found by determining what a counterexample would have to satisfy. Most of the remaining conjectures are open, many of them now verified well beyond the published range. Well-known conjectures have withstood every search, while the refutations are concentrated among specialized bounds and extremal statements that had received little scrutiny. The literature contains a great many statements of the second kind, and it is now feasible to test them systematically.
 
-What computation cannot supply is judgment. Two programs may agree and still share a misreading of the conjecture, which only a specialist may notice, and an earlier refutation may exist in a source we did not find. The second risk is not hypothetical: most of the refutations above proved to have been published first, often only weeks earlier and often by other automated efforts, so a search for earlier work is never final, and when one turns up the credit is moved and the change is recorded publicly. The programs that check each result were themselves written with the help of language models, which is why every value is computed again by separately written code, and some claims that no smaller example exists rest on solvers whose answers were not independently certified. The results have not yet been peer reviewed, and because we favored conjectures that
+What computation cannot supply is judgment. Two programs may agree and still share a misreading of the conjecture, which only a specialist may notice, and an earlier refutation may exist in a source we did not find. The second risk is not hypothetical: most of the refutations above proved to have been published first, often only weeks earlier and often by other automated efforts, so a search for earlier work is never final, and when one turns up the credit is moved and the change is recorded publicly. The programs that check each result were themselves written with the help of language models, and some claims that no smaller example exists rest on solvers whose answers were not independently certified. The results have not yet been peer reviewed, and because we favored conjectures that
 looked vulnerable, their rate of failure should not be read as that of the literature as a whole. For these reasons the entire project is open. The code, the data, the verification
 programs, the history of every conjecture, a guide to how far each result can be trusted and a list of corrections are available at \url{https://github.com/nahatav/nontheorems}, where each result can be reproduced, challenged or carried further.
 
