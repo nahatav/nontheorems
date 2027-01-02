@@ -7,6 +7,7 @@
 [![Dataset](https://img.shields.io/badge/%F0%9F%A4%97%20Dataset-Hugging%20Face-ffd21e)](https://huggingface.co/datasets/vnahata/open-search-counterexamples)
 [![Notes](https://img.shields.io/badge/Notes-one%20per%20result-34a853?logo=readthedocs&logoColor=white)](notes/README.md)
 [![Lean 4](https://img.shields.io/badge/Lean-4-5e81ac)](verify/README.md)
+[![Contribute](https://img.shields.io/badge/Contribute-welcome-2ea44f)](.github/CONTRIBUTING.md)
 [![Code license](https://img.shields.io/badge/Code-Apache%202.0-blue)](LICENSE)
 [![Docs license](https://img.shields.io/badge/Docs-CC%20BY%204.0-lightgrey)](LICENSE-docs)
 
@@ -48,6 +49,15 @@ src/         the search programs
 paper/       the paper and its LaTeX source
 docs/        methods, playbooks and related work
 ```
+
+## Contributing
+
+We welcome contributions of every size: checking a result in [RESULTS.md](RESULTS.md) by hand or with your own code and
+opening a [result check](https://github.com/nahatav/nontheorems/issues/new?template=check-result.yml) (confirmations
+and earlier sources are credited on the entry), [suggesting a conjecture](https://github.com/nahatav/nontheorems/issues/new?template=conjecture.yml)
+to test, extending the range searched on one of the [open problems](docs/REGISTRY.md#open-with-the-range-checked), or
+submitting a counterexample, proof or Lean formalization. Contributions from people and from AI agents are equally
+welcome under the same verification rules; see the [contributing guide](.github/CONTRIBUTING.md) to get started.
 
 ## Citation
 
