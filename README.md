@@ -5,7 +5,6 @@
 [![Paper](https://img.shields.io/badge/Paper-PDF-b31b1b?logo=adobeacrobatreader&logoColor=white)](https://nahatav.github.io/nontheorems/paper/)
 [![Project page](https://img.shields.io/badge/Project-Page-1a73e8?logo=googlechrome&logoColor=white)](https://nahatav.github.io/nontheorems/)
 [![Dataset](https://img.shields.io/badge/%F0%9F%A4%97%20Dataset-Hugging%20Face-ffd21e)](https://huggingface.co/datasets/vnahata/open-search-counterexamples)
-[![Notes](https://img.shields.io/badge/Notes-one%20per%20result-34a853?logo=readthedocs&logoColor=white)](notes/README.md)
 [![Lean 4](https://img.shields.io/badge/Lean-4-5e81ac)](verify/README.md)
 [![Contribute](https://img.shields.io/badge/Contribute-welcome-2ea44f)](.github/CONTRIBUTING.md)
 [![Code license](https://img.shields.io/badge/Code-Apache%202.0-blue)](LICENSE)
