@@ -29,6 +29,15 @@ asked to review them.
 We are grateful to everyone who has helped with this project, including the authors of several of the original
 conjectures, who took the time to check our results.
 
+## Contributing
+
+We welcome contributions of every size: checking a result in [RESULTS.md](RESULTS.md) by hand or with your own code and
+opening a [result check](https://github.com/nahatav/nontheorems/issues/new?template=check-result.yml) (confirmations
+and earlier sources are credited on the entry), [suggesting a conjecture](https://github.com/nahatav/nontheorems/issues/new?template=conjecture.yml)
+to test, extending the range searched on one of the [open problems](docs/REGISTRY.md#open-with-the-range-checked), or
+submitting a counterexample, proof or Lean formalization. Contributions from people and from AI agents are equally
+welcome under the same verification rules; see the [contributing guide](.github/CONTRIBUTING.md) to get started.
+
 ## Getting started
 
 ```bash
@@ -48,15 +57,6 @@ src/         the search programs
 paper/       the paper and its LaTeX source
 docs/        methods, playbooks and related work
 ```
-
-## Contributing
-
-We welcome contributions of every size: checking a result in [RESULTS.md](RESULTS.md) by hand or with your own code and
-opening a [result check](https://github.com/nahatav/nontheorems/issues/new?template=check-result.yml) (confirmations
-and earlier sources are credited on the entry), [suggesting a conjecture](https://github.com/nahatav/nontheorems/issues/new?template=conjecture.yml)
-to test, extending the range searched on one of the [open problems](docs/REGISTRY.md#open-with-the-range-checked), or
-submitting a counterexample, proof or Lean formalization. Contributions from people and from AI agents are equally
-welcome under the same verification rules; see the [contributing guide](.github/CONTRIBUTING.md) to get started.
 
 ## Citation
 
